@@ -8,6 +8,7 @@ import { CoreServices } from "@/components/sections/CoreServices";
 import { CredibilityStrip } from "@/components/sections/CredibilityStrip";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { FindUsOnline } from "@/components/sections/FindUsOnline";
 import { Hero } from "@/components/sections/Hero";
 import { Industries } from "@/components/sections/Industries";
 import { Locations } from "@/components/sections/Locations";
@@ -142,6 +143,7 @@ export default function Home() {
         <WhySkv />
         <Industries />
         <Locations />
+        <FindUsOnline />
         <Faq />
         <FinalCta />
       </main>

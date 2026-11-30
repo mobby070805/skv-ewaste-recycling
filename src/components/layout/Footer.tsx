@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/assets/images/skv-logo.webp";
+import { FacebookBrandLogo, InstagramBrandLogo, LinkedInBrandLogo } from "@/components/ui/BrandLogos";
 import { container } from "@/components/ui/Section";
 import {
   certifications,
@@ -10,32 +11,20 @@ import {
   site,
 } from "@/lib/site";
 
-type LogoProps = { className?: string };
-
-const FacebookLogo = ({ className }: LogoProps) => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M13.5 21.95V14h2.7l.4-3.1h-3.1V8.92c0-.9.25-1.5 1.54-1.5h1.65V4.64A22 22 0 0 0 14.28 4.5c-2.39 0-4.03 1.46-4.03 4.14v2.28H7.55V14h2.7v7.95a10 10 0 1 1 3.25 0Z" />
-  </svg>
-);
-
-const InstagramLogo = ({ className }: LogoProps) => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={className}>
-    <rect x="3" y="3" width="18" height="18" rx="5.2" />
-    <circle cx="12" cy="12" r="4.1" />
-    <circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none" />
-  </svg>
-);
-
-const socialLogos: Record<string, (p: LogoProps) => React.JSX.Element> = {
-  Facebook: FacebookLogo,
-  Instagram: InstagramLogo,
+/** SKV's profiles, each in its platform's own colours. */
+const socialLogos: Record<string, (p: { className?: string }) => React.JSX.Element> = {
+  Facebook: FacebookBrandLogo,
+  Instagram: InstagramBrandLogo,
+  LinkedIn: LinkedInBrandLogo,
 };
 
 const heading = "font-display text-[0.7rem] font-bold tracking-[0.08em] text-[#0a5c1f] uppercase";
 const linkCls = "inline-block py-1.5 text-[0.94rem] text-[#3c4a43] transition-colors hover:text-[#3d9f25] lg:py-0";
 
-/** Phones show only the four core services (same as the Core Services section). */
-const coreServices = new Set<string>(["E-Waste Recycling", "IT Office Demolition", "HDD Degaussing", "IT Asset Recovery"]);
+/** The footer lists only the four main services (same as the Core Services section). */
+const coreServices = serviceNames.filter((name) =>
+  ["E-Waste Recycling", "IT Office Demolition", "HDD Degaussing", "IT Asset Recovery"].includes(name),
+);
 
 /** Phones show four links per column: "desktopOnly" ones and Home (the logo links home) are hidden there. */
 const usefulLinks = [
@@ -45,6 +34,7 @@ const usefulLinks = [
   { label: "Recycling Process", href: "/#process", desktopOnly: true },
   { label: "Locations", href: "/#locations" },
   { label: "FAQs", href: "/#faq" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export function Footer() {
@@ -74,8 +64,8 @@ export function Footer() {
           <nav aria-label="Footer — services" className="col-span-2 sm:col-span-1 lg:col-span-3">
             <h2 className={heading}>Services</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:block sm:space-y-0.5 lg:mt-5 lg:space-y-3">
-              {serviceNames.map((name) => (
-                <li key={name} className={coreServices.has(name) ? "" : "max-md:hidden"}>
+              {coreServices.map((name) => (
+                <li key={name}>
                   <Link href={`/#service-${serviceSlug(name)}`} className={linkCls}>
                     {name}
                   </Link>
@@ -126,9 +116,9 @@ export function Footer() {
                         rel="noopener noreferrer"
                         aria-label={`SKV on ${s.label}`}
                         title={s.label}
-                        className="grid size-11 place-items-center rounded-full bg-[#e5f3d7] text-[#1d5e33] transition-colors hover:bg-[#3d9f25] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d9f25]"
+                        className="grid size-11 place-items-center rounded-full transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d9f25]"
                       >
-                        <Logo className="size-5" />
+                        <Logo className="size-8" />
                       </a>
                     </li>
                   );

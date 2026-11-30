@@ -34,19 +34,19 @@ export function About() {
             <Eyebrow>About SKV</Eyebrow>
             <h2
               id="about-heading"
-              className="mt-6 font-display text-[clamp(2.05rem,1.25rem+2.6vw,3.55rem)] leading-[1.08] font-[760] tracking-[-0.018em] text-balance text-[#0a6a22]"
+              className="mt-6 font-display text-[clamp(2.05rem,1.25rem+2.6vw,3.55rem)] leading-[1.08] font-[760] tracking-[-0.018em] text-balance text-[#141414]"
             >
               Your partner for{" "}
-              <span className="text-[#06381d]">
+              <span className="text-[#0a6a22]">
                 {"responsible end\u2011of\u2011life electronics."}
               </span>
             </h2>
 
-            <p className="mt-7 text-[clamp(1.02rem,0.95rem+0.3vw,1.16rem)] leading-[1.7] text-[#24352d]">
+            <p className="mt-7 text-[clamp(1.02rem,0.95rem+0.3vw,1.16rem)] leading-[1.7] text-[#2b2b2b]">
               SKV E-Waste Recycling Pvt. Ltd. helps organisations in Chennai and
               Mumbai retire IT and electronic equipment the right way.
             </p>
-            <p className="mt-4 text-[1rem] leading-[1.7] text-pretty text-[#4a5751]">
+            <p className="mt-4 text-[1rem] leading-[1.7] text-pretty text-[#474747]">
               We collect from your premises, destroy the data, recover what
               still has value and recycle the rest, with the records your
               compliance team needs at every step.
@@ -58,7 +58,7 @@ export function About() {
                   key={s.label}
                   className={`flex flex-col-reverse justify-end py-6 ${i > 0 ? "border-l border-[#dcd9d0] pl-4 sm:pl-7" : "pr-4"}`}
                 >
-                  <dt className="mt-2 text-[0.8rem] leading-snug font-medium text-[#4a5751] sm:text-[0.88rem]">
+                  <dt className="mt-2 text-[0.8rem] leading-snug font-medium text-[#474747] sm:text-[0.88rem]">
                     {s.label}
                   </dt>
                   <dd className="font-display text-[clamp(1.9rem,1.4rem+1.6vw,2.75rem)] leading-none font-[760] tracking-[-0.025em] text-[#0a6a22]">
@@ -106,9 +106,9 @@ export function About() {
             <span className="grid size-11 shrink-0 place-items-center rounded-[0.8rem] bg-[#e5f3d7] text-[#1d5e33]">
               <AwardIcon className="size-[1.35rem]" strokeWidth={1.9} />
             </span>
-            <p className="font-display text-[0.88rem] leading-snug font-bold text-[#14231d]">
+            <p className="font-display text-[0.88rem] leading-snug font-bold text-[#141414]">
               Authorised collector &amp; bulk consumer of e-waste
-              <span className="mt-1 block text-[0.76rem] font-medium text-[#4a5751]">
+              <span className="mt-1 block text-[0.76rem] font-medium text-[#474747]">
                 Working to TNPCB policies
               </span>
             </p>

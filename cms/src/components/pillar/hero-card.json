@@ -1,0 +1,60 @@
+{
+  "collectionName": "components_pillar_hero_cards",
+  "info": {
+    "displayName": "Hero card",
+    "icon": "layer",
+    "description": "A small white card over the hero photo."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "computer",
+        "laptop",
+        "tv",
+        "mobile",
+        "battery",
+        "ac",
+        "fridge",
+        "washer",
+        "printer",
+        "electrical",
+        "pcb",
+        "solar",
+        "server",
+        "rack",
+        "recycle",
+        "magnet",
+        "erase",
+        "shield",
+        "office",
+        "certified",
+        "inspection",
+        "pickup",
+        "lock",
+        "pricing",
+        "warehouses",
+        "contact",
+        "records",
+        "banks",
+        "corporates",
+        "telecom",
+        "government",
+        "datacentres",
+        "manufacturing"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "subtitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    }
+  }
+}

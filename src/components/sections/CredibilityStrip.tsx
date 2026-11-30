@@ -41,11 +41,11 @@ export function CredibilityStrip() {
                 }`}
               >
                 <Icon className="size-8 text-[#2c8a35]" strokeWidth={1.5} />
-                <p className="mt-2 text-[1.2rem] leading-none font-extrabold tracking-[-0.02em] text-[#11261a]">
+                <p className="mt-2 text-[1.2rem] leading-none font-extrabold tracking-[-0.02em] text-[#141414]">
                   {value}
                   {suffix}
                 </p>
-                <p className="mt-1.5 text-[0.7rem] leading-snug font-medium text-[#22302a]">{sub}</p>
+                <p className="mt-1.5 text-[0.7rem] leading-snug font-medium text-[#2b2b2b]">{sub}</p>
               </li>
             ))}
           </ul>
@@ -72,7 +72,7 @@ export function CredibilityStrip() {
                 {value}
                 <span className="text-[#3d9f25]">{suffix}</span>
               </p>
-              <p className="mt-[0.45em] text-[0.88em] leading-tight font-medium text-[#4a5751] lg:text-[0.795em]">{sub}</p>
+              <p className="mt-[0.45em] text-[0.88em] leading-tight font-medium text-[#474747] lg:text-[0.795em]">{sub}</p>
             </div>
           </li>
         ))}

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_pillar_points",
+  "info": {
+    "displayName": "Point",
+    "icon": "check",
+    "description": "One short line of text."
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    }
+  }
+}

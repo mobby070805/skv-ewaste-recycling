@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_pillar_certificationss",
+  "info": {
+    "displayName": "Certifications",
+    "icon": "shield",
+    "description": "The certifications section. The four certificates are fixed; write one line about each for this page."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "tnpcbNote": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "iso14001Note": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "iso9001Note": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "r2Note": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    }
+  }
+}

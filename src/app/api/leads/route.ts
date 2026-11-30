@@ -1,10 +1,12 @@
 /**
- * Records each enquiry-form submission as a row in SKV's Google Sheet, via
- * the Apps Script web app in google-apps-script/leads.gs. The script URL and
- * shared secret live only in server environment variables:
+ * Records each lead-form submission (components/ui/LeadForm.tsx) as a row
+ * in SKV's Google Sheet, via the Apps Script web app in
+ * google-apps-script/leads.gs, which also emails the lead to SKV. The script
+ * URL and shared secret live only in server environment variables:
  *   LEADS_WEBHOOK_URL     the Apps Script deployment's /exec URL
  *   LEADS_WEBHOOK_SECRET  the same value as SECRET in leads.gs
- * Without them this returns 503 and the form still opens email/WhatsApp.
+ * Without them this returns 503, and the form asks the visitor to call or
+ * WhatsApp instead.
  */
 
 const LIMITS = {
@@ -17,7 +19,9 @@ const LIMITS = {
   message: 2000,
 } as const;
 type Field = keyof typeof LIMITS;
-const REQUIRED: Field[] = ["name", "company", "phone", "email", "location"];
+// The form asks only for name and phone (required) and location (optional).
+// The other fields stay so the sheet keeps its columns and older rows line up.
+const REQUIRED: Field[] = ["name", "phone"];
 
 /* Simple per-IP limit: at most 5 submissions per 10 minutes per server instance. */
 const WINDOW_MS = 10 * 60_000;
@@ -56,7 +60,7 @@ export async function POST(request: Request) {
     lead[key] = value.slice(0, LIMITS[key]);
   }
   if (REQUIRED.some((k) => !lead[k])) return json({ ok: false, error: "Missing required fields" }, 400);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return json({ ok: false, error: "Invalid email" }, 400);
+  if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return json({ ok: false, error: "Invalid email" }, 400);
   if (!/^[0-9+\s\-()]{7,}$/.test(lead.phone)) return json({ ok: false, error: "Invalid phone" }, 400);
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -67,7 +71,7 @@ export async function POST(request: Request) {
     secret,
     lead: {
       ...lead,
-      channel: body.channel === "whatsapp" ? "WhatsApp" : "Email",
+      channel: "Website form",
       page: referer.slice(0, 200),
     },
   };

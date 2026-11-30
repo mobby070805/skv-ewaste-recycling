@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_pillar_offers",
+  "info": {
+    "displayName": "What we do",
+    "icon": "apps",
+    "description": "The \"What we do\" cards."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "pillar.offer-item",
+      "repeatable": true,
+      "min": 1
+    }
+  }
+}

@@ -76,11 +76,7 @@ export function Hero() {
             <path d="M0 46 C 110 22 250 10 390 0" fill="none" stroke="url(#hero-wave-lime)" strokeWidth="5" />
           </svg>
 
-          <p className="relative flex items-start gap-[1em] text-[0.7rem] leading-[1.5] max-[380px]:max-w-[66%] max-md:text-[0.64rem] max-md:font-bold font-semibold tracking-[0.02em] text-[#2f3836] uppercase max-md:text-white sm:items-center sm:text-[0.75rem] sm:leading-normal lg:text-[length:max(10.5px,0.7em)]">
-            <span
-              aria-hidden="true"
-              className="mt-[0.7em] h-[2px] w-[2.55em] shrink-0 bg-[#3d9f25] max-md:bg-[#b5e63c] sm:mt-0"
-            />
+          <p className="relative flex items-start gap-[1em] text-[0.7rem] leading-[1.5] max-[380px]:max-w-[66%] max-md:text-[0.64rem] max-md:font-bold font-semibold tracking-[0.02em] text-[#474747] uppercase max-md:text-white sm:items-center sm:text-[0.75rem] sm:leading-normal lg:text-[length:max(10.5px,0.7em)]">
             <span>
               Corporate e-waste management
               <span className="max-md:hidden">
@@ -92,15 +88,15 @@ export function Hero() {
 
           <h1
             id="hero-heading"
-            className="relative mt-5 text-[length:7.3vw] leading-[1.045] font-bold tracking-[-0.03em] text-[#0a5c1f] max-md:max-w-[68%] max-md:font-extrabold max-md:text-[length:5.45vw] max-md:leading-[1.1] max-md:text-white sm:text-[length:6vw] md:text-[length:5.6vw] lg:mt-[0.33em] lg:text-[length:3.35em]"
+            className="relative mt-5 text-[length:7.3vw] leading-[1.045] font-bold tracking-[-0.03em] text-[#141414] max-md:max-w-[68%] max-md:font-extrabold max-md:text-[length:5.45vw] max-md:leading-[1.1] max-md:text-white sm:text-[length:6vw] md:text-[length:5.6vw] lg:mt-[0.33em] lg:text-[length:3.35em]"
           >
             E-Waste Recycling &amp;
             <br className="max-md:hidden" /> IT Asset<br className="md:hidden" /> Management
             <br className="max-md:hidden" /> Solutions{" "}
-            <span className="text-[#06381d] max-md:block max-md:text-[#b5e63c]">for Businesses</span>
+            <span className="text-[#0a6a22] max-md:block max-md:text-[#b5e63c]">for Businesses</span>
           </h1>
 
-          <p className="relative mt-6 max-w-[28.6em] text-[1rem] leading-[1.52] font-semibold text-[#3a4842] max-md:mt-4 max-md:max-w-[52%] max-md:text-[0.8rem] max-md:leading-[1.45] max-md:font-medium max-md:text-white/90 lg:mt-[1.3em] lg:text-[length:max(15px,0.975em)]">
+          <p className="relative mt-6 max-w-[28.6em] text-[1rem] leading-[1.52] font-semibold text-[#474747] max-md:mt-4 max-md:max-w-[52%] max-md:text-[0.8rem] max-md:leading-[1.45] max-md:font-medium max-md:text-white/90 lg:mt-[1.3em] lg:text-[length:max(15px,0.975em)]">
             Responsible collection, recycling and secure disposal of electronic
             waste and retired IT assets for corporate organisations.
           </p>
@@ -152,8 +148,8 @@ export function Hero() {
                 }`}
               >
                 <Image src={m.src} alt={m.alt} sizes="120px" className="h-[3.1rem] w-auto object-contain" />
-                <p className="mt-2.5 text-[0.78rem] leading-tight font-bold whitespace-nowrap max-[380px]:text-[0.7rem] text-[#14231d]">{m.name}</p>
-                <p className="mt-1 text-[0.64rem] leading-snug font-medium text-[#3c4a43]">{m.desc}</p>
+                <p className="mt-2.5 text-[0.78rem] leading-tight font-bold whitespace-nowrap max-[380px]:text-[0.7rem] text-[#141414]">{m.name}</p>
+                <p className="mt-1 text-[0.64rem] leading-snug font-medium text-[#474747]">{m.desc}</p>
               </li>
             ))}
           </ul>

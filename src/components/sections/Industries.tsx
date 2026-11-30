@@ -246,10 +246,6 @@ export function Industries() {
 
         <div>
           <p className="flex items-center gap-4 font-[family-name:var(--font-hero)] text-[0.78rem] font-semibold tracking-[0.1em] text-[#8fd36f] uppercase xl:text-[0.86rem]">
-            <span
-              aria-hidden="true"
-              className="h-[2px] w-10 shrink-0 bg-[#5bbd3c]"
-            />
             Industries we serve
           </p>
           <h2

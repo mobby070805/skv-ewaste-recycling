@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_pillar_faq_items",
+  "info": {
+    "displayName": "Question",
+    "icon": "question",
+    "description": "One question and its answer."
+  },
+  "options": {},
+  "attributes": {
+    "question": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "answer": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

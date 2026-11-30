@@ -262,3 +262,113 @@ export const GovernmentIcon = (p: P) => (
     <path d="M4.5 9.5h15M6 9.5v8M10 9.5v8M14 9.5v8M18 9.5v8M4 17.5h16M3 20.5h18" />
   </Svg>
 );
+
+/* ---------- Item categories (Chennai recycling page) ---------- */
+
+export const DesktopIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="2.5" y="4" width="13" height="10" rx="1.2" />
+    <path d="M9 14v3.5M5.5 18h7M18 4h3.5v16H18zM19.75 7.5h.01" />
+  </Svg>
+);
+
+export const TvIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="2.5" y="5" width="19" height="12.5" rx="1.5" />
+    <path d="M8 21h8M9.5 17.5 8.5 21M14.5 17.5l1 3.5" />
+  </Svg>
+);
+
+export const MobileIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="6.5" y="2.5" width="11" height="19" rx="2" />
+    <path d="M10.5 18.5h3" />
+  </Svg>
+);
+
+export const BatteryIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="2.5" y="7" width="17" height="10" rx="1.8" />
+    <path d="M21.5 10.5v3M11.5 8.8 9 12.5h3.5L10 16.2" />
+  </Svg>
+);
+
+export const AcIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="2.5" y="4.5" width="19" height="8" rx="1.5" />
+    <path d="M6 9.5h12M7.5 15.5l-1 3M12 15.5v3.5M16.5 15.5l1 3" />
+  </Svg>
+);
+
+export const FridgeIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="5.5" y="2.5" width="13" height="19" rx="1.8" />
+    <path d="M5.5 10h13M8.5 5.5v2M8.5 12.5v3" />
+  </Svg>
+);
+
+export const WasherIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="4" y="2.5" width="16" height="19" rx="1.8" />
+    <circle cx="12" cy="13.5" r="4.5" />
+    <path d="M7 5.5h.01M10 5.5h.01" />
+  </Svg>
+);
+
+export const PlugIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M9 2.5v4.5M15 2.5v4.5M6.5 7h11v3a5.5 5.5 0 0 1-11 0V7ZM12 15.5v6" />
+  </Svg>
+);
+
+export const SolarIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4.5 11h13l2 9h-17l2-9ZM3.5 15.5h15M9.5 11l-.8 9M14 11l.8 9" />
+    <path d="M17 2.5v1.5M20.5 6.5H22M19.6 4l1-1M14 6.5a3 3 0 0 1 6 0" />
+  </Svg>
+);
+
+/* ---------- Reasons and industries (Chennai recycling page) ---------- */
+
+export const SearchCheckIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="10.5" cy="10.5" r="7" />
+    <path d="m20.5 20.5-5-5M7.5 10.5l2 2 3.5-3.5" />
+  </Svg>
+);
+
+export const LockIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="4.5" y="10.5" width="15" height="10.5" rx="1.8" />
+    <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5" />
+  </Svg>
+);
+
+export const TagIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7l8.8 8.8a1.5 1.5 0 0 1 0 2.1l-7.1 7.1a1.5 1.5 0 0 1-2.1 0L3 12.2Z" />
+    <path d="M7.5 7.5h.01" />
+  </Svg>
+);
+
+export const WarehouseIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M2.5 20.5V8.5L12 3.5l9.5 5v12" />
+    <path d="M6.5 20.5v-8h11v8M6.5 15h11M6.5 17.8h11" />
+  </Svg>
+);
+
+export const TowerIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 10.5 8 21.5M12 10.5l4 11M9.6 17h4.8" />
+    <circle cx="12" cy="8.5" r="2" />
+    <path d="M7.8 4.3a6 6 0 0 0 0 8.4M16.2 4.3a6 6 0 0 1 0 8.4" />
+  </Svg>
+);
+
+export const CheckCircleIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12.3 2.8 2.7L16 9.6" />
+  </Svg>
+);

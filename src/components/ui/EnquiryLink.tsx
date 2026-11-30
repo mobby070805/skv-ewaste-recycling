@@ -14,15 +14,18 @@ export function EnquiryLink({
   className = "",
   children,
   ariaLabel,
+  href = enquiryHref,
 }: {
   service?: string;
   className?: string;
   children: ReactNode;
   ariaLabel?: string;
+  /** Form to jump to; defaults to the homepage's. Pages with their own form pass its anchor. */
+  href?: string;
 }) {
   return (
     <a
-      href={enquiryHref}
+      href={href}
       aria-label={ariaLabel}
       className={className}
       onClick={() => {

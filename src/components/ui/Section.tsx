@@ -18,6 +18,10 @@ export const bg = {
   forest: "bg-[#01341c] text-white",
 } as const;
 
+/**
+ * Small uppercase label above a heading. Plain text only: by the client's
+ * request, no decorative line or dash before it, on any page (new pages too).
+ */
 export function Eyebrow({
   children,
   dark = false,
@@ -30,13 +34,9 @@ export function Eyebrow({
   return (
     <p
       className={`flex items-center gap-4 font-display text-[0.75rem] font-bold tracking-[0.08em] uppercase lg:text-[0.7rem] xl:text-[0.76rem] ${
-        dark ? "text-white" : "text-[#172823]"
+        dark ? "text-white" : "text-[#141414]"
       } ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className={`h-[2px] w-[2.1rem] shrink-0 ${dark ? "bg-[#5bbd3c]" : "bg-[#3d9f25]"}`}
-      />
       {children}
     </p>
   );
@@ -57,7 +57,7 @@ export function Heading({
     <h2
       id={id}
       className={`mt-5 font-display text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance ${
-        dark ? "text-white" : "text-[#0a6a22]"
+        dark ? "text-white" : "text-[#141414]"
       } ${className}`}
     >
       {children}
@@ -77,7 +77,7 @@ export function Lede({
   return (
     <p
       className={`mt-5 max-w-[38rem] text-[clamp(1rem,0.93rem+0.3vw,1.14rem)] leading-[1.68] ${
-        dark ? "text-white/80" : "text-[#3a4842]"
+        dark ? "text-white/80" : "text-[#474747]"
       } ${className}`}
     >
       {children}

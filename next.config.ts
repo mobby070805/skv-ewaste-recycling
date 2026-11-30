@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+/** The CMS's address (cms/ folder); its uploaded images are optimised like the site's own. */
+const cms = process.env.STRAPI_URL ? new URL(process.env.STRAPI_URL) : null;
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -7,6 +10,9 @@ const nextConfig: NextConfig = {
   // /about/ redirect to the homepage in one hop instead of two.
   skipTrailingSlashRedirect: true,
   images: {
+    remotePatterns: cms
+      ? [{ protocol: cms.protocol === "https:" ? "https" : "http", hostname: cms.hostname, port: cms.port, pathname: "/uploads/**" }]
+      : [],
     formats: ["image/avif", "image/webp"],
     // Served quality for every <Image>: high enough to be visually lossless,
     // while AVIF still compresses far below the source files. Next 16 only

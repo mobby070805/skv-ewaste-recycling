@@ -87,18 +87,17 @@ export function WhySkv() {
         />
 
         <div className="relative max-w-[64rem]">
-          <p className="flex items-center gap-4 font-[family-name:var(--font-hero)] text-[0.78rem] font-bold tracking-[0.04em] text-[#0f4a24] uppercase xl:text-[0.86rem]">
-            <span aria-hidden="true" className="h-[2px] w-10 shrink-0 bg-[#3d9f25]" />
+          <p className="flex items-center gap-4 font-[family-name:var(--font-hero)] text-[0.78rem] font-bold tracking-[0.04em] text-[#141414] uppercase xl:text-[0.86rem]">
             Why choose SKV
           </p>
           <h2
             id="why-heading"
-            className="mt-5 font-[family-name:var(--font-hero)] text-[clamp(2.1rem,1.1rem+3vw,3.85rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#0b3d1f]"
+            className="mt-5 font-[family-name:var(--font-hero)] text-[clamp(2.1rem,1.1rem+3vw,3.85rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#141414]"
           >
             A recycling partner your
             <br className="hidden sm:block" /> compliance team can rely on.
           </h2>
-          <p className="mt-5 max-w-[42rem] text-[clamp(1.02rem,0.95rem+0.35vw,1.3rem)] leading-[1.5] text-[#2f3b35]">
+          <p className="mt-5 max-w-[42rem] text-[clamp(1.02rem,0.95rem+0.35vw,1.3rem)] leading-[1.5] text-[#474747]">
             Simple to work with, careful with your data and committed to
             environmental responsibility.
           </p>
@@ -139,10 +138,10 @@ export function WhySkv() {
                     <r.Icon className="size-8 xl:size-9" strokeWidth={1.7} />
                   </span>
                   <div>
-                    <h3 className="font-[family-name:var(--font-hero)] text-[1.12rem] leading-[1.25] font-bold tracking-[-0.01em] text-[#0b3d1f] xl:text-[1.28rem]">
+                    <h3 className="font-[family-name:var(--font-hero)] text-[1.12rem] leading-[1.25] font-bold tracking-[-0.01em] text-[#141414] xl:text-[1.28rem]">
                       {r.title}
                     </h3>
-                    <p className="mt-2.5 text-[0.93rem] leading-[1.5] text-[#2f3b35] xl:text-[0.98rem]">
+                    <p className="mt-2.5 text-[0.93rem] leading-[1.5] text-[#474747] xl:text-[0.98rem]">
                       {r.body}
                     </p>
                   </div>

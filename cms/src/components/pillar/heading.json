@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_pillar_headings",
+  "info": {
+    "displayName": "Heading and intro",
+    "icon": "quote",
+    "description": "A section heading and the text under it."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

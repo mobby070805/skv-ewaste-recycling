@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Strapi CMS has its own setup in cms/.
+    "cms/**",
   ]),
 ]);
 

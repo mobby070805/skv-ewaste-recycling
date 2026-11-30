@@ -8,14 +8,15 @@ const waText = "Hello SKV, I would like to enquire about e-waste collection.";
 
 /**
  * Floating Call and WhatsApp buttons, bottom right, on every screen size.
- * They appear once the hero is out of view and hide at the enquiry form.
+ * They appear once the hero is out of view and hide at the enquiry form
+ * (#enquiry, or #quote on the Chennai page).
  */
 export function MobileActionBar() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      const enquiry = document.getElementById("enquiry");
+      const enquiry = document.getElementById("enquiry") ?? document.getElementById("quote");
       const pastHero = window.scrollY > window.innerHeight * 0.6;
       const atEnquiry = enquiry
         ? enquiry.getBoundingClientRect().top < window.innerHeight * 0.85 &&

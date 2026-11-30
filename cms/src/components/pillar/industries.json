@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_pillar_industriess",
+  "info": {
+    "displayName": "Industries",
+    "icon": "briefcase",
+    "description": "The industries section. The link line at the end appears only if its page is published."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "pillar.industry",
+      "repeatable": true,
+      "min": 1
+    },
+    "crossLinkLead": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "crossLinkLabel": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "crossLinkHref": {
+      "type": "string",
+      "maxLength": 200,
+      "regex": "^/\\S*$"
+    }
+  }
+}

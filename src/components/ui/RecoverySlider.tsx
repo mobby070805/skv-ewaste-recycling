@@ -96,7 +96,7 @@ export function RecoverySlider({ slides, className = "" }: { slides: Slide[]; cl
               fill
               placeholder="blur"
               loading={i === 0 ? "eager" : "lazy"}
-              sizes="(min-width: 768px) 62vw, 100vw"
+              sizes="(min-width: 768px) 92vw, 100vw"
               className={`object-cover ${active ? "slide-settle" : ""}`}
               style={{ objectPosition: s.position ?? "50% 50%" }}
             />

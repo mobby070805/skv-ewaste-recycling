@@ -83,17 +83,16 @@ export function Process() {
         <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div>
             <p className="flex items-center gap-4 font-display text-[0.78rem] font-bold tracking-[0.06em] text-[#1f6b2a] uppercase xl:text-[0.84rem]">
-              <span aria-hidden="true" className="h-[2px] w-9 shrink-0 bg-[#3d9f25]" />
               Our recycling process
             </p>
             <h2
               id="process-heading"
-              className="mt-5 font-display text-[clamp(2.1rem,1.3rem+2.7vw,3.7rem)] leading-[1.04] font-extrabold tracking-[-0.025em] text-[#0f3b1d]"
+              className="mt-5 font-display text-[clamp(2.1rem,1.3rem+2.7vw,3.7rem)] leading-[1.04] font-extrabold tracking-[-0.025em] text-[#141414]"
             >
               From your door to
               <br /> recovered material.
             </h2>
-            <p className="mt-4 text-[clamp(1.02rem,0.95rem+0.35vw,1.25rem)] text-[#3a4842]">
+            <p className="mt-4 text-[clamp(1.02rem,0.95rem+0.35vw,1.25rem)] text-[#474747]">
               Here’s what happens to every item we take away.
             </p>
           </div>
@@ -101,7 +100,7 @@ export function Process() {
           <div className="flex items-center gap-5 lg:pr-4">
             <LeafMark />
             <span aria-hidden="true" className="h-16 w-px bg-[#0f3b1d]/25" />
-            <p className="max-w-[16rem] text-[1.1rem] leading-[1.3] text-[#1d2e27] lg:max-w-[14.5rem] lg:text-[1.25rem] xl:max-w-[16rem] xl:text-[1.4rem]">
+            <p className="max-w-[16rem] text-[1.1rem] leading-[1.3] text-[#2b2b2b] lg:max-w-[14.5rem] lg:text-[1.25rem] xl:max-w-[16rem] xl:text-[1.4rem]">
               A responsible, end{"\u2011"}to{"\u2011"}end e{"\u2011"}waste recycling process.
             </p>
           </div>

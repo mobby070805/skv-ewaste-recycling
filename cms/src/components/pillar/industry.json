@@ -1,0 +1,59 @@
+{
+  "collectionName": "components_pillar_industrys",
+  "info": {
+    "displayName": "Industry",
+    "icon": "briefcase",
+    "description": "A sector card."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "computer",
+        "laptop",
+        "tv",
+        "mobile",
+        "battery",
+        "ac",
+        "fridge",
+        "washer",
+        "printer",
+        "electrical",
+        "pcb",
+        "solar",
+        "server",
+        "rack",
+        "recycle",
+        "magnet",
+        "erase",
+        "shield",
+        "office",
+        "certified",
+        "inspection",
+        "pickup",
+        "lock",
+        "pricing",
+        "warehouses",
+        "contact",
+        "records",
+        "banks",
+        "corporates",
+        "telecom",
+        "government",
+        "datacentres",
+        "manufacturing"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

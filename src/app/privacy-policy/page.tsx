@@ -17,17 +17,18 @@ export default function PrivacyPolicy() {
       </p>
       <h2>Enquiries</h2>
       <p>
-        When you submit the enquiry form, the details you entered (name,
-        company, phone, email, service, location and requirements) are saved
-        to SKV&rsquo;s enquiry records so our team can follow up, and your
-        own email application or WhatsApp opens with the same details for you
-        to send. Information you share with us through the form, email, phone
-        or WhatsApp is used only to respond to your enquiry and to provide the
+        When you book a pickup on this website, the details you enter (your
+        name, phone number and, if you give them, the service you need and
+        your location) are saved to
+        SKV&rsquo;s enquiry records and emailed to our team so we can call you
+        back. Information you share with us through the form, email, phone or
+        WhatsApp is used only to respond to your enquiry and to provide the
         services you request.
       </p>
       <h2>Third-party services</h2>
       <p>
-        Enquiry records are kept in Google Sheets, operated by Google on
+        Enquiry records are kept in Google Sheets, and booking notifications
+        are sent by Google&rsquo;s email service, both operated by Google on
         SKV&rsquo;s behalf. The office map on our homepage is provided by
         Google Maps, which loads from Google when you view it. Messages sent by email or WhatsApp are handled by
         your chosen provider under that provider&rsquo;s own terms and

@@ -1,0 +1,55 @@
+{
+  "collectionName": "components_pillar_heros",
+  "info": {
+    "displayName": "Hero picture",
+    "icon": "picture",
+    "description": "The photo beside the page heading, with its pill and two cards. Pick a built-in photo, or upload your own image to use instead."
+  },
+  "options": {},
+  "attributes": {
+    "photo": {
+      "type": "enumeration",
+      "enum": [
+        "boards",
+        "server",
+        "drive",
+        "office",
+        "sorting-line",
+        "crate-sorting",
+        "drive-repair",
+        "office-clutter"
+      ],
+      "default": "boards",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageAlt": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "pill": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "badge": {
+      "type": "component",
+      "component": "pillar.hero-card",
+      "repeatable": false,
+      "required": true
+    },
+    "note": {
+      "type": "component",
+      "component": "pillar.hero-card",
+      "repeatable": false,
+      "required": true
+    }
+  }
+}

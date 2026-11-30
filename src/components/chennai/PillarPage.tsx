@@ -1,0 +1,193 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { ChennaiBranches } from "@/components/chennai/ChennaiBranches";
+import { ChennaiQuote } from "@/components/chennai/ChennaiQuote";
+import {
+  breadcrumbTrail,
+  ChennaiAreas,
+  ChennaiCategories,
+  ChennaiCertifications,
+  ChennaiFaq,
+  ChennaiFigures,
+  ChennaiHero,
+  ChennaiIndustries,
+  ChennaiSteps,
+  ChennaiWhy,
+} from "@/components/chennai/ChennaiSections";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { FindUsOnline } from "@/components/sections/FindUsOnline";
+import { container } from "@/components/ui/Section";
+import { chennaiBranches } from "@/lib/chennai";
+import { mediaUrl } from "@/lib/cms";
+import type { PillarContent } from "@/lib/pillar";
+import { navLinks, site } from "@/lib/site";
+
+/** Page metadata for a pillar page: title, description, canonical URL and share card. */
+export function pillarMetadata(content: PillarContent): Metadata {
+  // A meta title from the CMS is the complete title, used as written; otherwise the H1 plus the site name.
+  const fullTitle = content.metaTitle || `${content.h1} | ${site.name}`;
+  const title = content.metaTitle || content.h1;
+  const description = content.description;
+  const share = content.shareImage;
+  const image = share
+    ? { url: mediaUrl(share.url), width: share.width, height: share.height, alt: share.alternativeText || title }
+    : { url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — ${title}` };
+  return {
+    title: content.metaTitle ? { absolute: content.metaTitle } : content.h1,
+    description,
+    alternates: { canonical: content.path },
+    // Nested openGraph/twitter objects replace the root layout's, so repeat its fields.
+    openGraph: {
+      type: "website",
+      url: content.path,
+      siteName: site.name,
+      locale: "en_IN",
+      title: fullTitle,
+      description,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
+  };
+}
+
+/** Structured data: the service, its Chennai branches and offer list, the page, breadcrumb and FAQs. */
+function pillarJsonLd(content: PillarContent) {
+  const description = content.description;
+  const pageUrl = `${site.url}${content.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: content.h1,
+        url: pageUrl,
+        description,
+        provider: { "@id": `${site.url}/#organization` },
+        areaServed: { "@type": "City", name: "Chennai" },
+        availableChannel: chennaiBranches.map((o) => ({
+          "@type": "ServiceChannel",
+          servicePhone: site.phoneSchema,
+          serviceLocation: {
+            "@type": "Place",
+            name: `${site.name} — ${o.area}`,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: o.street,
+              addressLocality: o.locality,
+              addressRegion: o.region,
+              postalCode: o.postalCode,
+              addressCountry: "IN",
+            },
+          },
+        })),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: content.offer.title,
+          itemListElement: content.offer.items.map((i) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: `${i.title} in Chennai`, description: i.body },
+          })),
+        },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: content.h1,
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${pageUrl}#service` },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "BreadcrumbList",
+        // Same steps as the visible breadcrumb (breadcrumbTrail), then this page.
+        itemListElement: [
+          ...breadcrumbTrail.map((b, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: b.label,
+            item: `${site.url}${b.href}`,
+          })),
+          { "@type": "ListItem", position: breadcrumbTrail.length + 1, name: content.breadcrumb, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: content.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+}
+
+/** The parts of a pillar page that don't depend on its content: header, footer, mobile bar. */
+export function PillarShell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-[#0a5c1f] focus:px-4 focus:py-3 focus:text-white"
+      >
+        Skip to content
+      </a>
+      {/* Every pillar page is a service page, so "Services" is underlined in the menu. */}
+      <Header current={navLinks.find((l) => l.label === "Services")?.href} enquiry="#quote" />
+      <main id="main">{children}</main>
+      <Footer />
+      <MobileActionBar />
+    </>
+  );
+}
+
+/**
+ * A pillar page's content: its structured data and the shared sections filled
+ * with `content`. `live` lists the live paths, so links wait for their page.
+ */
+export function PillarBody({ content, live }: { content: PillarContent; live: ReadonlySet<string> }) {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(pillarJsonLd(content)).replace(/</g, "\\u003c"),
+        }}
+      />
+      <ChennaiHero content={content} />
+      <ChennaiFigures />
+      <ChennaiWhy content={content} />
+      <ChennaiSteps content={content} />
+      <ChennaiCategories content={content} live={live} />
+      <ChennaiIndustries content={content} live={live} />
+      <ChennaiCertifications content={content} />
+      <ChennaiBranches title={content.branches.title} intro={content.branches.intro} />
+      <FindUsOnline />
+      <ChennaiFaq content={content} />
+      <ChennaiAreas live={live} />
+      <ChennaiQuote content={content} />
+    </>
+  );
+}
+
+/** Placeholder while a page's content loads after a client-side navigation. */
+export function PillarSkeleton() {
+  return (
+    <div aria-hidden="true" className="bg-white pt-8 pb-24">
+      <div className={`${container} grid gap-12 lg:grid-cols-2`}>
+        <div className="space-y-5">
+          <div className="h-4 w-48 animate-pulse rounded bg-[#eef0ea]" />
+          <div className="h-14 w-full animate-pulse rounded bg-[#eef0ea]" />
+          <div className="h-14 w-3/4 animate-pulse rounded bg-[#eef0ea]" />
+          <div className="h-32 w-full animate-pulse rounded bg-[#f4f5f1]" />
+        </div>
+        <div className="aspect-[5/4] animate-pulse rounded-[1.5rem] bg-[#eef0ea]" />
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { ArticleList, ArticleListSkeleton, BlogHero } from "@/components/blog/BlogSections";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { bg, container } from "@/components/ui/Section";
+import { site } from "@/lib/site";
+
+const title = "E-Waste Guides & News";
+const description = `Practical guides from ${site.name} on recycling electronics, destroying data on old drives and clearing offices responsibly in Chennai and Mumbai.`;
+
+export const metadata: Metadata = {
+  title: "Blog",
+  description,
+  alternates: { canonical: "/blog" },
+  // Nested openGraph/twitter objects replace the root layout's, so repeat its fields.
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    siteName: site.name,
+    locale: "en_IN",
+    title: `${title} | ${site.name}`,
+    description,
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — blog` }],
+  },
+  twitter: { card: "summary_large_image", title: `${title} | ${site.name}`, description, images: ["/og-image.jpg"] },
+};
+
+export default function BlogPage() {
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-[#0a5c1f] focus:px-4 focus:py-3 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <Header current="/blog" enquiry="/contact#enquiry" />
+      <main id="main">
+        <BlogHero />
+        <section aria-label="Articles" className={`${bg.ivory} pb-16 sm:pb-20 lg:pb-24`}>
+          <div className={container}>
+            <Suspense fallback={<ArticleListSkeleton />}>
+              <ArticleList />
+            </Suspense>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <MobileActionBar />
+    </>
+  );
+}

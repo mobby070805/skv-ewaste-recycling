@@ -59,7 +59,6 @@ export function RecyclingBanner() {
         <div className={`relative z-10 flex items-center pt-12 pb-8 sm:pt-16 sm:pb-10 md:py-20 lg:py-24 ${gutterL}`}>
           <div className="max-w-[30rem] md:-mr-16 lg:-mr-24">
             <p className="flex items-center gap-4 font-display text-[0.75rem] font-bold tracking-[0.16em] text-[#8fd36f] uppercase lg:text-[0.7rem] xl:text-[0.76rem]">
-              <span aria-hidden="true" className="h-[2px] w-8 shrink-0 bg-[#5bbd3c]" />
               E-Waste Recycling
             </p>
             <h2

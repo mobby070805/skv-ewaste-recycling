@@ -44,7 +44,7 @@ export function Operations() {
           </div>
           <ul className="space-y-4 lg:pb-1">
             {points.map((p) => (
-              <li key={p.text} className="flex items-center gap-4 text-[0.98rem] leading-[1.55] font-medium text-[#172823]">
+              <li key={p.text} className="flex items-center gap-4 text-[0.98rem] leading-[1.55] font-medium text-[#141414]">
                 <IconTile Icon={p.Icon} tone={p.tone} size="sm" />
                 {p.text}
               </li>
@@ -53,14 +53,15 @@ export function Operations() {
         </div>
 
         <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-14 lg:grid-cols-4 lg:gap-5">
-          {tiles.map((t) => (
+          {tiles.map((t, i) => (
             <li key={t.caption} className={`group relative overflow-hidden rounded-[0.6rem] ${t.className}`}>
               <Image
                 src={t.image}
                 alt={t.alt}
                 fill
                 placeholder="blur"
-                sizes="(min-width: 1024px) 25vw, 50vw"
+                // Square / tall crops of 3:2 photos: request enough width to cover the tile's height.
+                sizes={i === 0 ? "(min-width: 1024px) 70vw, 100vw" : "(min-width: 1024px) 34vw, 75vw"}
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
               <span className="absolute bottom-3 left-3 rounded-md bg-[#faf8f3]/95 px-2.5 py-1.5 font-display text-[0.64rem] whitespace-nowrap sm:px-3 sm:text-[0.72rem] font-bold tracking-[0.04em] text-[#0a5c1f] uppercase sm:bottom-4 sm:left-4">
@@ -69,7 +70,7 @@ export function Operations() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-[0.8rem] text-[#6b7670]">Photography is representative of the recycling process.</p>
+        <p className="mt-4 text-[0.8rem] text-[#5e5e5e]">Photography is representative of the recycling process.</p>
       </div>
     </section>
   );

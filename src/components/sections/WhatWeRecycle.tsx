@@ -100,10 +100,10 @@ export function WhatWeRecycle() {
             >
               <IconTile Icon={it.Icon} tone={it.tone} />
               <div>
-                <h3 className="mt-3.5 font-display text-[0.98rem] leading-snug sm:mt-6 sm:text-[1.12rem] font-bold tracking-[-0.01em] text-[#14231d] xl:text-[1.2rem]">
+                <h3 className="mt-3.5 font-display text-[0.98rem] leading-snug sm:mt-6 sm:text-[1.12rem] font-bold tracking-[-0.01em] text-[#141414] xl:text-[1.2rem]">
                   {it.title}
                 </h3>
-                <p className="mt-1.5 text-[0.82rem] leading-[1.5] text-[#4a5751] sm:mt-2 sm:text-[0.94rem] sm:leading-[1.6]">
+                <p className="mt-1.5 text-[0.82rem] leading-[1.5] text-[#474747] sm:mt-2 sm:text-[0.94rem] sm:leading-[1.6]">
                   {it.body}
                 </p>
               </div>

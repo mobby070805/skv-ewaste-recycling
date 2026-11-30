@@ -1,0 +1,1048 @@
+[
+  {
+    "title": "E-Waste Recycling Service in Chennai",
+    "slug": "e-waste-recycling-service",
+    "metaDescription": "Doorstep e-waste pickup across Chennai with a free inspection and a clear quote. Computers, laptops, TVs, phones, batteries, ACs, fridges and more, recycled by a TNPCB-authorised, ISO 9001, ISO 14001 and R2v3 certified recycler.",
+    "breadcrumb": "E-Waste Recycling Service",
+    "eyebrow": "E-Waste Recycling · Chennai",
+    "heroPoints": [
+      {
+        "text": "Doorstep pickup across all of Chennai"
+      },
+      {
+        "text": "Fair, transparent price for every item"
+      },
+      {
+        "text": "Data wiped before devices are recycled"
+      },
+      {
+        "text": "Safe handling of batteries and AC gas"
+      }
+    ],
+    "primaryCta": "Get a Free Quote",
+    "whatsappText": "Hello SKV, I would like a free quote for e-waste pickup in Chennai.",
+    "trustNotes": [
+      {
+        "text": "Free inspection"
+      },
+      {
+        "text": "Best price"
+      },
+      {
+        "text": "Certified e-waste recycler"
+      }
+    ],
+    "hero": {
+      "photo": "sorting-line",
+      "imageAlt": "Recycling workers in hard hats sorting circuit boards from scrap electronics",
+      "badge": {
+        "icon": "pickup",
+        "title": "Doorstep pickup",
+        "subtitle": "Anywhere in Chennai"
+      },
+      "pill": "Certified e-waste recycler",
+      "note": {
+        "icon": "inspection",
+        "title": "Free inspection",
+        "subtitle": "Clear quote before pickup"
+      }
+    },
+    "why": {
+      "title": "Why Choose SKV E‑Waste for Electronic Waste Recycling",
+      "intro": "A certified recycler, a free inspection before you commit and a team that collects from your door, anywhere in Chennai.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Authorised & Certified",
+          "body": "TNPCB-authorised, with ISO 9001, ISO 14001 and R2v3 certification."
+        },
+        {
+          "icon": "inspection",
+          "title": "Free Inspection",
+          "body": "We check your items first, then give you a clear quote."
+        },
+        {
+          "icon": "pickup",
+          "title": "Doorstep Pickup",
+          "body": "Our team packs, loads and collects from anywhere in Chennai."
+        },
+        {
+          "icon": "lock",
+          "title": "Data Kept Safe",
+          "body": "Drives and phones are wiped or destroyed before recycling."
+        },
+        {
+          "icon": "pricing",
+          "title": "Fair Pricing",
+          "body": "Transparent rates per item or per kg. No hidden charges."
+        },
+        {
+          "icon": "warehouses",
+          "title": "Own Warehouses",
+          "body": "15+ warehouses for safe storage, sorting and processing."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Recycle Your E-Waste in Three Simple Steps",
+      "intro": "From your first call to responsible recycling, we handle everything in between.",
+      "items": [
+        {
+          "title": "Book a Free Inspection",
+          "body": "Call, WhatsApp or fill in the form with your items and area. We inspect on site or from photos.",
+          "linkLabel": "Book Now",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Get a Clear Quote",
+          "body": "We confirm the price per item or per kg before anything leaves your place. No hidden charges.",
+          "linkLabel": "See What We Accept",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Pickup & Safe Recycling",
+          "body": "Our team collects from your door, and your items are recycled at our authorised facility.",
+          "linkLabel": "View Our Certifications",
+          "linkHref": "#certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "What We Do",
+      "intro": "The electronics we collect, price and recycle across Chennai.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Computer Scrap",
+          "body": "Desktops, CPUs, monitors and keyboards",
+          "pagePath": "/chennai/computer-scrap"
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Scrap",
+          "body": "Working, dead or damaged laptops in any quantity",
+          "pagePath": "/chennai/laptop-scrap"
+        },
+        {
+          "icon": "tv",
+          "title": "TV Recycling",
+          "body": "LED, LCD and old CRT televisions",
+          "pagePath": "/chennai/tv-recycling"
+        },
+        {
+          "icon": "mobile",
+          "title": "Mobile & Tablet Scrap",
+          "body": "Phones, tablets and chargers",
+          "pagePath": "/chennai/mobile-tablet-scrap"
+        },
+        {
+          "icon": "battery",
+          "title": "Battery Recycling",
+          "body": "Lithium, lead-acid and power-bank batteries",
+          "pagePath": "/chennai/battery-recycling"
+        },
+        {
+          "icon": "ac",
+          "title": "AC Recycling",
+          "body": "Split and window ACs with safe gas recovery",
+          "pagePath": "/chennai/ac-recycling"
+        },
+        {
+          "icon": "fridge",
+          "title": "Refrigerator Recycling",
+          "body": "Single and double-door fridges and freezers",
+          "pagePath": "/chennai/refrigerator-recycling"
+        },
+        {
+          "icon": "washer",
+          "title": "Washing Machine & Appliances",
+          "body": "Washing machines, microwaves and mixers",
+          "pagePath": "/chennai/washing-machine-appliance-recycling"
+        },
+        {
+          "icon": "printer",
+          "title": "Printer Recycling",
+          "body": "Laser and inkjet printers, scanners and toner cartridges",
+          "pagePath": "/chennai/printer-recycling"
+        },
+        {
+          "icon": "electrical",
+          "title": "Electrical Waste & Cables",
+          "body": "Wires, cables, switchgear and tube lights",
+          "pagePath": "/chennai/electrical-waste-cable-recycling"
+        },
+        {
+          "icon": "pcb",
+          "title": "PCB & Components",
+          "body": "Circuit boards, motherboards and RAM",
+          "pagePath": "/chennai/pcb-component-recycling"
+        },
+        {
+          "icon": "solar",
+          "title": "Solar Panel Recycling",
+          "body": "Solar panels and inverters",
+          "pagePath": "/chennai/solar-panel-recycling"
+        }
+      ]
+    },
+    "industries": {
+      "title": "Industries We Serve in Chennai",
+      "intro": "Bulk e-waste recycling with data security and compliance paperwork, built around how your sector works.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Secure disposal with data destruction records"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Bulk pickup of laptops, desktops and office IT"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Network equipment, tower batteries and cables"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Compliant disposal with audit-ready documents"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Servers, storage, racks and UPS systems"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Industrial electronics, control panels and cables"
+        }
+      ],
+      "crossLinkLead": "Disposing in bulk? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "Government-Registered & Certified Recycler",
+      "intro": "Your e-waste goes to a registered company that follows India’s e-waste rules, not an informal scrap yard.",
+      "tnpcbNote": "Authorised e-waste collector, Tamil Nadu Pollution Control Board",
+      "iso14001Note": "Environmental management system",
+      "iso9001Note": "Quality management system",
+      "r2Note": "Responsible Recycling standard"
+    },
+    "branches": {
+      "title": "Our Branches in Chennai",
+      "intro": "Visit us or book a pickup from the branch nearest to you."
+    },
+    "faq": {
+      "title": "E-Waste Recycling in Chennai: FAQs",
+      "items": [
+        {
+          "question": "Why choose SKV for e-waste recycling in Chennai?",
+          "answer": "We come to your door anywhere in the city, inspect your items for free and give you a clear quote before collecting anything. Everything we take goes through our authorised recycling process."
+        },
+        {
+          "question": "Does SKV collect from homes and shops, or only from businesses?",
+          "answer": "From all of them. Our e-waste recycling service picks up from homes, shops and offices, whether it’s a single old TV or a storeroom full of equipment."
+        },
+        {
+          "question": "How does SKV inspect and price my old electronics?",
+          "answer": "We check each item’s type, condition and quantity, on site or from photos, then confirm a quote. Items with resale or material value are paid for."
+        },
+        {
+          "question": "Will SKV give me a recycling certificate?",
+          "answer": "Yes. You receive a recycling certificate after every pickup, so you have a record that your electronics were disposed of properly."
+        },
+        {
+          "question": "Which electronic items can be recycled in Chennai?",
+          "answer": "Computers, laptops, TVs, phones, batteries, ACs, fridges, washing machines, printers, cables, circuit boards and solar panels. Not sure about an item? Send us a photo and we’ll tell you."
+        },
+        {
+          "question": "Which areas of Chennai have doorstep e-waste pickup?",
+          "answer": "All of them, including Tambaram, Poonamallee, Perungudi, Adyar, Ambattur, Sriperumbudur and the OMR IT corridor."
+        },
+        {
+          "question": "Is it safe to recycle a laptop or phone with personal data on it?",
+          "answer": "Yes, if the storage is dealt with first. We wipe it or physically destroy it before the device is dismantled."
+        },
+        {
+          "question": "How should old batteries and ACs be disposed of?",
+          "answer": "Through an authorised recycler, not a scrap dealer. Batteries need careful handling, and ACs and fridges hold refrigerant gas that must be recovered safely, which is part of our pickup."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book Your Free Inspection",
+      "intro": "List the items you want to recycle. We’ll confirm the price and pick them up from your door."
+    }
+  },
+  {
+    "title": "Corporate E-Waste Recycling Service in Chennai",
+    "slug": "corporate-e-waste-recycling-service",
+    "metaDescription": "SKV is an e-waste management company in Chennai for businesses: bulk pickups from one office or many, certified data destruction, IT asset recovery, IT office demolition and audit-ready records. TNPCB-authorised, ISO 9001, ISO 14001 and R2v3 certified.",
+    "breadcrumb": "Corporate E-Waste Recycling Service",
+    "eyebrow": "Corporate E-Waste Management · Chennai",
+    "heroPoints": [
+      {
+        "text": "Collections planned around your offices and dates"
+      },
+      {
+        "text": "Data destroyed by the method each device needs"
+      },
+      {
+        "text": "Erasure reports and certificates for your audit file"
+      },
+      {
+        "text": "Office clearances and IT infrastructure removal"
+      }
+    ],
+    "primaryCta": "Request a Corporate Quote",
+    "whatsappText": "Hi SKV, we need a quote to dispose of office IT equipment in Chennai.",
+    "trustNotes": [
+      {
+        "text": "TNPCB-authorised"
+      },
+      {
+        "text": "ISO 9001 · ISO 14001 · R2v3"
+      },
+      {
+        "text": "One point of contact"
+      }
+    ],
+    "hero": {
+      "photo": "crate-sorting",
+      "imageAlt": "Workers in high-visibility vests sorting crates of old laptops and electronics",
+      "badge": {
+        "icon": "lock",
+        "title": "Certified data destruction",
+        "subtitle": "Erasure, degaussing or shredding"
+      },
+      "pill": "Multi-site pickups",
+      "note": {
+        "icon": "records",
+        "title": "Audit-ready records",
+        "subtitle": "Reports for every erased device"
+      }
+    },
+    "why": {
+      "title": "Why Choose SKV as Your E‑Waste Management Company in Chennai",
+      "intro": "For IT, admin and compliance teams retiring equipment in bulk: one accountable partner from the first asset list to the final paperwork.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Recognised Credentials",
+          "body": "TNPCB authorisation, R2v3, ISO 14001 and ISO 9001 certificates, ready to share with vendor onboarding."
+        },
+        {
+          "icon": "lock",
+          "title": "Data Destroyed Properly",
+          "body": "Blancco erasure for devices going back into use; degaussing or shredding for drives being retired."
+        },
+        {
+          "icon": "pickup",
+          "title": "Collections That Fit Your Calendar",
+          "body": "Share counts and preferred dates, and we schedule pickups across one site or several without stopping work."
+        },
+        {
+          "icon": "contact",
+          "title": "A Single Coordinator",
+          "body": "One contact handles scheduling, loading and transport for every location in the job."
+        },
+        {
+          "icon": "records",
+          "title": "Paperwork Built for Audits",
+          "body": "Per-device erasure reports, certificates and handover documents for your compliance records."
+        },
+        {
+          "icon": "warehouses",
+          "title": "Space for Large Volumes",
+          "body": "A network of 15+ warehouses gives bulk collections secure room before they are processed."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Corporate E-Waste Disposal in Three Steps",
+      "intro": "From your asset list to signed-off records, one team runs the whole job.",
+      "items": [
+        {
+          "title": "Share Your Asset List",
+          "body": "Tell us the device types, approximate counts and office addresses, using the form, a call, WhatsApp or email.",
+          "linkLabel": "Request a Quote",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree the Plan",
+          "body": "We confirm the scope, the data destruction method for each device type, the collection dates and the price.",
+          "linkLabel": "See Our Services",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Collect, Erase, Recover",
+          "body": "Our team removes the equipment, destroys stored data, sends resaleable machines to buyback and recycles the rest.",
+          "linkLabel": "Check Our Credentials",
+          "linkHref": "#certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Corporate E-Waste Services",
+      "intro": "Eight services that cover every stage of retiring business IT, managed by one team in Chennai.",
+      "items": [
+        {
+          "icon": "recycle",
+          "title": "E-Waste Recycling",
+          "body": "Retired office electronics dismantled, segregated and recycled through authorised processes.",
+          "pagePath": "/chennai/e-waste-recycling"
+        },
+        {
+          "icon": "laptop",
+          "title": "IT Asset Recovery",
+          "body": "Laptops, desktops and servers assessed for reuse, buyback or recycling once their data is cleared.",
+          "pagePath": "/chennai/it-asset-recovery"
+        },
+        {
+          "icon": "magnet",
+          "title": "HDD Degaussing",
+          "body": "Drives exposed to a strong magnetic field so the data on them can never be read again.",
+          "pagePath": "/chennai/hdd-degaussing"
+        },
+        {
+          "icon": "erase",
+          "title": "Blancco Data Erasing",
+          "body": "Software wipes logged device by device, so hardware stays usable and every erasure is on record.",
+          "pagePath": "/chennai/blancco-data-erasing"
+        },
+        {
+          "icon": "shield",
+          "title": "Data Sanitisation",
+          "body": "Wiping, degaussing or physical destruction, picked per storage type and what happens to it next.",
+          "pagePath": "/chennai/data-sanitisation"
+        },
+        {
+          "icon": "office",
+          "title": "IT Office Demolition",
+          "body": "Workstations, partitions, ceilings, cabling and flooring cleared from offices that are closing or moving.",
+          "pagePath": "/chennai/it-office-demolition"
+        },
+        {
+          "icon": "pricing",
+          "title": "Desktop & Laptop Buyback",
+          "body": "Machines that still have resale value earn you a return, after a full data wipe.",
+          "pagePath": "/chennai/desktop-and-laptop-buyback"
+        },
+        {
+          "icon": "rack",
+          "title": "Infrastructure Disposal",
+          "body": "Server racks, UPS units, switches and structured cabling decommissioned and taken away.",
+          "pagePath": "/chennai/infrastructure-disposal"
+        }
+      ]
+    },
+    "industries": {
+      "title": "Sectors We Support Across Chennai",
+      "intro": "Every sector retires IT differently, so we adapt the collection, the data handling and the paperwork to match.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks & Financial Services",
+          "body": "Drives holding customer data destroyed, with a documented record"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporate Offices",
+          "body": "Laptop refreshes, desk clear-outs and floor moves"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom",
+          "body": "Retired network gear, backup batteries and site cabling"
+        },
+        {
+          "icon": "government",
+          "title": "Government & Public Sector",
+          "body": "Documented disposal that stands up to inspection"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Server, storage and rack decommissioning"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Plant electronics, control panels and factory IT"
+        }
+      ],
+      "crossLinkLead": "Recycling a few items from home or a shop? See our",
+      "crossLinkLabel": "e-waste recycling service",
+      "crossLinkHref": "/chennai/e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "Credentials Your Procurement Team Can Verify",
+      "intro": "Useful for vendor onboarding and audits: SKV is registered and independently certified to handle e-waste responsibly.",
+      "tnpcbNote": "Authorised by the Tamil Nadu Pollution Control Board to collect e-waste",
+      "iso14001Note": "Certified environmental management",
+      "iso9001Note": "Certified quality management, ISO 9001:2015",
+      "r2Note": "Recognised standard for responsible electronics recycling"
+    },
+    "branches": {
+      "title": "Chennai Branches for Business Collections",
+      "intro": "Collections for offices across the city are coordinated from our Chennai branches."
+    },
+    "faq": {
+      "title": "Corporate E-Waste Management in Chennai: FAQs",
+      "items": [
+        {
+          "question": "Why is SKV a trusted e-waste management company in Chennai?",
+          "answer": "It holds TNPCB authorisation and R2v3, ISO 14001 and ISO 9001 certificates, with over 10,000 projects behind it. Businesses deal with one partner from pickup and data destruction through to asset recovery and recycling."
+        },
+        {
+          "question": "Which businesses use SKV’s corporate e-waste service?",
+          "answer": "IT companies and corporate offices, banks and other financial institutions, commercial establishments and manufacturers. Clients range from a single office to organisations with sites around India."
+        },
+        {
+          "question": "Can SKV manage IT disposal across several locations?",
+          "answer": "Yes. Pickups are planned from our Chennai branches in Ambattur, Arumbakkam and Taramani and from our Mumbai office in Andheri West, backed by more than 15 warehouses."
+        },
+        {
+          "question": "What audit documents does SKV provide?",
+          "answer": "Every Blancco erasure has its own report and certificate, and our destruction work comes with audit-ready records. Tell us about any EPR or internal formats when you request a quote."
+        },
+        {
+          "question": "How do companies dispose of e-waste in bulk?",
+          "answer": "By planning it as a project: list the equipment and sites, agree collection dates that suit each floor or location, and use one authorised partner for pickup, data destruction and recycling."
+        },
+        {
+          "question": "Which data destruction method is right for business IT?",
+          "answer": "Blancco or Stellar software erasure for devices that will be used again, HDD degaussing for drives being retired, and shredding or crushing for media that must be physically destroyed."
+        },
+        {
+          "question": "What happens to company IT after it is collected?",
+          "answer": "Storage is cleared first. Each device is then assessed: working machines can be bought back or reused, and everything else is dismantled, segregated and recycled."
+        },
+        {
+          "question": "How should a company choose an e-waste management company?",
+          "answer": "Look for authorisation from the state pollution control board, recognised certifications such as R2v3 and ISO 14001, proof of data destruction for every device, and records your auditors will accept."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Request a Corporate Pickup",
+      "intro": "Tell us what is being retired and where. We’ll reply with a collection plan, a data destruction approach and a quote."
+    }
+  },
+  {
+    "title": "Hard Disk Degaussing Service in Chennai",
+    "slug": "hard-disk-degaussing-service",
+    "metaDescription": "Hard disk degaussing in Chennai from a certified recycler: an HDD degaussing service with every drive checked against your asset list, documented hard drive destruction, and SSDs erased or shredded. Authorised by TNPCB; certified to R2v3, ISO 9001 and ISO 14001.",
+    "breadcrumb": "Hard Disk Degaussing Service",
+    "eyebrow": "Data Destruction Services · Chennai",
+    "heroPoints": [
+      {
+        "text": "Hard drive data made permanently unreadable"
+      },
+      {
+        "text": "Each drive checked against your asset list"
+      },
+      {
+        "text": "Destruction recorded for your auditors"
+      },
+      {
+        "text": "Collection from offices across Chennai"
+      }
+    ],
+    "primaryCta": "Book Degaussing",
+    "whatsappText": "Hi SKV, we have hard drives that need degaussing in Chennai. Can you help?",
+    "trustNotes": [
+      {
+        "text": "Documented destruction"
+      },
+      {
+        "text": "TNPCB-authorised"
+      },
+      {
+        "text": "R2v3 · ISO 14001 · ISO 9001"
+      }
+    ],
+    "hero": {
+      "photo": "drive-repair",
+      "imageAlt": "Technician's hands working on an opened hard disk drive",
+      "badge": {
+        "icon": "magnet",
+        "title": "Magnetic data erasure",
+        "subtitle": "Hard drives and tapes"
+      },
+      "pill": "Documented destruction",
+      "note": {
+        "icon": "inspection",
+        "title": "Asset-verified",
+        "subtitle": "Checked against your list"
+      }
+    },
+    "why": {
+      "title": "Why Choose SKV for Hard Disk Degaussing in Chennai",
+      "intro": "Old drives keep customer, staff and financial records long after the computer is switched off. Our HDD degaussing service makes sure none of it can ever be read again, and proves it.",
+      "reasons": [
+        {
+          "icon": "magnet",
+          "title": "Unrecoverable by Design",
+          "body": "A high-strength field scrambles the magnetic patterns that hold your data, leaving recovery tools nothing to read."
+        },
+        {
+          "icon": "inspection",
+          "title": "Verified Before Erasure",
+          "body": "Serials and counts are matched to your list before degaussing starts, so no drive goes missing."
+        },
+        {
+          "icon": "lock",
+          "title": "Controlled Handling",
+          "body": "Drives move from your premises to destruction under secure handling, not loose in a scrap load."
+        },
+        {
+          "icon": "records",
+          "title": "Proof on Paper",
+          "body": "Each batch is documented, giving your compliance team evidence that the data was destroyed."
+        },
+        {
+          "icon": "erase",
+          "title": "The Right Method per Drive",
+          "body": "Degaussing for magnetic disks; certified erasure or shredding for SSDs and drives you plan to reuse."
+        },
+        {
+          "icon": "certified",
+          "title": "Certified Recycler Behind It",
+          "body": "Our TNPCB licence and our R2v3 and ISO certificates stand behind every drive we destroy."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Hard Drive Destruction in Chennai, Step by Step",
+      "intro": "A short, documented chain from your server room to destroyed data.",
+      "items": [
+        {
+          "title": "List Your Drives",
+          "body": "Tell us roughly how many drives you have, what kind they are and where they are kept.",
+          "linkLabel": "Book Now",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Verify & Collect",
+          "body": "We match each drive against your list and move the batch under secure handling.",
+          "linkLabel": "What We Destroy",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Degauss & Document",
+          "body": "Every drive is degaussed and the destruction recorded; the spent drives are then recycled.",
+          "linkLabel": "Our Certifications",
+          "linkHref": "#certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Drives and Media We Destroy",
+      "intro": "From a single laptop disk to racks of server drives, each matched to the method its media needs.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Desktop Hard Drives",
+          "body": "3.5-inch disks pulled from office PCs and workstations.",
+          "pagePath": null
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Hard Drives",
+          "body": "2.5-inch disks from retired notebooks, loose or still fitted.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Server & NAS Drives",
+          "body": "Disks from servers, storage arrays and network storage boxes.",
+          "pagePath": null
+        },
+        {
+          "icon": "rack",
+          "title": "External & Backup Drives",
+          "body": "Portable USB drives and in-house backup disks.",
+          "pagePath": null
+        },
+        {
+          "icon": "records",
+          "title": "Backup Tapes",
+          "body": "Magnetic tape cartridges from old archive and backup systems.",
+          "pagePath": null
+        },
+        {
+          "icon": "printer",
+          "title": "Printer & Copier Drives",
+          "body": "Internal disks that store copies of scanned and printed pages.",
+          "pagePath": null
+        },
+        {
+          "icon": "magnet",
+          "title": "Failed or Dead Drives",
+          "body": "Degaussing works without powering the drive, so broken disks are covered too.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "SSDs & Flash Storage",
+          "body": "Not magnetic, so these get certified erasure or shredding instead.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Who Relies on Drive Degaussing",
+      "intro": "Anyone holding data they are obliged to protect, from bank branches to back-office IT.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks & Financial Services",
+          "body": "Customer and transaction records on retired disks"
+        },
+        {
+          "icon": "corporates",
+          "title": "IT & Corporate Offices",
+          "body": "Staff laptop and desktop drives after a refresh"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Server and storage disks at end of life"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Records that must never resurface"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom",
+          "body": "Drives from network and billing systems"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Design files and plant data on old workstations"
+        }
+      ],
+      "crossLinkLead": "Retiring whole devices, not just drives? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "Destruction Backed by Recognised Standards",
+      "intro": "Your drives go to an authorised, certified recycler, so the destruction stands up when auditors ask.",
+      "tnpcbNote": "Licensed by the state pollution control board (TNPCB) as an e-waste collector",
+      "iso14001Note": "Independently certified environmental management",
+      "iso9001Note": "Certified quality management for repeatable processes",
+      "r2Note": "Responsible Recycling standard that includes data security"
+    },
+    "branches": {
+      "title": "Book Drive Destruction from a Chennai Branch",
+      "intro": "Our Chennai branches arrange drive pickups anywhere in the city."
+    },
+    "faq": {
+      "title": "Hard Disk Degaussing in Chennai: FAQs",
+      "items": [
+        {
+          "question": "Why choose SKV for hard disk degaussing in Chennai?",
+          "answer": "Your drives are checked against your asset list, kept under secure handling from pickup to destruction, and degaussed with a written record for each batch."
+        },
+        {
+          "question": "Is SKV certified to handle drives that hold sensitive data?",
+          "answer": "Yes. SKV holds R2v3 certification, a responsible-recycling standard that covers data security, along with ISO 9001 and ISO 14001, and is a TNPCB-authorised e-waste collector."
+        },
+        {
+          "question": "What record does SKV give after degaussing?",
+          "answer": "The degaussing of your drives is documented, so your compliance team has proof of destruction. Tell us if you need a particular format when you book."
+        },
+        {
+          "question": "What does SKV do with the drives after degaussing?",
+          "answer": "Once the data is gone, the drives are dismantled and their metals and parts go through our authorised recycling process, so nothing ends up with informal scrap dealers."
+        },
+        {
+          "question": "What is hard disk degaussing?",
+          "answer": "Erasing a hard drive with a magnetic field far stronger than the one used to write it. The stored patterns are scrambled beyond recovery, and the drive doesn’t even need to power up, so failed disks are covered too."
+        },
+        {
+          "question": "Can a hard drive be reused after degaussing?",
+          "answer": "Normally not. The field also wipes the factory-written tracks a drive needs in order to run. To reuse or sell a drive, choose certified software erasure instead."
+        },
+        {
+          "question": "Does degaussing work on SSDs?",
+          "answer": "No. SSDs keep data in flash memory, not on magnetic platters, so a magnetic field has no effect. They are erased with certified software or shredded."
+        },
+        {
+          "question": "Is there a degausser service near me in Chennai?",
+          "answer": "Wherever you are in the city, a branch is close by: our teams in Ambattur, Arumbakkam and Taramani arrange each collection and bring the drives in for degaussing."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book Hard Disk Degaussing",
+      "intro": "Share your number and a rough drive count. We’ll call to arrange collection and destruction."
+    },
+    "metaTitle": "Hard Disk Degaussing Chennai | HDD Degaussing Service | SKV"
+  },
+  {
+    "title": "IT Office Demolition Contractors in Chennai",
+    "slug": "office-demolition-service",
+    "metaDescription": "IT office demolition contractors in Chennai for office dismantling, decommissioning and full strip-outs: workstations, partitions, false ceilings, cabling and server rooms cleared, drives wiped or destroyed, and IT recycled by a TNPCB-authorised recycler.",
+    "breadcrumb": "Office Demolition Service",
+    "eyebrow": "Office Dismantling · Chennai",
+    "heroPoints": [
+      {
+        "text": "Desks, partitions and false ceilings taken out"
+      },
+      {
+        "text": "Cabling, flooring and server rooms cleared"
+      },
+      {
+        "text": "Every drive in the space wiped or destroyed"
+      },
+      {
+        "text": "Debris disposed of the eco-friendly way"
+      }
+    ],
+    "primaryCta": "Plan an Office Clearance",
+    "whatsappText": "Hi SKV, we need an office cleared in Chennai. Can we discuss a demolition?",
+    "trustNotes": [
+      {
+        "text": "Interiors and IT in one job"
+      },
+      {
+        "text": "Scheduled around your move"
+      },
+      {
+        "text": "TNPCB-authorised"
+      }
+    ],
+    "hero": {
+      "photo": "office-clutter",
+      "imageAlt": "Cluttered old office with desks, chairs, printers and computers waiting to be cleared",
+      "badge": {
+        "icon": "office",
+        "title": "Full office strip-out",
+        "subtitle": "Interiors, cabling and IT"
+      },
+      "pill": "Eco-friendly disposal",
+      "note": {
+        "icon": "pickup",
+        "title": "Scheduled removal",
+        "subtitle": "Planned around your dates"
+      }
+    },
+    "why": {
+      "title": "Why Choose SKV as Your Office Demolition Contractor",
+      "intro": "Vacating, decommissioning or refitting an office? One crew dismantles the space and recycles the technology inside it, so you deal with a single contractor instead of three.",
+      "reasons": [
+        {
+          "icon": "office",
+          "title": "Interiors and IT Together",
+          "body": "Partition walls, ceilings and floor coverings come out alongside the computers and servers, under one plan."
+        },
+        {
+          "icon": "lock",
+          "title": "No Data Left Behind",
+          "body": "Any storage found in desks or server rooms is erased or destroyed as part of the clearance."
+        },
+        {
+          "icon": "pickup",
+          "title": "Timed to Your Handover",
+          "body": "Work is phased around your move dates, so teams can keep working until the day they leave."
+        },
+        {
+          "icon": "recycle",
+          "title": "Nothing Sent to Landfill Carelessly",
+          "body": "Debris goes for eco-friendly disposal, and electronics enter our authorised recycling process."
+        },
+        {
+          "icon": "pricing",
+          "title": "Value from Working Kit",
+          "body": "Computers that still have resale value can go through buyback after a full wipe."
+        },
+        {
+          "icon": "certified",
+          "title": "A Certified Recycler on Site",
+          "body": "The IT you leave behind is handled by a TNPCB-authorised, R2v3 and ISO-certified company."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Your Office Strip-Out in Chennai, in Three Steps",
+      "intro": "From a furnished floor to an empty shell, with every machine accounted for.",
+      "items": [
+        {
+          "title": "Tell Us About the Space",
+          "body": "Share the office address, rough floor area and what has to go: furniture, interiors, IT or all of it.",
+          "linkLabel": "Start Planning",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree Scope & Dates",
+          "body": "We confirm what will be removed, how drives will be handled and a schedule that suits your move.",
+          "linkLabel": "What We Remove",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Strip Out & Recycle",
+          "body": "Our crew dismantles the fit-out, clears the debris and routes equipment to recycling or buyback.",
+          "linkLabel": "Our Credentials",
+          "linkHref": "#certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "What We Remove",
+      "intro": "Everything between the ceiling and the floor, cleared in one coordinated job.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Workstations & Desks",
+          "body": "Desk runs, pods and the computers sitting on them.",
+          "pagePath": null
+        },
+        {
+          "icon": "office",
+          "title": "Glass & Board Partitions",
+          "body": "Cabin walls, meeting-room glass and dividers.",
+          "pagePath": null
+        },
+        {
+          "icon": "warehouses",
+          "title": "False Ceilings",
+          "body": "Ceiling grids and tiles, with the fittings above them.",
+          "pagePath": null
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Flooring & Carpets",
+          "body": "Raised floors, carpet tiles and other floor coverings.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Network & Power Cabling",
+          "body": "Cable trays, data points and wiring runs pulled out.",
+          "pagePath": null
+        },
+        {
+          "icon": "rack",
+          "title": "Server Rooms & Racks",
+          "body": "Racks emptied, disconnected and removed from the room.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "UPS & Networking Gear",
+          "body": "Battery backups, switches and routers taken away safely.",
+          "pagePath": null
+        },
+        {
+          "icon": "printer",
+          "title": "Printers & Peripherals",
+          "body": "Printers, screens and accessories sent for recycling.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Workspaces We Clear Across Chennai",
+      "intro": "Any commercial space with desks, cabling and IT, from a single floor to a whole site.",
+      "items": [
+        {
+          "icon": "corporates",
+          "title": "Corporate Offices",
+          "body": "Floors vacated after a move or consolidation"
+        },
+        {
+          "icon": "banks",
+          "title": "Bank Branches",
+          "body": "Branch closures with sensitive IT on site"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Server Rooms",
+          "body": "Racks, cabling and power equipment removed"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Departments relocating or refurbishing"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Sites",
+          "body": "Equipment rooms and wiring at old locations"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Factory Offices",
+          "body": "Admin blocks and control rooms on plant sites"
+        }
+      ],
+      "crossLinkLead": "Only replacing laptops and servers? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "Clearances Handled by a Certified Recycler",
+      "intro": "The IT equipment from your office goes to an authorised company, not to informal scrap dealers.",
+      "tnpcbNote": "Approved e-waste collector under Tamil Nadu’s pollution control rules",
+      "iso14001Note": "Environmental management standard for responsible disposal",
+      "iso9001Note": "Quality management standard for planned, documented work",
+      "r2Note": "Responsible Recycling standard for the IT we remove"
+    },
+    "branches": {
+      "title": "Chennai Branches for Office Clearances",
+      "intro": "Clearance crews are scheduled from our Chennai branches."
+    },
+    "faq": {
+      "title": "IT Office Demolition in Chennai: FAQs",
+      "items": [
+        {
+          "question": "Why hire SKV as your IT office demolition contractor?",
+          "answer": "One crew strips out the interiors and handles the IT, so you deal with a single contractor. Drives are wiped or destroyed on the way out, and the electronics go into our authorised recycling process."
+        },
+        {
+          "question": "Where does the debris from an SKV office strip-out go?",
+          "answer": "Partitions, ceiling tiles, flooring and other non-electronic waste go for eco-friendly disposal, while every computer, cable and server goes into our TNPCB-authorised e-waste recycling."
+        },
+        {
+          "question": "Does SKV work in tech parks across Chennai?",
+          "answer": "Yes. We clear offices in tech parks, standalone buildings and multi-tenant blocks, and SKV itself has a branch at TIDEL Park in Taramani."
+        },
+        {
+          "question": "Does SKV remove server rooms during an office decommissioning?",
+          "answer": "Yes. Our crew disconnects and takes out racks, UPS systems, network switches and the wiring that links them, as part of the same job."
+        },
+        {
+          "question": "What does office dismantling include?",
+          "answer": "Desks and workstations, partition walls, false ceilings, floor coverings and cabling all come out, and the computers and other hardware from the space are recycled."
+        },
+        {
+          "question": "Can an office be cleared while staff are still working?",
+          "answer": "Yes. Removal can be phased so that teams keep working until they move, with each area cleared once it is empty."
+        },
+        {
+          "question": "What happens to data on computers left in a vacated office?",
+          "answer": "Drives are wiped with certified software, or destroyed by degaussing or shredding, before any equipment is recycled or resold."
+        },
+        {
+          "question": "How do we start an office decommissioning in Chennai?",
+          "answer": "If you’re vacating soon, fill in the short form on this page or call us with the office address and what needs clearing. We’ll plan the job from there."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Plan Your Office Clearance",
+      "intro": "Leave your number and the office location. We’ll call to scope the job and agree dates."
+    },
+    "metaTitle": "IT Office Demolition Contractors in Chennai | SKV"
+  }
+]

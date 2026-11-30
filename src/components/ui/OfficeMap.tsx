@@ -13,7 +13,8 @@ const directionsHref = (o: Office) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.mapQuery)}`;
 
 /**
- * Map view of SKV's offices: a tab per office above an embedded Google map
+ * Map view of SKV's offices: a tab per office (2 × 2 on phones, one row from
+ * 640px) above an embedded Google map
  * that moves to the selected office, with its address and map links below.
  * The map is lazy-loaded, so it costs nothing until the section is near.
  */
@@ -23,7 +24,7 @@ export function OfficeMap() {
 
   return (
     <div className="overflow-hidden rounded-[0.9rem] border border-[#e3e1da] bg-[#fdfcf9] shadow-[0_24px_48px_-32px_rgba(1,52,28,0.35)]">
-      <div role="tablist" aria-label="SKV offices" className="grid grid-cols-3 border-b border-[#e3e1da]">
+      <div role="tablist" aria-label="SKV offices" className="grid grid-cols-2 border-b border-[#e3e1da] sm:grid-cols-4">
         {offices.map((o, i) => {
           const selected = i === active;
           return (
@@ -35,14 +36,16 @@ export function OfficeMap() {
               aria-selected={selected}
               aria-controls="office-panel"
               onClick={() => setActive(i)}
-              className={`relative min-h-16 px-2 py-3 text-center font-display transition-colors sm:px-4 ${
-                selected ? "bg-white text-[#0a5c1f]" : "text-[#4a5751] hover:bg-white/60 hover:text-[#0a5c1f]"
-              } ${i > 0 ? "border-l border-[#e3e1da]" : ""}`}
+              className={`relative min-h-16 px-1.5 py-3 text-center font-display transition-colors sm:px-3 ${
+                selected ? "bg-white text-[#0a5c1f]" : "text-[#474747] hover:bg-white/60 hover:text-[#0a5c1f]"
+              } border-[#e3e1da] ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t sm:border-t-0" : ""} ${
+                i === 2 ? "sm:border-l" : ""
+              }`}
             >
               <span className="block text-[0.66rem] font-bold tracking-[0.08em] uppercase opacity-80 sm:text-[0.7rem]">
                 {o.city}
               </span>
-              <span className="mt-0.5 block text-[0.82rem] leading-tight font-bold sm:text-[0.95rem]">{o.area}</span>
+              <span className="mt-0.5 block text-[0.82rem] leading-tight font-bold sm:text-[0.9rem]">{o.area}</span>
               {selected && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-[#3d9f25]" />}
             </button>
           );
@@ -65,10 +68,10 @@ export function OfficeMap() {
           <div className="flex gap-3">
             <PinIcon className="mt-0.5 size-5 shrink-0 text-[#3d9f25]" strokeWidth={1.8} />
             <div>
-              <p className="font-display text-[0.98rem] font-bold text-[#172823]">
+              <p className="font-display text-[0.98rem] font-bold text-[#141414]">
                 {office.area}, {office.city}
               </p>
-              <address className="mt-1 max-w-[26rem] text-[0.9rem] leading-[1.55] text-[#4a5751] not-italic">
+              <address className="mt-1 max-w-[26rem] text-[0.9rem] leading-[1.55] text-[#474747] not-italic">
                 {office.lines.join(" ")}
               </address>
             </div>

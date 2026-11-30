@@ -7,13 +7,16 @@
  * Who has access: Anyone). Put the deployment's /exec URL in
  * LEADS_WEBHOOK_URL. Full steps: google-apps-script/README.md.
  *
- * Every enquiry submitted on the website is added as a new row on the
- * "Leads" tab (created with headings on the first lead). The "Status" column
- * starts as "New" for the sales team to update.
+ * Every booking submitted on the website is added as a new row on the
+ * "Leads" tab (created with headings on the first lead), and a copy is
+ * emailed to NOTIFY_EMAIL. The "Status" column starts as "New" for the sales
+ * team to update.
  */
 
 const SECRET = "PASTE-THE-SAME-SECRET-AS-THE-WEBSITE";
 const SHEET_NAME = "Leads";
+/** Where each new lead is emailed. Separate several addresses with commas. */
+const NOTIFY_EMAIL = "info@skvewaste.com";
 const TIMEZONE = "Asia/Kolkata";
 
 const HEADERS = [
@@ -42,6 +45,7 @@ function doPost(e) {
     const lead = body.lead || {};
     const received = Utilities.formatDate(new Date(), TIMEZONE, "yyyy-MM-dd HH:mm");
     sheet.appendRow([received].concat(FIELDS.map((k) => cell(lead[k]))).concat(["New"]));
+    notify(lead, received, sheet);
     return reply({ ok: true });
   } catch (err) {
     return reply({ ok: false, error: String(err) });
@@ -65,6 +69,38 @@ function leadsSheet() {
     sheet.setColumnWidth(8, 360);
   }
   return sheet;
+}
+
+/**
+ * Emails the lead to NOTIFY_EMAIL. The row is already saved, so a mail
+ * problem (e.g. the daily sending limit) is logged and never loses the lead.
+ */
+function notify(lead, received, sheet) {
+  if (!NOTIFY_EMAIL) return;
+  const name = String(lead.name || "").trim();
+  const phone = String(lead.phone || "").trim();
+  const lines = [
+    "New booking from the website",
+    "",
+    "Name: " + name,
+    "Phone: " + phone,
+    "Location: " + (String(lead.location || "").trim() || "Not given"),
+    "Service: " + (String(lead.service || "").trim() || "General enquiry"),
+    "Page: " + (String(lead.page || "").trim() || "Unknown"),
+    "Received: " + received + " IST",
+    "",
+    "Leads sheet: " + sheet.getParent().getUrl(),
+  ];
+  try {
+    MailApp.sendEmail({
+      to: NOTIFY_EMAIL,
+      subject: "New website lead: " + name + " (" + phone + ")",
+      body: lines.join(String.fromCharCode(10)),
+      name: "SKV Website",
+    });
+  } catch (err) {
+    console.error("Lead saved but email failed: " + err);
+  }
 }
 
 /** Plain text only: a leading = + - @ would otherwise run as a formula. */

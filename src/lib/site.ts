@@ -25,7 +25,19 @@ export const site = {
       label: "Instagram",
       href: "https://www.instagram.com/skvewasterecycling/",
     },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/skv-e-waste-recycling-pvt-ltd/",
+    },
   ],
+} as const;
+
+/** SKV's founder, shown on the About page. Details from his LinkedIn profile, supplied by SKV. */
+export const founder = {
+  name: "Venkatesh Elumalai",
+  role: "Founder & CEO",
+  since: 2013,
+  linkedin: "https://www.linkedin.com/in/venkatesh-elumalai-e-waste-recycler/",
 } as const;
 
 export const whatsappHref = (text?: string) =>
@@ -33,7 +45,10 @@ export const whatsappHref = (text?: string) =>
     text ? `?text=${encodeURIComponent(text)}` : ""
   }`;
 
-/** mapQuery finds each office's own Google Business listing (exact pin, name and reviews). */
+/**
+ * mapQuery finds each office's own Google Business listing (exact pin, name and reviews).
+ * The first office (Ambattur) is the head office.
+ */
 export const offices = [
   {
     city: "Chennai",
@@ -49,6 +64,23 @@ export const offices = [
     region: "Tamil Nadu",
     postalCode: "600098",
     mapQuery: "SKV E-Waste Recycling, Ambattur, Chennai",
+  },
+  {
+    city: "Chennai",
+    area: "Arumbakkam",
+    lines: [
+      "1st Floor, No. 1, Maraimalai Adigalar Street,",
+      "Balavinayagar Nagar, Q Block, MMDA Colony,",
+      "Arumbakkam, Chennai, Tamil Nadu 600106",
+    ],
+    street:
+      "1st Floor, No. 1, Maraimalai Adigalar Street, Balavinayagar Nagar, Q Block, MMDA Colony, Arumbakkam",
+    locality: "Chennai",
+    region: "Tamil Nadu",
+    postalCode: "600106",
+    // The full street address pins this branch exactly; a name search finds the other SKV branches.
+    mapQuery:
+      "1st Floor No 1, Maraimalai Adigalar St, Balavinayagar Nagar, MMDA Colony, Arumbakkam, Chennai, Tamil Nadu 600106",
   },
   {
     city: "Chennai",
@@ -82,14 +114,50 @@ export const offices = [
 ] as const;
 
 /**
- * Figures published on skvewasterecycling.com/about/.
- * Confirm with SKV before changing.
+ * SKV's branch listings on Google Business Profile and Justdial, shown in
+ * "Find us online".
+ */
+export const branchListings = [
+  {
+    area: "Ambattur",
+    city: "Chennai",
+    headOffice: true,
+    google: "https://share.google/DsSFGzGstwJ0GeLZ5",
+    justdial: "https://jsdl.in/DT-20LU7JOCUP8",
+  },
+  {
+    area: "Arumbakkam",
+    city: "Chennai",
+    headOffice: false,
+    google: "https://share.google/QNGE023Pu1VPbpOm4",
+    justdial: "https://jsdl.in/DT-208FRASG5KH",
+  },
+  {
+    area: "TIDEL Park, Taramani",
+    city: "Chennai",
+    headOffice: false,
+    google: "https://share.google/MzdEtUDzSRXYCLJuT",
+    justdial: "https://jsdl.in/DT-2087NIPQUSL",
+  },
+  {
+    area: "Andheri West",
+    city: "Mumbai",
+    headOffice: false,
+    google: "https://share.google/ZgrbF9OzsT4Y5bhcl",
+    justdial: "https://jsdl.in/DT-43Q8EPXY58O",
+  },
+] as const;
+
+/**
+ * Figures published on skvewasterecycling.com/about/. Confirm with SKV before
+ * changing. The office count was updated from 3 to 4 at SKV's request on
+ * 2026-11-30, when the Arumbakkam branch was added.
  */
 export const stats = [
   { value: 10, suffix: "K+", label: "Completed projects" },
   { value: 15, suffix: "K+", label: "Satisfied customers" },
   { value: 15, suffix: "+", label: "Warehouses" },
-  { value: 3, suffix: "", label: "Offices in Chennai & Mumbai" },
+  { value: offices.length, suffix: "", label: "Offices in Chennai & Mumbai" },
 ] as const;
 
 /**
@@ -101,10 +169,10 @@ export const certifications = ["ISO 9001", "ISO 14001", "R2"] as const;
 
 export const navLinks = [
   { label: "Home", href: "/#top" },
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Industries", href: "/#industries" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 /** Service names, also used as the enquiry form's options. */
@@ -120,6 +188,44 @@ export const serviceNames = [
 ] as const;
 
 export type ServiceName = (typeof serviceNames)[number];
+
+/**
+ * SKV's four main services, in the client's page-plan order (P1–P4). Each has
+ * its own pillar page at `path`; the homepage cards and the footer list them.
+ * `anchor` is the homepage card's id (#service-…), kept from the old card
+ * names so existing links to it still land on the right card. `service` is
+ * the enquiry-form option it pre-selects.
+ */
+export const mainServices = [
+  {
+    name: "E-Waste Recycling",
+    path: "/chennai/e-waste-recycling-service",
+    anchor: "e-waste-recycling",
+    service: "E-Waste Recycling",
+    summary: "Doorstep pickup for homes, shops and offices",
+  },
+  {
+    name: "Corporate E-Waste Recycling",
+    path: "/chennai/corporate-e-waste-recycling-service",
+    anchor: "it-asset-recovery",
+    service: "IT Asset Recovery",
+    summary: "Bulk IT disposal with audit-ready records",
+  },
+  {
+    name: "Hard Disk Degaussing",
+    path: "/chennai/hard-disk-degaussing-service",
+    anchor: "hdd-degaussing",
+    service: "HDD Degaussing",
+    summary: "Magnetic erasure for retired hard drives",
+  },
+  {
+    name: "Office Demolition",
+    path: "/chennai/office-demolition-service",
+    anchor: "it-office-demolition",
+    service: "IT Office Demolition",
+    summary: "Clearing offices, IT floors and cabling",
+  },
+] as const satisfies readonly { name: string; path: string; anchor: string; service: ServiceName; summary: string }[];
 
 export const serviceSlug = (name: string) =>
   name

@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_pillar_stepss",
+  "info": {
+    "displayName": "Steps",
+    "icon": "arrowRight",
+    "description": "The numbered steps section."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "pillar.step",
+      "repeatable": true,
+      "min": 1
+    }
+  }
+}

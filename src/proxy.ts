@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isLive } from "@/lib/pages";
 
 /**
  * Old-site redirects.
@@ -9,9 +10,9 @@ import type { NextRequest } from "next/server";
  * permanently (301) redirected to the homepage in a single hop, so old links
  * and search results land somewhere useful and pass their ranking to "/".
  *
- * When you add a new page, add its path to PAGES or it will redirect home.
+ * When you add a new page, add its path to livePages in lib/pages.ts or it
+ * will redirect home.
  */
-const PAGES = new Set(["/", "/privacy-policy", "/terms-of-use"]);
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -20,7 +21,7 @@ export function proxy(request: NextRequest) {
       ? pathname.replace(/\/+$/, "")
       : pathname;
 
-  if (PAGES.has(path)) {
+  if (isLive(path)) {
     // Real page: normalise a trailing slash ourselves, since the built-in
     // trailing-slash redirect is disabled (skipTrailingSlashRedirect) so old
     // URLs like /about/ don't take two hops to reach the homepage.
@@ -37,7 +38,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Everything except Next.js internals, the leads API and this site's own static files.
-    "/((?!_next/|api/leads$|robots\\.txt$|sitemap\\.xml$|icon\\.png$|og-image\\.jpg$).*)",
+    // Everything except Next.js internals, the leads and CMS-refresh APIs and this site's own static files.
+    "/((?!_next/|api/leads$|api/revalidate$|robots\\.txt$|sitemap\\.xml$|icon\\.png$|og-image\\.jpg$).*)",
   ],
 };

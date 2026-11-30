@@ -1,13 +1,14 @@
 import Image from "next/image";
 import rack from "@/assets/images/cta-rack.webp";
-import { EnquiryForm } from "@/components/sections/EnquiryForm";
-import { MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { MailIcon, PhoneIcon } from "@/components/ui/Icons";
+import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
+import { LeadForm } from "@/components/ui/LeadForm";
 import { Eyebrow, container } from "@/components/ui/Section";
 import { site, whatsappHref } from "@/lib/site";
 
 const contacts = [
   { label: "Call", value: site.phoneDisplay, href: site.phoneHref, Icon: PhoneIcon, external: false },
-  { label: "WhatsApp", value: site.phoneDisplay, href: whatsappHref(), Icon: WhatsAppIcon, external: true },
+  { label: "WhatsApp", value: site.phoneDisplay, href: whatsappHref(), Icon: WhatsAppBrandLogo, external: true },
   { label: "Email", value: site.email, href: `mailto:${site.email}`, Icon: MailIcon, external: false },
 ];
 
@@ -58,14 +59,14 @@ export function FinalCta() {
           </ul>
         </div>
 
-        <div id="enquiry" className="scroll-mt-28 rounded-[0.6rem] bg-[#faf8f3] p-6 text-[#172823] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9 lg:p-11">
-          <h3 className="font-display text-[1.35rem] font-extrabold tracking-[-0.015em] text-[#0a6a22] lg:text-[1.55rem]">
-            Enquiry form
+        <div id="enquiry" className="scroll-mt-28 rounded-[0.6rem] bg-[#faf8f3] p-6 text-[#141414] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9 lg:p-11">
+          <h3 className="font-display text-[1.35rem] font-extrabold tracking-[-0.015em] text-[#141414] lg:text-[1.55rem]">
+            Book a pickup
           </h3>
-          <p className="mt-2 mb-8 text-[0.95rem] leading-[1.6] text-[#4a5751]">
-            Fields marked * are required.
+          <p className="mt-2 mb-8 text-[0.95rem] leading-[1.6] text-[#474747]">
+            Leave your name and number and our team will call you.
           </p>
-          <EnquiryForm />
+          <LeadForm />
         </div>
       </div>
     </section>

@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_pillar_whys",
+  "info": {
+    "displayName": "Why choose us",
+    "icon": "star",
+    "description": "The \"Why choose SKV\" section."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "reasons": {
+      "type": "component",
+      "component": "pillar.icon-card",
+      "repeatable": true,
+      "min": 1
+    }
+  }
+}

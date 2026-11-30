@@ -51,8 +51,8 @@ export function AssetManagement() {
             {steps.map((s) => (
               <li key={s.title} className="border-t border-[#dcd9d0] py-5 sm:py-6">
                 <IconTile Icon={s.Icon} tone={s.tone} />
-                <p className="mt-3 font-display text-[0.95rem] leading-snug font-bold text-[#172823] sm:mt-4 sm:text-[1.02rem]">{s.title}</p>
-                <p className="mt-1.5 text-[0.82rem] leading-[1.5] text-[#4a5751] sm:text-[0.92rem] sm:leading-[1.6]">{s.body}</p>
+                <p className="mt-3 font-display text-[0.95rem] leading-snug font-bold text-[#141414] sm:mt-4 sm:text-[1.02rem]">{s.title}</p>
+                <p className="mt-1.5 text-[0.82rem] leading-[1.5] text-[#474747] sm:text-[0.92rem] sm:leading-[1.6]">{s.body}</p>
               </li>
             ))}
           </ol>
@@ -69,7 +69,7 @@ export function AssetManagement() {
               alt="Technician working on a server inside an equipment rack"
               fill
               placeholder="blur"
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              sizes="(min-width: 1024px) 56vw, 100vw"
               className="object-cover object-[60%_45%]"
             />
           </div>

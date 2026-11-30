@@ -24,7 +24,7 @@ export function Faq() {
         <div className="border-t border-[#d6d3c9]">
           {faqs.map((f, i) => (
             <details key={f.q} name="faq" open={i === 0} className="group border-b border-[#d6d3c9]">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1rem] leading-snug font-bold text-[#172823] transition-colors hover:text-[#0a6a22] lg:py-6 lg:text-[1.08rem] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1rem] leading-snug font-bold text-[#141414] transition-colors hover:text-[#0a6a22] lg:py-6 lg:text-[1.08rem] [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <span
                   aria-hidden="true"
@@ -43,7 +43,7 @@ export function Faq() {
                   </svg>
                 </span>
               </summary>
-              <p className="max-w-[44rem] pr-12 pb-6 text-[0.98rem] leading-[1.7] text-[#3a4842]">{f.a}</p>
+              <p className="max-w-[44rem] pr-12 pb-6 text-[0.98rem] leading-[1.7] text-[#474747]">{f.a}</p>
             </details>
           ))}
         </div>

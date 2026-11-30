@@ -1,0 +1,687 @@
+import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
+import type { ComponentType, ReactNode, SVGProps } from "react";
+import iso9001 from "@/assets/images/cert-iso9001.webp";
+import iso14001 from "@/assets/images/cert-iso14001.webp";
+import r2 from "@/assets/images/cert-r2.webp";
+import tnpcb from "@/assets/images/cert-tnpcb.webp";
+import pickupTeam from "@/assets/images/pickup-team.webp";
+import boards from "@/assets/images/banner-recycling.webp";
+import server from "@/assets/images/itam-server-tech.webp";
+import drive from "@/assets/images/data-hdd-dark.webp";
+import office from "@/assets/images/service-office.webp";
+import crateSorting from "@/assets/images/card-corporate-sorting.webp";
+import driveRepair from "@/assets/images/card-degaussing-drive.webp";
+import sortingLine from "@/assets/images/card-ewaste-sorting.webp";
+import officeClutter from "@/assets/images/card-office-clearance.webp";
+import {
+  AcIcon,
+  BankIcon,
+  BatteryIcon,
+  BuildingIcon,
+  CheckCircleIcon,
+  ChipIcon,
+  ClipboardCheckIcon,
+  DesktopIcon,
+  DocumentIcon,
+  DriveEraseIcon,
+  FactoryIcon,
+  FridgeIcon,
+  GovernmentIcon,
+  LaptopIcon,
+  LockIcon,
+  MagnetIcon,
+  MobileIcon,
+  PinIcon,
+  PlugIcon,
+  PrinterIcon,
+  RackIcon,
+  RecycleIcon,
+  SearchCheckIcon,
+  ServerIcon,
+  ShieldIcon,
+  SolarIcon,
+  TagIcon,
+  TowerIcon,
+  TruckIcon,
+  TvIcon,
+  UsersIcon,
+  WarehouseIcon,
+  WasherIcon,
+} from "@/components/ui/Icons";
+import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
+import { Reveal } from "@/components/ui/Reveal";
+import { Eyebrow, container, outlineBtn, primaryBtn } from "@/components/ui/Section";
+import { areas, chennaiBranches } from "@/lib/chennai";
+import { cmsImagesUnoptimized, mediaUrl } from "@/lib/cms";
+import type { HeroPhoto, IconKey, PillarContent } from "@/lib/pillar";
+import { site, stats, whatsappHref } from "@/lib/site";
+
+/**
+ * Sections of a Chennai pillar page. Each takes the page's content
+ * (lib/pillar.ts), so every pillar page shares one layout: the client's
+ * "Pillar 1" design, set in the homepage's type and colours.
+ */
+
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+type Props = { content: PillarContent };
+/** Paths that are live (lib/service-pages.ts getLivePaths), for links that wait for their page. */
+type LiveProps = Props & { live: ReadonlySet<string> };
+
+const icons: Record<IconKey, Icon> = {
+  computer: DesktopIcon,
+  laptop: LaptopIcon,
+  tv: TvIcon,
+  mobile: MobileIcon,
+  battery: BatteryIcon,
+  ac: AcIcon,
+  fridge: FridgeIcon,
+  washer: WasherIcon,
+  printer: PrinterIcon,
+  electrical: PlugIcon,
+  pcb: ChipIcon,
+  solar: SolarIcon,
+  server: ServerIcon,
+  rack: RackIcon,
+  recycle: RecycleIcon,
+  magnet: MagnetIcon,
+  erase: DriveEraseIcon,
+  shield: ShieldIcon,
+  office: BuildingIcon,
+  certified: ShieldIcon,
+  inspection: SearchCheckIcon,
+  pickup: TruckIcon,
+  lock: LockIcon,
+  pricing: TagIcon,
+  warehouses: WarehouseIcon,
+  contact: UsersIcon,
+  records: DocumentIcon,
+  banks: BankIcon,
+  corporates: BuildingIcon,
+  telecom: TowerIcon,
+  government: GovernmentIcon,
+  datacentres: ServerIcon,
+  manufacturing: FactoryIcon,
+};
+
+/* ---------- Shared look: layout from the client's design, type from the homepage ---------- */
+
+/** Like the homepage, the hero is set in Montserrat and every other section in the display face. */
+const hero = "font-[family-name:var(--font-hero)]";
+const display = "font-display";
+const sectionY = "py-16 sm:py-20 lg:py-24";
+/** Same as the homepage section heading (components/ui/Section.tsx Heading). */
+const h2 = `${display} text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance text-[#141414]`;
+/** Same as the homepage section intro (Lede). */
+const intro = "mt-5 max-w-[38rem] text-[clamp(1rem,0.93rem+0.3vw,1.14rem)] leading-[1.68] text-[#474747]";
+const card = "rounded-[0.9rem] border border-[#e6e4dc] bg-white";
+/** The homepage buttons. */
+const solidBtn = `group ${primaryBtn}`;
+const lineBtn = `group ${outlineBtn} bg-white`;
+const Arrow = () => (
+  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">
+    →
+  </span>
+);
+
+function Tile({ Icon, className = "" }: { Icon: Icon; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid size-11 shrink-0 place-items-center rounded-[0.6rem] bg-[#e8f1e1] text-[#24672e] ${className}`}
+    >
+      <Icon className="size-[1.35rem]" strokeWidth={1.7} />
+    </span>
+  );
+}
+
+function Centred({ id, title, children }: { id: string; title: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="mx-auto max-w-[44rem] text-center">
+      <h2 id={id} className={h2}>
+        {title}
+      </h2>
+      {children && <p className={`${intro} mx-auto`}>{children}</p>}
+    </div>
+  );
+}
+
+const marks = [
+  { src: iso14001, alt: "ISO 14001 Environmental Management System" },
+  { src: tnpcb, alt: "Tamil Nadu Pollution Control Board (TNPCB)" },
+  { src: r2, alt: "R2v3 Certified Responsible Recycling" },
+  { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company" },
+];
+
+/* ---------- 1. Hero ---------- */
+
+const heroPhotos: Record<HeroPhoto, StaticImageData> = {
+  boards,
+  server,
+  drive,
+  office,
+  "sorting-line": sortingLine,
+  "crate-sorting": crateSorting,
+  "drive-repair": driveRepair,
+  "office-clutter": officeClutter,
+};
+/** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
+const heroFocus: Record<HeroPhoto, string> = {
+  boards: "object-center",
+  server: "object-center",
+  drive: "object-[50%_58%]",
+  office: "object-[50%_60%]",
+  "sorting-line": "object-[40%_50%]",
+  "crate-sorting": "object-[50%_45%]",
+  "drive-repair": "object-[50%_55%]",
+  "office-clutter": "object-[50%_55%]",
+};
+
+function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
+  const I = icons[card.icon];
+  return (
+    <div
+      className={`absolute flex items-center gap-3 rounded-[1rem] bg-white py-2.5 pr-4 pl-2.5 shadow-[0_20px_40px_-20px_rgba(1,52,28,0.55)] ring-1 ring-[#01341c]/6 sm:py-3 sm:pl-3 ${className}`}
+    >
+      <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[0.7rem] bg-[#3d9f25] text-white sm:size-10">
+        <I className="size-5" strokeWidth={1.8} />
+      </span>
+      <span>
+        <span className={`${hero} block text-[0.86rem] leading-tight font-bold whitespace-nowrap text-[#141414]`}>{card.title}</span>
+        <span className="mt-0.5 block text-[0.76rem] whitespace-nowrap text-[#5e5e5e]">{card.sub}</span>
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Hero picture: a photo in a large rounded frame with a slanted green shape
+ * and a soft glow behind it (after the homepage hero's green bands), a pill
+ * at the photo's top-right and two white cards over its top-left and
+ * bottom-right corners.
+ */
+function HeroVisual({ visual }: { visual: PillarContent["visual"] }) {
+  return (
+    <figure className="relative mx-auto w-full max-w-[40rem] px-3 pt-7 pb-9 sm:px-7">
+      <div
+        aria-hidden="true"
+        className="absolute -inset-6 rounded-[3rem] bg-[radial-gradient(55%_55%_at_55%_45%,#dcefd2_0%,rgba(220,239,210,0.4)_50%,transparent_75%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-3 left-0 h-[68%] w-[62%] -skew-x-[16deg] rounded-[1.6rem] bg-gradient-to-br from-[#a9d68f] to-[#5fa94a]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute top-2 right-2 h-[45%] w-[38%] skew-x-[-16deg] rounded-[1.4rem] bg-gradient-to-b from-[#d6ecc9] to-transparent"
+      />
+
+      <div className="relative aspect-[5/4] overflow-hidden rounded-[1.5rem] shadow-[0_40px_80px_-40px_rgba(1,52,28,0.6)] ring-1 ring-black/5">
+        {/* An image uploaded in the CMS replaces the built-in photo. */}
+        <Image
+          src={visual.image ? mediaUrl(visual.image.url) : heroPhotos[visual.photo]}
+          alt={visual.alt}
+          fill
+          // No blur preview: it loads first (priority), and not every hero photo has one generated.
+          priority
+          unoptimized={visual.image ? cmsImagesUnoptimized : false}
+          sizes="(min-width: 1024px) 52vw, 100vw"
+          className={`object-cover ${visual.image ? "object-center" : heroFocus[visual.photo]}`}
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+        <span
+          className={`${hero} absolute top-3 right-3 hidden items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.74rem] font-bold text-[#141414] shadow-[0_8px_18px_-10px_rgba(0,0,0,0.5)] sm:inline-flex sm:top-4 sm:right-4`}
+        >
+          <CheckCircleIcon aria-hidden="true" className="size-3.5 text-[#3d9f25]" strokeWidth={2.2} />
+          {visual.pill}
+        </span>
+      </div>
+
+      <HeroCard card={visual.badge} className="top-0 left-0" />
+      <HeroCard card={visual.note} className="right-0 bottom-0" />
+    </figure>
+  );
+}
+
+/** Breadcrumb trail shown on every pillar page; same steps as its BreadcrumbList data (PillarPage.tsx). */
+export const breadcrumbTrail = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+] as const;
+
+function Crumb() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3 shrink-0 text-[#a3a3a3]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m6 3.5 4.5 4.5L6 12.5" />
+    </svg>
+  );
+}
+
+function Breadcrumbs({ current }: { current: string }) {
+  return (
+    <nav aria-label="Breadcrumb" className="text-[0.82rem]">
+      <ol className="flex flex-wrap items-center gap-2">
+        {breadcrumbTrail.map((b, i) => (
+          <li key={b.href} className="flex items-center gap-2">
+            {i > 0 && <Crumb />}
+            <Link href={b.href} className="inline-flex items-center gap-1.5 font-medium text-[#5e5e5e] transition-colors hover:text-[#2f8a1b]">
+              {i === 0 && (
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M2.5 7.2 8 2.5l5.5 4.7V13a.8.8 0 0 1-.8.8H10V10H6v3.8H3.3a.8.8 0 0 1-.8-.8V7.2Z" />
+                </svg>
+              )}
+              {b.label}
+            </Link>
+          </li>
+        ))}
+        <li className="flex items-center gap-2">
+          <Crumb />
+          <span aria-current="page" className="font-semibold text-[#141414]">
+            {current}
+          </span>
+        </li>
+      </ol>
+    </nav>
+  );
+}
+
+export function ChennaiHero({ content: c }: Props) {
+  return (
+    <section aria-labelledby="pillar-heading" className="overflow-hidden bg-white">
+      <div className={`${container} pt-6 pb-14 sm:pt-8 lg:pb-20`}>
+        <Breadcrumbs current={c.breadcrumb} />
+
+        <div className="mt-8 grid items-center gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+          <div>
+            <p className={`${hero} text-[0.75rem] font-bold tracking-[0.06em] text-[#141414] uppercase`}>{c.eyebrow}</p>
+            <h1
+              id="pillar-heading"
+              className={`${hero} mt-5 text-[clamp(2.2rem,1.3rem+3.2vw,3.6rem)] leading-[1.06] font-bold tracking-[-0.03em] text-[#141414]`}
+            >
+              {c.h1}
+            </h1>
+            <ul className="mt-7 space-y-3">
+              {c.heroPoints.map((p) => (
+                <li key={p} className="flex items-center gap-3 text-[1rem] text-[#2b2b2b] sm:text-[1.06rem]">
+                  <CheckCircleIcon className="size-5 shrink-0 text-[#3d9f25]" strokeWidth={1.8} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a href="#quote" className={solidBtn}>
+                {c.primaryCta} <Arrow />
+              </a>
+              {/* Secondary action: smaller, sentence case and a light outline so the main button leads. */}
+              <a
+                href={whatsappHref(c.whatsappText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${display} group inline-flex h-10 items-center gap-2 rounded-lg border border-[#0a5c1f]/25 bg-white px-3.5 text-[0.84rem] font-semibold text-[#0a5c1f] transition-colors hover:border-[#0a5c1f] hover:bg-[#f1f7ec]`}
+              >
+                <WhatsAppBrandLogo className="size-4" /> Chat on WhatsApp
+              </a>
+            </div>
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747]">
+              {c.trustNotes.map((n, i) => (
+                <span key={n} className="inline-flex items-center gap-3">
+                  {i > 0 && (
+                    <span aria-hidden="true" className="text-[#5bbd3c]">
+                      ✦
+                    </span>
+                  )}
+                  {n}
+                </span>
+              ))}
+            </p>
+            <div className="mt-7 flex max-w-[34rem] flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#ebe8e0] pt-6">
+              <p className={`${display} text-[0.68rem] leading-tight font-bold tracking-[0.1em] text-[#5e5e5e] uppercase`}>
+                Certified &amp;
+                <br className="max-sm:hidden" /> authorised
+              </p>
+              <ul aria-label="Certifications" className="flex flex-wrap items-center gap-5 sm:gap-6">
+                {marks.map((m) => (
+                  <li key={m.alt}>
+                    <Image src={m.src} alt={m.alt} sizes="80px" className="h-11 w-auto object-contain sm:h-12" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <HeroVisual visual={c.visual} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 2. Figures ---------- */
+
+const figureIcons: Icon[] = [ClipboardCheckIcon, UsersIcon, WarehouseIcon, PinIcon];
+
+export function ChennaiFigures() {
+  // The design's fourth figure counts Chennai branches only.
+  const items = [...stats.slice(0, 3), { value: chennaiBranches.length, suffix: "", label: "Chennai branches" }];
+  return (
+    <section aria-label="SKV in numbers" className="border-y border-[#ebe8e0] bg-[#f8f7f2]">
+      <dl className={`${container} grid grid-cols-2 lg:grid-cols-4`}>
+        {items.map((s, i) => {
+          const I = figureIcons[i];
+          return (
+            <div
+              key={s.label}
+              className={`flex items-center gap-4 py-6 lg:justify-center lg:py-8 ${i % 2 === 1 ? "border-l border-[#e2dfd6] pl-5" : ""} ${
+                i >= 2 ? "border-t border-[#e2dfd6] lg:border-t-0" : ""
+              } ${i === 2 ? "lg:border-l" : ""}`}
+            >
+              <I className="size-8 shrink-0 text-[#24672e] max-sm:hidden" strokeWidth={1.4} />
+              <div className="flex flex-col-reverse">
+                <dt className="mt-1 text-[0.85rem] text-[#474747] sm:text-[0.92rem]">{s.label}</dt>
+                <dd className={`${display} text-[clamp(1.6rem,1.2rem+1.2vw,2.1rem)] leading-none font-extrabold tracking-[-0.02em] text-[#1d5e33]`}>
+                  {s.value}
+                  {s.suffix}
+                </dd>
+              </div>
+            </div>
+          );
+        })}
+      </dl>
+    </section>
+  );
+}
+
+/* ---------- 3. Why choose ---------- */
+
+/**
+ * Why choose SKV: heading, intro, quote button and the pickup-team photo on
+ * the left; the six reasons as cards on the right, each lifting and turning
+ * its icon green on hover. On desktop the left column is exactly as tall as
+ * the cards: the photo fills whatever space the text leaves and sits level
+ * with the bottom of the last row.
+ */
+export function ChennaiWhy({ content: c }: Props) {
+  return (
+    <section aria-labelledby="why-heading" className={`overflow-hidden bg-white ${sectionY}`}>
+      <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 xl:gap-20`}>
+        <div className="flex flex-col">
+          <Eyebrow>Why choose SKV</Eyebrow>
+          <h2 id="why-heading" className={`${h2} mt-5`}>
+            {c.why.title}
+          </h2>
+          <p className={intro}>{c.why.intro}</p>
+          <a href="#quote" className={`${solidBtn} mt-8 self-start`}>
+            {c.primaryCta} <Arrow />
+          </a>
+          {/* A card-coloured panel that grows to fill the column; the photo is scaled to fit inside it, never cropped. */}
+          <div className="relative mt-8 hidden min-h-[13rem] flex-1 overflow-hidden rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] lg:block">
+            <Image
+              src={pickupTeam}
+              alt="Two SKV collection staff loading old computers into an e-waste pickup truck"
+              fill
+              sizes="(min-width: 1024px) 36vw, 1px"
+              className="object-contain p-4 mix-blend-multiply xl:p-5"
+            />
+          </div>
+        </div>
+
+        <ul className="grid content-start gap-3 sm:grid-cols-2 sm:gap-4 xl:gap-5">
+          {c.why.reasons.map((r, i) => {
+            const I = icons[r.icon];
+            return (
+              <Reveal as="li" key={r.title} delay={(i % 2) * 80}>
+                <div className="group h-full rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] p-5 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3d9f25]/35 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-sm:flex max-sm:gap-4 sm:p-6 xl:p-7">
+                  <div className="flex shrink-0 items-start justify-between">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-12 place-items-center rounded-[0.85rem] bg-[#e5f3d7] text-[#1d5e33] transition-colors duration-300 group-hover:bg-[#3d9f25] group-hover:text-white sm:size-14"
+                    >
+                      <I className="size-6 sm:size-7" strokeWidth={1.6} />
+                    </span>
+                    <span aria-hidden="true" className={`${display} text-[0.78rem] font-bold tracking-[0.08em] text-[#b5b5b5] tabular-nums max-sm:hidden`}>
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className={`${display} text-[1.1rem] leading-snug font-bold text-[#141414] sm:mt-6 sm:text-[1.18rem]`}>
+                      {r.title}
+                    </h3>
+                    <p className="mt-2 text-[0.95rem] leading-[1.6] text-[#474747]">{r.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 4. How it works ---------- */
+
+export function ChennaiSteps({ content: c }: Props) {
+  return (
+    <section id="how-it-works" aria-labelledby="steps-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
+      <div className={container}>
+        <div className="text-center">
+          <p className={`${display} inline-block rounded-full bg-[#e3efdc] px-4 py-1.5 text-[0.7rem] font-bold tracking-[0.08em] text-[#1f5f2a] uppercase`}>
+            How it works
+          </p>
+        </div>
+        <div className="mt-5">
+          <Centred id="steps-heading" title={c.steps.title}>
+            {c.steps.intro}
+          </Centred>
+        </div>
+
+        <ol className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center lg:gap-6">
+          {c.steps.items.map((s, i) => (
+            <li key={s.title} className="contents">
+              {i > 0 && (
+                <span aria-hidden="true" className="hidden text-center text-[1.3rem] text-[#8f8f8f] lg:block">
+                  →
+                </span>
+              )}
+              <Reveal delay={i * 90} className={`${card} h-full p-6 sm:p-7`}>
+                <span className={`${display} grid size-11 place-items-center rounded-full bg-[#3d9f25] text-[1.05rem] font-bold text-white`}>
+                  {i + 1}
+                </span>
+                <h3 className={`${display} mt-5 text-[1.15rem] font-bold text-[#141414]`}>{s.title}</h3>
+                <p className="mt-2.5 text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
+                <a href={s.link.href} className={`${display} group mt-4 inline-flex items-center gap-2 text-[0.88rem] font-bold text-[#1f6b2a] hover:text-[#141414]`}>
+                  {s.link.label} <Arrow />
+                </a>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-10 text-center">
+          <a href="#quote" className={solidBtn}>
+            {c.primaryCta} <Arrow />
+          </a>
+          <p className="mt-3 text-[0.9rem] text-[#474747]">
+            Need help? Call{" "}
+            <a href={site.phoneHref} className="font-semibold text-[#1f6b2a] underline underline-offset-2">
+              {site.phoneDisplay}
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 5. What we do ---------- */
+
+export function ChennaiCategories({ content: c, live: livePaths }: LiveProps) {
+  return (
+    <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
+      <div className={container}>
+        <h2 id="offer-heading" className={h2}>
+          {c.offer.title}
+        </h2>
+        <p className={intro}>{c.offer.intro}</p>
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+          {c.offer.items.map((item, i) => {
+            // VIEW DETAILS appears once the item's own page is live.
+            const live = item.path ? livePaths.has(item.path) : false;
+            return (
+              <Reveal as="li" key={item.key} delay={(i % 4) * 60} className={`${card} flex flex-col p-4 sm:p-5`}>
+                <Tile Icon={icons[item.icon]} />
+                <h3 className={`${display} mt-4 text-[0.95rem] leading-snug font-bold text-[#141414] sm:text-[1.02rem]`}>{item.title}</h3>
+                <p className="mt-1.5 text-[0.85rem] leading-[1.5] text-[#5e5e5e] sm:text-[0.9rem]">{item.body}</p>
+                {live && item.path && (
+                  <Link
+                    href={item.path}
+                    className={`${display} group mt-auto inline-flex items-center gap-2 pt-4 text-[0.75rem] font-bold tracking-[0.05em] text-[#1f6b2a] uppercase hover:text-[#141414]`}
+                  >
+                    View details <Arrow />
+                    <span className="sr-only">: {item.title}</span>
+                  </Link>
+                )}
+              </Reveal>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 6. Industries ---------- */
+
+export function ChennaiIndustries({ content: c, live }: LiveProps) {
+  const cross = c.industries.crossLink;
+  return (
+    <section aria-labelledby="industries-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
+      <div className={container}>
+        <Centred id="industries-heading" title={c.industries.title}>
+          {c.industries.intro}
+        </Centred>
+        <ul className="mx-auto mt-12 grid max-w-[66rem] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {c.industries.items.map((ind, i) => (
+            <Reveal as="li" key={ind.key} delay={(i % 3) * 60} className={`${card} flex items-start gap-4 p-5`}>
+              <Tile Icon={icons[ind.key]} />
+              <div>
+                <h3 className={`${display} text-[1rem] font-bold text-[#141414]`}>{ind.title}</h3>
+                <p className="mt-1 text-[0.9rem] leading-[1.5] text-[#5e5e5e]">{ind.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+        <div className="mt-10 text-center">
+          <Link href="/#industries" className={lineBtn}>
+            View All Industries <Arrow />
+          </Link>
+          {cross && live.has(cross.href) && (
+            <p className="mt-4 text-[0.9rem] text-[#474747]">
+              {cross.lead}{" "}
+              <Link href={cross.href} className="font-semibold text-[#1f6b2a] underline underline-offset-2">
+                {cross.label}
+              </Link>
+              .
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 7. Certifications ---------- */
+
+const certs = [
+  { key: "tnpcb", src: tnpcb, alt: "Tamil Nadu Pollution Control Board (TNPCB)", name: "TNPCB Authorised" },
+  { key: "iso14001", src: iso14001, alt: "ISO 14001 Environmental Management System", name: "ISO 14001" },
+  { key: "iso9001", src: iso9001, alt: "ISO 9001:2015 Quality Management certified company", name: "ISO 9001:2015" },
+  { key: "r2", src: r2, alt: "R2v3 Certified Responsible Recycling", name: "R2v3 Certified" },
+] as const;
+
+export function ChennaiCertifications({ content: c }: Props) {
+  return (
+    <section id="certifications" aria-labelledby="certs-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
+      <div className={container}>
+        <Centred id="certs-heading" title={c.certifications.title}>
+          {c.certifications.intro}
+        </Centred>
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+          {certs.map((cert, i) => (
+            <Reveal as="li" key={cert.name} delay={i * 70} className={`${card} p-5 text-center sm:p-6`}>
+              <Image src={cert.src} alt={cert.alt} sizes="120px" className="mx-auto h-16 w-auto object-contain sm:h-20" />
+              <h3 className={`${display} mt-4 text-[1rem] font-bold text-[#141414] sm:text-[1.1rem]`}>{cert.name}</h3>
+              <p className="mt-1.5 text-[0.85rem] leading-[1.5] text-[#5e5e5e] sm:text-[0.9rem]">{c.certifications.notes[cert.key]}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 9. FAQs ---------- */
+
+export function ChennaiFaq({ content: c }: Props) {
+  const items = c.faq.items;
+  const half = Math.ceil(items.length / 2);
+  const columns = [items.slice(0, half), items.slice(half)];
+  return (
+    <section id="faq" aria-labelledby="faq-heading" className={`bg-white ${sectionY}`}>
+      <div className={container}>
+        <h2 id="faq-heading" className={h2}>
+          {c.faq.title}
+        </h2>
+        <div className="mt-10 grid gap-x-10 lg:grid-cols-2">
+          {columns.map((col, ci) => (
+            <div key={ci}>
+              {col.map((f, i) => (
+                <details key={f.q} name="pillar-faq" open={ci === 0 && i === 0} className="group border-b border-[#e2dfd6]">
+                  <summary
+                    className={`${display} flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-[0.98rem] leading-snug font-bold text-[#141414] hover:text-[#1f6b2a] [&::-webkit-details-marker]:hidden`}
+                  >
+                    {f.q}
+                    <span aria-hidden="true" className="text-[1.2rem] leading-none text-[#1f6b2a] transition-transform duration-300 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="-mt-1 pb-5 text-[0.95rem] leading-[1.65] text-[#474747]">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 10. Other locations ---------- */
+
+/** Shows only the areas whose own page is live; hidden when there are none. */
+export function ChennaiAreas({ live: livePaths }: { live: ReadonlySet<string> }) {
+  const live = areas.filter((a) => livePaths.has(a.path));
+  if (live.length === 0) return null;
+  return (
+    <section aria-labelledby="areas-heading" className="border-t border-[#ebe8e0] bg-[#f8f7f2] py-14 sm:py-16">
+      <div className={container}>
+        <h2 id="areas-heading" className={`${display} text-[clamp(1.4rem,1.1rem+1vw,1.85rem)] font-bold tracking-[-0.015em] text-[#141414]`}>
+          Other Locations We Serve in Chennai
+        </h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {live.map((a) => (
+            <li key={a.path}>
+              <Link
+                href={a.path}
+                className={`${display} flex items-center gap-2.5 rounded-md border border-[#1f6b2a]/50 bg-white px-4 py-3 text-[0.9rem] font-semibold text-[#1f5f2a] transition-colors hover:border-[#1f6b2a] hover:bg-[#1f6b2a] hover:text-white`}
+              >
+                <PinIcon className="size-4 shrink-0" strokeWidth={1.8} />
+                E-Waste Recycling in {a.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

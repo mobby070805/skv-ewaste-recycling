@@ -1,0 +1,97 @@
+import type { Metadata } from "next";
+import { ContactBook, ContactHero, ContactOffices } from "@/components/contact/ContactSections";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { FindUsOnline } from "@/components/sections/FindUsOnline";
+import { offices, site } from "@/lib/site";
+
+const title = "Contact SKV E-Waste Recycling";
+const description = `Call, WhatsApp or email ${site.name}, or request a callback to book an e-waste pickup. Offices in Ambattur, Arumbakkam and TIDEL Park in Chennai, and Andheri West in Mumbai.`;
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description,
+  alternates: { canonical: "/contact" },
+  // Nested openGraph/twitter objects replace the root layout's, so repeat its fields.
+  openGraph: {
+    type: "website",
+    url: "/contact",
+    siteName: site.name,
+    locale: "en_IN",
+    title,
+    description,
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — contact us` }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${site.url}/contact#webpage`,
+      url: `${site.url}/contact`,
+      name: title,
+      description,
+      isPartOf: { "@id": `${site.url}/#website` },
+      about: { "@id": `${site.url}/#organization` },
+      inLanguage: "en-IN",
+      mainEntity: {
+        "@type": "Organization",
+        "@id": `${site.url}/#organization`,
+        name: site.name,
+        telephone: site.phoneSchema,
+        email: site.email,
+        location: offices.map((o) => ({
+          "@type": "Place",
+          name: `${site.name} — ${o.city}, ${o.area}`,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: o.street,
+            addressLocality: o.locality,
+            addressRegion: o.region,
+            postalCode: o.postalCode,
+            addressCountry: "IN",
+          },
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+        { "@type": "ListItem", position: 2, name: "Contact", item: `${site.url}/contact` },
+      ],
+    },
+  ],
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-[#0a5c1f] focus:px-4 focus:py-3 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <Header current="/contact" enquiry="#enquiry" />
+      <main id="main">
+        <ContactHero />
+        <ContactBook />
+        <ContactOffices />
+        <FindUsOnline />
+      </main>
+      <Footer />
+      <MobileActionBar />
+    </>
+  );
+}

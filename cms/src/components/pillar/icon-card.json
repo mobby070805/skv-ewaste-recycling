@@ -1,0 +1,59 @@
+{
+  "collectionName": "components_pillar_icon_cards",
+  "info": {
+    "displayName": "Reason",
+    "icon": "star",
+    "description": "A card with an icon, a title and a sentence."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "computer",
+        "laptop",
+        "tv",
+        "mobile",
+        "battery",
+        "ac",
+        "fridge",
+        "washer",
+        "printer",
+        "electrical",
+        "pcb",
+        "solar",
+        "server",
+        "rack",
+        "recycle",
+        "magnet",
+        "erase",
+        "shield",
+        "office",
+        "certified",
+        "inspection",
+        "pickup",
+        "lock",
+        "pricing",
+        "warehouses",
+        "contact",
+        "records",
+        "banks",
+        "corporates",
+        "telecom",
+        "government",
+        "datacentres",
+        "manufacturing"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

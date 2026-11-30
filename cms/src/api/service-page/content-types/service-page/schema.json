@@ -1,0 +1,126 @@
+{
+  "kind": "collectionType",
+  "collectionName": "service_pages",
+  "info": {
+    "singularName": "service-page",
+    "pluralName": "service-pages",
+    "displayName": "Service page",
+    "description": "Service and landing pages in Chennai. Each one is published at /chennai/<slug> and uses the service page layout."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "metaTitle": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "metaDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300
+    },
+    "shareImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "breadcrumb": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "heroPoints": {
+      "type": "component",
+      "component": "pillar.point",
+      "repeatable": true,
+      "min": 1
+    },
+    "primaryCta": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "whatsappText": {
+      "type": "text",
+      "required": true
+    },
+    "trustNotes": {
+      "type": "component",
+      "component": "pillar.point",
+      "repeatable": true
+    },
+    "hero": {
+      "type": "component",
+      "component": "pillar.hero",
+      "repeatable": false,
+      "required": true
+    },
+    "why": {
+      "type": "component",
+      "component": "pillar.why",
+      "repeatable": false,
+      "required": true
+    },
+    "steps": {
+      "type": "component",
+      "component": "pillar.steps",
+      "repeatable": false,
+      "required": true
+    },
+    "offer": {
+      "type": "component",
+      "component": "pillar.offer",
+      "repeatable": false,
+      "required": true
+    },
+    "industries": {
+      "type": "component",
+      "component": "pillar.industries",
+      "repeatable": false,
+      "required": true
+    },
+    "certifications": {
+      "type": "component",
+      "component": "pillar.certifications",
+      "repeatable": false,
+      "required": true
+    },
+    "branches": {
+      "type": "component",
+      "component": "pillar.heading",
+      "repeatable": false,
+      "required": true
+    },
+    "faq": {
+      "type": "component",
+      "component": "pillar.faq",
+      "repeatable": false,
+      "required": true
+    },
+    "quote": {
+      "type": "component",
+      "component": "pillar.heading",
+      "repeatable": false,
+      "required": true
+    }
+  }
+}

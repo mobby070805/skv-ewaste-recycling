@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_pillar_faqs",
+  "info": {
+    "displayName": "FAQs",
+    "icon": "question",
+    "description": "The questions and answers section."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "items": {
+      "type": "component",
+      "component": "pillar.faq-item",
+      "repeatable": true,
+      "min": 1
+    }
+  }
+}
