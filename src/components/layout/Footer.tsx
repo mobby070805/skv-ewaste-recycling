@@ -103,8 +103,9 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-[#e6e3da] pt-8 text-[0.85rem] text-[#5a6660] md:flex-row md:items-center md:justify-between">
           <p>© 2026 {site.legalName} All rights reserved.</p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <li>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            {/* Phones: social icons on their own row, the two links together below. */}
+            <li className="max-md:basis-full">
               <ul aria-label="Follow us" className="flex gap-2.5">
                 {site.social.map((s) => {
                   const Logo = socialLogos[s.label];

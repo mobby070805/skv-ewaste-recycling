@@ -6,12 +6,15 @@ import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { bg, container } from "@/components/ui/Section";
 import { site } from "@/lib/site";
+import { fullTitle } from "@/lib/seo";
 
-const title = "E-Waste Guides & News";
-const description = `Practical guides from ${site.name} on recycling electronics, destroying data on old drives and clearing offices responsibly in Chennai and Mumbai.`;
+const page = "E-Waste Recycling Blog & Guides";
+const title = fullTitle(page);
+const description =
+  "Guides from SKV E-Waste Recycling Pvt. Ltd. on recycling electronics, destroying data on old drives and clearing offices responsibly.";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: page,
   description,
   alternates: { canonical: "/blog" },
   // Nested openGraph/twitter objects replace the root layout's, so repeat its fields.
@@ -20,11 +23,11 @@ export const metadata: Metadata = {
     url: "/blog",
     siteName: site.name,
     locale: "en_IN",
-    title: `${title} | ${site.name}`,
+    title,
     description,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — blog` }],
   },
-  twitter: { card: "summary_large_image", title: `${title} | ${site.name}`, description, images: ["/og-image.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
 };
 
 export default function BlogPage() {

@@ -7,7 +7,7 @@ import { site, whatsappHref } from "@/lib/site";
 const waText = "Hello SKV, I would like to enquire about e-waste collection.";
 
 /**
- * Floating Call and WhatsApp buttons, bottom right, on every screen size.
+ * Floating Call and WhatsApp buttons, bottom right. Phones show WhatsApp only.
  * They appear once the hero is out of view and hide at the enquiry form
  * (#enquiry, or #quote on the Chennai page).
  */
@@ -48,7 +48,7 @@ export function MobileActionBar() {
       <a
         href={site.phoneHref}
         aria-label={`Call now: ${site.phoneDisplay}`}
-        className={`${fab} bg-[#3d9f25]`}
+        className={`${fab} bg-[#3d9f25] max-md:hidden`}
       >
         <PhoneIcon className="size-6" />
       </a>

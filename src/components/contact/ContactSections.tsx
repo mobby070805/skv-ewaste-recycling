@@ -65,10 +65,9 @@ export function ContactHero() {
 
         <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-20">
         <div>
-          <Eyebrow>Contact SKV</Eyebrow>
           <h1
             id="contact-page-heading"
-            className="mt-6 font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414]"
+            className="font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]"
           >
             Get your e-waste <span className="text-[#0a6a22]">off your hands.</span>
           </h1>

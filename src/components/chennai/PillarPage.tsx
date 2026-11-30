@@ -19,6 +19,8 @@ import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { FindUsOnline } from "@/components/sections/FindUsOnline";
 import { container } from "@/components/ui/Section";
+import { fullTitle, stripBrand } from "@/lib/seo";
+import { SwipeAutoplay } from "@/components/ui/SwipeAutoplay";
 import { chennaiBranches } from "@/lib/chennai";
 import { mediaUrl } from "@/lib/cms";
 import type { PillarContent } from "@/lib/pillar";
@@ -26,16 +28,16 @@ import { navLinks, site } from "@/lib/site";
 
 /** Page metadata for a pillar page: title, description, canonical URL and share card. */
 export function pillarMetadata(content: PillarContent): Metadata {
-  // A meta title from the CMS is the complete title, used as written; otherwise the H1 plus the site name.
-  const fullTitle = content.metaTitle || `${content.h1} | ${site.name}`;
-  const title = content.metaTitle || content.h1;
+  // "<meta title or H1> | SKV E-Waste Recycling Pvt. Ltd." (lib/seo.ts); an old "| SKV…" ending in the CMS is dropped.
+  const title = stripBrand(content.metaTitle || content.h1);
+  const full = fullTitle(title);
   const description = content.description;
   const share = content.shareImage;
   const image = share
     ? { url: mediaUrl(share.url), width: share.width, height: share.height, alt: share.alternativeText || title }
     : { url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — ${title}` };
   return {
-    title: content.metaTitle ? { absolute: content.metaTitle } : content.h1,
+    title: { absolute: full },
     description,
     alternates: { canonical: content.path },
     // Nested openGraph/twitter objects replace the root layout's, so repeat its fields.
@@ -44,11 +46,11 @@ export function pillarMetadata(content: PillarContent): Metadata {
       url: content.path,
       siteName: site.name,
       locale: "en_IN",
-      title: fullTitle,
+      title: full,
       description,
       images: [image],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
+    twitter: { card: "summary_large_image", title: full, description, images: [image.url] },
   };
 }
 
@@ -171,6 +173,8 @@ export function PillarBody({ content, live }: { content: PillarContent; live: Re
       <ChennaiFaq content={content} />
       <ChennaiAreas live={live} />
       <ChennaiQuote content={content} />
+      {/* Phones: card rows slide on their own, like the homepage. */}
+      <SwipeAutoplay />
     </>
   );
 }

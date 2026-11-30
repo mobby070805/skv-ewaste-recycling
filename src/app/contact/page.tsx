@@ -5,12 +5,15 @@ import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { FindUsOnline } from "@/components/sections/FindUsOnline";
 import { offices, site } from "@/lib/site";
+import { fullTitle } from "@/lib/seo";
 
-const title = "Contact SKV E-Waste Recycling";
-const description = `Call, WhatsApp or email ${site.name}, or request a callback to book an e-waste pickup. Offices in Ambattur, Arumbakkam and TIDEL Park in Chennai, and Andheri West in Mumbai.`;
+const page = "Contact Us";
+const title = fullTitle(page);
+const description =
+  "Call, WhatsApp or email SKV E-Waste Recycling Pvt. Ltd. to book an e-waste pickup. Offices in Ambattur, Arumbakkam and TIDEL Park, Chennai, and Andheri, Mumbai.";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: page,
   description,
   alternates: { canonical: "/contact" },
   // Nested openGraph/twitter objects replace the root layout's, so repeat its fields.

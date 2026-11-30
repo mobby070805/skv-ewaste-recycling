@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { Reveal } from "@/components/ui/Reveal";
-import { Eyebrow, bg, container } from "@/components/ui/Section";
+import { bg, container } from "@/components/ui/Section";
 import { cmsBaseUrl, cmsImagesUnoptimized, getArticle, getArticles, mediaUrl, type ArticleSummary } from "@/lib/cms";
 import { site } from "@/lib/site";
 
@@ -54,10 +54,9 @@ export function BlogHero() {
       <div className={container}>
         <Breadcrumbs />
         <div className="mt-8 max-w-[46rem] lg:mt-10">
-          <Eyebrow>SKV blog</Eyebrow>
           <h1
             id="blog-heading"
-            className="mt-6 font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414]"
+            className="font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]"
           >
             Guides and news on <span className="text-[#0a6a22]">{"e‑waste done right."}</span>
           </h1>
@@ -194,10 +193,7 @@ export async function ArticleView({ params }: { params: Promise<{ slug: string }
         <div className={container}>
           <Breadcrumbs current={a.title} />
           <div className="mx-auto mt-10 max-w-[48rem]">
-            <p className="font-display text-[0.72rem] font-bold tracking-[0.08em] text-[#2f8a1b] uppercase">
-              {a.category?.name ?? "Article"}
-            </p>
-            <h1 className="mt-4 font-display text-[clamp(2rem,1.3rem+2.6vw,3.4rem)] leading-[1.08] font-[760] tracking-[-0.02em] text-balance text-[#141414]">
+            <h1 className="font-display text-[clamp(2rem,1.3rem+2.6vw,3.4rem)] leading-[1.08] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]">
               {a.title}
             </h1>
             <p className="mt-5 text-[1.1rem] leading-[1.65] text-[#474747]">{a.excerpt}</p>

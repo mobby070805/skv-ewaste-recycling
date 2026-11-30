@@ -4,13 +4,15 @@ import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { ServicesGrid, ServicesHelp, ServicesHero } from "@/components/services/ServicesSections";
 import { mainServices, site } from "@/lib/site";
+import { fullTitle } from "@/lib/seo";
 
-const title = "E-Waste Services in Chennai & Mumbai";
+const page = "E-Waste Recycling Services";
+const title = fullTitle(page);
 const description =
-  "SKV's four main services: e-waste recycling for homes and shops, corporate e-waste recycling, hard disk degaussing and office demolition. Choose a service or ask us which one fits.";
+  "E-waste recycling, corporate e-waste recycling, HDD degaussing and IT office demolition from SKV E-Waste Recycling Pvt. Ltd., a certified recycler in India.";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: page,
   description,
   alternates: { canonical: "/services" },
   // Nested openGraph/twitter objects replace the root layout's, so repeat its fields.
@@ -19,11 +21,11 @@ export const metadata: Metadata = {
     url: "/services",
     siteName: site.name,
     locale: "en_IN",
-    title: `${title} | ${site.name}`,
+    title,
     description,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — services` }],
   },
-  twitter: { card: "summary_large_image", title: `${title} | ${site.name}`, description, images: ["/og-image.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
 };
 
 const jsonLd = {

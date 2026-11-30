@@ -6,13 +6,16 @@ import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { getArticle, mediaUrl } from "@/lib/cms";
 import { site } from "@/lib/site";
+import { fullTitle, stripBrand } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const a = await getArticle(slug);
   if (!a) return { title: "Article not found", robots: { index: false } };
 
-  const title = a.seo?.metaTitle || a.title;
+  // Shown as "<title> | SKV E-Waste Recycling Pvt. Ltd." (the layout's template; lib/seo.ts).
+  const title = stripBrand(a.seo?.metaTitle || a.title);
+  const full = fullTitle(title);
   const description = a.seo?.metaDescription || a.excerpt;
   const share = a.seo?.shareImage ?? a.cover;
   const image = share ? { url: mediaUrl(share.url), width: share.width, height: share.height } : { url: "/og-image.jpg", width: 1200, height: 630 };
@@ -25,13 +28,13 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       url: `/blog/${a.slug}`,
       siteName: site.name,
       locale: "en_IN",
-      title,
+      title: full,
       description,
       publishedTime: a.publishedAt,
       modifiedTime: a.updatedAt,
       images: [{ ...image, alt: a.title }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+    twitter: { card: "summary_large_image", title: full, description, images: [image.url] },
   };
 }
 

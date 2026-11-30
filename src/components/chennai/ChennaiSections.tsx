@@ -249,6 +249,19 @@ export const breadcrumbTrail = [
   { label: "Services", href: "/services" },
 ] as const;
 
+/** Keeps hyphenated words such as "E-Waste" on one line, so a heading never breaks as "E- / Waste". */
+function KeepHyphenated({ text }: { text: string }) {
+  return text.split(/(\s+)/).map((part, i) =>
+    part.includes("-") ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Crumb() {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3 shrink-0 text-[#a3a3a3]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -260,9 +273,10 @@ function Crumb() {
 function Breadcrumbs({ current }: { current: string }) {
   return (
     <nav aria-label="Breadcrumb" className="text-[0.82rem]">
-      <ol className="flex flex-wrap items-center gap-2">
+      {/* One line always: on phones the current page's name shortens with "…" instead of wrapping. */}
+      <ol className="flex items-center gap-2 whitespace-nowrap">
         {breadcrumbTrail.map((b, i) => (
-          <li key={b.href} className="flex items-center gap-2">
+          <li key={b.href} className="flex shrink-0 items-center gap-2">
             {i > 0 && <Crumb />}
             <Link href={b.href} className="inline-flex items-center gap-1.5 font-medium text-[#5e5e5e] transition-colors hover:text-[#2f8a1b]">
               {i === 0 && (
@@ -274,9 +288,9 @@ function Breadcrumbs({ current }: { current: string }) {
             </Link>
           </li>
         ))}
-        <li className="flex items-center gap-2">
+        <li className="flex min-w-0 items-center gap-2">
           <Crumb />
-          <span aria-current="page" className="font-semibold text-[#141414]">
+          <span aria-current="page" className="truncate font-semibold text-[#141414]">
             {current}
           </span>
         </li>
@@ -292,13 +306,12 @@ export function ChennaiHero({ content: c }: Props) {
         <Breadcrumbs current={c.breadcrumb} />
 
         <div className="mt-8 grid items-center gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-          <div>
-            <p className={`${hero} text-[0.75rem] font-bold tracking-[0.06em] text-[#141414] uppercase`}>{c.eyebrow}</p>
+          <div className="min-w-0">
             <h1
               id="pillar-heading"
-              className={`${hero} mt-5 text-[clamp(2.2rem,1.3rem+3.2vw,3.6rem)] leading-[1.06] font-bold tracking-[-0.03em] text-[#141414]`}
+              className={`${hero} text-[clamp(2.2rem,1.3rem+3.2vw,3.6rem)] leading-[1.06] font-bold tracking-[-0.03em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]`}
             >
-              {c.h1}
+              <KeepHyphenated text={c.h1} />
             </h1>
             <ul className="mt-7 space-y-3">
               {c.heroPoints.map((p) => (
@@ -308,7 +321,8 @@ export function ChennaiHero({ content: c }: Props) {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {/* Phones: only the main button, centred (WhatsApp is the floating button). */}
+            <div className="mt-8 flex items-center gap-2.5 max-sm:justify-center sm:flex-wrap sm:gap-x-5 sm:gap-y-3">
               <a href="#quote" className={solidBtn}>
                 {c.primaryCta} <Arrow />
               </a>
@@ -317,32 +331,40 @@ export function ChennaiHero({ content: c }: Props) {
                 href={whatsappHref(c.whatsappText)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${display} group inline-flex h-10 items-center gap-2 rounded-lg border border-[#0a5c1f]/25 bg-white px-3.5 text-[0.84rem] font-semibold text-[#0a5c1f] transition-colors hover:border-[#0a5c1f] hover:bg-[#f1f7ec]`}
+                className={`${display} group inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#0a5c1f]/25 bg-white px-3.5 text-[0.84rem] font-semibold whitespace-nowrap text-[#0a5c1f] transition-colors hover:border-[#0a5c1f] hover:bg-[#f1f7ec] max-sm:hidden`}
               >
-                <WhatsAppBrandLogo className="size-4" /> Chat on WhatsApp
+                <WhatsAppBrandLogo className="size-4" />
+                Chat on WhatsApp
               </a>
             </div>
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747]">
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747] max-sm:justify-center max-sm:gap-x-4 max-sm:gap-y-1.5 max-sm:text-center max-sm:text-[0.84rem]">
               {c.trustNotes.map((n, i) => (
-                <span key={n} className="inline-flex items-center gap-3">
-                  {i > 0 && (
-                    <span aria-hidden="true" className="text-[#5bbd3c]">
-                      ✦
-                    </span>
-                  )}
+                <span key={n} className="inline-flex items-center gap-3 max-sm:gap-2">
+                  {/* Phones: notes centred, each with its mark, so they wrap as two above and one below. */}
+                  <span aria-hidden="true" className={`text-[#5bbd3c] ${i === 0 ? "sm:hidden" : ""}`}>
+                    ✦
+                  </span>
                   {n}
                 </span>
               ))}
             </p>
-            <div className="mt-7 flex max-w-[34rem] flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#ebe8e0] pt-6">
+            <div className="mt-7 flex max-w-[34rem] flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#ebe8e0] pt-6 max-sm:block">
               <p className={`${display} text-[0.68rem] leading-tight font-bold tracking-[0.1em] text-[#5e5e5e] uppercase`}>
                 Certified &amp;
                 <br className="max-sm:hidden" /> authorised
               </p>
-              <ul aria-label="Certifications" className="flex flex-wrap items-center gap-5 sm:gap-6">
-                {marks.map((m) => (
-                  <li key={m.alt}>
-                    <Image src={m.src} alt={m.alt} sizes="80px" className="h-11 w-auto object-contain sm:h-12" />
+              <ul
+                aria-label="Certifications"
+                className="flex flex-wrap items-center gap-5 sm:gap-6 max-sm:mt-4 max-sm:grid max-sm:grid-cols-4 max-sm:gap-0"
+              >
+                {marks.map((m, i) => (
+                  <li
+                    key={m.alt}
+                    className={`max-sm:flex max-sm:h-14 max-sm:items-center max-sm:justify-center ${
+                      i > 0 ? "max-sm:border-l max-sm:border-[#ebe8e0]" : ""
+                    }`}
+                  >
+                    <Image src={m.src} alt={m.alt} sizes="80px" className="h-11 w-auto object-contain max-sm:h-12 max-sm:max-w-[3.6rem] sm:h-12" />
                   </li>
                 ))}
               </ul>
@@ -425,12 +447,12 @@ export function ChennaiWhy({ content: c }: Props) {
           </div>
         </div>
 
-        <ul className="grid content-start gap-3 sm:grid-cols-2 sm:gap-4 xl:gap-5">
+        <ul className="swipe-row grid content-start gap-3 sm:grid-cols-2 sm:gap-4 xl:gap-5">
           {c.why.reasons.map((r, i) => {
             const I = icons[r.icon];
             return (
               <Reveal as="li" key={r.title} delay={(i % 2) * 80}>
-                <div className="group h-full rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] p-5 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3d9f25]/35 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-sm:flex max-sm:gap-4 sm:p-6 xl:p-7">
+                <div className="group h-full rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] p-5 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3d9f25]/35 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6 xl:p-7">
                   <div className="flex shrink-0 items-start justify-between">
                     <span
                       aria-hidden="true"
@@ -475,9 +497,9 @@ export function ChennaiSteps({ content: c }: Props) {
           </Centred>
         </div>
 
-        <ol className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center lg:gap-6">
+        <ol className="swipe-row mt-12 grid gap-4 lg:mt-14 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center lg:gap-6">
           {c.steps.items.map((s, i) => (
-            <li key={s.title} className="contents">
+            <li key={s.title} className="md:contents">
               {i > 0 && (
                 <span aria-hidden="true" className="hidden text-center text-[1.3rem] text-[#8f8f8f] lg:block">
                   →
@@ -523,7 +545,7 @@ export function ChennaiCategories({ content: c, live: livePaths }: LiveProps) {
           {c.offer.title}
         </h2>
         <p className={intro}>{c.offer.intro}</p>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <ul className="swipe-row mt-10 grid grid-cols-2 gap-3 [--swipe-card:46%] sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {c.offer.items.map((item, i) => {
             // VIEW DETAILS appears once the item's own page is live.
             const live = item.path ? livePaths.has(item.path) : false;
@@ -560,7 +582,7 @@ export function ChennaiIndustries({ content: c, live }: LiveProps) {
         <Centred id="industries-heading" title={c.industries.title}>
           {c.industries.intro}
         </Centred>
-        <ul className="mx-auto mt-12 grid max-w-[66rem] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        <ul className="swipe-row mx-auto mt-12 grid max-w-[66rem] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {c.industries.items.map((ind, i) => (
             <Reveal as="li" key={ind.key} delay={(i % 3) * 60} className={`${card} flex items-start gap-4 p-5`}>
               <Tile Icon={icons[ind.key]} />
@@ -606,7 +628,7 @@ export function ChennaiCertifications({ content: c }: Props) {
         <Centred id="certs-heading" title={c.certifications.title}>
           {c.certifications.intro}
         </Centred>
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <ul className="swipe-row mt-12 grid grid-cols-2 gap-3 [--swipe-card:58%] sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {certs.map((cert, i) => (
             <Reveal as="li" key={cert.name} delay={i * 70} className={`${card} p-5 text-center sm:p-6`}>
               <Image src={cert.src} alt={cert.alt} sizes="120px" className="mx-auto h-16 w-auto object-contain sm:h-20" />

@@ -76,19 +76,9 @@ export function Hero() {
             <path d="M0 46 C 110 22 250 10 390 0" fill="none" stroke="url(#hero-wave-lime)" strokeWidth="5" />
           </svg>
 
-          <p className="relative flex items-start gap-[1em] text-[0.7rem] leading-[1.5] max-[380px]:max-w-[66%] max-md:text-[0.64rem] max-md:font-bold font-semibold tracking-[0.02em] text-[#474747] uppercase max-md:text-white sm:items-center sm:text-[0.75rem] sm:leading-normal lg:text-[length:max(10.5px,0.7em)]">
-            <span>
-              Corporate e-waste management
-              <span className="max-md:hidden">
-                {" · "}
-                <span className="whitespace-nowrap">Chennai &amp; Mumbai</span>
-              </span>
-            </span>
-          </p>
-
           <h1
             id="hero-heading"
-            className="relative mt-5 text-[length:7.3vw] leading-[1.045] font-bold tracking-[-0.03em] text-[#141414] max-md:max-w-[68%] max-md:font-extrabold max-md:text-[length:5.45vw] max-md:leading-[1.1] max-md:text-white sm:text-[length:6vw] md:text-[length:5.6vw] lg:mt-[0.33em] lg:text-[length:3.35em]"
+            className="relative text-[length:7.3vw] leading-[1.045] font-bold tracking-[-0.03em] text-[#141414] max-md:max-w-[68%] max-md:font-extrabold max-md:text-[length:5.45vw] max-md:leading-[1.1] max-md:text-white sm:text-[length:6vw] md:text-[length:5.6vw] lg:text-[length:3.35em]"
           >
             E-Waste Recycling &amp;
             <br className="max-md:hidden" /> IT Asset<br className="md:hidden" /> Management

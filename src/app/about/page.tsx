@@ -14,12 +14,15 @@ import { Operations } from "@/components/sections/Operations";
 import { WhySkv } from "@/components/sections/WhySkv";
 import { SwipeAutoplay } from "@/components/ui/SwipeAutoplay";
 import { founder, site } from "@/lib/site";
+import { fullTitle } from "@/lib/seo";
 
-const title = "About SKV E-Waste Recycling";
-const description = `${site.legalName} helps organisations in Chennai and Mumbai retire IT and electronic equipment responsibly: collection, data destruction, asset recovery and recycling. ISO 9001, ISO 14001 and R2 certified.`;
+const page = "About Us";
+const title = fullTitle(page);
+const description =
+  "Meet SKV E-Waste Recycling Pvt. Ltd., a TNPCB-authorised, ISO 9001, ISO 14001 and R2 certified e-waste recycler serving businesses in Chennai and Mumbai.";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: page,
   description,
   alternates: { canonical: "/about" },
   // Nested openGraph/twitter objects replace the root layout's, so repeat its fields.

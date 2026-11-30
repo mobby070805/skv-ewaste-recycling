@@ -2,7 +2,7 @@
   {
     "title": "E-Waste Recycling Service in Chennai",
     "slug": "e-waste-recycling-service",
-    "metaDescription": "Doorstep e-waste pickup across Chennai with a free inspection and a clear quote. Computers, laptops, TVs, phones, batteries, ACs, fridges and more, recycled by a TNPCB-authorised, ISO 9001, ISO 14001 and R2v3 certified recycler.",
+    "metaDescription": "Doorstep e-waste pickup across Chennai with a free inspection and clear quote. Laptops, TVs, phones, batteries, ACs and more, recycled by a certified recycler.",
     "breadcrumb": "E-Waste Recycling Service",
     "eyebrow": "E-Waste Recycling · Chennai",
     "heroPoints": [
@@ -276,12 +276,13 @@
     "quote": {
       "title": "Book Your Free Inspection",
       "intro": "List the items you want to recycle. We’ll confirm the price and pick them up from your door."
-    }
+    },
+    "metaTitle": "E-Waste Recycling in Chennai"
   },
   {
     "title": "Corporate E-Waste Recycling Service in Chennai",
     "slug": "corporate-e-waste-recycling-service",
-    "metaDescription": "SKV is an e-waste management company in Chennai for businesses: bulk pickups from one office or many, certified data destruction, IT asset recovery, IT office demolition and audit-ready records. TNPCB-authorised, ISO 9001, ISO 14001 and R2v3 certified.",
+    "metaDescription": "Corporate e-waste recycling in Chennai: bulk pickups, certified data destruction, IT asset recovery and audit-ready records from a TNPCB-authorised recycler.",
     "breadcrumb": "Corporate E-Waste Recycling Service",
     "eyebrow": "Corporate E-Waste Management · Chennai",
     "heroPoints": [
@@ -531,12 +532,13 @@
     "quote": {
       "title": "Request a Corporate Pickup",
       "intro": "Tell us what is being retired and where. We’ll reply with a collection plan, a data destruction approach and a quote."
-    }
+    },
+    "metaTitle": "Corporate E-Waste Recycling Chennai"
   },
   {
     "title": "Hard Disk Degaussing Service in Chennai",
     "slug": "hard-disk-degaussing-service",
-    "metaDescription": "Hard disk degaussing in Chennai from a certified recycler: an HDD degaussing service with every drive checked against your asset list, documented hard drive destruction, and SSDs erased or shredded. Authorised by TNPCB; certified to R2v3, ISO 9001 and ISO 14001.",
+    "metaDescription": "Hard disk degaussing in Chennai: every drive checked against your asset list, degaussed or shredded, with documented data destruction from a certified recycler.",
     "breadcrumb": "Hard Disk Degaussing Service",
     "eyebrow": "Data Destruction Services · Chennai",
     "heroPoints": [
@@ -787,12 +789,12 @@
       "title": "Book Hard Disk Degaussing",
       "intro": "Share your number and a rough drive count. We’ll call to arrange collection and destruction."
     },
-    "metaTitle": "Hard Disk Degaussing Chennai | HDD Degaussing Service | SKV"
+    "metaTitle": "HDD Degaussing Service in Chennai"
   },
   {
     "title": "IT Office Demolition Contractors in Chennai",
     "slug": "office-demolition-service",
-    "metaDescription": "IT office demolition contractors in Chennai for office dismantling, decommissioning and full strip-outs: workstations, partitions, false ceilings, cabling and server rooms cleared, drives wiped or destroyed, and IT recycled by a TNPCB-authorised recycler.",
+    "metaDescription": "IT office demolition in Chennai: workstations, partitions, cabling and server rooms cleared, drives wiped or destroyed, and IT recycled by a certified recycler.",
     "breadcrumb": "Office Demolition Service",
     "eyebrow": "Office Dismantling · Chennai",
     "heroPoints": [
@@ -1043,6 +1045,6 @@
       "title": "Plan Your Office Clearance",
       "intro": "Leave your number and the office location. We’ll call to scope the job and agree dates."
     },
-    "metaTitle": "IT Office Demolition Contractors in Chennai | SKV"
+    "metaTitle": "IT Office Demolition in Chennai"
   }
 ]

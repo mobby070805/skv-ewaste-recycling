@@ -9,7 +9,7 @@ import { CheckCircleIcon, PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { Reveal } from "@/components/ui/Reveal";
-import { Eyebrow, bg, container, sectionY } from "@/components/ui/Section";
+import { bg, container, sectionY } from "@/components/ui/Section";
 import { isLive } from "@/lib/pages";
 import { mainServices, site, whatsappHref } from "@/lib/site";
 
@@ -76,10 +76,9 @@ export function ServicesHero() {
         </nav>
         <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
           <div>
-            <Eyebrow>Our services</Eyebrow>
             <h1
               id="services-page-heading"
-              className="mt-6 font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414]"
+              className="font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]"
             >
               Four ways we take <span className="text-[#0a6a22]">{"e‑waste off your hands."}</span>
             </h1>

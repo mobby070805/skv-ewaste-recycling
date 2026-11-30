@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import team from "@/assets/images/pickup-team.webp";
 import { PhoneIcon } from "@/components/ui/Icons";
-import { Arrow, Eyebrow, container, outlineBtn, primaryBtn } from "@/components/ui/Section";
+import { Arrow, container, outlineBtn, primaryBtn } from "@/components/ui/Section";
 import { site, stats } from "@/lib/site";
 
 /**
@@ -32,10 +32,9 @@ export function AboutHero() {
 
         <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-20">
           <div>
-            <Eyebrow>About SKV</Eyebrow>
             <h1
               id="about-page-heading"
-              className="mt-6 font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414]"
+              className="font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]"
             >
               Your partner for{" "}
               <span className="text-[#0a6a22]">{"responsible end‑of‑life electronics."}</span>
@@ -49,11 +48,12 @@ export function AboutHero() {
               has value and recycle the rest, with the records your compliance team
               needs at every step.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            {/* Phones: only the main button, centred. */}
+            <div className="mt-9 flex flex-wrap gap-3 max-sm:justify-center">
               <a href="#enquiry" className={primaryBtn}>
                 Request a Pickup <Arrow />
               </a>
-              <a href={site.phoneHref} className={outlineBtn}>
+              <a href={site.phoneHref} className={`${outlineBtn} max-sm:hidden`}>
                 <PhoneIcon className="size-4" /> {site.phoneDisplay}
               </a>
             </div>

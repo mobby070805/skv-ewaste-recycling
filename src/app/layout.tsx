@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type React from "react";
 import { Bricolage_Grotesque, DM_Sans, Montserrat } from "next/font/google";
+import { brand, fullTitle } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -26,16 +27,16 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const title =
-  "E-Waste Recycling Company in Chennai & Mumbai | IT Asset Disposal | SKV";
+/** Homepage title and description; every other page follows the same "<page> | <company>" pattern (lib/seo.ts). */
+const title = fullTitle("E-Waste Recycling in India");
 const description =
-  "Corporate e-waste management from SKV E-Waste Recycling: electronic waste collection, recycling, IT asset disposal, IT office demolition, HDD degaussing and data destruction services in Chennai and Mumbai.";
+  "SKV E-Waste Recycling Pvt. Ltd. is a certified e-waste recycling company in India: doorstep pickup, IT asset disposal, HDD degaussing and data destruction.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: "%s | SKV E-Waste Recycling",
+    template: `%s | ${brand}`,
   },
   description,
   applicationName: site.name,
