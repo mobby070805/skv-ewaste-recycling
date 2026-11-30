@@ -447,12 +447,12 @@ export function ChennaiWhy({ content: c }: Props) {
           </div>
         </div>
 
-        <ul className="swipe-row grid content-start gap-3 sm:grid-cols-2 sm:gap-4 xl:gap-5">
+        <ul className="grid content-start gap-3 sm:grid-cols-2 sm:gap-4 xl:gap-5">
           {c.why.reasons.map((r, i) => {
             const I = icons[r.icon];
             return (
               <Reveal as="li" key={r.title} delay={(i % 2) * 80}>
-                <div className="group h-full rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] p-5 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3d9f25]/35 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6 xl:p-7">
+                <div className="group h-full rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] p-5 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3d9f25]/35 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-sm:flex max-sm:gap-4 sm:p-6 xl:p-7">
                   <div className="flex shrink-0 items-start justify-between">
                     <span
                       aria-hidden="true"
@@ -497,9 +497,9 @@ export function ChennaiSteps({ content: c }: Props) {
           </Centred>
         </div>
 
-        <ol className="swipe-row mt-12 grid gap-4 lg:mt-14 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center lg:gap-6">
+        <ol className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center lg:gap-6">
           {c.steps.items.map((s, i) => (
-            <li key={s.title} className="md:contents">
+            <li key={s.title} className="contents">
               {i > 0 && (
                 <span aria-hidden="true" className="hidden text-center text-[1.3rem] text-[#8f8f8f] lg:block">
                   →
@@ -545,7 +545,7 @@ export function ChennaiCategories({ content: c, live: livePaths }: LiveProps) {
           {c.offer.title}
         </h2>
         <p className={intro}>{c.offer.intro}</p>
-        <ul className="swipe-row mt-10 grid grid-cols-2 gap-3 [--swipe-card:46%] sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {c.offer.items.map((item, i) => {
             // VIEW DETAILS appears once the item's own page is live.
             const live = item.path ? livePaths.has(item.path) : false;
@@ -582,7 +582,7 @@ export function ChennaiIndustries({ content: c, live }: LiveProps) {
         <Centred id="industries-heading" title={c.industries.title}>
           {c.industries.intro}
         </Centred>
-        <ul className="swipe-row mx-auto mt-12 grid max-w-[66rem] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        <ul className="mx-auto mt-12 grid max-w-[66rem] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {c.industries.items.map((ind, i) => (
             <Reveal as="li" key={ind.key} delay={(i % 3) * 60} className={`${card} flex items-start gap-4 p-5`}>
               <Tile Icon={icons[ind.key]} />
@@ -628,7 +628,7 @@ export function ChennaiCertifications({ content: c }: Props) {
         <Centred id="certs-heading" title={c.certifications.title}>
           {c.certifications.intro}
         </Centred>
-        <ul className="swipe-row mt-12 grid grid-cols-2 gap-3 [--swipe-card:58%] sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {certs.map((cert, i) => (
             <Reveal as="li" key={cert.name} delay={i * 70} className={`${card} p-5 text-center sm:p-6`}>
               <Image src={cert.src} alt={cert.alt} sizes="120px" className="mx-auto h-16 w-auto object-contain sm:h-20" />

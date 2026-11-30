@@ -116,7 +116,7 @@ export function WhySkv() {
           </div>
 
           {/* Reasons */}
-          <ul className="swipe-row relative grid sm:grid-cols-2">
+          <ul className="relative grid max-md:gap-3 sm:grid-cols-2">
             {reasons.map((r, i) => {
               const right = i % 2 === 1;
               const lastRow = i >= reasons.length - 2;

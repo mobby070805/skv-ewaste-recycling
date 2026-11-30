@@ -66,7 +66,7 @@ export function AllServices() {
 
         {/* Services list, with the CTA level with the bottom of the photo */}
         <div className="flex min-w-0 flex-col">
-          <ol className="swipe-row relative border-t border-white/15 max-md:border-t-0">
+          <ol className="relative border-t border-white/15 max-md:grid max-md:gap-3 max-md:border-t-0">
             {services.map((s, i) => (
               <li
                 key={s.name}

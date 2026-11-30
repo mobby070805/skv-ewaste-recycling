@@ -66,7 +66,7 @@ export function FindUsOnline() {
           </Lede>
         </div>
 
-        <div className="swipe-row mx-auto mt-12 grid max-w-[64rem] gap-4 [--swipe-card:88%] md:grid-cols-2 lg:gap-6">
+        <div className="mx-auto mt-12 grid max-w-[64rem] gap-4 md:grid-cols-2 lg:gap-6">
           {platforms.map((p, i) => (
             <Reveal key={p.name} delay={i * 90}>
               <section
