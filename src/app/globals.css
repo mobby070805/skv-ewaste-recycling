@@ -214,6 +214,19 @@ body {
   animation: slide-settle 6.5s var(--ease-out-soft, ease-out) both;
 }
 
+/* ---------- Phone headings ----------
+   Below 768px, pages wrapped in .center-headings (the Chennai service pages)
+   centre every section heading, with the label above it and the intro line
+   under it, so no section's heading sits left while the next is centred. */
+@media (max-width: 767px) {
+  .center-headings h2,
+  .center-headings h2 + p,
+  .center-headings p:has(+ h2) {
+    text-align: center;
+    margin-inline: auto;
+  }
+}
+
 /* ---------- Phone swipe rows ----------
    Below 768px a list with .swipe-row becomes a horizontal, snap-scrolling
    row of cards that bleeds to the screen edges; the next card peeks in so it
