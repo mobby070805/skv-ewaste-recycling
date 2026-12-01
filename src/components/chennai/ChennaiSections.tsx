@@ -321,8 +321,8 @@ export function ChennaiHero({ content: c }: Props) {
                 </li>
               ))}
             </ul>
-            {/* Phones: only the main button, centred (WhatsApp is the floating button). */}
-            <div className="mt-8 flex items-center gap-2.5 max-sm:justify-center sm:flex-wrap sm:gap-x-5 sm:gap-y-3">
+            {/* Phones: only the main button, left-aligned with the text (WhatsApp is the floating button). */}
+            <div className="mt-8 flex items-center gap-2.5 sm:flex-wrap sm:gap-x-5 sm:gap-y-3">
               <a href="#quote" className={solidBtn}>
                 {c.primaryCta} <Arrow />
               </a>
@@ -337,10 +337,10 @@ export function ChennaiHero({ content: c }: Props) {
                 Chat on WhatsApp
               </a>
             </div>
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747] max-sm:justify-center max-sm:gap-x-4 max-sm:gap-y-1.5 max-sm:text-center max-sm:text-[0.84rem]">
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747] max-sm:gap-x-4 max-sm:gap-y-1.5 max-sm:text-[0.84rem]">
               {c.trustNotes.map((n, i) => (
                 <span key={n} className="inline-flex items-center gap-3 max-sm:gap-2">
-                  {/* Phones: notes centred, each with its mark, so they wrap as two above and one below. */}
+                  {/* Phones: each note starts with its mark, so wrapped lines line up on the left. */}
                   <span aria-hidden="true" className={`text-[#5bbd3c] ${i === 0 ? "sm:hidden" : ""}`}>
                     ✦
                   </span>

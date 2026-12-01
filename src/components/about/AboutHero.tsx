@@ -48,8 +48,8 @@ export function AboutHero() {
               has value and recycle the rest, with the records your compliance team
               needs at every step.
             </p>
-            {/* Phones: only the main button, centred. */}
-            <div className="mt-9 flex flex-wrap gap-3 max-sm:justify-center">
+            {/* Phones: only the main button. */}
+            <div className="mt-9 flex flex-wrap gap-3">
               <a href="#enquiry" className={primaryBtn}>
                 Request a Pickup <Arrow />
               </a>
