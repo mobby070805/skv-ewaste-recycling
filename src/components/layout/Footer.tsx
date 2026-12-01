@@ -34,7 +34,6 @@ const usefulLinks = [
   { label: "Recycling Process", href: "/#process", desktopOnly: true },
   { label: "Locations", href: "/#locations" },
   { label: "FAQs", href: "/#faq" },
-  { label: "Blog", href: "/blog" },
 ];
 
 export function Footer() {

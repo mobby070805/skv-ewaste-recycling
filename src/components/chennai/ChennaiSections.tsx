@@ -337,17 +337,34 @@ export function ChennaiHero({ content: c }: Props) {
                 Chat on WhatsApp
               </a>
             </div>
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747] max-sm:grid max-sm:gap-2 max-sm:text-[0.9rem]">
+            {/* Tablet and desktop: one line of notes separated by marks. */}
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747] max-sm:hidden">
               {c.trustNotes.map((n, i) => (
-                <span key={n} className="inline-flex items-center gap-3 max-sm:gap-2">
-                  {/* Phones: one note per line, each starting with its mark, so they line up. */}
-                  <span aria-hidden="true" className={`text-[#5bbd3c] ${i === 0 ? "sm:hidden" : ""}`}>
-                    ✦
-                  </span>
+                <span key={n} className="inline-flex items-center gap-3">
+                  {i > 0 && (
+                    <span aria-hidden="true" className="text-[#5bbd3c]">
+                      ✦
+                    </span>
+                  )}
                   {n}
                 </span>
               ))}
             </p>
+            {/* Phones: a three-column strip, each note centred under a tick, split by thin dividers. */}
+            <ul className="mt-6 grid grid-cols-3 rounded-[0.9rem] border border-[#e6e4dc] bg-[#f8f7f2] py-3.5 sm:hidden">
+              {c.trustNotes.map((n, i) => (
+                <li
+                  key={n}
+                  className={`flex flex-col items-center gap-1.5 px-2 text-center text-[0.78rem] leading-snug font-medium text-[#2b2b2b] ${
+                    i > 0 ? "border-l border-[#e2dfd6]" : ""
+                  }`}
+                >
+                  <CheckCircleIcon className="size-5 shrink-0 text-[#3d9f25]" strokeWidth={1.8} />
+                  {/* Non-breaking hyphen keeps "e-waste" on one line. */}
+                  {n.replace(/\b(e)-(waste)\b/gi, "$1\u2011$2")}
+                </li>
+              ))}
+            </ul>
             <div className="mt-7 flex max-w-[34rem] flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#ebe8e0] pt-6 max-sm:block">
               <p className={`${display} text-[0.68rem] leading-tight font-bold tracking-[0.1em] text-[#5e5e5e] uppercase`}>
                 Certified &amp;
