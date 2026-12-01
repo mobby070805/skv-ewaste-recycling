@@ -17,12 +17,13 @@ import { RecyclingBanner } from "@/components/sections/RecyclingBanner";
 import { WhatWeRecycle } from "@/components/sections/WhatWeRecycle";
 import { WhySkv } from "@/components/sections/WhySkv";
 import { SwipeAutoplay } from "@/components/ui/SwipeAutoplay";
-import { faqs } from "@/lib/faq";
-import { offices, serviceNames, serviceSlug, site } from "@/lib/site";
+import { getHomeFaqs } from "@/lib/faq";
+import { getSiteInfo, type SiteInfo } from "@/lib/settings";
+import { serviceNames, serviceSlug, site } from "@/lib/site";
 
 const orgId = `${site.url}/#organization`;
 
-const jsonLd = {
+const jsonLdFor = (site: SiteInfo, faqs: { q: string; a: string }[]) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -44,13 +45,13 @@ const jsonLd = {
       ],
       address: {
         "@type": "PostalAddress",
-        streetAddress: offices[0].street,
-        addressLocality: offices[0].locality,
-        addressRegion: offices[0].region,
-        postalCode: offices[0].postalCode,
+        streetAddress: site.offices[0].street,
+        addressLocality: site.offices[0].locality,
+        addressRegion: site.offices[0].region,
+        postalCode: site.offices[0].postalCode,
         addressCountry: "IN",
       },
-      location: offices.map((o) => ({
+      location: site.offices.map((o) => ({
         "@type": "Place",
         name: `${site.name} — ${o.city}, ${o.area}`,
         address: {
@@ -112,9 +113,11 @@ const jsonLd = {
       })),
     },
   ],
-};
+});
 
-export default function Home() {
+export default async function Home() {
+  const [siteInfo, faqs] = await Promise.all([getSiteInfo(), getHomeFaqs()]);
+  const jsonLd = jsonLdFor(siteInfo, faqs);
   return (
     <>
       <script

@@ -1,0 +1,136 @@
+{
+  "title": "About",
+  "slug": "about",
+  "sections": [
+    {
+      "key": "about.hero",
+      "heading": "Your partner for",
+      "headingHighlight": "responsible end‑of‑life electronics.",
+      "intro": "{legalName} helps organisations in Chennai and Mumbai retire IT and electronic equipment the right way.",
+      "body": "We collect from your premises, destroy the data, recover what still has value and recycle the rest, with the records your compliance team needs at every step.",
+      "buttonLabel": "Request a Pickup",
+      "buttonLink": "#enquiry"
+    },
+    {
+      "key": "about.what-we-do",
+      "eyebrow": "What we do",
+      "heading": "One partner from pickup to recycling.",
+      "intro": "Every job follows the same path, with records for your files at each step. Tell us what you have and we’ll plan the rest.",
+      "secondaryLabel": "Our services",
+      "items": [
+        {
+          "title": "Collect",
+          "body": "Pickups planned around your quantity and timeline, from twenty laptops to a full IT floor."
+        },
+        {
+          "title": "Destroy the data",
+          "body": "Software erasure, HDD degaussing or physical destruction, chosen for each device."
+        },
+        {
+          "title": "Recover value",
+          "body": "Equipment that still works is wiped and resold; useful parts and materials are recovered."
+        },
+        {
+          "title": "Recycle the rest",
+          "body": "Responsible dismantling and recycling keep hazardous components out of landfill and informal scrap."
+        }
+      ]
+    },
+    {
+      "key": "about.founder",
+      "eyebrow": "Our founder",
+      "heading": "The person behind",
+      "headingHighlight": "SKV.",
+      "body": "{legalName} was founded by {founder}, who has led it as {founderRole} since {founderSince}.\n\nUnder his leadership, SKV has offices in Chennai (Ambattur, Arumbakkam, Taramani) and Mumbai (Andheri West). It is TNPCB-authorised and certified to R2, ISO 14001 and ISO 9001."
+    },
+    {
+      "key": "about.credentials",
+      "eyebrow": "Certifications & authorisation",
+      "heading": "Standards your compliance team can check.",
+      "intro": "Certified to quality, environmental and responsible-recycling standards, and working to Tamil Nadu Pollution Control Board policies.",
+      "items": [
+        {
+          "title": "ISO 9001",
+          "body": "Quality management"
+        },
+        {
+          "title": "ISO 14001",
+          "body": "Environmental management"
+        },
+        {
+          "title": "R2 Certified",
+          "body": "Responsible recycling"
+        },
+        {
+          "title": "TNPCB",
+          "body": "Authorised collector & bulk consumer of e-waste in Chennai"
+        }
+      ]
+    },
+    {
+      "key": "about.operations",
+      "eyebrow": "Infrastructure & operations",
+      "heading": "The infrastructure behind every pickup.",
+      "intro": "Large or small, every collection moves through the same controlled network of warehouses and processing units.",
+      "body": "Photography is representative of the recycling process.",
+      "items": [
+        {
+          "title": "A warehouse network for collection and storage"
+        },
+        {
+          "title": "Processing units designed for minimal manual intervention"
+        },
+        {
+          "title": "Safe recycling and resale processes"
+        }
+      ]
+    },
+    {
+      "key": "about.operations-photos",
+      "items": [
+        {
+          "title": "Processing"
+        },
+        {
+          "title": "Sorting lines"
+        },
+        {
+          "title": "Segregation"
+        },
+        {
+          "title": "Sorted storage"
+        },
+        {
+          "title": "Material recovery"
+        }
+      ]
+    },
+    {
+      "key": "about.follow-us",
+      "eyebrow": "Follow SKV",
+      "heading": "Stay connected with",
+      "headingHighlight": "SKV.",
+      "intro": "A government-authorised e-waste recycling and management company based in Chennai, we work with corporate offices, IT companies, banks, financial institutions and industry across India. Follow our pages for news and updates from the team.",
+      "items": [
+        {
+          "title": "LinkedIn",
+          "label": "Follow on LinkedIn"
+        },
+        {
+          "title": "Instagram",
+          "label": "Follow on Instagram"
+        },
+        {
+          "title": "Facebook",
+          "label": "Follow on Facebook"
+        },
+        {
+          "title": "WhatsApp",
+          "label": "Chat on WhatsApp"
+        }
+      ]
+    }
+  ],
+  "metaTitle": "About Us",
+  "metaDescription": "Meet SKV E-Waste Recycling Pvt. Ltd., a TNPCB-authorised, ISO 9001, ISO 14001 and R2 certified e-waste recycler serving businesses in Chennai and Mumbai."
+}

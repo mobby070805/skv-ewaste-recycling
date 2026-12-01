@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getPageMeta } from "@/lib/page-content";
+import { getSiteInfo, type SiteInfo } from "@/lib/settings";
 import { AboutHero } from "@/components/about/AboutHero";
 import { Credentials } from "@/components/about/Credentials";
 import { FollowUs } from "@/components/about/FollowUs";
@@ -13,15 +15,13 @@ import { Locations } from "@/components/sections/Locations";
 import { Operations } from "@/components/sections/Operations";
 import { WhySkv } from "@/components/sections/WhySkv";
 import { SwipeAutoplay } from "@/components/ui/SwipeAutoplay";
-import { founder, site } from "@/lib/site";
-import { fullTitle } from "@/lib/seo";
 
-const page = "About Us";
-const title = fullTitle(page);
-const description =
-  "Meet SKV E-Waste Recycling Pvt. Ltd., a TNPCB-authorised, ISO 9001, ISO 14001 and R2 certified e-waste recycler serving businesses in Chennai and Mumbai.";
 
-export const metadata: Metadata = {
+
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteInfo();
+  const { page, title, description } = await getPageMeta("about");
+  return {
   title: page,
   description,
   alternates: { canonical: "/about" },
@@ -37,8 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
 };
+}
 
-const jsonLd = {
+const jsonLdFor = (site: SiteInfo, { title, description }: { title: string; description: string }) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -54,11 +55,11 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": `${site.url}/about#founder`,
-      name: founder.name,
-      jobTitle: founder.role,
+      name: site.founder.name,
+      jobTitle: site.founder.role,
       image: `${site.url}${founderPhoto.src}`,
       worksFor: { "@id": `${site.url}/#organization` },
-      sameAs: [founder.linkedin],
+      sameAs: site.founder.linkedin ? [site.founder.linkedin] : [],
     },
     {
       "@type": "BreadcrumbList",
@@ -68,9 +69,10 @@ const jsonLd = {
       ],
     },
   ],
-};
+});
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const jsonLd = jsonLdFor(await getSiteInfo(), await getPageMeta("about"));
   return (
     <>
       <script

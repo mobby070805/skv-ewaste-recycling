@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_site_stats",
+  "info": {
+    "displayName": "Figure",
+    "icon": "chartBubble",
+    "description": "A figure shown in the stats strips, e.g. 10K+ Completed projects."
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "integer",
+      "required": true,
+      "min": 0
+    },
+    "suffix": {
+      "type": "string",
+      "maxLength": 6
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    }
+  }
+}

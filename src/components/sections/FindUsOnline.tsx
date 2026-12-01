@@ -3,7 +3,8 @@ import { GoogleGLogo, JustdialLogo } from "@/components/ui/GoogleLogos";
 import { PinIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Lede, container, sectionY } from "@/components/ui/Section";
-import { branchListings } from "@/lib/site";
+import { getSection, type Section } from "@/lib/page-content";
+import { getSettings, type Office } from "@/lib/settings";
 
 type Row = { key: string; area: string; detail: string; href: string };
 
@@ -17,52 +18,53 @@ type Platform = {
 
 const cityLine = (city: string, headOffice: boolean) => (headOffice ? `${city} · Head office` : city);
 
-const platforms: Platform[] = [
+/** The two platforms, each listing every office that has a link there (site settings, CMS). */
+const platformsFor = (offices: Office[], sec: Section): Platform[] => [
+
   {
-    name: "Google Business Profile",
-    intro: "Read reviews from our customers and get directions to each branch.",
-    action: "reviews on Google",
+    name: sec.items[0]?.title ?? "",
+    intro: sec.items[0]?.body ?? "",
+    action: sec.items[0]?.label ?? "",
     logo: <GoogleGLogo className="size-7" />,
-    rows: branchListings.map((b) => ({
-      key: b.google,
-      area: b.area,
-      detail: cityLine(b.city, b.headOffice),
-      href: b.google,
-    })),
+    rows: offices.flatMap((b) =>
+      b.google ? [{ key: b.google, area: b.area, detail: cityLine(b.city, b.headOffice), href: b.google }] : [],
+    ),
   },
   {
-    name: "Justdial",
-    intro: "See each branch's business listing, address and contact details.",
-    action: "listing on Justdial",
+    name: sec.items[1]?.title ?? "",
+    intro: sec.items[1]?.body ?? "",
+    action: sec.items[1]?.label ?? "",
     logo: <JustdialLogo className="size-12" />,
-    rows: branchListings.map((b) => ({
-      key: b.justdial,
-      area: b.area,
-      detail: cityLine(b.city, b.headOffice),
-      href: b.justdial,
-    })),
+    rows: offices.flatMap((b) =>
+      b.justdial ? [{ key: b.justdial, area: b.area, detail: cityLine(b.city, b.headOffice), href: b.justdial }] : [],
+    ),
   },
 ];
 
 /**
  * Find us online: two panels, Google Business Profile and Justdial, each
- * listing every SKV branch as its own link (data: branchListings in lib/site.ts).
+ * listing every SKV branch as its own link (offices in the site settings, CMS).
  */
-export function FindUsOnline() {
+export async function FindUsOnline({ title }: { title?: string | null } = {}) {
+  const [settings, sec] = await Promise.all([getSettings(), getSection("home", "home.find-us-online")]);
+  const platforms = platformsFor(settings.offices, sec);
   return (
     <section id="find-us-online" aria-labelledby="find-us-heading" className={`bg-white ${sectionY}`}>
       <div className={container}>
         <div className="mx-auto flex max-w-[44rem] flex-col items-center text-center">
-          <Eyebrow>Find us online</Eyebrow>
+          <Eyebrow>{sec.eyebrow}</Eyebrow>
           <h2
             id="find-us-heading"
             className="mt-5 font-display text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance text-[#141414]"
           >
-            Listed, reviewed and <span className="text-[#0a6a22]">easy to verify</span>
+            {title ?? (
+              <>
+                {sec.heading} <span className="text-[#0a6a22]">{sec.highlight}</span>
+              </>
+            )}
           </h2>
           <Lede className="mx-auto">
-            Every SKV branch is listed on Google and Justdial. Read reviews and check our details on the platforms you
-            already trust before you book a pickup.
+            {sec.intro}
           </Lede>
         </div>
 

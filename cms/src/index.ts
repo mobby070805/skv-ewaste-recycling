@@ -3,7 +3,10 @@ import path from 'path';
 import type { Core } from '@strapi/strapi';
 
 /** Content the website reads without a token: published entries only, read-only. */
-const PUBLIC_READ = ['api::article.article', 'api::category.category', 'api::service-page.service-page'];
+const COLLECTIONS = ['api::article.article', 'api::category.category', 'api::service-page.service-page', 'api::page.page'];
+/** Single types: one entry each, so only `find` exists. */
+const SINGLES = ['api::site-setting.site-setting'];
+const PUBLIC_READ = [...COLLECTIONS, ...SINGLES];
 
 /**
  * Lets the public (the website) read published content, so no API token has to
@@ -17,7 +20,7 @@ async function grantPublicRead(strapi: Core.Strapi) {
   if (!role) return;
 
   for (const uid of PUBLIC_READ) {
-    for (const action of ['find', 'findOne']) {
+    for (const action of SINGLES.includes(uid) ? ['find'] : ['find', 'findOne']) {
       const name = `${uid}.${action}`;
       const exists = await strapi.db
         .query('plugin::users-permissions.permission')
@@ -79,9 +82,11 @@ function notifyWebsiteOnChange(strapi: Core.Strapi) {
  * in code and the CMS should take the edit: on the next start every page in
  * the file is written over its CMS copy (and published), so edits made in the
  * admin to those pages are lost. Pages that exist only in the CMS are untouched.
- * 1 = first import (30 Nov 2026), 2 = new SEO titles and descriptions.
+ * 1 = first import (30 Nov 2026), 2 = new SEO titles and descriptions,
+ * 3 = H2s naming the service and Chennai, two page-only sections each, FAQ swaps (1 Dec 2026),
+ * 4 = per-page review heading (findUsTitle), point icons, linkOtherPages off on the scrap buyer pages.
  */
-const STARTING_PAGES_VERSION = 2;
+const STARTING_PAGES_VERSION = 4;
 
 /**
  * Brings the CMS up to date with the site's starting service pages
@@ -94,22 +99,95 @@ async function importStartingPages(strapi: Core.Strapi) {
   const saved = Number(await store.get({ key: 'servicePagesVersion' }));
   // Databases from before versioning only recorded that the first import ran.
   const current = saved || ((await store.get({ key: 'servicePagesImported' })) ? 1 : 0);
-  if (current >= STARTING_PAGES_VERSION) return;
+  const overwrite = current > 0 && current < STARTING_PAGES_VERSION;
 
   const file = path.join(strapi.dirs.app.root, 'data', 'service-pages.json');
   const pages = JSON.parse(fs.readFileSync(file, 'utf8')) as { slug: string }[];
   const docs = strapi.documents('api::service-page.service-page');
   for (const page of pages) {
     const existing = await docs.findFirst({ filters: { slug: page.slug } });
+    // A page in the file but missing from the CMS (e.g. a new landing page) is always created;
+    // existing pages are only rewritten when the version goes up.
     if (!existing) {
       await docs.create({ data: page as never, status: 'published' });
-    } else if (current > 0) {
+      strapi.log.info(`Service page "${page.slug}" created from data/service-pages.json.`);
+    } else if (overwrite) {
       await docs.update({ documentId: existing.documentId, data: page as never });
       await docs.publish({ documentId: existing.documentId });
     }
   }
-  await store.set({ key: 'servicePagesVersion', value: STARTING_PAGES_VERSION });
+  if (current !== STARTING_PAGES_VERSION) await store.set({ key: 'servicePagesVersion', value: STARTING_PAGES_VERSION });
   strapi.log.info(`Service pages brought up to version ${STARTING_PAGES_VERSION} (${pages.length} pages).`);
+}
+
+/**
+ * Starting content for single types (one entry each), from data/<file>. On a
+ * new database the entry is created from the file. Raising `version` rewrites
+ * the entry from the file on the next start, overwriting edits made in the
+ * admin, so only raise it on purpose.
+ */
+const STARTING_SINGLES: { uid: string; file: string; version: number }[] = [
+  { uid: 'api::site-setting.site-setting', file: 'site-settings.json', version: 1 },
+];
+
+async function importStartingSingles(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'skv' });
+  for (const { uid, file, version } of STARTING_SINGLES) {
+    const key = `importVersion:${uid}`;
+    const current = Number(await store.get({ key })) || 0;
+    if (current >= version) continue;
+
+    const data = JSON.parse(fs.readFileSync(path.join(strapi.dirs.app.root, 'data', file), 'utf8'));
+    // The uid comes from the list above, so the document service is used untyped here.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const docs = strapi.documents(uid as any) as any;
+    const existing = await docs.findFirst({});
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const hasDrafts = Boolean((strapi.contentType(uid as any) as any)?.options?.draftAndPublish);
+    if (!existing) {
+      await docs.create({ data, ...(hasDrafts ? { status: 'published' } : {}) });
+    } else if (current > 0) {
+      await docs.update({ documentId: existing.documentId, data });
+      if (hasDrafts) await docs.publish({ documentId: existing.documentId });
+    }
+    await store.set({ key, value: version });
+    strapi.log.info(`${uid} brought up to version ${version}.`);
+  }
+}
+
+/**
+ * Starting content of the main pages (data/pages/<slug>.json, one file per
+ * page). A page missing from the CMS is created from its file on every start.
+ * Raising STARTING_MAIN_PAGES_VERSION also rewrites existing pages from their
+ * files on the next start, overwriting edits made in the admin, so only raise
+ * it on purpose.
+ */
+const STARTING_MAIN_PAGES_VERSION = 1;
+
+async function importStartingMainPages(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'skv' });
+  const key = 'importVersion:api::page.page';
+  const current = Number(await store.get({ key })) || 0;
+  const overwrite = current > 0 && current < STARTING_MAIN_PAGES_VERSION;
+
+  const dir = path.join(strapi.dirs.app.root, 'data', 'pages');
+  if (!fs.existsSync(dir)) return;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const docs = strapi.documents('api::page.page' as any) as any;
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const page = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+    const existing = await docs.findFirst({ filters: { slug: page.slug } });
+    // A page missing from the CMS is always created from its file; existing pages are only
+    // rewritten when the version goes up.
+    if (!existing) {
+      await docs.create({ data: page, status: 'published' });
+      strapi.log.info(`Page "${page.slug}" created from data/pages/${file}.`);
+    } else if (overwrite) {
+      await docs.update({ documentId: existing.documentId, data: page });
+      await docs.publish({ documentId: existing.documentId });
+    }
+  }
+  if (current !== STARTING_MAIN_PAGES_VERSION) await store.set({ key, value: STARTING_MAIN_PAGES_VERSION });
 }
 
 export default {
@@ -120,5 +198,7 @@ export default {
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await grantPublicRead(strapi);
     await importStartingPages(strapi);
+    await importStartingSingles(strapi);
+    await importStartingMainPages(strapi);
   },
 };

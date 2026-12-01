@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_pillar_features",
+  "info": {
+    "displayName": "Page section",
+    "icon": "layout",
+    "description": "A section written for this page only. Layout: factors (numbered cards), comparison (two panels side by side; a line starting with '- ' in a panel's text is a bullet), checklist (ticked list beside the intro) or explainer (paragraphs beside a numbered list). The first section appears after 'Why choose', the second after the cards."
+  },
+  "options": {},
+  "attributes": {
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "factors",
+        "comparison",
+        "checklist",
+        "explainer"
+      ],
+      "required": true,
+      "default": "factors"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "intro": {
+      "type": "text"
+    },
+    "body": {
+      "type": "text"
+    },
+    "points": {
+      "type": "component",
+      "component": "pillar.feature-point",
+      "repeatable": true,
+      "min": 2,
+      "max": 8
+    }
+  }
+}

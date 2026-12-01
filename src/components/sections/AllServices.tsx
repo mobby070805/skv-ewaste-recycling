@@ -11,29 +11,19 @@ import {
   lightBtn,
   sectionY,
 } from "@/components/ui/Section";
-import { enquiryHref, serviceSlug, type ServiceName } from "@/lib/site";
+import { getSection } from "@/lib/page-content";
+import { serviceSlug, type ServiceName } from "@/lib/site";
 
-/** Service descriptions follow SKV's existing service pages. */
-const services: { name: ServiceName; body: string }[] = [
-  {
-    name: "Blancco Data Erasing",
-    body: "Certified erasure that leaves devices ready for reuse, with a report and certificate for each one.",
-  },
-  {
-    name: "Data Sanitisation",
-    body: "The right method for every storage device, chosen by whether it will be reused, resold or recycled.",
-  },
-  {
-    name: "Desktop & Laptop Buyback",
-    body: "Turn unused or outdated systems into value. Every device is wiped before resale.",
-  },
-  {
-    name: "Infrastructure Disposal",
-    body: "Racks, UPS units, networking gear and cabling, removed and disposed of properly.",
-  },
-];
+/**
+ * The four specialist services, in order. Their names give each row its page
+ * anchor (#service-…) and the enquiry form's option; what the row says comes
+ * from the CMS.
+ */
+const serviceKeys: ServiceName[] = ["Blancco Data Erasing", "Data Sanitisation", "Desktop & Laptop Buyback", "Infrastructure Disposal"];
 
-export function AllServices() {
+export async function AllServices() {
+  const sec = await getSection("home", "home.specialist-services");
+  const services = serviceKeys.map((name, i) => ({ name, title: sec.items[i]?.title || name, body: sec.items[i]?.body ?? "" }));
   return (
     <section
       id="all-services"
@@ -44,13 +34,12 @@ export function AllServices() {
         className={`${container} grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 xl:gap-24`}
       >
         <div className="flex flex-col">
-          <Eyebrow dark>Specialist services</Eyebrow>
+          <Eyebrow dark>{sec.eyebrow}</Eyebrow>
           <Heading id="all-services-heading" dark>
-            When you need more than a pickup.
+            {sec.heading}
           </Heading>
           <Lede dark>
-            Erasure you can certify, value from old systems and clean removal of
-            heavy infrastructure.
+            {sec.intro}
           </Lede>
           <div className="relative mt-9 hidden min-h-[18rem] flex-1 overflow-hidden rounded-[1rem] bg-white lg:block">
             <Image
@@ -78,7 +67,7 @@ export function AllServices() {
                 </span>
                 <div>
                   <h3 className="font-display text-[1.18rem] font-extrabold tracking-[-0.01em] text-white xl:text-[1.35rem]">
-                    {s.name}
+                    {s.title}
                   </h3>
                   <p className="mt-1.5 max-w-[34rem] text-[0.95rem] leading-[1.6] text-white/75">
                     {s.body}
@@ -86,7 +75,7 @@ export function AllServices() {
                 </div>
                 <EnquiryLink
                   service={s.name}
-                  ariaLabel={`Enquire about ${s.name}`}
+                  ariaLabel={`Enquire about ${s.title}`}
                   className="inline-flex items-center font-display text-white"
                 >
                   <span className="grid size-10 place-items-center rounded-full border-[1.5px] border-white/40 transition-colors group-hover:border-white group-hover:bg-white group-hover:text-[#01341c]">
@@ -111,8 +100,8 @@ export function AllServices() {
             ))}
           </ol>
           <div className="mt-10 lg:mt-auto lg:pt-10">
-            <a href={enquiryHref} className={`w-full sm:w-auto ${lightBtn}`}>
-              Discuss Your Requirement <Arrow />
+            <a href={sec.buttonLink} className={`w-full sm:w-auto ${lightBtn}`}>
+              {sec.button} <Arrow />
             </a>
           </div>
         </div>

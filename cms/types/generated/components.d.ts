@@ -1,5 +1,80 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface PageItem extends Struct.ComponentSchema {
+  collectionName: 'components_page_items';
+  info: {
+    description: 'One card, step, point or row in a section. Fill in only the fields that section uses.';
+    displayName: 'Item';
+    icon: 'bulletList';
+  };
+  attributes: {
+    body: Schema.Attribute.Text;
+    label: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    link: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    value: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+  };
+}
+
+export interface PageSection extends Struct.ComponentSchema {
+  collectionName: 'components_page_sections';
+  info: {
+    description: "One section of the page. Its key says where it appears on the website: don't change the key. Fill in only the fields that section uses; a new line in a heading starts a new line on the page.";
+    displayName: 'Section';
+    icon: 'layout';
+  };
+  attributes: {
+    body: Schema.Attribute.Text;
+    buttonLabel: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    buttonLink: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    heading: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 250;
+      }>;
+    headingHighlight: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    intro: Schema.Attribute.Text;
+    items: Schema.Attribute.Component<'page.item', true>;
+    key: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    secondaryLabel: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    secondaryLink: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+  };
+}
+
 export interface PillarCertifications extends Struct.ComponentSchema {
   collectionName: 'components_pillar_certificationss';
   info: {
@@ -77,6 +152,80 @@ export interface PillarFaqItem extends Struct.ComponentSchema {
   };
 }
 
+export interface PillarFeature extends Struct.ComponentSchema {
+  collectionName: 'components_pillar_features';
+  info: {
+    description: "A section written for this page only. Layout: factors (numbered cards), comparison (two panels side by side; a line starting with '- ' in a panel's text is a bullet), checklist (ticked list beside the intro) or explainer (paragraphs beside a numbered list). The first section appears after 'Why choose', the second after the cards.";
+    displayName: 'Page section';
+    icon: 'layout';
+  };
+  attributes: {
+    body: Schema.Attribute.Text;
+    intro: Schema.Attribute.Text;
+    layout: Schema.Attribute.Enumeration<
+      ['factors', 'comparison', 'checklist', 'explainer']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'factors'>;
+    points: Schema.Attribute.Component<'pillar.feature-point', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 8;
+          min: 2;
+        },
+        number
+      >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+  };
+}
+
+export interface PillarFeaturePoint extends Struct.ComponentSchema {
+  collectionName: 'components_pillar_feature_points';
+  info: {
+    description: 'One point, factor, column or checklist line in a page section. Icon is optional; without one the point shows its number.';
+    displayName: 'Feature point';
+    icon: 'bulletList';
+  };
+  attributes: {
+    body: Schema.Attribute.Text;
+    icon: Schema.Attribute.Enumeration<
+      [
+        'building',
+        'calendar',
+        'chip',
+        'clipboard',
+        'desktop',
+        'document',
+        'erase',
+        'laptop',
+        'layers',
+        'lock',
+        'magnet',
+        'mobile',
+        'pin',
+        'plug',
+        'recycle',
+        'search',
+        'server',
+        'shred',
+        'tools',
+        'truck',
+        'users',
+        'warehouse',
+      ]
+    >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+  };
+}
+
 export interface PillarHeading extends Struct.ComponentSchema {
   collectionName: 'components_pillar_headings';
   info: {
@@ -122,6 +271,8 @@ export interface PillarHero extends Struct.ComponentSchema {
         'crate-sorting',
         'drive-repair',
         'office-clutter',
+        'old-computers',
+        'laptop-stack',
       ]
     > &
       Schema.Attribute.Required &
@@ -533,12 +684,120 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SiteOffice extends Struct.ComponentSchema {
+  collectionName: 'components_site_offices';
+  info: {
+    description: 'An SKV office or branch. The first one listed is shown as the head office.';
+    displayName: 'Office';
+    icon: 'pinMap';
+  };
+  attributes: {
+    addressLines: Schema.Attribute.Text & Schema.Attribute.Required;
+    area: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    city: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    googleListing: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    headOffice: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    justdialListing: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    locality: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    mapQuery: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 250;
+      }>;
+    postalCode: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 12;
+      }>;
+    region: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    street: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+  };
+}
+
+export interface SiteSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_site_social_links';
+  info: {
+    description: 'A profile on a social platform.';
+    displayName: 'Social link';
+    icon: 'link';
+  };
+  attributes: {
+    platform: Schema.Attribute.Enumeration<
+      ['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'X']
+    > &
+      Schema.Attribute.Required;
+    url: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+  };
+}
+
+export interface SiteStat extends Struct.ComponentSchema {
+  collectionName: 'components_site_stats';
+  info: {
+    description: 'A figure shown in the stats strips, e.g. 10K+ Completed projects.';
+    displayName: 'Figure';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    label: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    suffix: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 6;
+      }>;
+    value: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'page.item': PageItem;
+      'page.section': PageSection;
       'pillar.certifications': PillarCertifications;
       'pillar.faq': PillarFaq;
       'pillar.faq-item': PillarFaqItem;
+      'pillar.feature': PillarFeature;
+      'pillar.feature-point': PillarFeaturePoint;
       'pillar.heading': PillarHeading;
       'pillar.hero': PillarHero;
       'pillar.hero-card': PillarHeroCard;
@@ -552,6 +811,9 @@ declare module '@strapi/strapi' {
       'pillar.steps': PillarSteps;
       'pillar.why': PillarWhy;
       'shared.seo': SharedSeo;
+      'site.office': SiteOffice;
+      'site.social-link': SiteSocialLink;
+      'site.stat': SiteStat;
     }
   }
 }

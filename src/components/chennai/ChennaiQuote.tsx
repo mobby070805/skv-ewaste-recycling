@@ -2,13 +2,15 @@ import { LeadForm } from "@/components/ui/LeadForm";
 import {  } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import type { PillarContent } from "@/lib/pillar";
-import { mainServices, site, whatsappHref } from "@/lib/site";
+import { getSettings, whatsappLink } from "@/lib/settings";
+import { mainServices } from "@/lib/site";
 
 /** The homepage's display face, as in every section below its hero. */
 const hero = "font-display";
 
 /** Closing form section: the page's title and contact details beside the site's lead form. */
-export function ChennaiQuote({ content }: { content: PillarContent }) {
+export async function ChennaiQuote({ content }: { content: PillarContent }) {
+  const site = await getSettings();
   const q = content.quote;
   return (
     <section id="quote" aria-labelledby="quote-heading" className="scroll-mt-24 bg-[#1f4d2c] text-white">
@@ -29,7 +31,7 @@ export function ChennaiQuote({ content }: { content: PillarContent }) {
             <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-[#b9e3a7]">
               {site.email}
             </a>
-            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-[#b9e3a7]">
+            <a href={whatsappLink(site)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-[#b9e3a7]">
               <WhatsAppBrandLogo className="size-4" /> WhatsApp
             </a>
           </p>

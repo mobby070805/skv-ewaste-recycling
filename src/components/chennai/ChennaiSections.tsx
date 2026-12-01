@@ -14,6 +14,8 @@ import crateSorting from "@/assets/images/card-corporate-sorting.webp";
 import driveRepair from "@/assets/images/card-degaussing-drive.webp";
 import sortingLine from "@/assets/images/card-ewaste-sorting.webp";
 import officeClutter from "@/assets/images/card-office-clearance.webp";
+import oldComputers from "@/assets/images/handle-computers.webp";
+import laptopStack from "@/assets/images/handle-laptops.webp";
 import {
   AcIcon,
   BankIcon,
@@ -53,9 +55,9 @@ import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, container, outlineBtn, primaryBtn } from "@/components/ui/Section";
 import { areas, chennaiBranches } from "@/lib/chennai";
+import { getSettings, whatsappLink } from "@/lib/settings";
 import { cmsImagesUnoptimized, mediaUrl } from "@/lib/cms";
 import type { HeroPhoto, IconKey, PillarContent } from "@/lib/pillar";
-import { stats, whatsappHref } from "@/lib/site";
 
 /**
  * Sections of a Chennai pillar page. Each takes the page's content
@@ -65,7 +67,10 @@ import { stats, whatsappHref } from "@/lib/site";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 type Props = { content: PillarContent };
-/** Paths that are live (lib/service-pages.ts getLivePaths), for links that wait for their page. */
+/**
+ * Paths that may be linked to (lib/service-pages.ts getLivePaths), for links that wait for their
+ * page. Empty on a page set to link to no other pages (CMS: linkOtherPages off).
+ */
 type LiveProps = Props & { live: ReadonlySet<string> };
 
 const icons: Record<IconKey, Icon> = {
@@ -170,6 +175,8 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "crate-sorting": crateSorting,
   "drive-repair": driveRepair,
   "office-clutter": officeClutter,
+  "old-computers": oldComputers,
+  "laptop-stack": laptopStack,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -181,6 +188,8 @@ const heroFocus: Record<HeroPhoto, string> = {
   "crate-sorting": "object-[50%_45%]",
   "drive-repair": "object-[50%_55%]",
   "office-clutter": "object-[50%_55%]",
+  "old-computers": "object-[30%_50%]",
+  "laptop-stack": "object-center",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
@@ -305,7 +314,8 @@ function Breadcrumbs({ current }: { current: string }) {
   );
 }
 
-export function ChennaiHero({ content: c }: Props) {
+export async function ChennaiHero({ content: c }: Props) {
+  const settings = await getSettings();
   return (
     <section aria-labelledby="pillar-heading" className="overflow-hidden bg-white">
       <div className={`${container} pt-6 pb-14 sm:pt-8 lg:pb-20`}>
@@ -333,7 +343,7 @@ export function ChennaiHero({ content: c }: Props) {
                 {c.primaryCta} <Arrow />
               </a>
               <a
-                href={whatsappHref(c.whatsappText)}
+                href={whatsappLink(settings, c.whatsappText)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${hero} group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border-[1.5px] border-[#3d9f25] bg-white px-3.5 text-[0.84rem] font-semibold whitespace-nowrap text-[#0a5c1f] transition-colors hover:bg-[#f1f7ec] max-sm:min-h-12 max-sm:gap-1.5 max-sm:px-2.5 max-sm:text-[0.8rem] sm:h-10`}
@@ -387,9 +397,10 @@ export function ChennaiHero({ content: c }: Props) {
 
 const figureIcons: Icon[] = [ClipboardCheckIcon, UsersIcon, WarehouseIcon, PinIcon];
 
-export function ChennaiFigures() {
+export async function ChennaiFigures() {
+  const { stats, offices } = await getSettings();
   // The design's fourth figure counts Chennai branches only.
-  const items = [...stats.slice(0, 3), { value: chennaiBranches.length, suffix: "", label: "Chennai branches" }];
+  const items = [...stats.slice(0, 3), { value: chennaiBranches(offices).length, suffix: "", label: "Chennai branches" }];
   return (
     <section aria-label="SKV in numbers" className="border-y border-[#ebe8e0] bg-[#f8f7f2]">
       <dl className={`${container} grid grid-cols-2 lg:grid-cols-4`}>
@@ -580,6 +591,7 @@ export function ChennaiCategories({ content: c, live: livePaths }: LiveProps) {
 /* ---------- 6. Industries ---------- */
 
 export function ChennaiIndustries({ content: c, live }: LiveProps) {
+  if (!c.industries) return null;
   const cross = c.industries.crossLink;
   return (
     <section aria-labelledby="industries-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
@@ -598,20 +610,22 @@ export function ChennaiIndustries({ content: c, live }: LiveProps) {
             </Reveal>
           ))}
         </ul>
-        <div className="mt-10 text-center">
-          <Link href="/#industries" className={lineBtn}>
-            View All Industries <Arrow />
-          </Link>
-          {cross && live.has(cross.href) && (
-            <p className="mt-4 text-[0.9rem] text-[#474747]">
-              {cross.lead}{" "}
-              <Link href={cross.href} className="font-semibold text-[#1f6b2a] underline underline-offset-2">
-                {cross.label}
-              </Link>
-              .
-            </p>
-          )}
-        </div>
+        {live.size > 0 && (
+          <div className="mt-10 text-center">
+            <Link href="/#industries" className={lineBtn}>
+              View All Industries <Arrow />
+            </Link>
+            {cross && live.has(cross.href) && (
+              <p className="mt-4 text-[0.9rem] text-[#474747]">
+                {cross.lead}{" "}
+                <Link href={cross.href} className="font-semibold text-[#1f6b2a] underline underline-offset-2">
+                  {cross.label}
+                </Link>
+                .
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -627,18 +641,20 @@ const certs = [
 ] as const;
 
 export function ChennaiCertifications({ content: c }: Props) {
+  const certifications = c.certifications;
+  if (!certifications) return null;
   return (
     <section id="certifications" aria-labelledby="certs-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
       <div className={container}>
-        <Centred id="certs-heading" title={c.certifications.title}>
-          {c.certifications.intro}
+        <Centred id="certs-heading" title={certifications.title}>
+          {certifications.intro}
         </Centred>
         <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {certs.map((cert, i) => (
             <Reveal as="li" key={cert.name} delay={i * 70} className={`${card} p-5 text-center sm:p-6`}>
               <Image src={cert.src} alt={cert.alt} sizes="120px" className="mx-auto h-16 w-auto object-contain sm:h-20" />
               <h3 className={`${display} mt-4 text-[1rem] font-bold text-[#141414] sm:text-[1.1rem]`}>{cert.name}</h3>
-              <p className="mt-1.5 text-[0.85rem] leading-[1.5] text-[#5e5e5e] sm:text-[0.9rem]">{c.certifications.notes[cert.key]}</p>
+              <p className="mt-1.5 text-[0.85rem] leading-[1.5] text-[#5e5e5e] sm:text-[0.9rem]">{certifications.notes[cert.key]}</p>
             </Reveal>
           ))}
         </ul>

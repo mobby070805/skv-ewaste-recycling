@@ -6,7 +6,8 @@ import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { OfficeMap } from "@/components/ui/OfficeMap";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Heading, Lede, bg, container, sectionY } from "@/components/ui/Section";
-import { offices, site, whatsappHref } from "@/lib/site";
+import { getSection, type Section } from "@/lib/page-content";
+import { getSettings, whatsappLink, type Settings } from "@/lib/settings";
 
 /**
  * Contact page sections. Copy is this page's own (see the unique-content
@@ -16,34 +17,37 @@ import { offices, site, whatsappHref } from "@/lib/site";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
-const methods: { label: string; value: string; note: string; href: string; external: boolean; Icon: Icon }[] = [
+/** Call, WhatsApp and email, with the details from the site settings (CMS). */
+const methodsFor = (site: Settings, sec: Section): { label: string; value: string; note: string; href: string; external: boolean; Icon: Icon }[] => [
   {
-    label: "Call us",
+    label: sec.items[0]?.title ?? "",
     value: site.phoneDisplay,
-    note: "Speak to our team about a pickup or a quote.",
+    note: sec.items[0]?.body ?? "",
     href: site.phoneHref,
     external: false,
     Icon: PhoneIcon,
   },
   {
-    label: "WhatsApp",
+    label: sec.items[1]?.title ?? "",
     value: site.phoneDisplay,
-    note: "Send a message, or photos of what you want to recycle.",
-    href: whatsappHref("Hello SKV, I have a question about e-waste recycling."),
+    note: sec.items[1]?.body ?? "",
+    href: whatsappLink(site, "Hello SKV, I have a question about e-waste recycling."),
     external: true,
     Icon: WhatsAppBrandLogo,
   },
   {
-    label: "Email",
+    label: sec.items[2]?.title ?? "",
     value: site.email,
-    note: "Best for asset lists, documents and detailed requests.",
+    note: sec.items[2]?.body ?? "",
     href: `mailto:${site.email}`,
     external: false,
     Icon: MailIcon,
   },
 ];
 
-export function ContactHero() {
+export async function ContactHero() {
+  const [settings, sec] = await Promise.all([getSettings(), getSection("contact", "contact.hero")]);
+  const methods = methodsFor(settings, sec);
   return (
     <section aria-labelledby="contact-page-heading" className={`${bg.ivory} pb-14 sm:pb-16 lg:pb-20`}>
       <div className={`${container} pt-8 sm:pt-10 lg:pt-12`}>
@@ -69,11 +73,10 @@ export function ContactHero() {
             id="contact-page-heading"
             className="font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]"
           >
-            Get your e-waste <span className="text-[#0a6a22]">off your hands.</span>
+            {sec.heading} <span className="text-[#0a6a22]">{sec.highlight}</span>
           </h1>
           <p className="mt-6 max-w-[38rem] text-[clamp(1.02rem,0.95rem+0.3vw,1.16rem)] leading-[1.7] text-[#2b2b2b]">
-            Book a pickup, ask for a quote or check whether we collect something. Call, message or email
-            us, or leave your number in the form and our team will ring you.
+            {sec.intro}
           </p>
         </div>
 
@@ -113,26 +116,27 @@ export function ContactHero() {
 }
 
 /** Booking form beside the office map. */
-export function ContactBook() {
+export async function ContactBook() {
+  const [form, offices] = await Promise.all([getSection("contact", "contact.callback"), getSection("contact", "contact.offices")]);
   return (
     <section aria-labelledby="contact-book-heading" className={`bg-white ${sectionY}`}>
       <div className={`${container} grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 xl:gap-20`}>
         {/* Phones and tablets: the booking form comes after the offices, closing the section. */}
         <div id="enquiry" className="scroll-mt-28 rounded-[1rem] border border-[#ebe8e0] bg-[#faf8f3] p-6 max-lg:order-last sm:p-8">
           <h2 id="contact-book-heading" className="font-display text-[1.5rem] font-extrabold tracking-[-0.015em] text-[#141414] lg:text-[1.7rem]">
-            Request a callback
+            {form.heading}
           </h2>
           <p className="mt-2 mb-7 text-[0.96rem] leading-[1.6] text-[#474747]">
-            Two details are all we need. Pick a service if you know it; leave it if you don&rsquo;t.
+            {form.intro}
           </p>
           <LeadForm />
         </div>
 
         <div>
-          <Eyebrow>Our offices</Eyebrow>
-          <Heading id="contact-offices-heading">Drop in at the branch nearest you.</Heading>
+          <Eyebrow>{offices.eyebrow}</Eyebrow>
+          <Heading id="contact-offices-heading">{offices.heading}</Heading>
           <Lede>
-            Choose a branch to see it on the map, then get directions straight from Google Maps.
+            {offices.intro}
           </Lede>
           <div className="mt-8">
             <OfficeMap />
@@ -146,12 +150,13 @@ export function ContactBook() {
 const mapsHref = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 /** Every office's full address in one place. */
-export function ContactOffices() {
+export async function ContactOffices() {
+  const [{ offices }, sec] = await Promise.all([getSettings(), getSection("contact", "contact.addresses")]);
   return (
     <section aria-labelledby="addresses-heading" className={`${bg.sand} ${sectionY}`}>
       <div className={container}>
         <h2 id="addresses-heading" className="font-display text-[clamp(1.5rem,1.1rem+1.3vw,2.1rem)] font-extrabold tracking-[-0.015em] text-[#141414]">
-          Addresses at a glance
+          {sec.heading}
         </h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {offices.map((o, i) => (
@@ -161,7 +166,7 @@ export function ContactOffices() {
                   <PinIcon aria-hidden="true" className="size-7 shrink-0 text-[#0a5c1f]" strokeWidth={1.4} />
                   {i === 0 && (
                     <span className="rounded-full bg-[#e5f3d7] px-2.5 py-1 font-display text-[0.64rem] font-bold tracking-[0.08em] text-[#1d5e33] uppercase">
-                      Head office
+                      {sec.secondary}
                     </span>
                   )}
                 </div>
@@ -174,7 +179,7 @@ export function ContactOffices() {
                   rel="noopener noreferrer"
                   className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 font-display text-[0.86rem] font-bold text-[#2f8a1b] hover:text-[#141414]"
                 >
-                  Get directions <span aria-hidden="true">→</span>
+                  {sec.button} <span aria-hidden="true">→</span>
                   <span className="sr-only"> to the {o.area} office (opens Google Maps)</span>
                 </a>
               </article>

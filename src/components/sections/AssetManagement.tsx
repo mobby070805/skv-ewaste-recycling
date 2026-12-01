@@ -5,46 +5,29 @@ import { EnquiryLink } from "@/components/ui/EnquiryLink";
 import { IconTile, type TileTone } from "@/components/ui/IconTile";
 import { CalendarCheckIcon, DocumentIcon, ShieldIcon, UsersIcon } from "@/components/ui/Icons";
 import { Arrow, Eyebrow, Heading, Lede, bg, container, primaryBtn, sectionY } from "@/components/ui/Section";
+import { getSection } from "@/lib/page-content";
 
-const steps: { title: string; body: string; Icon: typeof UsersIcon; tone: TileTone }[] = [
-  {
-    title: "One point of contact",
-    Icon: UsersIcon,
-    tone: "teal",
-    body: "A single team coordinates every pickup and handover, across all your sites.",
-  },
-  {
-    title: "Data dealt with first",
-    Icon: ShieldIcon,
-    tone: "purple",
-    body: "Drives are erased or destroyed before equipment is reused or recycled.",
-  },
-  {
-    title: "Planned around you",
-    Icon: CalendarCheckIcon,
-    tone: "blue",
-    body: "Removals are scheduled so your teams keep working.",
-  },
-  {
-    title: "Audit-ready records",
-    Icon: DocumentIcon,
-    tone: "peach",
-    body: "Reports and certificates for every erased device.",
-  },
+/** Icon and colour for each point, in order; the words come from the CMS. */
+const looks: { Icon: typeof UsersIcon; tone: TileTone }[] = [
+  { Icon: UsersIcon, tone: "teal" },
+  { Icon: ShieldIcon, tone: "purple" },
+  { Icon: CalendarCheckIcon, tone: "blue" },
+  { Icon: DocumentIcon, tone: "peach" },
 ];
 
-export function AssetManagement() {
+export async function AssetManagement() {
+  const sec = await getSection("home", "home.asset-management");
+  const steps = sec.items.map((it, i) => ({ ...it, ...looks[i % looks.length] }));
   return (
     <section id="it-asset-management" aria-labelledby="itam-heading" className={`${bg.ivory} ${sectionY}`}>
       <div className={`${container} grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24`}>
         <div>
-          <Eyebrow>Corporate IT asset management</Eyebrow>
+          <Eyebrow>{sec.eyebrow}</Eyebrow>
           <Heading id="itam-heading">
-            Retire IT assets with control, security and value.
+            {sec.heading}
           </Heading>
           <Lede>
-            Refreshing laptops, closing a floor or ending a lease? We manage the
-            retirement of your IT equipment from planning to final certificate.
+            {sec.intro}
           </Lede>
 
           <ol className="mt-8 grid grid-cols-2 gap-x-4 sm:mt-9 sm:gap-x-8">
@@ -58,7 +41,7 @@ export function AssetManagement() {
           </ol>
 
           <EnquiryLink service="IT Asset Recovery" className={`${primaryBtn} mt-8 w-full max-lg:hidden sm:w-auto`}>
-            Plan an IT Asset Disposal <Arrow />
+            {sec.button} <Arrow />
           </EnquiryLink>
         </div>
 
@@ -88,7 +71,7 @@ export function AssetManagement() {
         </div>
         {/* Phones and tablets: the button closes the section, after the photo. */}
         <EnquiryLink service="IT Asset Recovery" className={`${primaryBtn} w-full sm:w-auto lg:hidden`}>
-            Plan an IT Asset Disposal <Arrow />
+            {sec.button} <Arrow />
           </EnquiryLink>
       </div>
     </section>

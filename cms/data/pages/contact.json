@@ -1,0 +1,45 @@
+{
+  "title": "Contact",
+  "slug": "contact",
+  "sections": [
+    {
+      "key": "contact.hero",
+      "heading": "Get your e-waste",
+      "headingHighlight": "off your hands.",
+      "intro": "Book a pickup, ask for a quote or check whether we collect something. Call, message or email us, or leave your number in the form and our team will ring you.",
+      "items": [
+        {
+          "title": "Call us",
+          "body": "Speak to our team about a pickup or a quote."
+        },
+        {
+          "title": "WhatsApp",
+          "body": "Send a message, or photos of what you want to recycle."
+        },
+        {
+          "title": "Email",
+          "body": "Best for asset lists, documents and detailed requests."
+        }
+      ]
+    },
+    {
+      "key": "contact.callback",
+      "heading": "Request a callback",
+      "intro": "Two details are all we need. Pick a service if you know it; leave it if you don’t."
+    },
+    {
+      "key": "contact.offices",
+      "eyebrow": "Our offices",
+      "heading": "Drop in at the branch nearest you.",
+      "intro": "Choose a branch to see it on the map, then get directions straight from Google Maps."
+    },
+    {
+      "key": "contact.addresses",
+      "heading": "Addresses at a glance",
+      "secondaryLabel": "Head office",
+      "buttonLabel": "Get directions"
+    }
+  ],
+  "metaTitle": "Contact Us",
+  "metaDescription": "Call, WhatsApp or email SKV E-Waste Recycling Pvt. Ltd. to book an e-waste pickup. Offices in Ambattur, Arumbakkam and TIDEL Park, Chennai, and Andheri, Mumbai."
+}

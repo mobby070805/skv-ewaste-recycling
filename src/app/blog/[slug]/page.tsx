@@ -5,12 +5,12 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { getArticle, mediaUrl } from "@/lib/cms";
-import { site } from "@/lib/site";
+import { getSettings } from "@/lib/settings";
 import { fullTitle, stripBrand } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const a = await getArticle(slug);
+  const [a, { name: siteName }] = await Promise.all([getArticle(slug), getSettings()]);
   if (!a) return { title: "Article not found", robots: { index: false } };
 
   // Shown as "<title> | SKV E-Waste Recycling Pvt. Ltd." (the layout's template; lib/seo.ts).
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     openGraph: {
       type: "article",
       url: `/blog/${a.slug}`,
-      siteName: site.name,
+      siteName,
       locale: "en_IN",
       title: full,
       description,

@@ -8,8 +8,8 @@ import {
   navLinks,
   serviceNames,
   serviceSlug,
-  site,
 } from "@/lib/site";
+import { getSettings } from "@/lib/settings";
 
 /** SKV's profiles, each in its platform's own colours. */
 const socialLogos: Record<string, (p: { className?: string }) => React.JSX.Element> = {
@@ -36,7 +36,8 @@ const usefulLinks = [
   { label: "FAQs", href: "/#faq" },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const site = await getSettings();
   return (
     <footer className="border-t border-[#e6e3da] bg-[#faf8f3] text-[#14231d]">
       <div className={`${container} py-16 lg:py-20`}>

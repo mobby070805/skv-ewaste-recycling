@@ -18,56 +18,22 @@ import {
   primaryBtn,
   sectionY,
 } from "@/components/ui/Section";
-import { enquiryHref } from "@/lib/site";
+import { getSection } from "@/lib/page-content";
 
-type Item = {
-  title: string;
-  body: string;
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
-  tone: TileTone;
-};
-
-/** Equipment categories listed on SKV's existing website. */
-const items: Item[] = [
-  {
-    title: "Computers & Laptops",
-    body: "Desktops, laptops, monitors and workstations.",
-    Icon: LaptopIcon,
-    tone: "blue",
-  },
-  {
-    title: "Servers & Storage",
-    body: "Rack servers, storage arrays and hard drives.",
-    Icon: ServerIcon,
-    tone: "teal",
-  },
-  {
-    title: "Networking Equipment",
-    body: "Switches, routers, firewalls and access points.",
-    Icon: RouterIcon,
-    tone: "purple",
-  },
-  {
-    title: "Printers & Peripherals",
-    body: "Printers, copiers, scanners and accessories.",
-    Icon: PrinterIcon,
-    tone: "peach",
-  },
-  {
-    title: "Circuit Boards & Components",
-    body: "PCBs, cards, modules and loose components.",
-    Icon: ChipIcon,
-    tone: "green",
-  },
-  {
-    title: "Racks & IT Infrastructure",
-    body: "Racks, cabling, UPS and data-centre hardware.",
-    Icon: RackIcon,
-    tone: "yellow",
-  },
+/** Icon and colour for each card, in order; the card words come from the CMS. */
+const looks: { Icon: ComponentType<SVGProps<SVGSVGElement>>; tone: TileTone }[] = [
+  { Icon: LaptopIcon, tone: "blue" },
+  { Icon: ServerIcon, tone: "teal" },
+  { Icon: RouterIcon, tone: "purple" },
+  { Icon: PrinterIcon, tone: "peach" },
+  { Icon: ChipIcon, tone: "green" },
+  { Icon: RackIcon, tone: "yellow" },
 ];
 
-export function WhatWeRecycle() {
+export async function WhatWeRecycle() {
+  const s = await getSection("home", "home.what-we-recycle");
+  const items = s.items.map((it, i) => ({ ...it, ...looks[i % looks.length] }));
+  const lines = s.heading.split("\n");
   return (
     <section
       id="what-we-recycle"
@@ -77,14 +43,18 @@ export function WhatWeRecycle() {
       <div className={container}>
         <div>
           <div>
-            <Eyebrow>What we recycle</Eyebrow>
+            <Eyebrow>{s.eyebrow}</Eyebrow>
             <Heading id="recycle-heading">
-              From laptops to
-              <br className="hidden sm:block" /> data-centre racks.
+              {lines.map((line, i) => (
+                <span key={i}>
+                  {i > 0 && <br className="hidden sm:block" />}
+                  {i > 0 && " "}
+                  {line}
+                </span>
+              ))}
             </Heading>
             <Lede>
-              Not sure if something qualifies? Send us a list of what you have
-              and we’ll confirm what we can collect.
+              {s.intro}
             </Lede>
           </div>
         </div>
@@ -109,8 +79,8 @@ export function WhatWeRecycle() {
         </ul>
 
         <div className="mt-10 lg:mt-12">
-          <a href={enquiryHref} className={primaryBtn}>
-            Share Your Equipment List <Arrow />
+          <a href={s.buttonLink} className={primaryBtn}>
+            {s.button} <Arrow />
           </a>
         </div>
       </div>

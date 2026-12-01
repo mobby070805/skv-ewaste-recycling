@@ -1,20 +1,26 @@
 import { Arrow, Eyebrow, Heading, Lede, bg, container, outlineBtn, sectionY } from "@/components/ui/Section";
-import { faqs } from "@/lib/faq";
-import { site } from "@/lib/site";
+import { getHomeFaqs } from "@/lib/faq";
+import { getSection } from "@/lib/page-content";
+import { getSettings } from "@/lib/settings";
 
-export function Faq() {
+export async function Faq() {
+  const [site, sec, faqs] = await Promise.all([getSettings(), getSection("home", "home.faq"), getHomeFaqs()]);
+  // The intro may mention {phone}: it is shown as a call link.
+  const [beforePhone, afterPhone] = sec.intro.split("{phone}");
   return (
     <section id="faq" aria-labelledby="faq-heading" className={`${bg.sand} ${sectionY}`}>
       <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 xl:gap-24`}>
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <Eyebrow>FAQs</Eyebrow>
-          <Heading id="faq-heading">Questions businesses ask before a pickup.</Heading>
+          <Eyebrow>{sec.eyebrow}</Eyebrow>
+          <Heading id="faq-heading">{sec.heading}</Heading>
           <Lede>
-            {"Can't find your answer? Call us on "}
+            {beforePhone}
+            {afterPhone !== undefined && (
             <a href={site.phoneHref} className="font-semibold whitespace-nowrap text-[#0a5c1f] underline underline-offset-4">
               {site.phoneDisplay}
             </a>
-            {" or send an enquiry."}
+            )}
+            {afterPhone}
           </Lede>
         </div>
 

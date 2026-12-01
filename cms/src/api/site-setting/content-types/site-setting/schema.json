@@ -1,0 +1,80 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site settings",
+    "description": "Company details used across the whole website: names, phone, email, WhatsApp, offices, social links, figures and founder."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "companyName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "legalName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "phone": {
+      "type": "string",
+      "required": true,
+      "maxLength": 30,
+      "regex": "^\\+?[0-9 ]+$"
+    },
+    "whatsappNumber": {
+      "type": "string",
+      "required": true,
+      "maxLength": 20,
+      "regex": "^[0-9]{8,15}$"
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "topBarText": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "socialLinks": {
+      "type": "component",
+      "component": "site.social-link",
+      "repeatable": true
+    },
+    "offices": {
+      "type": "component",
+      "component": "site.office",
+      "repeatable": true,
+      "min": 1
+    },
+    "stats": {
+      "type": "component",
+      "component": "site.stat",
+      "repeatable": true
+    },
+    "founderName": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "founderRole": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "founderSince": {
+      "type": "integer",
+      "min": 1900,
+      "max": 2100
+    },
+    "founderLinkedin": {
+      "type": "string",
+      "maxLength": 300,
+      "regex": "^https://\\S+$"
+    }
+  }
+}

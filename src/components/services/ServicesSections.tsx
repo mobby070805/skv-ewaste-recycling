@@ -11,7 +11,9 @@ import { LeadForm } from "@/components/ui/LeadForm";
 import { Reveal } from "@/components/ui/Reveal";
 import { bg, container, sectionY } from "@/components/ui/Section";
 import { isLive } from "@/lib/pages";
-import { mainServices, site, whatsappHref } from "@/lib/site";
+import { getSection, paragraphs } from "@/lib/page-content";
+import { getSettings, whatsappLink } from "@/lib/settings";
+import { mainServices } from "@/lib/site";
 
 /**
  * Services page: the four main services (mainServices, P1–P4 order) as large
@@ -23,39 +25,28 @@ type ServiceName = (typeof mainServices)[number]["name"];
 
 const details: Record<
   ServiceName,
-  { audience: string; body: string; points: readonly string[]; image: StaticImageData; alt: string }
+  { image: StaticImageData; alt: string }
 > = {
   "E-Waste Recycling": {
-    audience: "For homes, shops and small offices",
-    body: "Bring us old computers, phones, appliances, batteries and wiring. After a quick inspection we agree a price, then our team picks everything up from your home or shop.",
-    points: ["Free inspection before pickup", "Payment for items with resale value", "Recycling certificate with every pickup"],
     image: boards,
     alt: "Sorted circuit boards recovered from old electronics",
   },
   "Corporate E-Waste Recycling": {
-    audience: "For businesses and institutions",
-    body: "Retire laptops, servers and office IT in bulk, from one floor or several sites, with the data destroyed and the paperwork ready for your auditors.",
-    points: ["Multi-site collection planning", "Blancco erasure, degaussing or shredding", "Erasure reports for every device"],
     image: laptops,
     alt: "Stack of retired company laptops awaiting secure disposal",
   },
   "Hard Disk Degaussing": {
-    audience: "For drives that hold sensitive data",
-    body: "A powerful magnetic field scrambles everything stored on hard drives and other magnetic media, so nothing can be recovered before the drive is recycled.",
-    points: ["Drives verified before erasure", "Documented destruction for your records", "Best for drives being retired"],
     image: hdd,
     alt: "Open hard disk drive showing its platter and read arm",
   },
   "Office Demolition": {
-    audience: "For offices closing, moving or refitting",
-    body: "We clear desks, glass partitions, false ceilings, network wiring and floor coverings, then route the computers and other hardware to proper recycling.",
-    points: ["Interiors and IT cleared in one job", "Work scheduled around your move", "Eco-friendly disposal of the debris"],
     image: workstations,
     alt: "Open-plan office floor of workstations ready to be cleared",
   },
 };
 
-export function ServicesHero() {
+export async function ServicesHero() {
+  const sec = await getSection("services", "services.hero");
   return (
     <section aria-labelledby="services-page-heading" className={`${bg.ivory} pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-14`}>
       <div className={container}>
@@ -80,12 +71,11 @@ export function ServicesHero() {
               id="services-page-heading"
               className="font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]"
             >
-              Four ways we take <span className="text-[#0a6a22]">{"e‑waste off your hands."}</span>
+              {sec.heading} <span className="text-[#0a6a22]">{sec.highlight}</span>
             </h1>
           </div>
           <p className="max-w-[34rem] text-[clamp(1.02rem,0.95rem+0.3vw,1.14rem)] leading-[1.7] text-[#2b2b2b] lg:mb-1">
-            Whether it is a single old laptop or a whole office floor, pick the service that matches the job. Each
-            one is run by our own team from our Chennai and Mumbai branches.
+            {sec.intro}
           </p>
         </div>
       </div>
@@ -96,12 +86,17 @@ export function ServicesHero() {
 const ctaCls =
   "group/cta inline-flex h-11 items-center gap-2 rounded-lg bg-[#3d9f25] px-5 font-display text-[0.8rem] font-bold tracking-[0.03em] text-white uppercase shadow-[0_10px_22px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b]";
 
-export function ServicesGrid() {
+export async function ServicesGrid() {
+  const sec = await getSection("services", "services.grid");
   return (
     <section aria-label="Our four main services" className={`${bg.ivory} pb-16 sm:pb-20 lg:pb-24`}>
       <ul className={`${container} grid gap-5 lg:grid-cols-2 lg:gap-6`}>
         {mainServices.map((m, i) => {
-          const d = details[m.name];
+          // Photo from code; the words from the CMS. An item's text: the description, a blank line, then one point per line.
+          const item = sec.items[i];
+          const [body = "", ...rest] = paragraphs(item?.body ?? "");
+          const d = { ...details[m.name], audience: item?.label ?? "", body, points: rest.flatMap((r) => r.split("\n")).map((x) => x.trim()).filter(Boolean) };
+          const name = item?.title || m.name;
           const live = isLive(m.path);
           return (
             <Reveal as="li" key={m.name} delay={(i % 2) * 90}>
@@ -123,7 +118,7 @@ export function ServicesGrid() {
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <p className="font-display text-[0.7rem] font-bold tracking-[0.08em] text-[#2f8a1b] uppercase">{d.audience}</p>
                   <h2 className="mt-2 font-display text-[1.45rem] leading-tight font-extrabold tracking-[-0.015em] text-[#141414]">
-                    {m.name}
+                    {name}
                   </h2>
                   <p className="mt-3 text-[0.96rem] leading-[1.6] text-[#474747]">{d.body}</p>
                   <ul className="mt-4 space-y-2">
@@ -138,7 +133,7 @@ export function ServicesGrid() {
                     {/* The service's own page once it is live; until then, this page's form with the service chosen. */}
                     {live ? (
                       <Link href={m.path} className={ctaCls}>
-                        Explore service
+                        {sec.button}
                         <span aria-hidden="true" className="transition-transform duration-300 group-hover/cta:translate-x-0.5">
                           →
                         </span>
@@ -146,7 +141,7 @@ export function ServicesGrid() {
                       </Link>
                     ) : (
                       <EnquiryLink href="#enquiry" service={m.name} ariaLabel={`Enquire about ${m.name}`} className={ctaCls}>
-                        Enquire now
+                        {sec.secondary}
                         <span aria-hidden="true" className="transition-transform duration-300 group-hover/cta:translate-x-0.5">
                           →
                         </span>
@@ -164,7 +159,8 @@ export function ServicesGrid() {
 }
 
 /** "Not sure which one?" help beside the lead form. */
-export function ServicesHelp() {
+export async function ServicesHelp() {
+  const [site, sec] = await Promise.all([getSettings(), getSection("services", "services.help")]);
   return (
     <section aria-labelledby="services-help-heading" className={`bg-[#1f4d2c] text-white ${sectionY}`}>
       <div className={`${container} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
@@ -173,18 +169,17 @@ export function ServicesHelp() {
             id="services-help-heading"
             className="font-display text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance"
           >
-            Not sure which service fits?
+            {sec.heading}
           </h2>
           <p className="mt-4 max-w-[32rem] text-[1.02rem] leading-[1.65] text-white/80">
-            Leave your number and tell us roughly what you have. We&rsquo;ll point you to the right service, or
-            combine them into one pickup.
+            {sec.intro}
           </p>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-display text-[0.98rem] font-bold">
             <a href={site.phoneHref} className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-[#b9e3a7]">
               <PhoneIcon className="size-4" /> {site.phoneDisplay}
             </a>
             <a
-              href={whatsappHref("Hello SKV, I'm not sure which service I need.")}
+              href={whatsappLink(site, "Hello SKV, I'm not sure which service I need.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-[#b9e3a7]"

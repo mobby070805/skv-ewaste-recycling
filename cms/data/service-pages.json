@@ -48,7 +48,7 @@
       }
     },
     "why": {
-      "title": "Why Choose SKV E‑Waste for Electronic Waste Recycling",
+      "title": "Why Chennai homes and shops recycle their e-waste with SKV",
       "intro": "A certified recycler, a free inspection before you commit and a team that collects from your door, anywhere in Chennai.",
       "reasons": [
         {
@@ -84,7 +84,7 @@
       ]
     },
     "steps": {
-      "title": "Recycle Your E-Waste in Three Simple Steps",
+      "title": "Booking an e-waste pickup in Chennai, start to finish",
       "intro": "From your first call to responsible recycling, we handle everything in between.",
       "items": [
         {
@@ -108,20 +108,20 @@
       ]
     },
     "offer": {
-      "title": "What We Do",
+      "title": "Electronics we recycle across Chennai",
       "intro": "The electronics we collect, price and recycle across Chennai.",
       "items": [
         {
           "icon": "computer",
           "title": "Computer Scrap",
           "body": "Desktops, CPUs, monitors and keyboards",
-          "pagePath": "/chennai/computer-scrap"
+          "pagePath": "/chennai/computer-scrap-buyers"
         },
         {
           "icon": "laptop",
           "title": "Laptop Scrap",
           "body": "Working, dead or damaged laptops in any quantity",
-          "pagePath": "/chennai/laptop-scrap"
+          "pagePath": "/chennai/laptop-scrap-buyers"
         },
         {
           "icon": "tv",
@@ -186,7 +186,7 @@
       ]
     },
     "industries": {
-      "title": "Industries We Serve in Chennai",
+      "title": "Chennai sectors that recycle e-waste with us",
       "intro": "Bulk e-waste recycling with data security and compliance paperwork, built around how your sector works.",
       "items": [
         {
@@ -225,7 +225,7 @@
       "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
     },
     "certifications": {
-      "title": "Government-Registered & Certified Recycler",
+      "title": "Certified e-waste recycling, authorised for Chennai",
       "intro": "Your e-waste goes to a registered company that follows India’s e-waste rules, not an informal scrap yard.",
       "tnpcbNote": "Authorised e-waste collector, Tamil Nadu Pollution Control Board",
       "iso14001Note": "Environmental management system",
@@ -233,11 +233,11 @@
       "r2Note": "Responsible Recycling standard"
     },
     "branches": {
-      "title": "Our Branches in Chennai",
+      "title": "E-waste pickups run from our Chennai branches",
       "intro": "Visit us or book a pickup from the branch nearest to you."
     },
     "faq": {
-      "title": "E-Waste Recycling in Chennai: FAQs",
+      "title": "Your questions about e-waste recycling in Chennai",
       "items": [
         {
           "question": "Why choose SKV for e-waste recycling in Chennai?",
@@ -264,8 +264,8 @@
           "answer": "All of them, including Tambaram, Poonamallee, Perungudi, Adyar, Ambattur, Sriperumbudur and the OMR IT corridor."
         },
         {
-          "question": "Is it safe to recycle a laptop or phone with personal data on it?",
-          "answer": "Yes, if the storage is dealt with first. We wipe it or physically destroy it before the device is dismantled."
+          "question": "Can solar panels and inverters be recycled in Chennai?",
+          "answer": "Yes. Old solar panels and inverters are on our collection list alongside other electrical waste. Share the count and rough sizes for a quote."
         },
         {
           "question": "How should old batteries and ACs be disposed of?",
@@ -274,10 +274,74 @@
       ]
     },
     "quote": {
-      "title": "Book Your Free Inspection",
+      "title": "Book a free e-waste inspection in Chennai",
       "intro": "List the items you want to recycle. We’ll confirm the price and pick them up from your door."
     },
-    "metaTitle": "E-Waste Recycling in Chennai"
+    "metaTitle": "E-Waste Recycling in Chennai",
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "What happens to your e-waste after we collect it in Chennai",
+        "intro": "Pickup is only the start. Here’s the route your old electronics take once they leave your home or shop.",
+        "body": "Nothing we collect goes to a landfill or an informal scrap yard. It all moves through our authorised recycling process.",
+        "points": [
+          {
+            "title": "Dismantled",
+            "icon": "chip",
+            "body": "Devices are taken apart, and parts that need careful treatment, such as batteries and AC gas, are kept aside."
+          },
+          {
+            "title": "Separated",
+            "icon": "search",
+            "body": "Boards go one way, metals another, plastics and storage media each their own."
+          },
+          {
+            "title": "Data dealt with",
+            "icon": "erase",
+            "body": "Any storage found inside is wiped or physically destroyed before anything moves on."
+          },
+          {
+            "title": "Recovered",
+            "icon": "recycle",
+            "body": "Anything still useful is put back to work, and the remainder goes for safe recycling."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Getting your e-waste ready before our Chennai team arrives",
+        "intro": "A few minutes of sorting makes the inspection quicker and the quote more accurate.",
+        "points": [
+          {
+            "title": "Gather everything in one spot",
+            "icon": "warehouse",
+            "body": "A corner of the room or a storeroom shelf is fine, and it saves time on the day."
+          },
+          {
+            "title": "Count the bigger items",
+            "icon": "document",
+            "body": "TVs, ACs, fridges and washing machines change how the pickup is planned."
+          },
+          {
+            "title": "Bag the loose cables",
+            "icon": "plug",
+            "body": "Chargers, wires and adapters can go in one bag; we take them too."
+          },
+          {
+            "title": "Sign out of old phones and laptops",
+            "icon": "mobile",
+            "body": "Remove your accounts and back up your photos before you hand them over."
+          },
+          {
+            "title": "Keep the way out clear",
+            "icon": "truck",
+            "body": "We need to reach the large appliances and carry them out easily."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Check our e-waste recycling reviews from Chennai customers",
+    "linkOtherPages": true
   },
   {
     "title": "Corporate E-Waste Recycling Service in Chennai",
@@ -328,7 +392,7 @@
       }
     },
     "why": {
-      "title": "Why Choose SKV as Your E‑Waste Management Company in Chennai",
+      "title": "What sets SKV apart as an e-waste management company in Chennai",
       "intro": "For IT, admin and compliance teams retiring equipment in bulk: one accountable partner from the first asset list to the final paperwork.",
       "reasons": [
         {
@@ -364,7 +428,7 @@
       ]
     },
     "steps": {
-      "title": "Corporate E-Waste Disposal in Three Steps",
+      "title": "How corporate e-waste disposal runs for Chennai offices",
       "intro": "From your asset list to signed-off records, one team runs the whole job.",
       "items": [
         {
@@ -388,7 +452,7 @@
       ]
     },
     "offer": {
-      "title": "Corporate E-Waste Services",
+      "title": "Corporate e-waste services across Chennai",
       "intro": "Eight services that cover every stage of retiring business IT, managed by one team in Chennai.",
       "items": [
         {
@@ -442,7 +506,7 @@
       ]
     },
     "industries": {
-      "title": "Sectors We Support Across Chennai",
+      "title": "Chennai sectors that rely on our corporate e-waste service",
       "intro": "Every sector retires IT differently, so we adapt the collection, the data handling and the paperwork to match.",
       "items": [
         {
@@ -481,7 +545,7 @@
       "crossLinkHref": "/chennai/e-waste-recycling-service"
     },
     "certifications": {
-      "title": "Credentials Your Procurement Team Can Verify",
+      "title": "Credentials Chennai procurement teams can check before a corporate pickup",
       "intro": "Useful for vendor onboarding and audits: SKV is registered and independently certified to handle e-waste responsibly.",
       "tnpcbNote": "Authorised by the Tamil Nadu Pollution Control Board to collect e-waste",
       "iso14001Note": "Certified environmental management",
@@ -489,11 +553,11 @@
       "r2Note": "Recognised standard for responsible electronics recycling"
     },
     "branches": {
-      "title": "Chennai Branches for Business Collections",
+      "title": "Chennai branches handling business e-waste collections",
       "intro": "Collections for offices across the city are coordinated from our Chennai branches."
     },
     "faq": {
-      "title": "Corporate E-Waste Management in Chennai: FAQs",
+      "title": "Corporate e-waste management in Chennai: what businesses ask",
       "items": [
         {
           "question": "Why is SKV a trusted e-waste management company in Chennai?",
@@ -516,12 +580,12 @@
           "answer": "By planning it as a project: list the equipment and sites, agree collection dates that suit each floor or location, and use one authorised partner for pickup, data destruction and recycling."
         },
         {
-          "question": "Which data destruction method is right for business IT?",
-          "answer": "Blancco or Stellar software erasure for devices that will be used again, HDD degaussing for drives being retired, and shredding or crushing for media that must be physically destroyed."
+          "question": "How should company laptops be prepared before an e-waste collection?",
+          "answer": "Back up anything the business needs, remove the devices from your device-management system, and keep a list of asset tags. That list is what we match the collection against."
         },
         {
-          "question": "What happens to company IT after it is collected?",
-          "answer": "Storage is cleared first. Each device is then assessed: working machines can be bought back or reused, and everything else is dismantled, segregated and recycled."
+          "question": "Do companies in India have to use an authorised e-waste handler?",
+          "answer": "India’s e-waste rules expect businesses that generate e-waste in bulk to hand it to authorised handlers and keep records of it. Using a TNPCB-authorised collector such as SKV covers that."
         },
         {
           "question": "How should a company choose an e-waste management company?",
@@ -530,10 +594,53 @@
       ]
     },
     "quote": {
-      "title": "Request a Corporate Pickup",
+      "title": "Request a corporate e-waste pickup in Chennai",
       "intro": "Tell us what is being retired and where. We’ll reply with a collection plan, a data destruction approach and a quote."
     },
-    "metaTitle": "Corporate E-Waste Recycling Chennai"
+    "metaTitle": "Corporate E-Waste Recycling Chennai",
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Three ways we destroy company data during a Chennai IT disposal",
+        "intro": "The right method depends on what happens to the device next.",
+        "points": [
+          {
+            "title": "Certified erasure",
+            "icon": "erase",
+            "body": "Blancco or Stellar software wipes laptops and servers that will be reused, with a report for each one."
+          },
+          {
+            "title": "Degaussing",
+            "icon": "magnet",
+            "body": "A strong magnetic field clears hard drives that are being retired for good."
+          },
+          {
+            "title": "Shredding or crushing",
+            "icon": "shred",
+            "body": "Physical destruction for SSDs and any media your policy says must be destroyed."
+          }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "Reuse or retire: where company IT goes after a Chennai corporate pickup",
+        "intro": "Every device is checked first, then sent one of two ways.",
+        "points": [
+          {
+            "title": "Kept in use",
+            "icon": "desktop",
+            "body": "Working machines with resale value can go through our buyback service.\n- Storage erased with certified software first\n- An erasure report for every device\n- Value returned to your business"
+          },
+          {
+            "title": "Retired",
+            "icon": "recycle",
+            "body": "Hardware that’s done is broken down and recycled under our authorisation.\n- Drives degaussed, shredded or crushed\n- Boards, metals and plastics separated\n- Records kept for your audit file"
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Corporate teams in Chennai can verify us on Google and Justdial",
+    "linkOtherPages": true
   },
   {
     "title": "Hard Disk Degaussing Service in Chennai",
@@ -584,7 +691,7 @@
       }
     },
     "why": {
-      "title": "Why Choose SKV for Hard Disk Degaussing in Chennai",
+      "title": "Why Chennai teams trust SKV with hard disk degaussing",
       "intro": "Old drives keep customer, staff and financial records long after the computer is switched off. Our HDD degaussing service makes sure none of it can ever be read again, and proves it.",
       "reasons": [
         {
@@ -620,7 +727,7 @@
       ]
     },
     "steps": {
-      "title": "Hard Drive Destruction in Chennai, Step by Step",
+      "title": "From pickup to proof: degaussing drives in Chennai",
       "intro": "A short, documented chain from your server room to destroyed data.",
       "items": [
         {
@@ -644,7 +751,7 @@
       ]
     },
     "offer": {
-      "title": "Drives and Media We Destroy",
+      "title": "Hard drives and media we destroy for Chennai clients",
       "intro": "From a single laptop disk to racks of server drives, each matched to the method its media needs.",
       "items": [
         {
@@ -698,7 +805,7 @@
       ]
     },
     "industries": {
-      "title": "Who Relies on Drive Degaussing",
+      "title": "Chennai organisations that degauss their drives with us",
       "intro": "Anyone holding data they are obliged to protect, from bank branches to back-office IT.",
       "items": [
         {
@@ -737,7 +844,7 @@
       "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
     },
     "certifications": {
-      "title": "Destruction Backed by Recognised Standards",
+      "title": "Degaussing in Chennai, backed by recognised standards",
       "intro": "Your drives go to an authorised, certified recycler, so the destruction stands up when auditors ask.",
       "tnpcbNote": "Licensed by the state pollution control board (TNPCB) as an e-waste collector",
       "iso14001Note": "Independently certified environmental management",
@@ -745,11 +852,11 @@
       "r2Note": "Responsible Recycling standard that includes data security"
     },
     "branches": {
-      "title": "Book Drive Destruction from a Chennai Branch",
+      "title": "Hard disk degaussing collections from our Chennai branches",
       "intro": "Our Chennai branches arrange drive pickups anywhere in the city."
     },
     "faq": {
-      "title": "Hard Disk Degaussing in Chennai: FAQs",
+      "title": "Hard disk degaussing in Chennai: your questions",
       "items": [
         {
           "question": "Why choose SKV for hard disk degaussing in Chennai?",
@@ -776,8 +883,8 @@
           "answer": "Normally not. The field also wipes the factory-written tracks a drive needs in order to run. To reuse or sell a drive, choose certified software erasure instead."
         },
         {
-          "question": "Does degaussing work on SSDs?",
-          "answer": "No. SSDs keep data in flash memory, not on magnetic platters, so a magnetic field has no effect. They are erased with certified software or shredded."
+          "question": "Is degaussing better than formatting a hard drive?",
+          "answer": "For drives you’re retiring, yes. Formatting only removes the index to your files, and recovery tools can often bring the data back. Degaussing scrambles the stored patterns themselves."
         },
         {
           "question": "Is there a degausser service near me in Chennai?",
@@ -786,10 +893,58 @@
       ]
     },
     "quote": {
-      "title": "Book Hard Disk Degaussing",
+      "title": "Send us your drive count for degaussing in Chennai",
       "intro": "Share your number and a rough drive count. We’ll call to arrange collection and destruction."
     },
-    "metaTitle": "HDD Degaussing Service in Chennai"
+    "metaTitle": "HDD Degaussing Service in Chennai",
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Hard drives or SSDs: how each is destroyed in our Chennai degaussing service",
+        "intro": "Degaussing only works on magnetic media, so drives are sorted before anything else.",
+        "points": [
+          {
+            "title": "Hard drives and tapes",
+            "icon": "magnet",
+            "body": "Data stored magnetically is scrambled by a strong magnetic field.\n- Desktop, laptop and server hard drives\n- Backup tapes\n- Failed drives that won’t power up"
+          },
+          {
+            "title": "SSDs and flash storage",
+            "icon": "chip",
+            "body": "There’s nothing magnetic to scramble, so these take a different route.\n- Certified software erasure if they’ll be reused\n- Shredding if they’re being retired"
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Getting drives ready for hard disk degaussing in Chennai",
+        "intro": "A little preparation makes the asset check at pickup quick and clean.",
+        "points": [
+          {
+            "title": "List every drive",
+            "icon": "document",
+            "body": "A serial number or asset tag for each one lets us match the batch against your list."
+          },
+          {
+            "title": "Keep SSDs in a separate box",
+            "icon": "layers",
+            "body": "They need erasure or shredding instead, so separating them saves sorting later."
+          },
+          {
+            "title": "Flag anything that must be shredded too",
+            "icon": "shred",
+            "body": "If your policy asks for physical destruction as well, tell us when you book."
+          },
+          {
+            "title": "Store them securely until collection",
+            "icon": "lock",
+            "body": "A locked cabinet or room keeps the count intact until our team arrives."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Read what Chennai customers say before booking degaussing",
+    "linkOtherPages": true
   },
   {
     "title": "IT Office Demolition Contractors in Chennai",
@@ -840,7 +995,7 @@
       }
     },
     "why": {
-      "title": "Why Choose SKV as Your Office Demolition Contractor",
+      "title": "Why Chennai businesses hire SKV for IT office demolition",
       "intro": "Vacating, decommissioning or refitting an office? One crew dismantles the space and recycles the technology inside it, so you deal with a single contractor instead of three.",
       "reasons": [
         {
@@ -876,7 +1031,7 @@
       ]
     },
     "steps": {
-      "title": "Your Office Strip-Out in Chennai, in Three Steps",
+      "title": "How an IT office demolition in Chennai is planned and done",
       "intro": "From a furnished floor to an empty shell, with every machine accounted for.",
       "items": [
         {
@@ -900,7 +1055,7 @@
       ]
     },
     "offer": {
-      "title": "What We Remove",
+      "title": "What we strip out of Chennai offices",
       "intro": "Everything between the ceiling and the floor, cleared in one coordinated job.",
       "items": [
         {
@@ -954,7 +1109,7 @@
       ]
     },
     "industries": {
-      "title": "Workspaces We Clear Across Chennai",
+      "title": "Chennai workspaces our office demolition crews clear",
       "intro": "Any commercial space with desks, cabling and IT, from a single floor to a whole site.",
       "items": [
         {
@@ -993,7 +1148,7 @@
       "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
     },
     "certifications": {
-      "title": "Clearances Handled by a Certified Recycler",
+      "title": "IT office demolition in Chennai, done by a certified recycler",
       "intro": "The IT equipment from your office goes to an authorised company, not to informal scrap dealers.",
       "tnpcbNote": "Approved e-waste collector under Tamil Nadu’s pollution control rules",
       "iso14001Note": "Environmental management standard for responsible disposal",
@@ -1001,19 +1156,19 @@
       "r2Note": "Responsible Recycling standard for the IT we remove"
     },
     "branches": {
-      "title": "Chennai Branches for Office Clearances",
+      "title": "Chennai branches behind our office demolition crews",
       "intro": "Clearance crews are scheduled from our Chennai branches."
     },
     "faq": {
-      "title": "IT Office Demolition in Chennai: FAQs",
+      "title": "IT office demolition in Chennai: common questions",
       "items": [
         {
           "question": "Why hire SKV as your IT office demolition contractor?",
           "answer": "One crew strips out the interiors and handles the IT, so you deal with a single contractor. Drives are wiped or destroyed on the way out, and the electronics go into our authorised recycling process."
         },
         {
-          "question": "Where does the debris from an SKV office strip-out go?",
-          "answer": "Partitions, ceiling tiles, flooring and other non-electronic waste go for eco-friendly disposal, while every computer, cable and server goes into our TNPCB-authorised e-waste recycling."
+          "question": "Does SKV remove raised floors and the cabling under them?",
+          "answer": "Yes. Raised floors, carpet tiles, cable trays, data points and the wiring runs beneath them all come out as part of the strip-out."
         },
         {
           "question": "Does SKV work in tech parks across Chennai?",
@@ -1032,8 +1187,8 @@
           "answer": "Yes. Removal can be phased so that teams keep working until they move, with each area cleared once it is empty."
         },
         {
-          "question": "What happens to data on computers left in a vacated office?",
-          "answer": "Drives are wiped with certified software, or destroyed by degaussing or shredding, before any equipment is recycled or resold."
+          "question": "What is office decommissioning?",
+          "answer": "Shutting an office down properly: furniture and interiors removed, IT and infrastructure disconnected and cleared, and the space handed back empty."
         },
         {
           "question": "How do we start an office decommissioning in Chennai?",
@@ -1042,9 +1197,530 @@
       ]
     },
     "quote": {
-      "title": "Plan Your Office Clearance",
+      "title": "Plan your IT office demolition in Chennai",
       "intro": "Leave your number and the office location. We’ll call to scope the job and agree dates."
     },
-    "metaTitle": "IT Office Demolition in Chennai"
+    "metaTitle": "IT Office Demolition in Chennai",
+    "features": [
+      {
+        "layout": "checklist",
+        "title": "Before an IT office demolition in Chennai: what to sort out",
+        "intro": "A clearance goes faster when these are settled before our crew arrives.",
+        "points": [
+          {
+            "title": "Fix the handover date",
+            "icon": "calendar",
+            "body": "Your landlord’s deadline sets the schedule we plan the work around."
+          },
+          {
+            "title": "Decide what stays",
+            "icon": "clipboard",
+            "body": "Mark any furniture or equipment moving to the new office, so it isn’t cleared by mistake."
+          },
+          {
+            "title": "Back up and sign out of devices",
+            "icon": "laptop",
+            "body": "Computers left behind will be wiped or destroyed, so save what you need first."
+          },
+          {
+            "title": "Book building access",
+            "icon": "building",
+            "body": "Check lift and loading-bay times with building management, especially in tech parks."
+          }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "Interiors and IT: what happens to each in a Chennai office clearance",
+        "intro": "One crew does both, but the two go different ways once they leave the floor.",
+        "points": [
+          {
+            "title": "Interiors",
+            "icon": "tools",
+            "body": "Partitions, false ceilings, flooring and furniture are dismantled and taken away.\n- Cleared floor by floor\n- Non-electronic debris sent for eco-friendly disposal"
+          },
+          {
+            "title": "IT and electronics",
+            "icon": "server",
+            "body": "Computers, servers and cabling follow a separate route.\n- Drives wiped or destroyed first\n- Working machines can be bought back\n- Everything else recycled through our authorised process"
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "See our Chennai listings before booking an office demolition",
+    "linkOtherPages": true
+  },
+  {
+    "title": "Computer Scrap Buyers in Chennai",
+    "slug": "computer-scrap-buyers",
+    "metaTitle": "Computer Scrap Buyers in Chennai",
+    "metaDescription": "Computer scrap buyers in Chennai: we buy old desktops, CPUs and monitors near you, inspect them free and collect from your door. Data cleared before recycling.",
+    "breadcrumb": "Computer Scrap Buyers",
+    "eyebrow": "IT Scrap Buyers · Chennai",
+    "heroPoints": [
+      {
+        "text": "Desktops, CPUs and monitors, working or not"
+      },
+      {
+        "text": "A price you see before anything is moved"
+      },
+      {
+        "text": "Hard disks wiped or destroyed"
+      },
+      {
+        "text": "We carry it out of homes, shops and offices"
+      }
+    ],
+    "primaryCta": "Sell Your Computer Scrap",
+    "whatsappText": "Hi SKV, I have old computers to sell in Chennai. Can you give me a quote?",
+    "trustNotes": [
+      {
+        "text": "Free inspection"
+      },
+      {
+        "text": "Paid by condition"
+      },
+      {
+        "text": "TNPCB-authorised"
+      }
+    ],
+    "hero": {
+      "photo": "old-computers",
+      "imageAlt": "Rows of old beige desktop computers, monitors and keyboards",
+      "pill": "Working or dead units",
+      "badge": {
+        "icon": "computer",
+        "title": "Desktops & CPUs",
+        "subtitle": "Monitors and keyboards too"
+      },
+      "note": {
+        "icon": "pricing",
+        "title": "Quote before pickup",
+        "subtitle": "Based on type and condition"
+      }
+    },
+    "why": {
+      "title": "Fair money for old computers across Chennai",
+      "intro": "Old computers are worth more to a recycler that can reuse their parts and recover their metals. You get a quoted price, a pickup at your door and proof the job was done properly.",
+      "reasons": [
+        {
+          "icon": "pricing",
+          "title": "Quoted After a Free Look",
+          "body": "Send photos or let us visit. The check costs nothing, and the figure reflects what you actually hand over."
+        },
+        {
+          "icon": "pickup",
+          "title": "Collected Where It Sits",
+          "body": "Our team carries units out of homes, shops and offices across Chennai, so you don’t transport anything."
+        },
+        {
+          "icon": "erase",
+          "title": "Drives Cleared First",
+          "body": "Hard disks inside the CPUs are wiped or destroyed before any part is reused or recycled."
+        },
+        {
+          "icon": "records",
+          "title": "Nothing Dumped, Everything Recorded",
+          "body": "What can’t be resold is taken apart for authorised recycling, and you keep a recycling certificate for the collection."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Selling computer scrap in Chennai, from photo to payment",
+      "intro": "Three short steps, and the price is agreed before anything leaves your premises.",
+      "items": [
+        {
+          "title": "Share What You Have",
+          "body": "Send a rough count of desktops, CPUs and monitors, or a few photos, by WhatsApp or the form.",
+          "linkLabel": "Get a Quote",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Inspection & Price",
+          "body": "We check type, condition and quantity, then confirm the price before anything is moved.",
+          "linkLabel": "What We Buy",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Pickup & Payment",
+          "body": "Our team collects the units, pays for those with value and recycles the rest responsibly.",
+          "linkLabel": "Common Questions",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Computer scrap we take from Chennai homes and offices",
+      "intro": "From a single old CPU to a room full of retired workstations.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Desktop CPUs",
+          "body": "Tower and small-form-factor units, working or not.",
+          "pagePath": null
+        },
+        {
+          "icon": "tv",
+          "title": "CRT, LCD & LED Monitors",
+          "body": "Old screens of any size, including bulky CRT models.",
+          "pagePath": null
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptops",
+          "body": "Notebooks sold on their own or alongside desktops.",
+          "pagePath": "/chennai/laptop-scrap-buyers"
+        },
+        {
+          "icon": "pcb",
+          "title": "Motherboards & RAM",
+          "body": "Boards, memory and cards pulled from old machines.",
+          "pagePath": "/chennai/pcb-component-recycling"
+        },
+        {
+          "icon": "erase",
+          "title": "Hard Drives",
+          "body": "Loose disks, wiped or destroyed before recycling.",
+          "pagePath": "/chennai/hard-disk-degaussing-service"
+        },
+        {
+          "icon": "electrical",
+          "title": "Keyboards, Mice & Cables",
+          "body": "Peripherals and power cords cleared with the units.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Servers & Workstations",
+          "body": "Office servers and heavy-duty work machines.",
+          "pagePath": null
+        },
+        {
+          "icon": "printer",
+          "title": "Printers & UPS Units",
+          "body": "The printers and battery backups that sit beside PCs.",
+          "pagePath": "/chennai/printer-recycling"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Selling old computers in Chennai: questions answered",
+      "items": [
+        {
+          "question": "Can I get a computer scrap quote from photos?",
+          "answer": "Yes. Photos and a rough count are enough for an early figure, and it’s confirmed when our team inspects the units."
+        },
+        {
+          "question": "Does SKV buy computers that no longer work?",
+          "answer": "Yes. A dead CPU or monitor still holds metals and parts worth recovering, so it’s quoted on what can be salvaged."
+        },
+        {
+          "question": "Does SKV collect monitors along with the CPUs?",
+          "answer": "Yes. Monitors, keyboards, mice and cables are picked up in the same visit, so a whole desk setup goes in one trip."
+        },
+        {
+          "question": "Does SKV collect from shops and small offices too?",
+          "answer": "Yes. A shop with two old billing PCs and an office with a storeroom of retired desktops are collected the same way."
+        },
+        {
+          "question": "What should I look for in computer scrap buyers?",
+          "answer": "An authorisation to handle e-waste, a price given only after the machines are seen, a plan for the data on the drives, and a certificate once the job is done."
+        },
+        {
+          "question": "Should I remove the hard drive before selling my computer?",
+          "answer": "There’s no need: we wipe or destroy every drive we collect. If your policy says the drive must stay with you, take it out first and sell us the rest of the machine."
+        },
+        {
+          "question": "Can old CRT monitors be recycled?",
+          "answer": "Yes. CRT screens contain leaded glass, so they belong with an authorised recycler rather than in general waste. LCD and LED monitors are recycled the same way."
+        },
+        {
+          "question": "What is IT scrap?",
+          "answer": "Retired computing and networking hardware, such as desktops, monitors, servers, routers and cabling, along with the boards and drives inside them, collected for reuse or recycling."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Get a price for your computer scrap in Chennai",
+      "intro": "A rough count of units is enough to start. We’ll call to arrange an inspection and pickup."
+    },
+    "features": [
+      {
+        "layout": "factors",
+        "title": "What decides the CPU scrap price in Chennai",
+        "intro": "We don’t quote a flat rate, because three things move the price.",
+        "points": [
+          {
+            "title": "What the unit is",
+            "icon": "desktop",
+            "body": "A recent desktop or workstation is worth more than a CPU that has sat in a cupboard for years."
+          },
+          {
+            "title": "Whether it still works",
+            "icon": "search",
+            "body": "Working machines can be resold after a wipe; dead ones are valued for what can be recovered from them."
+          },
+          {
+            "title": "How many there are",
+            "icon": "layers",
+            "body": "A room full of machines is priced as one batch rather than unit by unit."
+          }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "One home PC or a whole office: computer scrap pickups in Chennai",
+        "intro": "Both are collected from your door. What changes is the paperwork.",
+        "points": [
+          {
+            "title": "From a home",
+            "icon": "users",
+            "body": "Usually a desktop, a monitor and a tangle of cables.\n- Photos on WhatsApp are enough to start\n- Collected from your door\n- Paid for anything with value"
+          },
+          {
+            "title": "From an office or lab",
+            "icon": "building",
+            "body": "Rows of machines, priced and cleared together.\n- Units counted room by room\n- Every hard disk wiped or destroyed\n- A recycling certificate for your records"
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Check our Chennai reviews before you sell your old computers",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Laptop Scrap Buyers Near You in Chennai",
+    "slug": "laptop-scrap-buyers",
+    "metaTitle": "Laptop Scrap Buyers Near Me in Chennai",
+    "metaDescription": "Laptop scrap buyers near you in Chennai: we buy working, dead or damaged laptops, erase every drive first and recycle the rest. Free check, doorstep pickup.",
+    "breadcrumb": "Laptop Scrap Buyers",
+    "eyebrow": "Laptop Recycling · Chennai",
+    "heroPoints": [
+      {
+        "text": "Cracked, dead or still booting: we buy it"
+      },
+      {
+        "text": "Storage erased before resale or recycling"
+      },
+      {
+        "text": "Checked and priced before collection"
+      },
+      {
+        "text": "Picked up from a branch near you"
+      }
+    ],
+    "primaryCta": "Sell Your Old Laptop",
+    "whatsappText": "Hi SKV, I'd like to sell some old laptops in Chennai. What can you offer?",
+    "trustNotes": [
+      {
+        "text": "Data erased first"
+      },
+      {
+        "text": "Any condition, any quantity"
+      },
+      {
+        "text": "R2v3 certified"
+      }
+    ],
+    "hero": {
+      "photo": "laptop-stack",
+      "imageAlt": "Dozens of closed silver laptops stacked in rows",
+      "pill": "Any quantity",
+      "badge": {
+        "icon": "laptop",
+        "title": "Working or dead",
+        "subtitle": "Damaged screens welcome"
+      },
+      "note": {
+        "icon": "erase",
+        "title": "Data erased first",
+        "subtitle": "Before resale or recycling"
+      }
+    },
+    "why": {
+      "title": "Selling a scrap laptop in Chennai without leaving your data behind",
+      "intro": "A laptop carries years of logins, files and photos. We pay for what it’s worth and make sure none of that data goes anywhere with it.",
+      "reasons": [
+        {
+          "icon": "erase",
+          "title": "Wiped Before Anything Else",
+          "body": "Storage is erased with certified software or physically destroyed before the laptop is resold or broken down."
+        },
+        {
+          "icon": "pricing",
+          "title": "Paid for Resale and Material Value",
+          "body": "Laptops that still work earn more; dead ones are still quoted on their parts and metals."
+        },
+        {
+          "icon": "laptop",
+          "title": "Any Condition Accepted",
+          "body": "Cracked screens, missing keys or laptops that won’t switch on are all taken."
+        },
+        {
+          "icon": "certified",
+          "title": "Data Security on Record",
+          "body": "Our R2v3 certification covers data security as well as responsible recycling."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How selling a scrap laptop works in Chennai",
+      "intro": "A message, a short check and one pickup.",
+      "items": [
+        {
+          "title": "Tell Us the Models",
+          "body": "Share the brands, rough age and condition of your laptops, or send photos.",
+          "linkLabel": "Get a Price",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "We Inspect & Quote",
+          "body": "Each laptop is checked and priced; nothing is moved until you agree.",
+          "linkLabel": "What We Accept",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Wipe, Collect & Pay",
+          "body": "We collect, erase the storage and pay for laptops with value; the rest go for recycling.",
+          "linkLabel": "Find a Branch",
+          "linkHref": "#branches"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Laptops and parts we buy across Chennai",
+      "intro": "Whole machines, or the pieces left over after a repair.",
+      "items": [
+        {
+          "icon": "laptop",
+          "title": "Working Laptops",
+          "body": "Older models that still boot, ready for a wipe and resale.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "Dead or Damaged Laptops",
+          "body": "Units that won’t power on, with cracked screens or broken hinges.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "Laptop Batteries",
+          "body": "Swollen or worn-out packs, handled separately.",
+          "pagePath": "/chennai/battery-recycling"
+        },
+        {
+          "icon": "magnet",
+          "title": "Hard Drives & SSDs",
+          "body": "Storage pulled from laptops, erased or destroyed.",
+          "pagePath": "/chennai/hard-disk-degaussing-service"
+        },
+        {
+          "icon": "pcb",
+          "title": "Motherboards & RAM",
+          "body": "Logic boards and memory from repaired or dead machines.",
+          "pagePath": "/chennai/pcb-component-recycling"
+        },
+        {
+          "icon": "computer",
+          "title": "Desktops Too",
+          "body": "Old CPUs and monitors collected in the same visit.",
+          "pagePath": "/chennai/computer-scrap-buyers"
+        }
+      ]
+    },
+    "branches": {
+      "title": "Laptop scrap buyers near you: our Chennai branches",
+      "intro": "Pick the branch nearest you on the map; its team handles your pickup."
+    },
+    "faq": {
+      "title": "Laptop scrap in Chennai: what people ask us",
+      "items": [
+        {
+          "question": "How does SKV erase data from laptops it buys?",
+          "answer": "With certified software such as Blancco or Stellar when the laptop will be used again, or by destroying the drive when it won’t. Businesses can ask for a data destruction certificate."
+        },
+        {
+          "question": "What does SKV do with laptop batteries?",
+          "answer": "They’re taken out before the laptop is processed and handled separately, as part of our safe battery handling, then sent on for battery recycling."
+        },
+        {
+          "question": "Will SKV collect just one laptop from my home?",
+          "answer": "Yes. We take laptops in any quantity, from a single machine at home to a company’s whole fleet."
+        },
+        {
+          "question": "Can SKV collect laptops from an office building?",
+          "answer": "Yes. A few laptops from a small office or a whole fleet from a company floor are collected the same way: checked, priced, then picked up."
+        },
+        {
+          "question": "Where are scrap laptop buyers near me in Chennai?",
+          "answer": "SKV collects from anywhere in the city. Tell us your area, and the nearest of our Ambattur, Arumbakkam or Taramani branches arranges the pickup."
+        },
+        {
+          "question": "What is the laptop scrap price?",
+          "answer": "There’s no single rate. A working laptop is worth more than a dead one, and the model and quantity matter too. Share a photo and the details for a quote, confirmed after inspection."
+        },
+        {
+          "question": "Are laptop chargers recycled too?",
+          "answer": "Yes. Chargers, adapters and cables can come with the laptop or on their own, and they go through the same recycling as other electrical waste."
+        },
+        {
+          "question": "What counts as laptop scrap?",
+          "answer": "Any laptop past its useful life, working or not, plus its parts: batteries, chargers, screens, boards and drives."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Sell your scrap laptops in Chennai",
+      "intro": "Share how many you have and their condition. We’ll call back with next steps."
+    },
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Working or dead: what happens to a scrap laptop in Chennai",
+        "intro": "Every laptop is checked first, and its condition decides where it goes.",
+        "points": [
+          {
+            "title": "Still works",
+            "icon": "laptop",
+            "body": "It gets a second life.\n- Storage erased with certified software\n- Resold once it’s clean\n- Paid at resale value"
+          },
+          {
+            "title": "Won’t switch on",
+            "icon": "plug",
+            "body": "It’s taken apart for its parts and materials.\n- Drive erased or physically destroyed\n- Useful parts recovered\n- Metals and boards recycled"
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Before you hand over a laptop for scrap in Chennai",
+        "intro": "We erase every drive anyway, but a few minutes on your side keeps your files and accounts safe.",
+        "points": [
+          {
+            "title": "Back up what you want to keep",
+            "icon": "document",
+            "body": "Copy photos and documents to a drive or cloud storage first."
+          },
+          {
+            "title": "Sign out of your accounts",
+            "icon": "lock",
+            "body": "Email, cloud storage, browsers and app stores, so nothing stays linked to the laptop."
+          },
+          {
+            "title": "Turn off device tracking",
+            "icon": "pin",
+            "body": "Remove it from Find My Device, or from your company’s device management."
+          },
+          {
+            "title": "Take out discs, SD cards and USB drives",
+            "icon": "chip",
+            "body": "Anything left in a port or tray goes with the laptop."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Laptop sellers in Chennai can read our reviews first",
+    "linkOtherPages": false
   }
 ]

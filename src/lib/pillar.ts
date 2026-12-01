@@ -46,6 +46,17 @@ export type IconKey =
   | "datacentres"
   | "manufacturing";
 
+export type FeatureLayout = "factors" | "comparison" | "checklist" | "explainer";
+
+export type PageFeature = {
+  layout: FeatureLayout;
+  title: string;
+  intro: string;
+  body: string;
+  /** `icon` is a FeatureIcon key (ChennaiFeature.tsx); null shows the point's number instead. */
+  points: readonly { title: string; body: string; icon: string | null }[];
+};
+
 export type HeroPhoto =
   | "boards"
   | "server"
@@ -55,7 +66,10 @@ export type HeroPhoto =
   | "sorting-line"
   | "crate-sorting"
   | "drive-repair"
-  | "office-clutter";
+  | "office-clutter"
+  // Cluster pages
+  | "old-computers"
+  | "laptop-stack";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */
@@ -103,6 +117,7 @@ export type PillarContent = {
     intro: string;
     items: readonly { key: string; icon: IconKey; title: string; body: string; path: string | null }[];
   };
+  /** Optional sections (null hides them): smaller landing pages leave some out. */
   industries: {
     title: string;
     intro: string;
@@ -110,15 +125,21 @@ export type PillarContent = {
     items: readonly { key: IconKey; title: string; body: string }[];
     /** "Disposing in bulk? See our …" link to a sister page; shown only if that page is live. */
     crossLink: { lead: string; label: string; href: string } | null;
-  };
+  } | null;
   /** Certifications section; card names are fixed, the one-line notes are per page. */
   certifications: {
     title: string;
     intro: string;
     notes: { tnpcb: string; iso14001: string; iso9001: string; r2: string };
-  };
+  } | null;
   /** "Our Branches" section heading and intro. */
-  branches: { title: string; intro: string };
+  branches: { title: string; intro: string } | null;
+  /** Off: the page links to no other pages in its content (no card, industry or area links). */
+  linkOtherPages: boolean;
+  /** Heading for the shared Google/Justdial block on this page; null keeps the default. */
+  findUsTitle: string | null;
+  /** Sections written for this page only, each in one of four layouts (see ChennaiFeature). */
+  features: readonly PageFeature[];
   faq: { title: string; items: readonly { q: string; a: string }[] };
   /** Closing section beside the lead form (name, phone, optional location). */
   quote: { title: string; body: string };

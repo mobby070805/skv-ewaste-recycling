@@ -5,39 +5,39 @@ import r2 from "@/assets/images/cert-r2.webp";
 import tnpcb from "@/assets/images/cert-tnpcb.webp";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Heading, Lede, bg, container, sectionY } from "@/components/ui/Section";
+import { getSection } from "@/lib/page-content";
 
 /**
  * Marks and the authorisation published on skvewasterecycling.com. Certificate
  * numbers, issuing bodies and validity dates are not published: get them from
  * SKV before adding any (see lib/site.ts).
  */
-const marks: { src: StaticImageData; alt: string; name: string; desc: string }[] = [
-  { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company", name: "ISO 9001", desc: "Quality management" },
-  { src: iso14001, alt: "ISO 14001 Environmental Management System", name: "ISO 14001", desc: "Environmental management" },
-  { src: r2, alt: "R2v3 Certified Responsible Recycling", name: "R2 Certified", desc: "Responsible recycling" },
+const logos: { src: StaticImageData; alt: string }[] = [
+  { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company" },
+  { src: iso14001, alt: "ISO 14001 Environmental Management System" },
+  { src: r2, alt: "R2v3 Certified Responsible Recycling" },
   {
     src: tnpcb,
     alt: "Tamil Nadu Pollution Control Board (TNPCB)",
-    name: "TNPCB",
-    desc: "Authorised collector & bulk consumer of e-waste in Chennai",
   },
 ];
 
-export function Credentials() {
+export async function Credentials() {
+  const sec = await getSection("about", "about.credentials");
+  // Logos stay in code, in this order; names and notes come from the CMS.
+  const marks = logos.map((l, i) => ({ ...l, name: sec.items[i]?.title ?? "", desc: sec.items[i]?.body ?? "" }));
   return (
     <section id="credentials" aria-labelledby="credentials-heading" className={`${bg.forest} ${sectionY}`}>
       <div className={container}>
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16 xl:gap-24">
           <div>
-            <Eyebrow dark>Certifications &amp; authorisation</Eyebrow>
+            <Eyebrow dark>{sec.eyebrow}</Eyebrow>
             <Heading id="credentials-heading" dark>
-              Standards your compliance team can check.
+              {sec.heading}
             </Heading>
           </div>
           <Lede dark className="lg:mb-1">
-            Certified to quality, environmental and responsible-recycling
-            standards, and working to Tamil Nadu Pollution Control Board
-            policies.
+            {sec.intro}
           </Lede>
         </div>
 

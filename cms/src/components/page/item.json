@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_page_items",
+  "info": {
+    "displayName": "Item",
+    "icon": "bulletList",
+    "description": "One card, step, point or row in a section. Fill in only the fields that section uses."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "body": {
+      "type": "text"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "value": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "link": {
+      "type": "string",
+      "maxLength": 300
+    }
+  }
+}

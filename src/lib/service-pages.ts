@@ -2,7 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import startingPages from "../../cms/data/service-pages.json";
 import { CMS_TAG, get, type CmsImage } from "@/lib/cms";
 import { livePages } from "@/lib/pages";
-import type { HeroPhoto, IconKey, PillarContent } from "@/lib/pillar";
+import type { HeroPhoto, IconKey, PageFeature, PillarContent } from "@/lib/pillar";
 
 /**
  * Service and landing pages, written in the CMS as "Service page" entries
@@ -43,23 +43,26 @@ type CmsServicePage = {
   why: { title: string; intro: string; reasons: Card[] };
   steps: { title: string; intro: string; items: { title: string; body: string; linkLabel: string; linkHref: string }[] };
   offer: { title: string; intro: string; items: (Card & { pagePath?: string | null })[] };
-  industries: {
+  industries?: {
     title: string;
     intro: string;
     items: Card[];
     crossLinkLead?: string | null;
     crossLinkLabel?: string | null;
     crossLinkHref?: string | null;
-  };
-  certifications: {
+  } | null;
+  certifications?: {
     title: string;
     intro: string;
     tnpcbNote: string;
     iso14001Note: string;
     iso9001Note: string;
     r2Note: string;
-  };
-  branches: { title: string; intro: string };
+  } | null;
+  branches?: { title: string; intro: string } | null;
+  findUsTitle?: string | null;
+  linkOtherPages?: boolean | null;
+  features?: { layout: PageFeature["layout"]; title: string; intro?: string | null; body?: string | null; points?: { title: string; icon?: string | null; body?: string | null }[] | null }[] | null;
   faq: { title: string; items: { question: string; answer: string }[] };
   quote: { title: string; intro: string };
 };
@@ -67,6 +70,17 @@ type CmsServicePage = {
 const fallback = startingPages as CmsServicePage[];
 
 const toKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/**
+ * Planned page addresses that were renamed in the client's page plan (29 Nov
+ * 2026). A card in the CMS that still points at the old address links to the
+ * new page instead.
+ */
+const renamedPaths: Record<string, string> = {
+  "/chennai/computer-scrap": "/chennai/computer-scrap-buyers",
+  "/chennai/laptop-scrap": "/chennai/laptop-scrap-buyers",
+};
+const currentPath = (p: string | null | undefined) => (p ? (renamedPaths[p] ?? p) : null);
 
 function toPillar(p: CmsServicePage): PillarContent {
   const i = p.industries;
@@ -104,19 +118,19 @@ function toPillar(p: CmsServicePage): PillarContent {
         icon: o.icon,
         title: o.title,
         body: o.body,
-        path: o.pagePath || null,
+        path: currentPath(o.pagePath),
       })),
     },
-    industries: {
+    industries: i ? {
       title: i.title,
       intro: i.intro,
       items: i.items.map((x) => ({ key: x.icon, title: x.title, body: x.body })),
       crossLink:
         i.crossLinkLead && i.crossLinkLabel && i.crossLinkHref
-          ? { lead: i.crossLinkLead, label: i.crossLinkLabel, href: i.crossLinkHref }
+          ? { lead: i.crossLinkLead, label: i.crossLinkLabel, href: currentPath(i.crossLinkHref) ?? i.crossLinkHref }
           : null,
-    },
-    certifications: {
+    } : null,
+    certifications: p.certifications ? {
       title: p.certifications.title,
       intro: p.certifications.intro,
       notes: {
@@ -125,8 +139,21 @@ function toPillar(p: CmsServicePage): PillarContent {
         iso9001: p.certifications.iso9001Note,
         r2: p.certifications.r2Note,
       },
-    },
-    branches: { title: p.branches.title, intro: p.branches.intro },
+    } : null,
+    branches: p.branches ? { title: p.branches.title, intro: p.branches.intro } : null,
+    findUsTitle: p.findUsTitle || null,
+    linkOtherPages: p.linkOtherPages ?? true,
+    features: (p.features ?? []).map((f) => ({
+      layout: f.layout,
+      title: f.title,
+      intro: f.intro ?? "",
+      body: f.body ?? "",
+      points: (f.points ?? []).map((x) => ({
+        title: x.title,
+        body: x.body ?? "",
+        icon: x.icon ?? null,
+      })),
+    })),
     faq: { title: p.faq.title, items: p.faq.items.map((f) => ({ q: f.question, a: f.answer })) },
     quote: { title: p.quote.title, body: p.quote.intro },
   };
@@ -153,6 +180,7 @@ const fullPage = {
   "populate[industries][populate][items]": "true",
   "populate[certifications]": "true",
   "populate[branches]": "true",
+  "populate[features][populate][points]": "true",
   "populate[faq][populate][items]": "true",
   "populate[quote]": "true",
 };

@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type React from "react";
 import { Bricolage_Grotesque, DM_Sans, Montserrat } from "next/font/google";
-import { brand, fullTitle } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { brand } from "@/lib/seo";
+import { getPageMeta } from "@/lib/page-content";
+import { getSiteInfo } from "@/lib/settings";
 import "./globals.css";
 
 /** Display face for headings, navigation and labels (variable: weight + optical size). */
@@ -28,11 +29,12 @@ const dmSans = DM_Sans({
 });
 
 /** Homepage title and description; every other page follows the same "<page> | <company>" pattern (lib/seo.ts). */
-const title = fullTitle("E-Waste Recycling in India");
-const description =
-  "SKV E-Waste Recycling Pvt. Ltd. is a certified e-waste recycling company in India: doorstep pickup, IT asset disposal, HDD degaussing and data destruction.";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteInfo();
+  // The homepage's title and description, from the CMS (Page "home").
+  const { title, description } = await getPageMeta("home");
+  return {
   metadataBase: new URL(site.url),
   title: {
     default: title,
@@ -77,6 +79,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   formatDetection: { telephone: true, email: true, address: true },
 };
+}
 
 export const viewport: Viewport = {
   themeColor: "#F5F5EF",

@@ -1,0 +1,102 @@
+{
+  "companyName": "SKV E-Waste Recycling",
+  "legalName": "SKV E-Waste Recycling Pvt. Ltd.",
+  "phone": "+91 95147 51475",
+  "whatsappNumber": "919514751475",
+  "email": "info@skvewaste.com",
+  "topBarText": "Corporate e-waste collection across Chennai & Mumbai",
+  "socialLinks": [
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/skvewasterecyclingpvtltd/"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/skvewasterecycling/"
+    },
+    {
+      "platform": "LinkedIn",
+      "url": "https://www.linkedin.com/company/skv-e-waste-recycling-pvt-ltd/"
+    }
+  ],
+  "offices": [
+    {
+      "area": "Ambattur",
+      "city": "Chennai",
+      "headOffice": true,
+      "addressLines": "No. 154 A&B, 1st Floor, 8th Mahatma Gandhi Road,\nTass Industrial Area, Sidco Industrial Estate,\nAmbattur, Chennai, Tamil Nadu 600098",
+      "street": "No. 154 A&B, 1st Floor, 8th Mahatma Gandhi Road, Tass Industrial Area, Sidco Industrial Estate, Ambattur",
+      "locality": "Chennai",
+      "region": "Tamil Nadu",
+      "postalCode": "600098",
+      "mapQuery": "SKV E-Waste Recycling, Ambattur, Chennai",
+      "googleListing": "https://share.google/DsSFGzGstwJ0GeLZ5",
+      "justdialListing": "https://jsdl.in/DT-20LU7JOCUP8"
+    },
+    {
+      "area": "Arumbakkam",
+      "city": "Chennai",
+      "headOffice": false,
+      "addressLines": "1st Floor, No. 1, Maraimalai Adigalar Street,\nBalavinayagar Nagar, Q Block, MMDA Colony,\nArumbakkam, Chennai, Tamil Nadu 600106",
+      "street": "1st Floor, No. 1, Maraimalai Adigalar Street, Balavinayagar Nagar, Q Block, MMDA Colony, Arumbakkam",
+      "locality": "Chennai",
+      "region": "Tamil Nadu",
+      "postalCode": "600106",
+      "mapQuery": "1st Floor No 1, Maraimalai Adigalar St, Balavinayagar Nagar, MMDA Colony, Arumbakkam, Chennai, Tamil Nadu 600106",
+      "googleListing": "https://share.google/QNGE023Pu1VPbpOm4",
+      "justdialListing": "https://jsdl.in/DT-208FRASG5KH"
+    },
+    {
+      "area": "TIDEL Park, Taramani",
+      "city": "Chennai",
+      "headOffice": false,
+      "addressLines": "No. 4, D Block, F1, First Floor,\nTIDEL Park, Taramani,\nChennai, Tamil Nadu 600113",
+      "street": "No. 4, D Block, F1, First Floor, TIDEL Park, Taramani",
+      "locality": "Chennai",
+      "region": "Tamil Nadu",
+      "postalCode": "600113",
+      "mapQuery": "SKV E-Waste Recycling, TIDEL Park, Taramani, Chennai",
+      "googleListing": "https://share.google/MzdEtUDzSRXYCLJuT",
+      "justdialListing": "https://jsdl.in/DT-2087NIPQUSL"
+    },
+    {
+      "area": "Andheri West",
+      "city": "Mumbai",
+      "headOffice": false,
+      "addressLines": "No. 103, Shiv Shakti CHS, 1st Floor,\nAndheri RTO, Anna Nagar, Andheri West,\nMumbai, Maharashtra 400053",
+      "street": "No. 103, Shiv Shakti CHS, 1st Floor, Andheri RTO, Anna Nagar, Andheri West",
+      "locality": "Mumbai",
+      "region": "Maharashtra",
+      "postalCode": "400053",
+      "mapQuery": "SKV E-Waste Recycling, Andheri West, Mumbai",
+      "googleListing": "https://share.google/ZgrbF9OzsT4Y5bhcl",
+      "justdialListing": "https://jsdl.in/DT-43Q8EPXY58O"
+    }
+  ],
+  "stats": [
+    {
+      "value": 10,
+      "suffix": "K+",
+      "label": "Completed projects"
+    },
+    {
+      "value": 15,
+      "suffix": "K+",
+      "label": "Satisfied customers"
+    },
+    {
+      "value": 15,
+      "suffix": "+",
+      "label": "Warehouses"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "Offices in Chennai & Mumbai"
+    }
+  ],
+  "founderName": "Venkatesh Elumalai",
+  "founderRole": "Founder & CEO",
+  "founderSince": 2013,
+  "founderLinkedin": "https://www.linkedin.com/in/venkatesh-elumalai-e-waste-recycler/"
+}

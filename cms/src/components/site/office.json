@@ -1,0 +1,64 @@
+{
+  "collectionName": "components_site_offices",
+  "info": {
+    "displayName": "Office",
+    "icon": "pinMap",
+    "description": "An SKV office or branch. The first one listed is shown as the head office."
+  },
+  "options": {},
+  "attributes": {
+    "area": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "city": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "headOffice": {
+      "type": "boolean",
+      "default": false
+    },
+    "addressLines": {
+      "type": "text",
+      "required": true
+    },
+    "street": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "locality": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "region": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "postalCode": {
+      "type": "string",
+      "required": true,
+      "maxLength": 12
+    },
+    "mapQuery": {
+      "type": "string",
+      "required": true,
+      "maxLength": 250
+    },
+    "googleListing": {
+      "type": "string",
+      "maxLength": 300,
+      "regex": "^https://\\S+$"
+    },
+    "justdialListing": {
+      "type": "string",
+      "maxLength": 300,
+      "regex": "^https://\\S+$"
+    }
+  }
+}

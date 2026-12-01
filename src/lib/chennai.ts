@@ -5,45 +5,32 @@
  */
 
 import type { IconKey } from "@/lib/pillar";
-import { offices } from "@/lib/site";
+import type { Office } from "@/lib/settings";
 
 export const chennaiPath = "/chennai/e-waste-recycling-service";
 export const corporatePath = "/chennai/corporate-e-waste-recycling-service";
 export const degaussingPath = "/chennai/hard-disk-degaussing-service";
 export const demolitionPath = "/chennai/office-demolition-service";
 
-type Branch = {
-  label: string;
-  area: string;
-  lines: readonly string[];
-  street: string;
-  locality: string;
-  region: string;
-  postalCode: string;
-  mapQuery: string;
-};
+export type Branch = Office & { label: string };
 
-const office = (area: string): Branch => {
-  const o = offices.find((x) => x.area === area);
-  if (!o) throw new Error(`No office for ${area} in lib/site.ts`);
-  return { ...o, label: o.area };
-};
-
-/** Chennai branches for "Our Branches in Chennai" (Ambattur is the head office). */
-export const chennaiBranches: Branch[] = [
-  { ...office("Ambattur"), label: "Ambattur (Head office)" },
-  office("Arumbakkam"),
-  office("TIDEL Park, Taramani"),
-];
+/**
+ * Chennai branches for "Our Branches in Chennai": every Chennai office in the
+ * site settings (CMS), in their order there, the head office labelled.
+ */
+export const chennaiBranches = (offices: Office[]): Branch[] =>
+  offices
+    .filter((o) => o.city.toLowerCase() === "chennai")
+    .map((o) => ({ ...o, label: o.headOffice ? `${o.area} (Head office)` : o.area }));
 
 /**
  * Item categories. `path` is where each one's own page will live: its card
- * gets a VIEW DETAILS link once that path is in lib/pages.ts, and has none
- * until then.
+ * gets a VIEW DETAILS link once that path is live, and has none until then
+ * (nor on a page set to link to no other pages).
  */
 export const categories: { key: IconKey; title: string; body: string; path: string }[] = [
-  { key: "computer", title: "Computer Scrap", body: "Desktops, CPUs, monitors and keyboards", path: "/chennai/computer-scrap" },
-  { key: "laptop", title: "Laptop Scrap", body: "Working, dead or damaged laptops in any quantity", path: "/chennai/laptop-scrap" },
+  { key: "computer", title: "Computer Scrap", body: "Desktops, CPUs, monitors and keyboards", path: "/chennai/computer-scrap-buyers" },
+  { key: "laptop", title: "Laptop Scrap", body: "Working, dead or damaged laptops in any quantity", path: "/chennai/laptop-scrap-buyers" },
   { key: "tv", title: "TV Recycling", body: "LED, LCD and old CRT televisions", path: "/chennai/tv-recycling" },
   { key: "mobile", title: "Mobile & Tablet Scrap", body: "Phones, tablets and chargers", path: "/chennai/mobile-tablet-scrap" },
   { key: "battery", title: "Battery Recycling", body: "Lithium, lead-acid and power-bank batteries", path: "/chennai/battery-recycling" },
@@ -67,8 +54,8 @@ export const industries: { key: IconKey; title: string; body: string }[] = [
 
 /**
  * Neighbourhood pages. An area appears in "Other Locations We Serve in
- * Chennai" only once its path is in lib/pages.ts; with none live, the whole
- * section is hidden.
+ * Chennai" only once its path is live; with none live, the whole section is
+ * hidden.
  */
 export const areas = [
   { name: "Tambaram", path: "/chennai/e-waste-recycling-tambaram" },

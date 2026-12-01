@@ -1,18 +1,19 @@
 import { MailIcon, PhoneIcon } from "@/components/ui/Icons";
 import { OfficeMap } from "@/components/ui/OfficeMap";
 import { Eyebrow, Heading, Lede, bg, container, sectionY } from "@/components/ui/Section";
-import { site } from "@/lib/site";
+import { getSection } from "@/lib/page-content";
+import { getSettings } from "@/lib/settings";
 
-export function Locations() {
+export async function Locations() {
+  const [site, sec] = await Promise.all([getSettings(), getSection("home", "home.locations")]);
   return (
     <section id="locations" aria-labelledby="locations-heading" className={`${bg.ivory} ${sectionY}`}>
       <div className={`${container} grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16 xl:gap-24`}>
         <div>
-          <Eyebrow>Locations</Eyebrow>
-          <Heading id="locations-heading">Find us in Chennai and Mumbai.</Heading>
+          <Eyebrow>{sec.eyebrow}</Eyebrow>
+          <Heading id="locations-heading">{sec.heading}</Heading>
           <Lede>
-            Four offices coordinate pickups in and around both cities. Somewhere
-            else? Ask us and we’ll discuss what’s possible.
+            {sec.intro}
           </Lede>
           <ul className="mt-9 space-y-4 font-display text-[0.98rem] font-bold text-[#141414]">
             <li>

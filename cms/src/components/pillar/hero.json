@@ -17,7 +17,9 @@
         "sorting-line",
         "crate-sorting",
         "drive-repair",
-        "office-clutter"
+        "office-clutter",
+        "old-computers",
+        "laptop-stack"
       ],
       "default": "boards",
       "required": true

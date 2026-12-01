@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_pillar_feature_points",
+  "info": {
+    "displayName": "Feature point",
+    "icon": "bulletList",
+    "description": "One point, factor, column or checklist line in a page section. Icon is optional; without one the point shows its number."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "building",
+        "calendar",
+        "chip",
+        "clipboard",
+        "desktop",
+        "document",
+        "erase",
+        "laptop",
+        "layers",
+        "lock",
+        "magnet",
+        "mobile",
+        "pin",
+        "plug",
+        "recycle",
+        "search",
+        "server",
+        "shred",
+        "tools",
+        "truck",
+        "users",
+        "warehouse"
+      ]
+    },
+    "body": {
+      "type": "text"
+    }
+  }
+}

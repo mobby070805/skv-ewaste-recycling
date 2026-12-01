@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { chennaiBranches as branches } from "@/lib/chennai";
+import type { Branch } from "@/lib/chennai";
 
 /** The homepage's display face, as in every section below its hero. */
 const hero = "font-display";
@@ -13,7 +13,7 @@ const openHref = (q: string) => `https://www.google.com/maps/search/?api=1&query
  * Our branches in Chennai: a card per branch on the left (selecting one moves
  * the map), the embedded Google map on the right. The map is lazy-loaded.
  */
-export function ChennaiBranches({ title, intro }: { title: string; intro: string }) {
+export function ChennaiBranches({ title, intro, branches }: { title: string; intro: string; branches: Branch[] }) {
   const [active, setActive] = useState(0);
   const office = branches[active];
 

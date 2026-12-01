@@ -1,18 +1,10 @@
 import type { ComponentType, SVGProps } from "react";
 import { BuildingIcon, ClipboardCheckIcon, PinIcon, UsersIcon } from "@/components/ui/Icons";
 import { MobileLabel } from "@/components/ui/MobileLabel";
-import { stats } from "@/lib/site";
+import { getSettings } from "@/lib/settings";
 
 const icons: ComponentType<SVGProps<SVGSVGElement>>[] = [ClipboardCheckIcon, UsersIcon, BuildingIcon, PinIcon];
 
-/** The four figures published on SKV's About page (see lib/site.ts). */
-const items = stats.map((s, i) => ({
-  title: `${s.value}${s.suffix}`,
-  value: s.value,
-  suffix: s.suffix,
-  sub: s.label,
-  Icon: icons[i],
-}));
 
 const divider =
   "before:absolute before:top-1/2 before:left-0 before:h-[3em] before:w-px before:-translate-y-1/2 before:bg-[#e2dfd6]";
@@ -22,7 +14,15 @@ const divider =
  * title, quiet sub-line, thin separators. From 1024px it scales with the
  * viewport like the hero; a 2 × 2 grid on phones and tablets.
  */
-export function CredibilityStrip() {
+export async function CredibilityStrip() {
+  // The figures from the site settings (CMS), up to four.
+  const items = (await getSettings()).stats.slice(0, 4).map((s, i) => ({
+    title: `${s.value}${s.suffix}`,
+    value: s.value,
+    suffix: s.suffix,
+    sub: s.label,
+    Icon: icons[i % icons.length],
+  }));
   return (
     <section
       aria-label="Credentials"

@@ -6,7 +6,7 @@ import tnpcb from "@/assets/images/cert-tnpcb.webp";
 import mobileArt from "@/assets/images/hero-mobile-art.webp";
 import { HeroVisual } from "@/components/ui/HeroVisual";
 import { MobileLabel } from "@/components/ui/MobileLabel";
-import { enquiryHref } from "@/lib/site";
+import { getSection } from "@/lib/page-content";
 
 const ArrowGlyph = () => (
   <svg
@@ -31,12 +31,12 @@ const marks = [
   { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company" },
 ];
 
-/** Phones: the same marks with names, ordered as in the client's mobile mockup. */
-const mobileMarks = [
-  { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company", name: "ISO 9001", desc: "Quality Management" },
-  { src: iso14001, alt: "ISO 14001 Environmental Management System", name: "ISO 14001", desc: "Environmental Management" },
-  { src: r2, alt: "R2v3 Certified Responsible Recycling", name: "R2 Certified", desc: "Responsible Recycling" },
-  { src: tnpcb, alt: "Tamil Nadu Pollution Control Board (TNPCB)", name: "TNPCB", desc: "Authorised Collector" },
+/** Phones: the same marks with names (from the CMS, in this order), as in the client's mobile mockup. */
+const mobileLogos = [
+  { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company" },
+  { src: iso14001, alt: "ISO 14001 Environmental Management System" },
+  { src: r2, alt: "R2v3 Certified Responsible Recycling" },
+  { src: tnpcb, alt: "Tamil Nadu Pollution Control Board (TNPCB)" },
 ];
 
 /* Button sizes are in em of the button's own text so they scale with it. */
@@ -51,7 +51,11 @@ const btn =
  * composition keeps the same proportions at every desktop width. Below
  * 1024px it stacks: text, then the photograph.
  */
-export function Hero() {
+export async function Hero() {
+  // Words from the CMS (Page "home", section "home.hero"); a new line in the heading is a desktop line break.
+  const s = await getSection("home", "home.hero");
+  const lines = s.heading.split(/\r?\n/);
+  const mobileMarks = mobileLogos.map((logo, i) => ({ ...logo, name: s.items[i]?.title ?? "", desc: s.items[i]?.body ?? "" }));
   return (
     <section
       id="top"
@@ -80,30 +84,33 @@ export function Hero() {
             id="hero-heading"
             className="relative text-[length:7.3vw] leading-[1.045] font-bold tracking-[-0.03em] text-[#141414] max-md:max-w-[68%] max-md:font-extrabold max-md:text-[length:5.45vw] max-md:leading-[1.1] max-md:text-white sm:text-[length:6vw] md:text-[length:5.6vw] lg:text-[length:3.35em]"
           >
-            E-Waste Recycling &amp;
-            <br className="max-md:hidden" /> IT Asset<br className="md:hidden" /> Management
-            <br className="max-md:hidden" /> Solutions{" "}
-            <span className="text-[#0a6a22] max-md:block max-md:text-[#b5e63c]">for Businesses</span>
+            {lines.map((line, i) => (
+              <span key={i}>
+                {i > 0 && <br className="max-md:hidden" />}
+                {i > 0 && " "}
+                {line}
+              </span>
+            ))}{" "}
+            <span className="text-[#0a6a22] max-md:block max-md:text-[#b5e63c]">{s.highlight}</span>
           </h1>
 
           <p className="relative mt-6 max-w-[28.6em] text-[1rem] leading-[1.52] font-semibold text-[#474747] max-md:mt-4 max-md:max-w-[52%] max-md:text-[0.8rem] max-md:leading-[1.45] max-md:font-medium max-md:text-white/90 lg:mt-[1.3em] lg:text-[length:max(15px,0.975em)]">
-            Responsible collection, recycling and secure disposal of electronic
-            waste and retired IT assets for corporate organisations.
+            {s.intro}
           </p>
 
           <div className="relative mt-8 flex flex-col gap-3 max-md:mt-5 max-md:max-w-[50%] max-[380px]:max-w-[62%]! max-md:items-stretch sm:flex-row sm:gap-[1.15rem] lg:mt-[2.05em] lg:gap-[0.9em]">
             <a
-              href={enquiryHref}
+              href={s.buttonLink}
               className={`${btn} bg-[#3d9f25] text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] hover:bg-[#2f8a1b] max-md:h-11 max-md:rounded-xl max-md:px-3 max-md:text-[0.78rem] max-[380px]:text-[0.74rem] max-md:normal-case max-md:border max-md:border-white/45 max-md:shadow-[0_8px_18px_-10px_rgba(1,52,28,0.7)]`}
             >
-              Request a Pickup
+              {s.button}
               <ArrowGlyph />
             </a>
             <a
-              href="#services"
+              href={s.secondaryLink}
               className={`${btn} border-2 border-[#0a5c1f] text-[#0a5c1f] max-md:hidden hover:bg-[#0a5c1f]/[0.06] max-md:h-11 max-md:rounded-xl max-md:border-white/90 max-md:px-3 max-md:text-[0.78rem] max-[380px]:text-[0.74rem] max-md:text-white max-md:normal-case`}
             >
-              Explore Our Services
+              {s.secondary}
               <ArrowGlyph />
             </a>
           </div>
@@ -128,7 +135,7 @@ export function Hero() {
 
         {/* Phones: titled certification row on cream below the panel */}
         <div className="px-4 pt-3 pb-6 md:hidden">
-          <MobileLabel>Our Certifications</MobileLabel>
+          <MobileLabel>{s.eyebrow}</MobileLabel>
           <ul aria-label="Certifications and compliance" className="mt-5 grid grid-cols-4">
             {mobileMarks.map((m, i) => (
               <li

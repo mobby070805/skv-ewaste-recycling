@@ -3,14 +3,17 @@ import Link from "next/link";
 import team from "@/assets/images/pickup-team.webp";
 import { PhoneIcon } from "@/components/ui/Icons";
 import { Arrow, container, outlineBtn, primaryBtn } from "@/components/ui/Section";
-import { site, stats } from "@/lib/site";
+import { getSection, paragraphs } from "@/lib/page-content";
+import { fillDetails, getSettings } from "@/lib/settings";
 
 /**
  * Opening of the About page: breadcrumb, H1 and introduction on the left, the
  * client-supplied pickup-team cut-out on a white panel on the right, and the
  * four published figures underneath. Copy follows SKV's existing About text.
  */
-export function AboutHero() {
+export async function AboutHero() {
+  const [site, s] = await Promise.all([getSettings(), getSection("about", "about.hero")]);
+  const { stats } = site;
   return (
     <section aria-labelledby="about-page-heading" className="relative overflow-hidden bg-[#faf8f3]">
       <div className={`${container} pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20`}>
@@ -36,22 +39,21 @@ export function AboutHero() {
               id="about-page-heading"
               className="font-display text-[clamp(2.2rem,1.3rem+3vw,4rem)] leading-[1.05] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]"
             >
-              Your partner for{" "}
-              <span className="text-[#0a6a22]">{"responsible end‑of‑life electronics."}</span>
+              {s.heading}{" "}
+              <span className="text-[#0a6a22]">{s.highlight}</span>
             </h1>
             <p className="mt-7 max-w-[38rem] text-[clamp(1.02rem,0.95rem+0.3vw,1.18rem)] leading-[1.7] text-[#2b2b2b]">
-              {site.legalName} helps organisations in Chennai and Mumbai retire IT
-              and electronic equipment the right way.
+              {fillDetails(s.intro, site)}
             </p>
-            <p className="mt-4 max-w-[38rem] text-[1rem] leading-[1.7] text-pretty text-[#474747]">
-              We collect from your premises, destroy the data, recover what still
-              has value and recycle the rest, with the records your compliance team
-              needs at every step.
-            </p>
+            {paragraphs(fillDetails(s.body, site)).map((p) => (
+              <p key={p} className="mt-4 max-w-[38rem] text-[1rem] leading-[1.7] text-pretty text-[#474747]">
+                {p}
+              </p>
+            ))}
             {/* Phones: only the main button. */}
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#enquiry" className={primaryBtn}>
-                Request a Pickup <Arrow />
+              <a href={s.buttonLink} className={primaryBtn}>
+                {s.button} <Arrow />
               </a>
               <a href={site.phoneHref} className={`${outlineBtn} max-sm:hidden`}>
                 <PhoneIcon className="size-4" /> {site.phoneDisplay}

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_site_social_links",
+  "info": {
+    "displayName": "Social link",
+    "icon": "link",
+    "description": "A profile on a social platform."
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": [
+        "Facebook",
+        "Instagram",
+        "LinkedIn",
+        "YouTube",
+        "X"
+      ],
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300,
+      "regex": "^https://\\S+$"
+    }
+  }
+}

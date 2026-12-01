@@ -1,0 +1,56 @@
+{
+  "collectionName": "components_page_sections",
+  "info": {
+    "displayName": "Section",
+    "icon": "layout",
+    "description": "One section of the page. Its key says where it appears on the website: don't change the key. Fill in only the fields that section uses; a new line in a heading starts a new line on the page."
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "maxLength": 60,
+      "required": true,
+      "regex": "^[a-z0-9.-]+$"
+    },
+    "eyebrow": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "heading": {
+      "type": "string",
+      "maxLength": 250
+    },
+    "headingHighlight": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "intro": {
+      "type": "text"
+    },
+    "body": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "component": "page.item",
+      "repeatable": true
+    },
+    "buttonLabel": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "buttonLink": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "secondaryLabel": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "secondaryLink": {
+      "type": "string",
+      "maxLength": 300
+    }
+  }
+}

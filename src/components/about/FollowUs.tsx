@@ -7,33 +7,38 @@ import {
 } from "@/components/ui/BrandLogos";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Heading, Lede, bg, container, sectionY } from "@/components/ui/Section";
-import { site, whatsappHref } from "@/lib/site";
-
-const profile = (label: string) => site.social.find((s) => s.label === label)?.href ?? "";
+import { getSection, type Section } from "@/lib/page-content";
+import { getSettings, whatsappLink, type Settings } from "@/lib/settings";
 
 type Channel = { name: string; handle: string; action: string; href: string; logo: ReactNode; colour: string };
 
-const channels: Channel[] = [
+/** One card per platform SKV has a profile on (site settings, CMS), then WhatsApp. */
+const channelsFor = (site: Settings, sec: Section): Channel[] => {
+  const action = (name: string, fallback: string) => sec.items.find((i) => i.title === name)?.label || fallback;
+  const profile = (label: string) => site.social.find((s) => s.label === label)?.href ?? "";
+  /** The account name at the end of a profile address, e.g. ".../skvewasterecycling/" → "skvewasterecycling". */
+  const handle = (label: string) => profile(label).replace(/\/+$/, "").split("/").pop() ?? "";
+  return [
   {
     name: "LinkedIn",
     handle: site.legalName,
-    action: "Follow on LinkedIn",
+    action: action("LinkedIn", "Follow on LinkedIn"),
     href: profile("LinkedIn"),
     logo: <LinkedInBrandLogo className="size-12" />,
     colour: "#0A66C2",
   },
   {
     name: "Instagram",
-    handle: "@skvewasterecycling",
-    action: "Follow on Instagram",
+    handle: `@${handle("Instagram")}`,
+    action: action("Instagram", "Follow on Instagram"),
     href: profile("Instagram"),
     logo: <InstagramBrandLogo className="size-12" />,
     colour: "#C837AB",
   },
   {
     name: "Facebook",
-    handle: "skvewasterecyclingpvtltd",
-    action: "Follow on Facebook",
+    handle: handle("Facebook"),
+    action: action("Facebook", "Follow on Facebook"),
     href: profile("Facebook"),
     logo: <FacebookBrandLogo className="size-12" />,
     colour: "#1877F2",
@@ -41,30 +46,31 @@ const channels: Channel[] = [
   {
     name: "WhatsApp",
     handle: site.phoneDisplay,
-    action: "Chat on WhatsApp",
-    href: whatsappHref(),
+    action: action("WhatsApp", "Chat on WhatsApp"),
+    href: whatsappLink(site),
     logo: <WhatsAppBrandLogo className="size-12" />,
     colour: "#128C7E",
   },
-];
+  ].filter((c) => c.href);
+};
 
 /**
  * SKV's social profiles and WhatsApp, each with its own brand logo. The intro
  * follows the overview on SKV's LinkedIn company page.
  */
-export function FollowUs() {
+export async function FollowUs() {
+  const [settings, sec] = await Promise.all([getSettings(), getSection("about", "about.follow-us")]);
+  const channels = channelsFor(settings, sec);
   return (
     <section id="follow-us" aria-labelledby="follow-us-heading" className={`${bg.ivory} ${sectionY}`}>
       <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16 xl:gap-24`}>
         <div>
-          <Eyebrow>Follow SKV</Eyebrow>
+          <Eyebrow>{sec.eyebrow}</Eyebrow>
           <Heading id="follow-us-heading">
-            Stay connected with <span className="text-[#0a6a22]">SKV.</span>
+            {sec.heading} <span className="text-[#0a6a22]">{sec.highlight}</span>
           </Heading>
           <Lede>
-            A government-authorised e-waste recycling and management company based in Chennai, we work with corporate
-            offices, IT companies, banks, financial institutions and industry across India. Follow our pages for news and
-            updates from the team.
+            {sec.intro}
           </Lede>
         </div>
 

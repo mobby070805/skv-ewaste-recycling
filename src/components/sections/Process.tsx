@@ -6,40 +6,32 @@ import step3 from "@/assets/images/process-step-3.webp";
 import step4 from "@/assets/images/process-step-4.webp";
 import { CogIcon, LayersIcon, RecycleIcon, TruckIcon } from "@/components/ui/Icons";
 import { container } from "@/components/ui/Section";
+import { getSection, withBreaks } from "@/lib/page-content";
 
 type Step = {
-  title: string;
-  body: string;
   image: StaticImageData;
   alt: string;
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
 };
 
-const steps: Step[] = [
+/** Photo and icon for each step, in order; the step words come from the CMS. */
+const visuals: Step[] = [
   {
-    title: "Collection",
-    body: "We pick up from one office or many and transport everything securely.",
     image: step1,
     alt: "Wrapped pallets of retired IT equipment beside an e-waste collection truck",
     Icon: TruckIcon,
   },
   {
-    title: "Dismantling",
-    body: "Devices are taken apart and hazardous parts are isolated for safe treatment.",
     image: step2,
     alt: "Gloved technician unscrewing parts from an opened laptop",
     Icon: CogIcon,
   },
   {
-    title: "Segregation",
-    body: "Boards, metals, plastics and storage media are sorted into their own streams.",
     image: step3,
     alt: "Labelled bins of circuit boards, metals, plastics and storage media",
     Icon: LayersIcon,
   },
   {
-    title: "Recycling & Recovery",
-    body: "Reusable parts and materials go back into use; the rest is recycled safely.",
     image: step4,
     alt: "Recovered copper wire and aluminium ready for reuse",
     Icon: RecycleIcon,
@@ -69,7 +61,9 @@ function LeafMark() {
  * green arrow buttons on the seams, and a faint recycling mark behind the
  * header. Cards stand upright and stack on tablets and phones.
  */
-export function Process() {
+export async function Process() {
+  const sec = await getSection("home", "home.process");
+  const steps = visuals.map((v, i) => ({ ...v, title: sec.items[i]?.title ?? "", body: sec.items[i]?.body ?? "" }));
   return (
     <section id="process" aria-labelledby="process-heading" className="relative overflow-hidden bg-[#f3f1ea] py-16 sm:py-20 lg:py-24">
       <div className={`${container} relative`}>
@@ -83,17 +77,16 @@ export function Process() {
         <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div>
             <p className="flex items-center gap-4 font-display text-[0.78rem] font-bold tracking-[0.06em] text-[#1f6b2a] uppercase xl:text-[0.84rem]">
-              Our recycling process
+              {sec.eyebrow}
             </p>
             <h2
               id="process-heading"
               className="mt-5 font-display text-[clamp(2.1rem,1.3rem+2.7vw,3.7rem)] leading-[1.04] font-extrabold tracking-[-0.025em] text-[#141414]"
             >
-              From your door to
-              <br /> recovered material.
+              {withBreaks(sec.heading)}
             </h2>
             <p className="mt-4 text-[clamp(1.02rem,0.95rem+0.35vw,1.25rem)] text-[#474747]">
-              Here’s what happens to every item we take away.
+              {sec.intro}
             </p>
           </div>
 
@@ -101,7 +94,7 @@ export function Process() {
             <LeafMark />
             <span aria-hidden="true" className="h-16 w-px bg-[#0f3b1d]/25" />
             <p className="max-w-[16rem] text-[1.1rem] leading-[1.3] text-[#2b2b2b] lg:max-w-[14.5rem] lg:text-[1.25rem] xl:max-w-[16rem] xl:text-[1.4rem]">
-              A responsible, end{"\u2011"}to{"\u2011"}end e{"\u2011"}waste recycling process.
+              {sec.body}
             </p>
           </div>
         </div>

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
+import { getPageMeta } from "@/lib/page-content";
+import { getSiteInfo, type SiteInfo } from "@/lib/settings";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { ServicesGrid, ServicesHelp, ServicesHero } from "@/components/services/ServicesSections";
-import { mainServices, site } from "@/lib/site";
-import { fullTitle } from "@/lib/seo";
+import { mainServices } from "@/lib/site";
 
-const page = "E-Waste Recycling Services";
-const title = fullTitle(page);
-const description =
-  "E-waste recycling, corporate e-waste recycling, HDD degaussing and IT office demolition from SKV E-Waste Recycling Pvt. Ltd., a certified recycler in India.";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteInfo();
+  const { page, title, description } = await getPageMeta("services");
+  return {
   title: page,
   description,
   alternates: { canonical: "/services" },
@@ -27,8 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
 };
+}
 
-const jsonLd = {
+const jsonLdFor = (site: SiteInfo, { title, description }: { title: string; description: string }) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -58,9 +59,10 @@ const jsonLd = {
       ],
     },
   ],
-};
+});
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const jsonLd = jsonLdFor(await getSiteInfo(), await getPageMeta("services"));
   return (
     <>
       <script

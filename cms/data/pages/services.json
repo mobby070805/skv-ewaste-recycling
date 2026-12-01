@@ -1,0 +1,46 @@
+{
+  "title": "Services",
+  "slug": "services",
+  "sections": [
+    {
+      "key": "services.hero",
+      "heading": "Four ways we take",
+      "headingHighlight": "e‑waste off your hands.",
+      "intro": "Whether it is a single old laptop or a whole office floor, pick the service that matches the job. Each one is run by our own team from our Chennai and Mumbai branches."
+    },
+    {
+      "key": "services.grid",
+      "buttonLabel": "Explore service",
+      "secondaryLabel": "Enquire now",
+      "items": [
+        {
+          "title": "E-Waste Recycling",
+          "label": "For homes, shops and small offices",
+          "body": "Bring us old computers, phones, appliances, batteries and wiring. After a quick inspection we agree a price, then our team picks everything up from your home or shop.\n\nFree inspection before pickup\nPayment for items with resale value\nRecycling certificate with every pickup"
+        },
+        {
+          "title": "Corporate E-Waste Recycling",
+          "label": "For businesses and institutions",
+          "body": "Retire laptops, servers and office IT in bulk, from one floor or several sites, with the data destroyed and the paperwork ready for your auditors.\n\nMulti-site collection planning\nBlancco erasure, degaussing or shredding\nErasure reports for every device"
+        },
+        {
+          "title": "Hard Disk Degaussing",
+          "label": "For drives that hold sensitive data",
+          "body": "A powerful magnetic field scrambles everything stored on hard drives and other magnetic media, so nothing can be recovered before the drive is recycled.\n\nDrives verified before erasure\nDocumented destruction for your records\nBest for drives being retired"
+        },
+        {
+          "title": "Office Demolition",
+          "label": "For offices closing, moving or refitting",
+          "body": "We clear desks, glass partitions, false ceilings, network wiring and floor coverings, then route the computers and other hardware to proper recycling.\n\nInteriors and IT cleared in one job\nWork scheduled around your move\nEco-friendly disposal of the debris"
+        }
+      ]
+    },
+    {
+      "key": "services.help",
+      "heading": "Not sure which service fits?",
+      "intro": "Leave your number and tell us roughly what you have. We’ll point you to the right service, or combine them into one pickup."
+    }
+  ],
+  "metaTitle": "E-Waste Recycling Services",
+  "metaDescription": "E-waste recycling, corporate e-waste recycling, HDD degaussing and IT office demolition from SKV E-Waste Recycling Pvt. Ltd., a certified recycler in India."
+}

@@ -86,6 +86,12 @@
       "repeatable": false,
       "required": true
     },
+    "features": {
+      "type": "component",
+      "component": "pillar.feature",
+      "repeatable": true,
+      "max": 4
+    },
     "offer": {
       "type": "component",
       "component": "pillar.offer",
@@ -96,19 +102,27 @@
       "type": "component",
       "component": "pillar.industries",
       "repeatable": false,
-      "required": true
+      "required": false
     },
     "certifications": {
       "type": "component",
       "component": "pillar.certifications",
       "repeatable": false,
-      "required": true
+      "required": false
     },
     "branches": {
       "type": "component",
       "component": "pillar.heading",
       "repeatable": false,
-      "required": true
+      "required": false
+    },
+    "findUsTitle": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "linkOtherPages": {
+      "type": "boolean",
+      "default": true
     },
     "faq": {
       "type": "component",

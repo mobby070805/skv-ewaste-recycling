@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PillarBody, PillarShell, PillarSkeleton, pillarMetadata } from "@/components/chennai/PillarPage";
 import { getLivePaths, getServicePage, getServicePageList } from "@/lib/service-pages";
+import { getSettings } from "@/lib/settings";
 
 /**
  * Service and landing pages, written in the CMS ("Service page") and
@@ -16,9 +17,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/chennai/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const page = await getServicePage(slug);
+  const [page, settings] = await Promise.all([getServicePage(slug), getSettings()]);
   if (!page) return { title: "Page not found", robots: { index: false } };
-  return pillarMetadata(page);
+  return pillarMetadata(page, settings);
 }
 
 /** The header and footer don't depend on the address, so they show at once while the content loads. */

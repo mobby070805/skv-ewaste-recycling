@@ -4,53 +4,30 @@ import { IconTile, type TileTone } from "@/components/ui/IconTile";
 import { RecycleIcon, ShieldIcon, TruckIcon, LayersIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Heading, Lede, bg, container, sectionY } from "@/components/ui/Section";
+import { getSection } from "@/lib/page-content";
 import { serviceNames, serviceSlug } from "@/lib/site";
 
-/** SKV's own one-line summary of its work, split into its four stages. */
-const stages: {
-  title: string;
-  body: string;
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
-  tone: TileTone;
-}[] = [
-  {
-    title: "Collect",
-    body: "Pickups planned around your quantity and timeline, from twenty laptops to a full IT floor.",
-    Icon: TruckIcon,
-    tone: "green",
-  },
-  {
-    title: "Destroy the data",
-    body: "Software erasure, HDD degaussing or physical destruction, chosen for each device.",
-    Icon: ShieldIcon,
-    tone: "blue",
-  },
-  {
-    title: "Recover value",
-    body: "Equipment that still works is wiped and resold; useful parts and materials are recovered.",
-    Icon: LayersIcon,
-    tone: "peach",
-  },
-  {
-    title: "Recycle the rest",
-    body: "Responsible dismantling and recycling keep hazardous components out of landfill and informal scrap.",
-    Icon: RecycleIcon,
-    tone: "green",
-  },
+/** Icon and colour for each stage, in order; the stage words come from the CMS. */
+const looks: { Icon: ComponentType<SVGProps<SVGSVGElement>>; tone: TileTone }[] = [
+  { Icon: TruckIcon, tone: "green" },
+  { Icon: ShieldIcon, tone: "blue" },
+  { Icon: LayersIcon, tone: "peach" },
+  { Icon: RecycleIcon, tone: "green" },
 ];
 
-export function WhatWeDo() {
+export async function WhatWeDo() {
+  const sec = await getSection("about", "about.what-we-do");
+  const stages = sec.items.map((s, i) => ({ ...s, ...looks[i % looks.length] }));
   return (
     <section id="what-we-do" aria-labelledby="what-we-do-heading" className={`${bg.sand} ${sectionY}`}>
       <div className={container}>
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16 xl:gap-24">
           <div>
-            <Eyebrow>What we do</Eyebrow>
-            <Heading id="what-we-do-heading">One partner from pickup to recycling.</Heading>
+            <Eyebrow>{sec.eyebrow}</Eyebrow>
+            <Heading id="what-we-do-heading">{sec.heading}</Heading>
           </div>
           <Lede className="lg:mb-1">
-            Every job follows the same path, with records for your files at each
-            step. Tell us what you have and we&rsquo;ll plan the rest.
+            {sec.intro}
           </Lede>
         </div>
 
@@ -78,7 +55,7 @@ export function WhatWeDo() {
 
         <div className="mt-12 border-t border-[#dcd9d0] pt-8 lg:mt-14">
           <p className="font-display text-[0.75rem] font-bold tracking-[0.08em] text-[#141414] uppercase">
-            Our services
+            {sec.secondary}
           </p>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {serviceNames.map((name) => (

@@ -13,45 +13,16 @@ import {
 } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { container } from "@/components/ui/Section";
+import { getSection } from "@/lib/page-content";
 
-type Reason = {
-  title: string;
-  body: string;
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
-};
-
-/** Reasons drawn from SKV's existing website copy, in the mockup's order. */
-const reasons: Reason[] = [
-  {
-    title: "Planned Around Your Requirements",
-    body: "Whether it's twenty laptops or a full IT floor, tell us your quantity and timeline. We'll propose a suitable collection plan.",
-    Icon: CalendarCheckIcon,
-  },
-  {
-    title: "Better for People & Environment",
-    body: "Responsible dismantling and recycling help prevent hazardous components from entering landfills and informal scrap channels.",
-    Icon: LeafIcon,
-  },
-  {
-    title: "Secure Data Handling",
-    body: "Choose suitable data sanitisation options, including software erasure, HDD degaussing or physical destruction.",
-    Icon: ShieldIcon,
-  },
-  {
-    title: "Easy Coordination",
-    body: "One point of contact for scheduling, loading and transportation, with coordination from our operational locations.",
-    Icon: UsersIcon,
-  },
-  {
-    title: "Records for Your Files",
-    body: "Ask our team about available collection records, handover documentation and recycling-related certificates.",
-    Icon: DocumentIcon,
-  },
-  {
-    title: "Transparent Process",
-    body: "Get clear information about collection, processing and the responsible handling of your electronic waste.",
-    Icon: ClipboardCheckIcon,
-  },
+/** Icon for each reason, in order; the reasons' words come from the CMS (shared by the homepage and About page). */
+const icons: ComponentType<SVGProps<SVGSVGElement>>[] = [
+  CalendarCheckIcon,
+  LeafIcon,
+  ShieldIcon,
+  UsersIcon,
+  DocumentIcon,
+  ClipboardCheckIcon,
 ];
 
 /**
@@ -60,7 +31,10 @@ const reasons: Reason[] = [
  * bands, the faint recycling mark and the corner leaf (all cut from the
  * mockup) blend in without edges. Six reasons sit in a ruled 2 × 3 grid.
  */
-export function WhySkv() {
+export async function WhySkv() {
+  const sec = await getSection("home", "home.why-skv");
+  const reasons = sec.items.map((r, i) => ({ ...r, Icon: icons[i % icons.length] }));
+  const lines = sec.heading.split("\n");
   return (
     <section
       id="why-skv"
@@ -88,18 +62,22 @@ export function WhySkv() {
 
         <div className="relative max-w-[64rem]">
           <p className="flex items-center gap-4 font-[family-name:var(--font-hero)] text-[0.78rem] font-bold tracking-[0.04em] text-[#141414] uppercase xl:text-[0.86rem]">
-            Why choose SKV
+            {sec.eyebrow}
           </p>
           <h2
             id="why-heading"
             className="mt-5 font-[family-name:var(--font-hero)] text-[clamp(2.1rem,1.1rem+3vw,3.85rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#141414]"
           >
-            A recycling partner your
-            <br className="hidden sm:block" /> compliance team can rely on.
+            {lines.map((line, i) => (
+              <span key={i}>
+                {i > 0 && <br className="hidden sm:block" />}
+                {i > 0 && " "}
+                {line}
+              </span>
+            ))}
           </h2>
           <p className="mt-5 max-w-[42rem] text-[clamp(1.02rem,0.95rem+0.35vw,1.3rem)] leading-[1.5] text-[#474747]">
-            Simple to work with, careful with your data and committed to
-            environmental responsibility.
+            {sec.intro}
           </p>
         </div>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ChennaiBranches } from "@/components/chennai/ChennaiBranches";
+import { ChennaiFeature } from "@/components/chennai/ChennaiFeature";
 import { ChennaiQuote } from "@/components/chennai/ChennaiQuote";
 import {
   breadcrumbTrail,
@@ -22,12 +23,14 @@ import { container } from "@/components/ui/Section";
 import { fullTitle, stripBrand } from "@/lib/seo";
 import { SwipeAutoplay } from "@/components/ui/SwipeAutoplay";
 import { chennaiBranches } from "@/lib/chennai";
+import { getSettings, type Settings } from "@/lib/settings";
 import { mediaUrl } from "@/lib/cms";
 import type { PillarContent } from "@/lib/pillar";
 import { navLinks, site } from "@/lib/site";
 
 /** Page metadata for a pillar page: title, description, canonical URL and share card. */
-export function pillarMetadata(content: PillarContent): Metadata {
+export function pillarMetadata(content: PillarContent, settings: Settings): Metadata {
+  const name = settings.name;
   // "<meta title or H1> | SKV E-Waste Recycling Pvt. Ltd." (lib/seo.ts); an old "| SKV…" ending in the CMS is dropped.
   const title = stripBrand(content.metaTitle || content.h1);
   const full = fullTitle(title);
@@ -35,7 +38,7 @@ export function pillarMetadata(content: PillarContent): Metadata {
   const share = content.shareImage;
   const image = share
     ? { url: mediaUrl(share.url), width: share.width, height: share.height, alt: share.alternativeText || title }
-    : { url: "/og-image.jpg", width: 1200, height: 630, alt: `${site.name} — ${title}` };
+    : { url: "/og-image.jpg", width: 1200, height: 630, alt: `${name} — ${title}` };
   return {
     title: { absolute: full },
     description,
@@ -44,7 +47,7 @@ export function pillarMetadata(content: PillarContent): Metadata {
     openGraph: {
       type: "website",
       url: content.path,
-      siteName: site.name,
+      siteName: name,
       locale: "en_IN",
       title: full,
       description,
@@ -55,7 +58,7 @@ export function pillarMetadata(content: PillarContent): Metadata {
 }
 
 /** Structured data: the service, its Chennai branches and offer list, the page, breadcrumb and FAQs. */
-function pillarJsonLd(content: PillarContent) {
+function pillarJsonLd(content: PillarContent, settings: Settings) {
   const description = content.description;
   const pageUrl = `${site.url}${content.path}`;
   return {
@@ -69,12 +72,12 @@ function pillarJsonLd(content: PillarContent) {
         description,
         provider: { "@id": `${site.url}/#organization` },
         areaServed: { "@type": "City", name: "Chennai" },
-        availableChannel: chennaiBranches.map((o) => ({
+        availableChannel: chennaiBranches(settings.offices).map((o) => ({
           "@type": "ServiceChannel",
-          servicePhone: site.phoneSchema,
+          servicePhone: settings.phoneSchema,
           serviceLocation: {
             "@type": "Place",
-            name: `${site.name} — ${o.area}`,
+            name: `${settings.name} — ${o.area}`,
             address: {
               "@type": "PostalAddress",
               streetAddress: o.street,
@@ -152,24 +155,37 @@ export function PillarShell({ children }: { children: ReactNode }) {
  * A pillar page's content: its structured data and the shared sections filled
  * with `content`. `live` lists the live paths, so links wait for their page.
  */
-export function PillarBody({ content, live }: { content: PillarContent; live: ReadonlySet<string> }) {
+/** What a page set to link to no other pages may link to: nothing. */
+const noLinks: ReadonlySet<string> = new Set();
+
+export async function PillarBody({ content, live: livePaths }: { content: PillarContent; live: ReadonlySet<string> }) {
+  const settings = await getSettings();
+  // A page set to link to no other pages (CMS: linkOtherPages off) gets no card, industry or area links.
+  const live = content.linkOtherPages ? livePaths : noLinks;
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(pillarJsonLd(content)).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(pillarJsonLd(content, settings)).replace(/</g, "\\u003c"),
         }}
       />
       <ChennaiHero content={content} />
       <ChennaiFigures />
       <ChennaiWhy content={content} />
+      {/* Page sections written for this page only: the first after Why, the rest after the cards. */}
+      {content.features[0] && <ChennaiFeature feature={content.features[0]} index={0} />}
       <ChennaiSteps content={content} />
       <ChennaiCategories content={content} live={live} />
+      {content.features.slice(1).map((f, i) => (
+        <ChennaiFeature key={f.title} feature={f} index={i + 1} />
+      ))}
       <ChennaiIndustries content={content} live={live} />
       <ChennaiCertifications content={content} />
-      <ChennaiBranches title={content.branches.title} intro={content.branches.intro} />
-      <FindUsOnline />
+      {content.branches && (
+        <ChennaiBranches title={content.branches.title} intro={content.branches.intro} branches={chennaiBranches(settings.offices)} />
+      )}
+      <FindUsOnline title={content.findUsTitle} />
       <ChennaiFaq content={content} />
       <ChennaiAreas live={live} />
       <ChennaiQuote content={content} />

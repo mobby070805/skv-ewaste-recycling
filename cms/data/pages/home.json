@@ -1,0 +1,370 @@
+{
+  "title": "Homepage",
+  "slug": "home",
+  "sections": [
+    {
+      "key": "home.hero",
+      "heading": "E-Waste Recycling &\nIT Asset Management\nSolutions",
+      "headingHighlight": "for Businesses",
+      "intro": "Responsible collection, recycling and secure disposal of electronic waste and retired IT assets for corporate organisations.",
+      "buttonLabel": "Request a Pickup",
+      "buttonLink": "/#enquiry",
+      "secondaryLabel": "Explore Our Services",
+      "secondaryLink": "#services",
+      "eyebrow": "Our Certifications",
+      "items": [
+        {
+          "title": "ISO 9001",
+          "body": "Quality Management"
+        },
+        {
+          "title": "ISO 14001",
+          "body": "Environmental Management"
+        },
+        {
+          "title": "R2 Certified",
+          "body": "Responsible Recycling"
+        },
+        {
+          "title": "TNPCB",
+          "body": "Authorised Collector"
+        }
+      ]
+    },
+    {
+      "key": "home.recycling",
+      "eyebrow": "E-Waste Recycling",
+      "heading": "Beyond Waste.",
+      "headingHighlight": "Into Resource Recovery.",
+      "intro": "We recover metals, plastics and reusable components from retired electronics and put them back to work.",
+      "buttonLabel": "Learn More",
+      "buttonLink": "#service-e-waste-recycling",
+      "items": [
+        {
+          "title": "Circuit boards & components"
+        },
+        {
+          "title": "E-waste collection"
+        },
+        {
+          "title": "IT asset dismantling"
+        },
+        {
+          "title": "Secure equipment processing"
+        },
+        {
+          "title": "Recovered materials"
+        }
+      ]
+    },
+    {
+      "key": "home.core-services",
+      "eyebrow": "Our core services",
+      "heading": "Complete E-Waste\nSolutions for Modern Businesses.",
+      "buttonLabel": "Explore Service",
+      "items": [
+        {
+          "title": "E-Waste Recycling",
+          "body": "Doorstep pickup and certified recycling for old electronics from homes, shops and offices."
+        },
+        {
+          "title": "Corporate E-Waste Recycling",
+          "body": "Bulk IT disposal for businesses, with data destruction and records for your audits."
+        },
+        {
+          "title": "Hard Disk Degaussing",
+          "body": "A strong magnetic field leaves hard drive data unrecoverable, with documented proof."
+        },
+        {
+          "title": "Office Demolition",
+          "body": "Workstations, partitions, cabling and IT cleared from offices, with responsible disposal."
+        }
+      ]
+    },
+    {
+      "key": "home.about",
+      "eyebrow": "About SKV",
+      "heading": "Your partner for",
+      "headingHighlight": "responsible end‑of‑life electronics.",
+      "intro": "SKV E-Waste Recycling Pvt. Ltd. helps organisations in Chennai and Mumbai retire IT and electronic equipment the right way.",
+      "body": "We collect from your premises, destroy the data, recover what still has value and recycle the rest, with the records your compliance team needs at every step.",
+      "buttonLabel": "Explore Our Services",
+      "buttonLink": "#services",
+      "secondaryLabel": "Talk to Our Team",
+      "secondaryLink": "#contact",
+      "items": [
+        {
+          "title": "Authorised collector & bulk consumer of e-waste",
+          "body": "Working to TNPCB policies"
+        }
+      ]
+    },
+    {
+      "key": "home.what-we-recycle",
+      "eyebrow": "What we recycle",
+      "heading": "From laptops to\ndata-centre racks.",
+      "intro": "Not sure if something qualifies? Send us a list of what you have and we’ll confirm what we can collect.",
+      "buttonLabel": "Share Your Equipment List",
+      "buttonLink": "/#enquiry",
+      "items": [
+        {
+          "title": "Computers & Laptops",
+          "body": "Desktops, laptops, monitors and workstations."
+        },
+        {
+          "title": "Servers & Storage",
+          "body": "Rack servers, storage arrays and hard drives."
+        },
+        {
+          "title": "Networking Equipment",
+          "body": "Switches, routers, firewalls and access points."
+        },
+        {
+          "title": "Printers & Peripherals",
+          "body": "Printers, copiers, scanners and accessories."
+        },
+        {
+          "title": "Circuit Boards & Components",
+          "body": "PCBs, cards, modules and loose components."
+        },
+        {
+          "title": "Racks & IT Infrastructure",
+          "body": "Racks, cabling, UPS and data-centre hardware."
+        }
+      ]
+    },
+    {
+      "key": "home.specialist-services",
+      "eyebrow": "Specialist services",
+      "heading": "When you need more than a pickup.",
+      "intro": "Erasure you can certify, value from old systems and clean removal of heavy infrastructure.",
+      "buttonLabel": "Discuss Your Requirement",
+      "buttonLink": "/#enquiry",
+      "items": [
+        {
+          "title": "Blancco Data Erasing",
+          "body": "Certified erasure that leaves devices ready for reuse, with a report and certificate for each one."
+        },
+        {
+          "title": "Data Sanitisation",
+          "body": "The right method for every storage device, chosen by whether it will be reused, resold or recycled."
+        },
+        {
+          "title": "Desktop & Laptop Buyback",
+          "body": "Turn unused or outdated systems into value. Every device is wiped before resale."
+        },
+        {
+          "title": "Infrastructure Disposal",
+          "body": "Racks, UPS units, networking gear and cabling, removed and disposed of properly."
+        }
+      ]
+    },
+    {
+      "key": "home.asset-management",
+      "eyebrow": "Corporate IT asset management",
+      "heading": "Retire IT assets with control, security and value.",
+      "intro": "Refreshing laptops, closing a floor or ending a lease? We manage the retirement of your IT equipment from planning to final certificate.",
+      "buttonLabel": "Plan an IT Asset Disposal",
+      "items": [
+        {
+          "title": "One point of contact",
+          "body": "A single team coordinates every pickup and handover, across all your sites."
+        },
+        {
+          "title": "Data dealt with first",
+          "body": "Drives are erased or destroyed before equipment is reused or recycled."
+        },
+        {
+          "title": "Planned around you",
+          "body": "Removals are scheduled so your teams keep working."
+        },
+        {
+          "title": "Audit-ready records",
+          "body": "Reports and certificates for every erased device."
+        }
+      ]
+    },
+    {
+      "key": "home.process",
+      "eyebrow": "Our recycling process",
+      "heading": "From your door to\nrecovered material.",
+      "intro": "Here’s what happens to every item we take away.",
+      "body": "A responsible, end‑to‑end e‑waste recycling process.",
+      "items": [
+        {
+          "title": "Collection",
+          "body": "We pick up from one office or many and transport everything securely."
+        },
+        {
+          "title": "Dismantling",
+          "body": "Devices are taken apart and hazardous parts are isolated for safe treatment."
+        },
+        {
+          "title": "Segregation",
+          "body": "Boards, metals, plastics and storage media are sorted into their own streams."
+        },
+        {
+          "title": "Recycling & Recovery",
+          "body": "Reusable parts and materials go back into use; the rest is recycled safely."
+        }
+      ]
+    },
+    {
+      "key": "home.why-skv",
+      "eyebrow": "Why choose SKV",
+      "heading": "A recycling partner your\ncompliance team can rely on.",
+      "intro": "Simple to work with, careful with your data and committed to environmental responsibility.",
+      "items": [
+        {
+          "title": "Planned Around Your Requirements",
+          "body": "Whether it's twenty laptops or a full IT floor, tell us your quantity and timeline. We'll propose a suitable collection plan."
+        },
+        {
+          "title": "Better for People & Environment",
+          "body": "Responsible dismantling and recycling help prevent hazardous components from entering landfills and informal scrap channels."
+        },
+        {
+          "title": "Secure Data Handling",
+          "body": "Choose suitable data sanitisation options, including software erasure, HDD degaussing or physical destruction."
+        },
+        {
+          "title": "Easy Coordination",
+          "body": "One point of contact for scheduling, loading and transportation, with coordination from our operational locations."
+        },
+        {
+          "title": "Records for Your Files",
+          "body": "Ask our team about available collection records, handover documentation and recycling-related certificates."
+        },
+        {
+          "title": "Transparent Process",
+          "body": "Get clear information about collection, processing and the responsible handling of your electronic waste."
+        }
+      ]
+    },
+    {
+      "key": "home.industries",
+      "eyebrow": "Industries we serve",
+      "heading": "Serving organisations\nthat run on technology.",
+      "intro": "Every sector retires equipment differently. Choose yours to see how we help.",
+      "items": [
+        {
+          "title": "Corporate Enterprises",
+          "body": "Technology refreshes, office relocations, consolidations and end-of-lease clearances."
+        },
+        {
+          "title": "IT Parks",
+          "body": "Coordinated pickups and office demolition for multi-tenant campuses and facility managers."
+        },
+        {
+          "title": "Banks & Financial Institutions",
+          "body": "Branch and back-office IT disposal with degaussing, certified erasure and drive destruction."
+        },
+        {
+          "title": "Manufacturing",
+          "body": "Industrial electronics, control equipment and production-floor IT."
+        },
+        {
+          "title": "Data Centres",
+          "body": "Servers, storage, networking devices, racks and cabling decommissioned and removed."
+        },
+        {
+          "title": "Educational Institutions",
+          "body": "Computer labs, classroom technology and administrative equipment."
+        },
+        {
+          "title": "Government & Institutional",
+          "body": "Structured disposal of IT assets for public bodies and large institutions."
+        }
+      ]
+    },
+    {
+      "key": "home.locations",
+      "eyebrow": "Locations",
+      "heading": "Find us in Chennai and Mumbai.",
+      "intro": "Four offices coordinate pickups in and around both cities. Somewhere else? Ask us and we’ll discuss what’s possible."
+    },
+    {
+      "key": "home.find-us-online",
+      "eyebrow": "Find us online",
+      "heading": "Listed, reviewed and",
+      "headingHighlight": "easy to verify",
+      "intro": "Every SKV branch is listed on Google and Justdial. Read reviews and check our details on the platforms you already trust before you book a pickup.",
+      "items": [
+        {
+          "title": "Google Business Profile",
+          "body": "Read reviews from our customers and get directions to each branch.",
+          "label": "reviews on Google"
+        },
+        {
+          "title": "Justdial",
+          "body": "See each branch's business listing, address and contact details.",
+          "label": "listing on Justdial"
+        }
+      ]
+    },
+    {
+      "key": "home.faq",
+      "eyebrow": "FAQs",
+      "heading": "Questions businesses ask before a pickup.",
+      "intro": "Can't find your answer? Call us on {phone} or send an enquiry.",
+      "items": [
+        {
+          "title": "Who is SKV E-Waste Recycling?",
+          "body": "{legalName} is a Chennai company that recycles electronics and retires IT equipment for businesses, run from its head office in Ambattur. {founder} is the company’s {founderRole} and has headed the business since {founderSince}."
+        },
+        {
+          "title": "Is SKV a government-authorised recycler?",
+          "body": "Yes. SKV is approved by TNPCB as a collector and bulk handler of e-waste in Chennai, and its processes are certified to ISO 9001:2015 for quality, ISO 14001 for the environment and R2 for responsible recycling."
+        },
+        {
+          "title": "Why do customers choose SKV?",
+          "body": "One accountable partner from pickup to recycling, secure handling of any stored data, and paperwork for every job. That approach has earned SKV more than 15,000 customers and over 10,000 completed projects."
+        },
+        {
+          "title": "Where are SKV’s offices?",
+          "body": "Chennai has three: the head office in Ambattur, plus Arumbakkam and TIDEL Park in Taramani. Mumbai has one, in Andheri West. We collect from businesses in and around both cities; for anywhere else, ask our team."
+        },
+        {
+          "title": "What is e-waste?",
+          "body": "Any electrical or electronic equipment that has reached the end of its use: computers, phones, TVs, appliances, batteries, cables and the circuit boards inside them."
+        },
+        {
+          "title": "Why should e-waste go to an authorised recycler?",
+          "body": "Electronics contain hazardous materials and, often, stored data. An authorised recycler handles both safely, recovers what can be reused, and gives you a record that the job was done properly."
+        },
+        {
+          "title": "What is IT asset disposal (ITAD)?",
+          "body": "The secure retirement of an organisation’s computers, servers and other IT: the data is destroyed, value is recovered from equipment that still works, and the rest is recycled."
+        },
+        {
+          "title": "How do I request a pickup or a quote?",
+          "body": "Use the enquiry form on this page, call or WhatsApp us on {phone}, or email {email}. Sharing the equipment types, approximate quantities and location helps us respond with an accurate plan."
+        }
+      ]
+    },
+    {
+      "key": "home.final-cta",
+      "eyebrow": "Request a pickup",
+      "heading": "Tell us what you have. We’ll handle the rest.",
+      "intro": "Share equipment types, rough quantities and your location, and we’ll come back with a collection plan and quote.",
+      "items": [
+        {
+          "title": "Call"
+        },
+        {
+          "title": "WhatsApp"
+        },
+        {
+          "title": "Email"
+        }
+      ]
+    },
+    {
+      "key": "home.booking-form",
+      "heading": "Book a pickup",
+      "intro": "Leave your name and number and our team will call you."
+    }
+  ],
+  "metaTitle": "E-Waste Recycling in India",
+  "metaDescription": "SKV E-Waste Recycling Pvt. Ltd. is a certified e-waste recycling company in India: doorstep pickup, IT asset disposal, HDD degaussing and data destruction."
+}

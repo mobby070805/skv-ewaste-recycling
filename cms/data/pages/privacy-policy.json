@@ -1,0 +1,737 @@
+{
+  "title": "Privacy Policy",
+  "slug": "privacy-policy",
+  "sections": [],
+  "metaTitle": "Privacy Policy",
+  "metaDescription": "How SKV E-Waste Recycling Pvt. Ltd. collects, uses and protects the information you share through this website, including enquiry form details.",
+  "lastUpdated": "30 November 2026",
+  "content": [
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "{legalName} (“SKV”, “we”, “us”) respects your privacy. This policy explains what personal data we collect through this website, why we collect it, how we look after it and the choices you have. We wrote it to follow the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000 of India."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "1. Who we are"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "{legalName} is an e-waste collection and recycling company with offices in Chennai and Mumbai. For the personal data described here, SKV is the "
+        },
+        {
+          "type": "text",
+          "text": "data fiduciary",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": ": we decide why and how it is used."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "text",
+          "text": "{legalName}",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": "\nNo. 154 A&B, 1st Floor, 8th Mahatma Gandhi Road, Tass Industrial Area, Sidco Industrial Estate, Ambattur, Chennai, Tamil Nadu 600098\nEmail: "
+        },
+        {
+          "type": "link",
+          "url": "mailto:{email}",
+          "children": [
+            {
+              "type": "text",
+              "text": "{email}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " · Phone: "
+        },
+        {
+          "type": "link",
+          "url": "tel:{phoneHref}",
+          "children": [
+            {
+              "type": "text",
+              "text": "{phone}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "2. What this policy covers"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "This policy covers skvewasterecycling.com and the enquiries you make through it, or by phone, email or WhatsApp using the details shown on it. The services we provide to businesses (collection, data destruction, recycling and related work) may also be covered by a separate agreement, which takes priority where it says something different."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "3. Information we collect"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "children": [
+        {
+          "type": "text",
+          "text": "Information you give us"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "format": "unordered",
+      "children": [
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "Booking and enquiry form:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " your name and phone number, and, if you choose to give them, the service you need and your location."
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "Calls, emails and WhatsApp messages:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " your contact details and whatever you choose to tell us, such as the equipment you want to recycle, quantities, photos, your address and preferred dates."
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "When we work for you:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " the names and contact details of the people we deal with, pickup addresses, and lists of the equipment collected (such as asset tags or serial numbers) needed for collection records and certificates."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "children": [
+        {
+          "type": "text",
+          "text": "Information collected automatically"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "format": "unordered",
+      "children": [
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "Technical data:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " like most websites, our hosting provider records basic request information (IP address, browser type, the page requested and the time) to run the site securely and fix problems."
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "Spam protection:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " when you submit the form, your IP address is used briefly to limit repeated submissions. It is not stored with your enquiry."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "We do not ask for, and you should not send through this website, payment card details, passwords, government ID numbers or health information."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "4. How we use it"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "We use your personal data only to:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "format": "unordered",
+      "children": [
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "respond to your enquiry, give you a quote and arrange an inspection or pickup;"
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "provide the services you ask for, and issue the collection, recycling or data destruction records that go with them;"
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "keep the business, tax and environmental compliance records we are required to keep;"
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "keep this website and our systems secure and working properly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "When you submit the form or contact us, you consent to us using your details for these purposes. Some records are kept because the law requires it. We do not sell your personal data, and we do not use it for advertising or send you marketing without asking you first."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "5. Data on devices you give us"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Computers, phones, hard drives and other equipment handed to us may contain personal data. We do not access, copy or use that data. Storage is wiped or physically destroyed using the method agreed for your job (such as certified software erasure, degaussing or shredding) before the equipment is reused or recycled, and the records we issue confirm what was done."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Please back up anything you want to keep before handing equipment over. Once data has been erased or destroyed it cannot be recovered."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "6. Who we share it with"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "We share personal data only where needed, with:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "format": "unordered",
+      "children": [
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "Service providers who work for us:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " Google (Google Workspace, which stores our enquiry records in Google Sheets and sends enquiry notifications by email) and our website hosting provider. They may use the data only to provide their service to us."
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "Google Maps:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " the office maps on this website are loaded from Google when you view them, and Google receives your IP address and browser information when they load."
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "Authorities:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " regulators such as the Tamil Nadu Pollution Control Board, tax authorities, the police or courts, where the law requires it."
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "A new owner:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " if our business is reorganised or sold, under the same protections."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Messages you send by email or WhatsApp are also handled by those services under their own privacy policies. Links to other websites, including our social media pages, are governed by those websites’ policies."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "7. Cookies and tracking"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "This website does not use analytics, advertising or social media tracking cookies. When an embedded Google Map loads, Google may set its own cookies under the "
+        },
+        {
+          "type": "link",
+          "url": "https://policies.google.com/privacy",
+          "children": [
+            {
+              "type": "text",
+              "text": "Google Privacy Policy"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ". You can block or delete cookies in your browser settings, and the rest of the site will keep working."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "8. How long we keep it"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "We keep enquiry details for as long as we need them to respond to you and to follow up on your request. For customers, we keep service records, certificates and invoices for as long as Indian tax, company and e-waste laws require. When data is no longer needed, we delete it or make it anonymous."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "9. How we protect it"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "We use reasonable security measures to protect personal data. The website is served over an encrypted (HTTPS) connection, enquiry records are stored in access-controlled accounts available only to our team, and form submissions are checked to stop spam and misuse. No system is completely secure, but if a breach affects your personal data we will tell you and the authorities as the law requires."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "10. Your rights"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Under Indian data protection law, you can:"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "format": "unordered",
+      "children": [
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "ask for a summary of the personal data we hold about you and how we use it;"
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "ask us to correct, complete or update it;"
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "ask us to delete it, unless we have to keep it by law;"
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "withdraw your consent at any time (this does not affect anything we did before you withdrew it);"
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "nominate someone to exercise these rights for you if you die or become unable to;"
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "raise a grievance with us, as set out below."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "To use any of these rights, email "
+        },
+        {
+          "type": "link",
+          "url": "mailto:{email}",
+          "children": [
+            {
+              "type": "text",
+              "text": "{email}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " or call "
+        },
+        {
+          "type": "link",
+          "url": "tel:{phoneHref}",
+          "children": [
+            {
+              "type": "text",
+              "text": "{phone}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ". We may need to confirm who you are before we act on a request."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "11. Children"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Our services are for adults and businesses. We do not knowingly collect personal data from anyone under 18. If you think a child has sent us their details, contact us and we will delete them."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "12. Storage outside India"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "Our service providers, including Google, may store or process data on servers outside India. Where this happens, it is done as permitted by Indian law and with the provider’s own security and contractual protections."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "13. Grievance Officer"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "For any question or complaint about how we handle your personal data, contact our Grievance Officer. We will acknowledge your message and respond within the time required by law."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "text",
+          "text": "Grievance Officer, {legalName}",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": "\nNo. 154 A&B, 1st Floor, 8th Mahatma Gandhi Road, Tass Industrial Area, Sidco Industrial Estate, Ambattur, Chennai, Tamil Nadu 600098\nEmail: "
+        },
+        {
+          "type": "link",
+          "url": "mailto:{email}",
+          "children": [
+            {
+              "type": "text",
+              "text": "{email}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " · Phone: "
+        },
+        {
+          "type": "link",
+          "url": "tel:{phoneHref}",
+          "children": [
+            {
+              "type": "text",
+              "text": "{phone}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "If you are not satisfied with our response, you can complain to the Data Protection Board of India."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "14. Changes to this policy"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "text": "We may update this policy when our website or the law changes. The date at the top shows when it was last updated. Please also read our "
+        },
+        {
+          "type": "link",
+          "url": "/terms-of-use",
+          "children": [
+            {
+              "type": "text",
+              "text": "Terms of Use"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    }
+  ]
+}

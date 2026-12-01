@@ -5,6 +5,7 @@ import { ArticleBody } from "@/components/blog/ArticleBody";
 import { Reveal } from "@/components/ui/Reveal";
 import { bg, container } from "@/components/ui/Section";
 import { cmsBaseUrl, cmsImagesUnoptimized, getArticle, getArticles, mediaUrl, type ArticleSummary } from "@/lib/cms";
+import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
@@ -48,7 +49,8 @@ function Breadcrumbs({ current }: { current?: string }) {
 
 /* ---------- Blog list ---------- */
 
-export function BlogHero() {
+export async function BlogHero() {
+  const { name } = await getSettings();
   return (
     <section aria-labelledby="blog-heading" className={`${bg.ivory} pt-8 pb-10 sm:pt-10 lg:pt-12 lg:pb-12`}>
       <div className={container}>
@@ -62,7 +64,7 @@ export function BlogHero() {
           </h1>
           <p className="mt-6 max-w-[38rem] text-[clamp(1.02rem,0.95rem+0.3vw,1.14rem)] leading-[1.7] text-[#2b2b2b]">
             Practical advice on recycling electronics, protecting data on old devices and clearing offices
-            responsibly, from the team at {site.name}.
+            responsibly, from the team at {name}.
           </p>
         </div>
       </div>

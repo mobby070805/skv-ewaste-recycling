@@ -4,15 +4,21 @@ import { MailIcon, PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { Eyebrow, container } from "@/components/ui/Section";
-import { site, whatsappHref } from "@/lib/site";
+import { getSection } from "@/lib/page-content";
+import { getSettings, whatsappLink } from "@/lib/settings";
 
-const contacts = [
-  { label: "Call", value: site.phoneDisplay, href: site.phoneHref, Icon: PhoneIcon, external: false },
-  { label: "WhatsApp", value: site.phoneDisplay, href: whatsappHref(), Icon: WhatsAppBrandLogo, external: true },
-  { label: "Email", value: site.email, href: `mailto:${site.email}`, Icon: MailIcon, external: false },
-];
-
-export function FinalCta() {
+export async function FinalCta() {
+  const [site, sec, form] = await Promise.all([
+    getSettings(),
+    getSection("home", "home.final-cta"),
+    getSection("home", "home.booking-form"),
+  ]);
+  const label = (i: number, fallback: string) => sec.items[i]?.title || fallback;
+  const contacts = [
+    { label: label(0, "Call"), value: site.phoneDisplay, href: site.phoneHref, Icon: PhoneIcon, external: false },
+    { label: label(1, "WhatsApp"), value: site.phoneDisplay, href: whatsappLink(site), Icon: WhatsAppBrandLogo, external: true },
+    { label: label(2, "Email"), value: site.email, href: `mailto:${site.email}`, Icon: MailIcon, external: false },
+  ];
   return (
     <section
       id="contact"
@@ -24,16 +30,15 @@ export function FinalCta() {
 
       <div className={`${container} grid gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-24 xl:gap-24`}>
         <div className="lg:pt-4">
-          <Eyebrow dark>Request a pickup</Eyebrow>
+          <Eyebrow dark>{sec.eyebrow}</Eyebrow>
           <h2
             id="contact-heading"
             className="mt-5 font-display text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance"
           >
-            Tell us what you have. We’ll handle the rest.
+            {sec.heading}
           </h2>
           <p className="mt-5 max-w-[30rem] text-[clamp(1rem,0.93rem+0.3vw,1.14rem)] leading-[1.68] text-white/80">
-            Share equipment types, rough quantities and your location, and
-            we’ll come back with a collection plan and quote.
+            {sec.intro}
           </p>
 
           <ul className="mt-10 border-t border-white/15">
@@ -61,10 +66,10 @@ export function FinalCta() {
 
         <div id="enquiry" className="scroll-mt-28 rounded-[0.6rem] bg-[#faf8f3] p-6 text-[#141414] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9 lg:p-11">
           <h3 className="font-display text-[1.35rem] font-extrabold tracking-[-0.015em] text-[#141414] lg:text-[1.55rem]">
-            Book a pickup
+            {form.heading}
           </h3>
           <p className="mt-2 mb-8 text-[0.95rem] leading-[1.6] text-[#474747]">
-            Leave your name and number and our team will call you.
+            {form.intro}
           </p>
           <LeadForm />
         </div>

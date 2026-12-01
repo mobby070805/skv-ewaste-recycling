@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
+import { getPageMeta } from "@/lib/page-content";
+import { getSiteInfo, type SiteInfo } from "@/lib/settings";
 import { ContactBook, ContactHero, ContactOffices } from "@/components/contact/ContactSections";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { FindUsOnline } from "@/components/sections/FindUsOnline";
-import { offices, site } from "@/lib/site";
-import { fullTitle } from "@/lib/seo";
 
-const page = "Contact Us";
-const title = fullTitle(page);
-const description =
-  "Call, WhatsApp or email SKV E-Waste Recycling Pvt. Ltd. to book an e-waste pickup. Offices in Ambattur, Arumbakkam and TIDEL Park, Chennai, and Andheri, Mumbai.";
 
-export const metadata: Metadata = {
+
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteInfo();
+  const { page, title, description } = await getPageMeta("contact");
+  return {
   title: page,
   description,
   alternates: { canonical: "/contact" },
@@ -28,8 +28,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
 };
+}
 
-const jsonLd = {
+const jsonLdFor = (site: SiteInfo, { title, description }: { title: string; description: string }) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -47,7 +48,7 @@ const jsonLd = {
         name: site.name,
         telephone: site.phoneSchema,
         email: site.email,
-        location: offices.map((o) => ({
+        location: site.offices.map((o) => ({
           "@type": "Place",
           name: `${site.name} — ${o.city}, ${o.area}`,
           address: {
@@ -69,9 +70,10 @@ const jsonLd = {
       ],
     },
   ],
-};
+});
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const jsonLd = jsonLdFor(await getSiteInfo(), await getPageMeta("contact"));
   return (
     <>
       <script

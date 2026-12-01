@@ -8,17 +8,19 @@ import {
   outlineBtn,
   primaryBtn,
 } from "@/components/ui/Section";
-import { stats } from "@/lib/site";
-
-/** Figures published on SKV's own About page. */
-const figures = stats.slice(0, 3);
+import { getSection, paragraphs } from "@/lib/page-content";
+import { getSettings } from "@/lib/settings";
 
 /**
  * About SKV: the introduction on the left; on the right a cut-out figure
  * stands on the section's bottom edge in front of a soft green disc, with the
  * credential card floating beside her. Stacks text-first on phones and tablets.
  */
-export function About() {
+export async function About() {
+  // The first three figures from the site settings.
+  const figures = (await getSettings()).stats.slice(0, 3);
+  const s = await getSection("home", "home.about");
+  const card = s.items[0];
   return (
     <section
       id="about"
@@ -31,26 +33,23 @@ export function About() {
         {/* Introduction */}
         <div className="py-16 sm:py-20 lg:py-24 xl:py-28">
           <div className="max-w-[40rem]">
-            <Eyebrow>About SKV</Eyebrow>
+            <Eyebrow>{s.eyebrow}</Eyebrow>
             <h2
               id="about-heading"
               className="mt-6 font-display text-[clamp(2.05rem,1.25rem+2.6vw,3.55rem)] leading-[1.08] font-[760] tracking-[-0.018em] text-balance text-[#141414]"
             >
-              Your partner for{" "}
-              <span className="text-[#0a6a22]">
-                {"responsible end\u2011of\u2011life electronics."}
-              </span>
+              {s.heading}{" "}
+              <span className="text-[#0a6a22]">{s.highlight}</span>
             </h2>
 
             <p className="mt-7 text-[clamp(1.02rem,0.95rem+0.3vw,1.16rem)] leading-[1.7] text-[#2b2b2b]">
-              SKV E-Waste Recycling Pvt. Ltd. helps organisations in Chennai and
-              Mumbai retire IT and electronic equipment the right way.
+              {s.intro}
             </p>
-            <p className="mt-4 text-[1rem] leading-[1.7] text-pretty text-[#474747]">
-              We collect from your premises, destroy the data, recover what
-              still has value and recycle the rest, with the records your
-              compliance team needs at every step.
-            </p>
+            {paragraphs(s.body).map((p) => (
+              <p key={p} className="mt-4 text-[1rem] leading-[1.7] text-pretty text-[#474747]">
+                {p}
+              </p>
+            ))}
 
             <dl className="mt-10 grid grid-cols-3 border-y border-[#dcd9d0]">
               {figures.map((s, i) => (
@@ -70,11 +69,11 @@ export function About() {
             </dl>
 
             <div className="mt-10 flex flex-wrap gap-3 max-md:hidden">
-              <a href="#services" className={primaryBtn}>
-                Explore Our Services <Arrow />
+              <a href={s.buttonLink} className={primaryBtn}>
+                {s.button} <Arrow />
               </a>
-              <a href="#contact" className={outlineBtn}>
-                Talk to Our Team <Arrow />
+              <a href={s.secondaryLink} className={outlineBtn}>
+                {s.secondary} <Arrow />
               </a>
             </div>
           </div>
@@ -107,10 +106,8 @@ export function About() {
               <AwardIcon className="size-[1.35rem]" strokeWidth={1.9} />
             </span>
             <p className="font-display text-[0.88rem] leading-snug font-bold text-[#141414]">
-              Authorised collector &amp; bulk consumer of e-waste
-              <span className="mt-1 block text-[0.76rem] font-medium text-[#474747]">
-                Working to TNPCB policies
-              </span>
+              {card?.title}
+              <span className="mt-1 block text-[0.76rem] font-medium text-[#474747]">{card?.body}</span>
             </p>
           </div>
         </div>

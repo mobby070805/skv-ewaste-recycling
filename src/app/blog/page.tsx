@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { getSiteInfo } from "@/lib/settings";
 import { Suspense } from "react";
 import { ArticleList, ArticleListSkeleton, BlogHero } from "@/components/blog/BlogSections";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { bg, container } from "@/components/ui/Section";
-import { site } from "@/lib/site";
+
 import { fullTitle } from "@/lib/seo";
 
 const page = "E-Waste Recycling Blog & Guides";
@@ -13,7 +14,9 @@ const title = fullTitle(page);
 const description =
   "Guides from SKV E-Waste Recycling Pvt. Ltd. on recycling electronics, destroying data on old drives and clearing offices responsibly.";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteInfo();
+  return {
   title: page,
   description,
   alternates: { canonical: "/blog" },
@@ -29,6 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
 };
+}
 
 export default function BlogPage() {
   return (
