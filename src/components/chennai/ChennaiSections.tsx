@@ -118,6 +118,12 @@ const card = "rounded-[0.9rem] border border-[#e6e4dc] bg-white";
 /** The homepage buttons. */
 const solidBtn = `group ${primaryBtn}`;
 const lineBtn = `group ${outlineBtn} bg-white`;
+/**
+ * The hero's main button, set in the hero font like the homepage hero (its capital Q has no long
+ * tail). Phones: it shares a row with the WhatsApp button, so it takes the remaining width and its
+ * label may wrap to two lines on narrow screens.
+ */
+const heroBtn = `${hero} group inline-flex h-12 items-center justify-center gap-3 rounded-lg bg-[#3d9f25] px-7 text-[0.8rem] font-bold tracking-[0.03em] whitespace-nowrap text-white uppercase shadow-[0_12px_24px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] xl:h-[3.25rem] xl:text-[0.84rem] max-sm:h-auto max-sm:min-h-12 max-sm:min-w-0 max-sm:flex-1 max-sm:gap-2 max-sm:px-3.5 max-sm:py-2.5 max-sm:tracking-[0.02em] max-sm:text-center max-sm:leading-tight max-sm:whitespace-normal`;
 const Arrow = () => (
   <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">
     →
@@ -321,45 +327,27 @@ export function ChennaiHero({ content: c }: Props) {
                 </li>
               ))}
             </ul>
-            {/* Phones: only the main button, left-aligned with the text (WhatsApp is the floating button). */}
-            <div className="mt-8 flex items-center gap-2.5 sm:flex-wrap sm:gap-x-5 sm:gap-y-3">
-              <a href="#quote" className={solidBtn}>
+            {/* Main button and, beside it, a smaller WhatsApp button (white, green outline), on one row. */}
+            <div className="mt-8 flex items-stretch gap-2.5 sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
+              <a href="#quote" className={heroBtn}>
                 {c.primaryCta} <Arrow />
               </a>
-              {/* Secondary action: smaller, sentence case and a light outline so the main button leads. */}
               <a
                 href={whatsappHref(c.whatsappText)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${display} group inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#0a5c1f]/25 bg-white px-3.5 text-[0.84rem] font-semibold whitespace-nowrap text-[#0a5c1f] transition-colors hover:border-[#0a5c1f] hover:bg-[#f1f7ec] max-sm:hidden`}
+                className={`${hero} group inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border-[1.5px] border-[#3d9f25] bg-white px-3.5 text-[0.84rem] font-semibold whitespace-nowrap text-[#0a5c1f] transition-colors hover:bg-[#f1f7ec] max-sm:min-h-12 max-sm:gap-1.5 max-sm:px-2.5 max-sm:text-[0.8rem] sm:h-10`}
               >
                 <WhatsAppBrandLogo className="size-4" />
-                Chat on WhatsApp
+                <span className="sm:hidden">WhatsApp</span>
+                <span className="max-sm:hidden">Chat on WhatsApp</span>
               </a>
             </div>
-            {/* Tablet and desktop: one line of notes separated by marks. */}
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747] max-sm:hidden">
-              {c.trustNotes.map((n, i) => (
-                <span key={n} className="inline-flex items-center gap-3">
-                  {i > 0 && (
-                    <span aria-hidden="true" className="text-[#5bbd3c]">
-                      ✦
-                    </span>
-                  )}
-                  {n}
-                </span>
-              ))}
-            </p>
-            {/* Phones: a three-column strip, each note centred under a tick, split by thin dividers. */}
-            <ul className="mt-6 grid grid-cols-3 rounded-[0.9rem] border border-[#e6e4dc] bg-[#f8f7f2] py-3.5 sm:hidden">
-              {c.trustNotes.map((n, i) => (
-                <li
-                  key={n}
-                  className={`flex flex-col items-center gap-1.5 px-2 text-center text-[0.78rem] leading-snug font-medium text-[#2b2b2b] ${
-                    i > 0 ? "border-l border-[#e2dfd6]" : ""
-                  }`}
-                >
-                  <CheckCircleIcon className="size-5 shrink-0 text-[#3d9f25]" strokeWidth={1.8} />
+            {/* Trust notes, a tick before each. Phones: one row of three columns; larger screens: one line. */}
+            <ul className="mt-6 grid grid-cols-[repeat(3,auto)] justify-between gap-x-3 text-[0.78rem] leading-snug font-medium text-[#2b2b2b] sm:flex sm:flex-wrap sm:justify-start sm:gap-x-5 sm:gap-y-2 sm:text-[0.9rem]">
+              {c.trustNotes.map((n) => (
+                <li key={n} className="flex min-w-0 items-start gap-1 sm:items-center sm:gap-1.5">
+                  <CheckCircleIcon aria-hidden="true" className="mt-px size-3.5 shrink-0 text-[#3d9f25] sm:mt-0 sm:size-[1.05rem]" strokeWidth={2} />
                   {/* Non-breaking hyphen keeps "e-waste" on one line. */}
                   {n.replace(/\b(e)-(waste)\b/gi, "$1\u2011$2")}
                 </li>
