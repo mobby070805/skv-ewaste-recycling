@@ -133,7 +133,7 @@ export default async function Home() {
         Skip to content
       </a>
       <Header />
-      <main id="main">
+      <main id="main" className="center-headings">
         <Hero />
         <CredibilityStrip />
         <RecyclingBanner />

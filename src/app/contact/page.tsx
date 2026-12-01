@@ -89,7 +89,7 @@ export default async function ContactPage() {
         Skip to content
       </a>
       <Header current="/contact" enquiry="#enquiry" />
-      <main id="main">
+      <main id="main" className="center-headings">
         <ContactHero />
         <ContactBook />
         <ContactOffices />

@@ -215,14 +215,17 @@ body {
 }
 
 /* ---------- Phone headings ----------
-   Below 768px, pages wrapped in .center-headings (the Chennai service pages)
-   centre every section heading, with the label above it and the intro line
-   under it, so no section's heading sits left while the next is centred. */
+   Below 768px, a <main> with .center-headings (every page except the blog
+   article and the legal pages, whose headings sit inside running text)
+   centres each section heading, with the label above it and the intro line
+   under it, so no section's heading sits left while the next is centred.
+   Card titles (an h2 inside an article or list item) keep their alignment. */
 @media (max-width: 767px) {
-  .center-headings h2,
-  .center-headings h2 + p,
-  .center-headings p:has(+ h2) {
+  .center-headings h2:not(article h2, li h2),
+  .center-headings h2:not(article h2, li h2) + p,
+  .center-headings p:has(+ h2:not(article h2, li h2)) {
     text-align: center;
+    justify-content: center;
     margin-inline: auto;
   }
 }

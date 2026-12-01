@@ -44,7 +44,7 @@ export default function BlogPage() {
         Skip to content
       </a>
       <Header current="/blog" enquiry="/contact#enquiry" />
-      <main id="main">
+      <main id="main" className="center-headings">
         <BlogHero />
         <section aria-label="Articles" className={`${bg.ivory} pb-16 sm:pb-20 lg:pb-24`}>
           <div className={container}>

@@ -78,7 +78,7 @@ export default async function ServicesPage() {
         Skip to content
       </a>
       <Header current="/services" enquiry="#enquiry" />
-      <main id="main">
+      <main id="main" className="center-headings">
         <ServicesHero />
         <ServicesGrid />
         <ServicesHelp />
