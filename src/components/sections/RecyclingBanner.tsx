@@ -88,7 +88,7 @@ export async function RecyclingBanner() {
 
         {/* Slider */}
         <RecoverySlider slides={slides} className="mx-5 mb-8 aspect-[4/3] rounded-2xl ring-1 ring-white/10 sm:mx-8 sm:aspect-[16/10] md:m-0 md:aspect-auto md:h-full md:rounded-none md:ring-0" />
-        <div className="flex px-5 pb-12 sm:px-8 md:hidden">
+        <div className="flex justify-center px-5 pb-12 sm:px-8 md:hidden">
               <a
                 href={s.buttonLink}
                 className={`group ${outlineLightBtn} h-11 px-6`}

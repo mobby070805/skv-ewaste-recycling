@@ -78,7 +78,8 @@ export async function WhatWeRecycle() {
           ))}
         </ul>
 
-        <div className="mt-10 lg:mt-12">
+        {/* Phones: centred under the centred heading. */}
+        <div className="mt-10 max-md:flex max-md:justify-center lg:mt-12">
           <a href={s.buttonLink} className={primaryBtn}>
             {s.button} <Arrow />
           </a>

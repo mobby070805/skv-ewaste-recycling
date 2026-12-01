@@ -22,12 +22,13 @@ export async function ChennaiQuote({ content }: { content: PillarContent }) {
           <p className="mt-4 max-w-[30rem] text-[1.02rem] leading-[1.65] text-white/80">
             {q.body}
           </p>
-          <p className="mt-6">
+          {/* Phones: phone, email and WhatsApp centred under the centred heading. */}
+          <p className="mt-6 max-md:text-center">
             <a href={site.phoneHref} className={`${hero} text-[1.15rem] font-bold underline underline-offset-4 hover:text-[#b9e3a7]`}>
               {site.phoneDisplay}
             </a>
           </p>
-          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem] max-md:justify-center">
             <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-[#b9e3a7]">
               {site.email}
             </a>

@@ -174,7 +174,7 @@ export async function ServicesHelp() {
           <p className="mt-4 max-w-[32rem] text-[1.02rem] leading-[1.65] text-white/80">
             {sec.intro}
           </p>
-          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-display text-[0.98rem] font-bold">
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-display text-[0.98rem] font-bold max-md:justify-center">
             <a href={site.phoneHref} className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-[#b9e3a7]">
               <PhoneIcon className="size-4" /> {site.phoneDisplay}
             </a>
