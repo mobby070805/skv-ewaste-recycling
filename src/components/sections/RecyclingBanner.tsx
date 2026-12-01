@@ -73,7 +73,8 @@ export function RecyclingBanner() {
               We recover metals, plastics and reusable components from retired
               electronics and put them back to work.
             </p>
-            <div className="mt-7 flex md:mt-9">
+            {/* Desktop: beside the slider. Phones: below it, at the end of the section. */}
+            <div className="mt-9 flex max-md:hidden">
               <a
                 href="#service-e-waste-recycling"
                 className={`group ${outlineLightBtn} max-md:h-11 max-md:px-6`}
@@ -88,7 +89,18 @@ export function RecyclingBanner() {
         </div>
 
         {/* Slider */}
-        <RecoverySlider slides={slides} className="mx-5 mb-12 aspect-[4/3] rounded-2xl ring-1 ring-white/10 sm:mx-8 sm:aspect-[16/10] md:m-0 md:aspect-auto md:h-full md:rounded-none md:ring-0" />
+        <RecoverySlider slides={slides} className="mx-5 mb-8 aspect-[4/3] rounded-2xl ring-1 ring-white/10 sm:mx-8 sm:aspect-[16/10] md:m-0 md:aspect-auto md:h-full md:rounded-none md:ring-0" />
+        <div className="flex px-5 pb-12 sm:px-8 md:hidden">
+              <a
+                href="#service-e-waste-recycling"
+                className={`group ${outlineLightBtn} h-11 px-6`}
+              >
+                Learn More
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </a>
+        </div>
       </div>
     </section>
   );

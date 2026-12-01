@@ -117,7 +117,8 @@ export function ContactBook() {
   return (
     <section aria-labelledby="contact-book-heading" className={`bg-white ${sectionY}`}>
       <div className={`${container} grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 xl:gap-20`}>
-        <div id="enquiry" className="scroll-mt-28 rounded-[1rem] border border-[#ebe8e0] bg-[#faf8f3] p-6 sm:p-8">
+        {/* Phones and tablets: the booking form comes after the offices, closing the section. */}
+        <div id="enquiry" className="scroll-mt-28 rounded-[1rem] border border-[#ebe8e0] bg-[#faf8f3] p-6 max-lg:order-last sm:p-8">
           <h2 id="contact-book-heading" className="font-display text-[1.5rem] font-extrabold tracking-[-0.015em] text-[#141414] lg:text-[1.7rem]">
             Request a callback
           </h2>

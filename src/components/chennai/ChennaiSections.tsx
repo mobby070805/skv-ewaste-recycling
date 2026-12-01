@@ -432,9 +432,6 @@ export function ChennaiWhy({ content: c }: Props) {
             {c.why.title}
           </h2>
           <p className={intro}>{c.why.intro}</p>
-          <a href="#quote" className={`${solidBtn} mt-8 self-start`}>
-            {c.primaryCta} <Arrow />
-          </a>
           {/* A card-coloured panel that grows to fill the column; the photo is scaled to fit inside it, never cropped. */}
           <div className="relative mt-8 hidden min-h-[13rem] flex-1 overflow-hidden rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] lg:block">
             <Image
@@ -445,6 +442,10 @@ export function ChennaiWhy({ content: c }: Props) {
               className="object-contain p-4 mix-blend-multiply xl:p-5"
             />
           </div>
+          {/* Desktop: under the photo, level with the bottom of the cards. */}
+          <a href="#quote" className={`${solidBtn} mt-8 self-start max-lg:hidden`}>
+            {c.primaryCta} <Arrow />
+          </a>
         </div>
 
         <ul className="grid content-start gap-3 sm:grid-cols-2 sm:gap-4 xl:gap-5">
@@ -475,6 +476,10 @@ export function ChennaiWhy({ content: c }: Props) {
             );
           })}
         </ul>
+        {/* Phones and tablets: the button closes the section, after the reasons. */}
+        <a href="#quote" className={`${solidBtn} justify-self-start lg:hidden`}>
+          {c.primaryCta} <Arrow />
+        </a>
       </div>
     </section>
   );

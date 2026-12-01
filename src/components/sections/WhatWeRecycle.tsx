@@ -75,7 +75,7 @@ export function WhatWeRecycle() {
       className={`${bg.ivory} ${sectionY}`}
     >
       <div className={container}>
-        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+        <div>
           <div>
             <Eyebrow>What we recycle</Eyebrow>
             <Heading id="recycle-heading">
@@ -87,9 +87,6 @@ export function WhatWeRecycle() {
               and we’ll confirm what we can collect.
             </Lede>
           </div>
-          <a href={enquiryHref} className={primaryBtn}>
-            Share Your Equipment List <Arrow />
-          </a>
         </div>
 
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-14 lg:grid-cols-3 lg:gap-5">
@@ -110,6 +107,12 @@ export function WhatWeRecycle() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-10 lg:mt-12">
+          <a href={enquiryHref} className={primaryBtn}>
+            Share Your Equipment List <Arrow />
+          </a>
+        </div>
       </div>
     </section>
   );

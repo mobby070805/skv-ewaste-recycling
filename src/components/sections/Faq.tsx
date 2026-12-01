@@ -16,9 +16,6 @@ export function Faq() {
             </a>
             {" or send an enquiry."}
           </Lede>
-          <a href="#enquiry" className={`${outlineBtn} mt-8 w-full sm:w-auto`}>
-            Ask Our Team <Arrow />
-          </a>
         </div>
 
         <div className="border-t border-[#d6d3c9]">
@@ -46,6 +43,12 @@ export function Faq() {
               <p className="max-w-[44rem] pr-12 pb-6 text-[0.98rem] leading-[1.7] text-[#474747]">{f.a}</p>
             </details>
           ))}
+        </div>
+        {/* The button closes the section, after the questions. */}
+        <div>
+          <a href="#enquiry" className={`${outlineBtn} w-full sm:w-auto`}>
+            Ask Our Team <Arrow />
+          </a>
         </div>
       </div>
     </section>

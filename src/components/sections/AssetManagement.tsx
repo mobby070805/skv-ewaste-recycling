@@ -57,7 +57,7 @@ export function AssetManagement() {
             ))}
           </ol>
 
-          <EnquiryLink service="IT Asset Recovery" className={`${primaryBtn} mt-8 w-full sm:w-auto`}>
+          <EnquiryLink service="IT Asset Recovery" className={`${primaryBtn} mt-8 w-full max-lg:hidden sm:w-auto`}>
             Plan an IT Asset Disposal <Arrow />
           </EnquiryLink>
         </div>
@@ -86,6 +86,10 @@ export function AssetManagement() {
             </div>
           </div>
         </div>
+        {/* Phones and tablets: the button closes the section, after the photo. */}
+        <EnquiryLink service="IT Asset Recovery" className={`${primaryBtn} w-full sm:w-auto lg:hidden`}>
+            Plan an IT Asset Disposal <Arrow />
+          </EnquiryLink>
       </div>
     </section>
   );
