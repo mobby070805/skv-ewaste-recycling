@@ -55,7 +55,7 @@ import { Eyebrow, container, outlineBtn, primaryBtn } from "@/components/ui/Sect
 import { areas, chennaiBranches } from "@/lib/chennai";
 import { cmsImagesUnoptimized, mediaUrl } from "@/lib/cms";
 import type { HeroPhoto, IconKey, PillarContent } from "@/lib/pillar";
-import { site, stats, whatsappHref } from "@/lib/site";
+import { stats, whatsappHref } from "@/lib/site";
 
 /**
  * Sections of a Chennai pillar page. Each takes the page's content
@@ -465,36 +465,37 @@ export function ChennaiWhy({ content: c }: Props) {
           </a>
         </div>
 
-        <ul className="grid content-start gap-3 sm:grid-cols-2 sm:gap-4 xl:gap-5">
+        {/* Two tiles per row on every screen; on phones they are compact, icon above the title. */}
+        <ul className="grid grid-cols-2 content-start gap-3 sm:gap-4 xl:gap-5">
           {c.why.reasons.map((r, i) => {
             const I = icons[r.icon];
             return (
               <Reveal as="li" key={r.title} delay={(i % 2) * 80}>
-                <div className="group h-full rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] p-5 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3d9f25]/35 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-sm:flex max-sm:gap-4 sm:p-6 xl:p-7">
+                <div className="group h-full rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] p-5 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3d9f25]/35 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-sm:p-4 sm:p-6 xl:p-7">
                   <div className="flex shrink-0 items-start justify-between">
                     <span
                       aria-hidden="true"
-                      className="grid size-12 place-items-center rounded-[0.85rem] bg-[#e5f3d7] text-[#1d5e33] transition-colors duration-300 group-hover:bg-[#3d9f25] group-hover:text-white sm:size-14"
+                      className="grid size-10 place-items-center rounded-[0.75rem] bg-[#e5f3d7] text-[#1d5e33] transition-colors duration-300 group-hover:bg-[#3d9f25] group-hover:text-white sm:size-14 sm:rounded-[0.85rem]"
                     >
-                      <I className="size-6 sm:size-7" strokeWidth={1.6} />
+                      <I className="size-5 sm:size-7" strokeWidth={1.6} />
                     </span>
                     <span aria-hidden="true" className={`${display} text-[0.78rem] font-bold tracking-[0.08em] text-[#b5b5b5] tabular-nums max-sm:hidden`}>
                       0{i + 1}
                     </span>
                   </div>
                   <div>
-                    <h3 className={`${display} text-[1.1rem] leading-snug font-bold text-[#141414] sm:mt-6 sm:text-[1.18rem]`}>
+                    <h3 className={`${display} mt-3.5 text-[0.98rem] leading-snug font-bold text-[#141414] sm:mt-6 sm:text-[1.18rem]`}>
                       {r.title}
                     </h3>
-                    <p className="mt-2 text-[0.95rem] leading-[1.6] text-[#474747]">{r.body}</p>
+                    <p className="mt-1.5 text-[0.84rem] leading-[1.5] text-[#474747] sm:mt-2 sm:text-[0.95rem] sm:leading-[1.6]">{r.body}</p>
                   </div>
                 </div>
               </Reveal>
             );
           })}
         </ul>
-        {/* Phones and tablets: the button closes the section, after the reasons. */}
-        <a href="#quote" className={`${solidBtn} justify-self-start lg:hidden`}>
+        {/* Phones and tablets: the button closes the section, centred under the reasons. */}
+        <a href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
           {c.primaryCta} <Arrow />
         </a>
       </div>
@@ -545,12 +546,6 @@ export function ChennaiSteps({ content: c }: Props) {
           <a href="#quote" className={solidBtn}>
             {c.primaryCta} <Arrow />
           </a>
-          <p className="mt-3 text-[0.9rem] text-[#474747]">
-            Need help? Call{" "}
-            <a href={site.phoneHref} className="font-semibold text-[#1f6b2a] underline underline-offset-2">
-              {site.phoneDisplay}
-            </a>
-          </p>
         </div>
       </div>
     </section>
