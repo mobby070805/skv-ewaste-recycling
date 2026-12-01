@@ -337,10 +337,10 @@ export function ChennaiHero({ content: c }: Props) {
                 Chat on WhatsApp
               </a>
             </div>
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747] max-sm:gap-x-4 max-sm:gap-y-1.5 max-sm:text-[0.84rem]">
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.9rem] text-[#474747] max-sm:grid max-sm:gap-2 max-sm:text-[0.9rem]">
               {c.trustNotes.map((n, i) => (
                 <span key={n} className="inline-flex items-center gap-3 max-sm:gap-2">
-                  {/* Phones: each note starts with its mark, so wrapped lines line up on the left. */}
+                  {/* Phones: one note per line, each starting with its mark, so they line up. */}
                   <span aria-hidden="true" className={`text-[#5bbd3c] ${i === 0 ? "sm:hidden" : ""}`}>
                     ✦
                   </span>
