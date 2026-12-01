@@ -75,24 +75,41 @@ function notifyWebsiteOnChange(strapi: Core.Strapi) {
 }
 
 /**
- * Adds the site's starting service pages (data/service-pages.json) the first
- * time Strapi runs against a database, so a new server starts with the pages
- * the website already had. Runs once: after that, pages are managed in the
- * admin, and deleting one there does not bring it back.
+ * Version of data/service-pages.json. Raise it only when that file was edited
+ * in code and the CMS should take the edit: on the next start every page in
+ * the file is written over its CMS copy (and published), so edits made in the
+ * admin to those pages are lost. Pages that exist only in the CMS are untouched.
+ * 1 = first import (30 Nov 2026), 2 = new SEO titles and descriptions.
+ */
+const STARTING_PAGES_VERSION = 2;
+
+/**
+ * Brings the CMS up to date with the site's starting service pages
+ * (data/service-pages.json): creates them on a new database, and rewrites them
+ * when STARTING_PAGES_VERSION goes up. Otherwise it does nothing, so pages are
+ * managed in the admin, and deleting one there does not bring it back.
  */
 async function importStartingPages(strapi: Core.Strapi) {
   const store = strapi.store({ type: 'core', name: 'skv' });
-  if (await store.get({ key: 'servicePagesImported' })) return;
+  const saved = Number(await store.get({ key: 'servicePagesVersion' }));
+  // Databases from before versioning only recorded that the first import ran.
+  const current = saved || ((await store.get({ key: 'servicePagesImported' })) ? 1 : 0);
+  if (current >= STARTING_PAGES_VERSION) return;
 
   const file = path.join(strapi.dirs.app.root, 'data', 'service-pages.json');
   const pages = JSON.parse(fs.readFileSync(file, 'utf8')) as { slug: string }[];
   const docs = strapi.documents('api::service-page.service-page');
   for (const page of pages) {
     const existing = await docs.findFirst({ filters: { slug: page.slug } });
-    if (!existing) await docs.create({ data: page as never, status: 'published' });
+    if (!existing) {
+      await docs.create({ data: page as never, status: 'published' });
+    } else if (current > 0) {
+      await docs.update({ documentId: existing.documentId, data: page as never });
+      await docs.publish({ documentId: existing.documentId });
+    }
   }
-  await store.set({ key: 'servicePagesImported', value: true });
-  strapi.log.info(`Imported ${pages.length} starting service pages.`);
+  await store.set({ key: 'servicePagesVersion', value: STARTING_PAGES_VERSION });
+  strapi.log.info(`Service pages brought up to version ${STARTING_PAGES_VERSION} (${pages.length} pages).`);
 }
 
 export default {

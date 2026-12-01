@@ -37,8 +37,10 @@ The change shows on the site within a few seconds, with no redeploy.
 - The four main service pages are also linked from the menu and homepage, so don't unpublish
   or rename them.
 
-`data/service-pages.json` holds the four pages as they first launched. Strapi imports it once,
-the first time it starts with an empty database. The website also falls back to it if Strapi can't
+`data/service-pages.json` holds the four pages' starting content. Strapi imports it the first
+time it starts with an empty database. If that file is changed in code later, raise
+`STARTING_PAGES_VERSION` in `src/index.ts`. On its next start, Strapi rewrites those pages from the
+file. That overwrites any edits made to them in the admin, so only do it on purpose. The website also falls back to it if Strapi can't
 be reached, so the main service pages never go down with the CMS. After launch, edit pages in
 the admin, not in that file.
 
