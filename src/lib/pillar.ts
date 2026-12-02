@@ -69,7 +69,9 @@ export type HeroPhoto =
   | "office-clutter"
   // Cluster pages
   | "old-computers"
-  | "laptop-stack";
+  | "laptop-stack"
+  | "tv-pile"
+  | "batteries";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */

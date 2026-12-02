@@ -15,6 +15,7 @@
     "icon": {
       "type": "enumeration",
       "enum": [
+        "battery",
         "building",
         "calendar",
         "chip",
@@ -32,9 +33,11 @@
         "recycle",
         "search",
         "server",
+        "shield",
         "shred",
         "tools",
         "truck",
+        "tv",
         "users",
         "warehouse"
       ]

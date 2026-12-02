@@ -16,6 +16,8 @@ import sortingLine from "@/assets/images/card-ewaste-sorting.webp";
 import officeClutter from "@/assets/images/card-office-clearance.webp";
 import oldComputers from "@/assets/images/handle-computers.webp";
 import laptopStack from "@/assets/images/handle-laptops.webp";
+import tvPile from "@/assets/images/hero-ewaste-scrap.webp";
+import batteries from "@/assets/images/handle-batteries.webp";
 import {
   AcIcon,
   BankIcon,
@@ -177,6 +179,8 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "office-clutter": officeClutter,
   "old-computers": oldComputers,
   "laptop-stack": laptopStack,
+  "tv-pile": tvPile,
+  batteries,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -190,6 +194,8 @@ const heroFocus: Record<HeroPhoto, string> = {
   "office-clutter": "object-[50%_55%]",
   "old-computers": "object-[30%_50%]",
   "laptop-stack": "object-center",
+  "tv-pile": "object-[45%_60%]",
+  batteries: "object-[50%_40%]",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {

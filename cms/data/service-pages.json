@@ -1722,5 +1722,526 @@
     ],
     "findUsTitle": "Laptop sellers in Chennai can read our reviews first",
     "linkOtherPages": false
+  },
+  {
+    "title": "Old TV Buyers in Chennai",
+    "slug": "tv-recycling",
+    "metaTitle": "Old TV Buyers in Chennai | LED, LCD & CRT TV Recycling",
+    "metaDescription": "Old TV buyers in Chennai: sell LED, LCD, smart and CRT TVs, working or not. Free inspection, a price before pick up, and authorised recycling for every set.",
+    "breadcrumb": "TV Recycling",
+    "eyebrow": "TV Recycling · Chennai",
+    "heroPoints": [
+      {
+        "text": "LED, LCD, smart and CRT TVs, working or not"
+      },
+      {
+        "text": "A figure agreed before the set is lifted"
+      },
+      {
+        "text": "Heavy CRT sets carried out by our team"
+      },
+      {
+        "text": "Pick up from your flat, house or shop"
+      }
+    ],
+    "primaryCta": "Sell Your Old TV",
+    "whatsappText": "Hello SKV, I'd like to sell an old TV. Could you share a price for a pickup?",
+    "trustNotes": [
+      {
+        "text": "No-cost inspection"
+      },
+      {
+        "text": "Paid for sets with value"
+      },
+      {
+        "text": "Authorised recycler"
+      }
+    ],
+    "hero": {
+      "photo": "tv-pile",
+      "imageAlt": "A heap of old CRT televisions and flat-screen TVs waiting to be recycled",
+      "pill": "LED, LCD & CRT",
+      "badge": {
+        "icon": "tv",
+        "title": "Old TVs bought",
+        "subtitle": "Working, dead or cracked"
+      },
+      "note": {
+        "icon": "pickup",
+        "title": "Doorstep pick up",
+        "subtitle": "We lift bulky CRT sets"
+      }
+    },
+    "why": {
+      "title": "What you get when SKV buys your old TV in Chennai",
+      "intro": "An unused TV is a lot of glass, plastic and metal to move. We price it, carry it out ourselves and recycle whatever can't be used again.",
+      "reasons": [
+        {
+          "icon": "tv",
+          "title": "Every Screen Type Taken",
+          "body": "LED, LCD and smart TVs, plus the deep CRT boxes many homes still keep in a storeroom."
+        },
+        {
+          "icon": "pricing",
+          "title": "Price First, Lifting After",
+          "body": "A photo or a short visit gives you a figure, and the set stays put until you agree to it."
+        },
+        {
+          "icon": "pickup",
+          "title": "We Do the Heavy Work",
+          "body": "Our team brings the TV down the stairs and out to our vehicle, old CRT models included."
+        },
+        {
+          "icon": "certified",
+          "title": "Recycled, Never Dumped",
+          "body": "Leaded CRT glass and circuit boards go through authorised recycling, and you get a certificate for the pickup."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How an old TV pick up works in Chennai",
+      "intro": "From your first message to the set leaving your home, the amount is fixed before anyone lifts it.",
+      "items": [
+        {
+          "title": "Send a Photo",
+          "body": "A picture of the TV, its screen size and whether it still turns on is all we need to begin.",
+          "linkLabel": "Ask for a Price",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Quick Check & Quote",
+          "body": "Our team confirms the condition and agrees the amount with you there and then.",
+          "linkLabel": "TVs We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Carried Out & Paid",
+          "body": "We take the set away, pay for it if it has value and send what can't be reused for recycling.",
+          "linkLabel": "Read the FAQ",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Old LED, LCD and CRT TVs we collect in Chennai",
+      "intro": "Big or small, a few years old or a few decades, and the boxes that sat beside them.",
+      "items": [
+        {
+          "icon": "tv",
+          "title": "LED & Smart TVs",
+          "body": "Flat panels of any brand, including sets with a dead backlight.",
+          "pagePath": null
+        },
+        {
+          "icon": "computer",
+          "title": "LCD TVs",
+          "body": "Older flat screens, wall-mounted or on a stand.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "CRT Televisions",
+          "body": "Deep tube TVs, taken whole and handled with care.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Cracked or Dead Sets",
+          "body": "TVs that fell, took a knock or simply stopped working.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Set-Top Boxes & Remotes",
+          "body": "DTH boxes, remotes and HDMI leads cleared with the TV.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "DVD Players & Home Theatre",
+          "body": "Players, soundbars and speakers from the same cabinet.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "Approvals behind our TV recycling in Chennai",
+      "intro": "CRT glass and circuit boards shouldn't end up at a local scrap shop. These approvals mean your TV is handled the way the law expects.",
+      "tnpcbNote": "TNPCB approval to collect and process e-waste in Tamil Nadu",
+      "iso14001Note": "Environmental controls audited against ISO 14001",
+      "iso9001Note": "Each pickup run to ISO 9001:2015 quality procedures",
+      "r2Note": "R2v3, the international benchmark for responsible electronics recycling"
+    },
+    "faq": {
+      "title": "Old TV buyers in Chennai: questions before you sell",
+      "items": [
+        {
+          "question": "Will SKV carry a heavy CRT TV down from my flat?",
+          "answer": "Yes. Our team does the lifting, old CRT sets included, so you don't need to find helpers or bring it to the ground floor yourself."
+        },
+        {
+          "question": "Does SKV pay for an LED TV with a cracked screen?",
+          "answer": "It's priced on what can still be recovered. A cracked panel lowers the figure, but the boards and frame inside keep some value."
+        },
+        {
+          "question": "Can SKV collect several TVs from a hotel, hostel or office?",
+          "answer": "Yes. A floor of old sets is counted, priced as one lot and taken away in a single trip."
+        },
+        {
+          "question": "Does SKV take the stand, remote and set-top box along with the TV?",
+          "answer": "Yes. Stands, remotes, set-top boxes and cables can all leave in the same pickup, so nothing is left lying around afterwards."
+        },
+        {
+          "question": "Are there old TV buyers near me who pick up from home?",
+          "answer": "SKV collects from homes all over Chennai, so you don't have to take the set anywhere. Send a photo and your area, and we'll arrange a visit."
+        },
+        {
+          "question": "How do I dispose of an old LED or CRT TV?",
+          "answer": "Through an authorised e-waste recycler. Flat panels hold circuit boards and CRTs hold leaded glass, and neither belongs in household waste or on a street scrap heap."
+        },
+        {
+          "question": "Can I sell my old TV for cash?",
+          "answer": "You're paid for a TV that has resale or parts value once the price is agreed and the set is collected. Ask about payment when you book."
+        },
+        {
+          "question": "Should I factory reset a smart TV before selling it?",
+          "answer": "Yes. Signing out of streaming apps and resetting the TV removes your accounts and Wi-Fi details. If it won't switch on, there's nothing to reset; just tell us."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book an old TV pick up in Chennai",
+      "intro": "Screen size, type and a photo are enough. We'll call to fix a time."
+    },
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "CRT or flat screen: how each old TV is recycled in Chennai",
+        "intro": "Both are e-waste, but they come apart differently.",
+        "points": [
+          {
+            "title": "Flat-screen TVs",
+            "icon": "tv",
+            "body": "LED, LCD and smart TVs.\n- Panel, boards and frame separated\n- Working sets valued for reuse\n- Plastics and metals recovered"
+          },
+          {
+            "title": "CRT TVs",
+            "icon": "recycle",
+            "body": "The deep, heavy sets from before flat screens.\n- Lifted and carried by our team\n- Leaded tube glass kept apart\n- Sent only to authorised recycling"
+          }
+        ]
+      },
+      {
+        "layout": "factors",
+        "title": "Old TV scrap price in Chennai: the three things we look at",
+        "intro": "There's no fixed rate per TV. These decide the figure you're offered.",
+        "points": [
+          {
+            "title": "Screen type",
+            "icon": "tv",
+            "body": "A recent LED or smart TV usually fetches more than an old CRT set."
+          },
+          {
+            "title": "Working or not",
+            "icon": "search",
+            "body": "A set that still powers on can be used again; a dead one is priced on the parts and metal inside."
+          },
+          {
+            "title": "Size and number of sets",
+            "icon": "layers",
+            "body": "Bigger screens, and several TVs taken in one visit, add up to a higher amount."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "See what Chennai customers say before selling us a TV",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Battery Recycling in Chennai",
+    "slug": "battery-recycling",
+    "metaTitle": "Battery Recycling & Disposal in Chennai",
+    "metaDescription": "Battery recycling in Chennai: lithium, lead-acid, UPS and power-bank batteries collected near you, swollen packs handled safely, by a TNPCB-authorised recycler.",
+    "breadcrumb": "Battery Recycling",
+    "eyebrow": "Battery Disposal · Chennai",
+    "heroPoints": [
+      {
+        "text": "Lithium, lead-acid, UPS and power-bank batteries"
+      },
+      {
+        "text": "Swollen or damaged packs handled with care"
+      },
+      {
+        "text": "Collected from homes, offices and telecom sites"
+      },
+      {
+        "text": "Passed only to authorised battery recyclers"
+      }
+    ],
+    "primaryCta": "Book a Battery Pickup",
+    "whatsappText": "Hi SKV, I have old batteries to dispose of in Chennai. Can you collect them?",
+    "trustNotes": [
+      {
+        "text": "Safe handling"
+      },
+      {
+        "text": "Recycling certificate"
+      },
+      {
+        "text": "Authorised collector"
+      }
+    ],
+    "hero": {
+      "photo": "batteries",
+      "imageAlt": "A heap of used AA, AAA and 9V batteries collected for recycling",
+      "pill": "Any battery type",
+      "badge": {
+        "icon": "battery",
+        "title": "Lithium & lead-acid",
+        "subtitle": "Plus UPS and power banks"
+      },
+      "note": {
+        "icon": "shield",
+        "title": "Damaged packs isolated",
+        "subtitle": "Swollen cells kept apart"
+      }
+    },
+    "why": {
+      "title": "Battery disposal in Chennai, handled by people who know the risks",
+      "intro": "A used battery can leak, swell or catch fire if it's crushed or dumped. We collect it the careful way and make sure it reaches authorised recycling.",
+      "reasons": [
+        {
+          "icon": "battery",
+          "title": "Every Chemistry Accepted",
+          "body": "Lithium-ion, lead-acid and everyday dry cells, sorted by type once they reach us."
+        },
+        {
+          "icon": "shield",
+          "title": "Damaged Packs Kept Apart",
+          "body": "Swollen, dented or leaking batteries travel separately from the rest of the load."
+        },
+        {
+          "icon": "pickup",
+          "title": "One Battery or a Whole Bank",
+          "body": "A single power bank from home or a full set of UPS batteries from an office floor."
+        },
+        {
+          "icon": "records",
+          "title": "Proof It Was Recycled",
+          "body": "A certificate covers every collection, so businesses can show where their batteries went."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How battery pickup works across Chennai",
+      "intro": "Share the types and quantity, and we plan the collection around them.",
+      "items": [
+        {
+          "title": "List the Batteries",
+          "body": "Type, a rough count or weight, and whether any are swollen or damaged.",
+          "linkLabel": "Book a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Safe Collection Plan",
+          "body": "Damaged packs are noted in advance, so our team arrives ready to carry them safely.",
+          "linkLabel": "What We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Pickup & Certificate",
+          "body": "We collect, sort by type and pass everything to authorised recycling, with a certificate for you.",
+          "linkLabel": "Our Branches",
+          "linkHref": "#branches"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Batteries we collect from Chennai homes, offices and sites",
+      "intro": "From a drawer of dead power banks to a heavy inverter battery.",
+      "items": [
+        {
+          "icon": "battery",
+          "title": "Lithium-Ion Batteries",
+          "body": "Phone, laptop and power-tool cells, loose or still in the device.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Lead-Acid & Inverter Batteries",
+          "body": "Heavy home inverter units, moved out by our crew.",
+          "pagePath": null
+        },
+        {
+          "icon": "mobile",
+          "title": "Power Banks",
+          "body": "Old, swollen or no-longer-charging power banks.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "UPS Batteries",
+          "body": "Backup batteries from office and server-room UPS units.",
+          "pagePath": null
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom & Tower Batteries",
+          "body": "Battery banks from mobile towers and network sites.",
+          "pagePath": null
+        },
+        {
+          "icon": "shield",
+          "title": "Swollen or Damaged Packs",
+          "body": "Puffed, dented or leaking batteries, carried on their own.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Battery recycling for Chennai businesses, sector by sector",
+      "intro": "Offices aren't the only places with spent batteries. These are some of the sites we collect from.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "UPS batteries from branches and back offices"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Laptop, UPS and inverter batteries from office floors"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Tower and exchange battery banks"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Battery disposal on record, with a certificate for the file"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Large UPS battery strings from server halls"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Batteries from plant machinery and backup systems"
+        }
+      ]
+    },
+    "branches": {
+      "title": "Book a battery pickup from your nearest Chennai branch",
+      "intro": "Each branch collects from the areas around it. Choose the closest on the map."
+    },
+    "faq": {
+      "title": "Battery disposal in Chennai: questions and answers",
+      "items": [
+        {
+          "question": "Does SKV collect swollen lithium batteries?",
+          "answer": "Yes. Mention them when you book, so our team keeps them apart from the rest and carries them safely. Until then, leave them somewhere cool and don't try to charge them."
+        },
+        {
+          "question": "Will SKV pick up a single power bank or a few phone batteries?",
+          "answer": "Yes. Small lots are welcome, and they're often collected along with any other e-waste you're clearing at the same time."
+        },
+        {
+          "question": "Can SKV clear the batteries from our office UPS systems?",
+          "answer": "Yes. UPS batteries from offices and server rooms are collected and recycled, and the pickup comes with a certificate for your records."
+        },
+        {
+          "question": "What approvals stand behind SKV's battery collection?",
+          "answer": "Our TNPCB authorisation names us as an e-waste collector and a bulk consumer, and we're certified to ISO 14001, ISO 9001:2015 and R2v3. The batteries we collect are passed to authorised battery recyclers."
+        },
+        {
+          "question": "Is there battery recycling near me, or do I have to travel?",
+          "answer": "There's no need to travel. SKV collects from anywhere in Chennai; share your area and what you have, and the closest branch arranges the pickup."
+        },
+        {
+          "question": "What's the safe way to get rid of a power bank?",
+          "answer": "Keep it out of household waste, where it can be crushed and catch fire. Store it somewhere cool until it can go to an authorised recycler with your other batteries."
+        },
+        {
+          "question": "Do old battery buyers pay for used batteries?",
+          "answer": "Some do. Lead-acid and large lithium batteries hold recoverable metal, so bulk lots can be worth something. With SKV, the type and quantity decide that, and it's confirmed after inspection."
+        },
+        {
+          "question": "Can lithium batteries be recycled?",
+          "answer": "Yes. Lithium-ion cells contain metals such as cobalt and nickel that recyclers recover, which is why they shouldn't be thrown away. Damaged ones need extra care in handling."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Arrange a battery pickup anywhere in Chennai",
+      "intro": "Tell us the battery types and roughly how many. We'll call to plan a safe collection."
+    },
+    "features": [
+      {
+        "layout": "checklist",
+        "title": "Storing old batteries safely until our Chennai pickup",
+        "intro": "A few simple habits stop a spent battery from becoming a hazard at home or in the office.",
+        "points": [
+          {
+            "title": "Tape the terminals",
+            "icon": "plug",
+            "body": "Cover the ends of lithium batteries with tape so they can't short against each other."
+          },
+          {
+            "title": "Keep swollen packs apart",
+            "icon": "shield",
+            "body": "Don't press, charge or puncture them; leave them on a non-flammable surface away from heat."
+          },
+          {
+            "title": "Store them cool and dry",
+            "icon": "warehouse",
+            "body": "Away from sunlight, water and anything that burns, and out of children's reach."
+          },
+          {
+            "title": "Keep lead-acid batteries upright",
+            "icon": "battery",
+            "body": "So the acid stays inside, and wear gloves if the casing is cracked."
+          },
+          {
+            "title": "Never put them in the bin",
+            "icon": "recycle",
+            "body": "Household waste gets crushed, and a crushed battery can catch fire."
+          }
+        ]
+      },
+      {
+        "layout": "explainer",
+        "title": "What happens to your batteries after a Chennai pickup",
+        "intro": "Batteries aren't recycled like the rest of your e-waste. Here's the route they take.",
+        "body": "None of it goes to landfill or to an informal dealer. Every battery ends with an authorised recycler, and the collection is covered by our recycling certificate.",
+        "points": [
+          {
+            "title": "Collected",
+            "icon": "truck",
+            "body": "Carried out of your premises by our team, with damaged packs travelling separately."
+          },
+          {
+            "title": "Sorted by type",
+            "icon": "layers",
+            "body": "Lithium-ion, lead-acid and other cells are separated, since each is recycled differently."
+          },
+          {
+            "title": "Held safely",
+            "icon": "warehouse",
+            "body": "Stored at one of our warehouses until a full load is ready to move on."
+          },
+          {
+            "title": "Sent for recycling",
+            "icon": "recycle",
+            "body": "Handed to authorised battery recycling, where the metals inside are recovered."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Read Chennai reviews before booking a battery pickup",
+    "linkOtherPages": false
   }
 ]

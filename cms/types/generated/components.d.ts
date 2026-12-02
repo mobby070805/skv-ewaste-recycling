@@ -194,6 +194,7 @@ export interface PillarFeaturePoint extends Struct.ComponentSchema {
     body: Schema.Attribute.Text;
     icon: Schema.Attribute.Enumeration<
       [
+        'battery',
         'building',
         'calendar',
         'chip',
@@ -211,9 +212,11 @@ export interface PillarFeaturePoint extends Struct.ComponentSchema {
         'recycle',
         'search',
         'server',
+        'shield',
         'shred',
         'tools',
         'truck',
+        'tv',
         'users',
         'warehouse',
       ]
@@ -273,6 +276,8 @@ export interface PillarHero extends Struct.ComponentSchema {
         'office-clutter',
         'old-computers',
         'laptop-stack',
+        'tv-pile',
+        'batteries',
       ]
     > &
       Schema.Attribute.Required &

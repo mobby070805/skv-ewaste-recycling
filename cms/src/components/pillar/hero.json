@@ -19,7 +19,9 @@
         "drive-repair",
         "office-clutter",
         "old-computers",
-        "laptop-stack"
+        "laptop-stack",
+        "tv-pile",
+        "batteries"
       ],
       "default": "boards",
       "required": true

@@ -1,5 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 import {
+  BatteryIcon,
   BuildingIcon,
   CalendarCheckIcon,
   CheckCircleIcon,
@@ -18,9 +19,11 @@ import {
   RecycleIcon,
   SearchCheckIcon,
   ServerIcon,
+  ShieldIcon,
   ShredIcon,
   ToolsIcon,
   TruckIcon,
+  TvIcon,
   UsersIcon,
   WarehouseIcon,
 } from "@/components/ui/Icons";
@@ -44,6 +47,7 @@ type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
 /** Icons a point can use, by the key stored with the point. */
 export const featureIcons: Record<string, Icon> = {
+  battery: BatteryIcon,
   building: BuildingIcon,
   calendar: CalendarCheckIcon,
   chip: ChipIcon,
@@ -61,9 +65,11 @@ export const featureIcons: Record<string, Icon> = {
   recycle: RecycleIcon,
   search: SearchCheckIcon,
   server: ServerIcon,
+  shield: ShieldIcon,
   shred: ShredIcon,
   tools: ToolsIcon,
   truck: TruckIcon,
+  tv: TvIcon,
   users: UsersIcon,
   warehouse: WarehouseIcon,
 };
