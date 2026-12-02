@@ -559,7 +559,22 @@ export function ChennaiSteps({ content: c }: Props) {
 
 /* ---------- 5. What we do ---------- */
 
+/**
+ * Card widths for the item grid, so every row looks full: desktop takes 3 or 4 per row,
+ * whichever leaves the fuller last row (6 cards = 3 + 3, 8 = 4 + 4), and any cards left
+ * over, there or in the two-per-row phone layout, sit centred under the row above.
+ */
+const tileWidth = {
+  3: "basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]",
+  4: "basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3.75rem)/4)]",
+} as const;
+const tileColumns = (n: number): 3 | 4 => {
+  const fill = (cols: number) => (n % cols === 0 ? 1 : (n % cols) / cols);
+  return fill(3) > fill(4) ? 3 : 4;
+};
+
 export function ChennaiCategories({ content: c, live: livePaths }: LiveProps) {
+  const width = tileWidth[tileColumns(c.offer.items.length)];
   return (
     <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
       <div className={container}>
@@ -567,12 +582,12 @@ export function ChennaiCategories({ content: c, live: livePaths }: LiveProps) {
           {c.offer.title}
         </h2>
         <p className={intro}>{c.offer.intro}</p>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <ul className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-5">
           {c.offer.items.map((item, i) => {
             // VIEW DETAILS appears once the item's own page is live.
             const live = item.path ? livePaths.has(item.path) : false;
             return (
-              <Reveal as="li" key={item.key} delay={(i % 4) * 60} className={`${card} flex flex-col p-4 sm:p-5`}>
+              <Reveal as="li" key={item.key} delay={(i % 4) * 60} className={`${card} ${width} flex min-w-0 shrink-0 grow-0 flex-col p-4 sm:p-5`}>
                 <Tile Icon={icons[item.icon]} />
                 <h3 className={`${display} mt-4 text-[0.95rem] leading-snug font-bold text-[#141414] sm:text-[1.02rem]`}>{item.title}</h3>
                 <p className="mt-1.5 text-[0.85rem] leading-[1.5] text-[#5e5e5e] sm:text-[0.9rem]">{item.body}</p>
