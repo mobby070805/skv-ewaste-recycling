@@ -18,6 +18,9 @@ import oldComputers from "@/assets/images/handle-computers.webp";
 import laptopStack from "@/assets/images/handle-laptops.webp";
 import tvPile from "@/assets/images/hero-ewaste-scrap.webp";
 import batteries from "@/assets/images/handle-batteries.webp";
+import oldAc from "@/assets/images/art-old-ac.webp";
+import oldFridge from "@/assets/images/art-old-fridge.webp";
+import oldPhones from "@/assets/images/art-old-phones.webp";
 import {
   AcIcon,
   BankIcon,
@@ -181,6 +184,9 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "laptop-stack": laptopStack,
   "tv-pile": tvPile,
   batteries,
+  "old-phones": oldPhones,
+  "old-ac": oldAc,
+  "old-fridge": oldFridge,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -196,6 +202,9 @@ const heroFocus: Record<HeroPhoto, string> = {
   "laptop-stack": "object-center",
   "tv-pile": "object-[45%_60%]",
   batteries: "object-[50%_40%]",
+  "old-phones": "object-center",
+  "old-ac": "object-center",
+  "old-fridge": "object-center",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
@@ -470,8 +479,9 @@ export function ChennaiWhy({ content: c }: Props) {
           </a>
         </div>
 
-        {/* Two tiles per row on every screen; on phones they are compact, icon above the title. */}
-        <ul className="grid grid-cols-2 content-start gap-3 sm:gap-4 xl:gap-5">
+        {/* Two tiles per row on every screen; on phones they are compact, icon above the title.
+            Desktop: the rows stretch so the last one ends level with the button on the left. */}
+        <ul className="grid grid-cols-2 gap-3 max-lg:content-start sm:gap-4 xl:gap-5">
           {c.why.reasons.map((r, i) => {
             const I = icons[r.icon];
             return (

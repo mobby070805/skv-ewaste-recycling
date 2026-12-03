@@ -278,6 +278,9 @@ export interface PillarHero extends Struct.ComponentSchema {
         'laptop-stack',
         'tv-pile',
         'batteries',
+        'old-phones',
+        'old-ac',
+        'old-fridge',
       ]
     > &
       Schema.Attribute.Required &

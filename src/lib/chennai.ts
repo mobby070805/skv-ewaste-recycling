@@ -32,7 +32,7 @@ export const categories: { key: IconKey; title: string; body: string; path: stri
   { key: "computer", title: "Computer Scrap", body: "Desktops, CPUs, monitors and keyboards", path: "/chennai/computer-scrap-buyers" },
   { key: "laptop", title: "Laptop Scrap", body: "Working, dead or damaged laptops in any quantity", path: "/chennai/laptop-scrap-buyers" },
   { key: "tv", title: "TV Recycling", body: "LED, LCD and old CRT televisions", path: "/chennai/tv-recycling" },
-  { key: "mobile", title: "Mobile & Tablet Scrap", body: "Phones, tablets and chargers", path: "/chennai/mobile-tablet-scrap" },
+  { key: "mobile", title: "Mobile & Tablet Scrap", body: "Phones, tablets and chargers", path: "/chennai/mobile-scrap-buyers" },
   { key: "battery", title: "Battery Recycling", body: "Lithium, lead-acid and power-bank batteries", path: "/chennai/battery-recycling" },
   { key: "ac", title: "AC Recycling", body: "Split and window ACs with safe gas recovery", path: "/chennai/ac-recycling" },
   { key: "fridge", title: "Refrigerator Recycling", body: "Single and double-door fridges and freezers", path: "/chennai/refrigerator-recycling" },

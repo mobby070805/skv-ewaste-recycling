@@ -71,7 +71,11 @@ export type HeroPhoto =
   | "old-computers"
   | "laptop-stack"
   | "tv-pile"
-  | "batteries";
+  | "batteries"
+  // Drawn for these pages
+  | "old-phones"
+  | "old-ac"
+  | "old-fridge";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */

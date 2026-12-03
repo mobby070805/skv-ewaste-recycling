@@ -22,7 +22,7 @@ export function ChennaiBranches({ title, intro, branches }: { title: string; int
       <div className="mx-auto w-full max-w-[95rem] px-5 sm:px-8 md:px-10 lg:w-[92%] lg:px-0 2xl:w-[90%]">
         <h2
           id="branches-heading"
-          className={`${hero} text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-[#141414]`}
+          className={`${hero} text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance text-[#141414]`}
         >
           {title}
         </h2>

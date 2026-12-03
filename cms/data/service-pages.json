@@ -133,7 +133,7 @@
           "icon": "mobile",
           "title": "Mobile & Tablet Scrap",
           "body": "Phones, tablets and chargers",
-          "pagePath": "/chennai/mobile-tablet-scrap"
+          "pagePath": "/chennai/mobile-scrap-buyers"
         },
         {
           "icon": "battery",
@@ -2242,6 +2242,737 @@
       }
     ],
     "findUsTitle": "Read Chennai reviews before booking a battery pickup",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Mobile Scrap Buyers in Chennai",
+    "slug": "mobile-scrap-buyers",
+    "metaTitle": "Mobile Scrap Buyers in Chennai | Old Phones & Tablets",
+    "metaDescription": "Mobile scrap buyers in Chennai for old, dead and cracked phones and tablets. Every handset is wiped or destroyed. Pickup from homes, shops and offices near you.",
+    "breadcrumb": "Mobile & Tablet Scrap",
+    "eyebrow": "Phone & Tablet Scrap · Chennai",
+    "heroPoints": [
+      {
+        "text": "Smartphones, keypad phones and tablets"
+      },
+      {
+        "text": "Dead, cracked or water-damaged handsets too"
+      },
+      {
+        "text": "Your photos and chats never travel further"
+      },
+      {
+        "text": "One phone, or cartons of them from a shop"
+      }
+    ],
+    "primaryCta": "Sell Your Old Phones",
+    "whatsappText": "Hi SKV, I have old mobile phones to scrap in Chennai. What would you offer for them?",
+    "trustNotes": [
+      {
+        "text": "Any brand"
+      },
+      {
+        "text": "Data destroyed"
+      },
+      {
+        "text": "Fair offer"
+      }
+    ],
+    "hero": {
+      "photo": "old-phones",
+      "imageAlt": "Illustration of an old tablet, a smartphone with a cracked screen and a keypad phone",
+      "pill": "Any brand or age",
+      "badge": {
+        "icon": "mobile",
+        "title": "Phones & tablets",
+        "subtitle": "Chargers come along too"
+      },
+      "note": {
+        "icon": "erase",
+        "title": "Nothing left on it",
+        "subtitle": "Wiped or destroyed"
+      }
+    },
+    "why": {
+      "title": "Clear out old phones in Chennai without worrying who reads them",
+      "intro": "Most of us keep dead phones in a drawer because of what’s on them. Hand them to a certified recycler and both the clutter and the worry are gone.",
+      "reasons": [
+        {
+          "icon": "lock",
+          "title": "Private Stays Private",
+          "body": "Handsets are wiped, or destroyed when they won’t start, so no one scrolls through your gallery later."
+        },
+        {
+          "icon": "pricing",
+          "title": "An Offer for the Whole Lot",
+          "body": "Mixed brands and ages are looked over together and you hear one clear figure."
+        },
+        {
+          "icon": "recycle",
+          "title": "Small Device, Useful Metals",
+          "body": "Phone boards hold traces of gold, silver and copper that are worth recovering."
+        },
+        {
+          "icon": "pickup",
+          "title": "We Come to You",
+          "body": "Homes, repair counters and offices across the city are all on our pickup route."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Three steps to sell mobile scrap in Chennai",
+      "intro": "Most people start with a photo of everything laid out on a table.",
+      "items": [
+        {
+          "title": "Lay Them Out",
+          "body": "Photograph the phones and tablets together and send the picture on WhatsApp.",
+          "linkLabel": "Get an Offer",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree the Amount",
+          "body": "We go through models, damage and quantity, and settle the figure with you.",
+          "linkLabel": "Phones We Take",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Hand Them Over",
+          "body": "They’re collected from your address, and data removal comes before any recycling.",
+          "linkLabel": "Nearest Branch",
+          "linkHref": "#branches"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Mobile and tablet scrap we buy in Chennai",
+      "intro": "The phone you replaced last year, and the one from fifteen years ago.",
+      "items": [
+        {
+          "icon": "mobile",
+          "title": "Smartphones",
+          "body": "Android phones and iPhones that are slow, outdated or replaced.",
+          "pagePath": null
+        },
+        {
+          "icon": "laptop",
+          "title": "Tablets",
+          "body": "Tablets with tired batteries, dead touchscreens or no updates left.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Broken Handsets",
+          "body": "Shattered glass, water damage or a phone stuck on its logo.",
+          "pagePath": null
+        },
+        {
+          "icon": "mobile",
+          "title": "Keypad Phones",
+          "body": "Old button phones, with or without their batteries.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Chargers & Earphones",
+          "body": "Adapters, cables and headsets that outlived their phones.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "Repair-Shop Leftovers",
+          "body": "Displays, boards and bodies left behind after repairs.",
+          "pagePath": null
+        }
+      ]
+    },
+    "branches": {
+      "title": "Looking for a phone scrap shop near you? Try our Chennai branches",
+      "intro": "Drop in with your phones, or ask the closest team to come and collect them."
+    },
+    "faq": {
+      "title": "Selling old mobiles in Chennai: your doubts cleared",
+      "items": [
+        {
+          "question": "What becomes of my photos and chats once SKV has the phone?",
+          "answer": "They’re erased along with everything else on the handset. If a phone can’t be wiped, it’s physically destroyed before recycling."
+        },
+        {
+          "question": "Does SKV buy dead stock from mobile repair shops?",
+          "answer": "Yes. Handsets customers never came back for, spare displays and used boards can go as one mixed lot."
+        },
+        {
+          "question": "How does SKV price a carton of mixed phones?",
+          "answer": "We sort through it by model and condition, then quote per piece or by weight, whichever suits the lot. You hear the amount before we take the carton."
+        },
+        {
+          "question": "Are tablets accepted along with phones?",
+          "answer": "Yes, in the same pickup. School and training-centre tablets are welcome too, even when there’s a trolley full."
+        },
+        {
+          "question": "Who are the mobile scrap dealers near me in Chennai?",
+          "answer": "SKV is one. We have three branches in the city, and once you share your locality we’ll tell you which is closest."
+        },
+        {
+          "question": "Should I exchange, sell or recycle my old phone?",
+          "answer": "A recent phone in good shape often does best in a shop’s exchange offer. Once it’s damaged, very old or won’t start, scrap is usually the sensible route."
+        },
+        {
+          "question": "Can someone recover data from a dead phone?",
+          "answer": "Sometimes. A phone that won’t switch on can still have a readable memory chip, which is why dead handsets should be destroyed rather than thrown away."
+        },
+        {
+          "question": "Can a water-damaged phone be recycled?",
+          "answer": "Yes. Dry it, leave it uncharged and mention the damage, because a wet battery needs careful handling."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Get an offer for your mobile scrap in Chennai",
+      "intro": "Tell us how many phones and tablets you have. A rough idea of the models helps."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "Old mobiles from Chennai: what’s inside and where each part goes",
+        "intro": "A phone weighs less than 200 grams, yet almost every part of it needs its own treatment.",
+        "body": "One phone doesn’t look like much. A drawer of them in every flat on your street adds up to a lot of metal that doesn’t have to be mined again.",
+        "points": [
+          {
+            "title": "The battery",
+            "icon": "plug",
+            "body": "Comes out first. Lithium cells are a fire risk if they’re crushed with the rest."
+          },
+          {
+            "title": "The memory",
+            "icon": "erase",
+            "body": "Wiped or broken up, so nothing personal is left to read."
+          },
+          {
+            "title": "The circuit board",
+            "icon": "chip",
+            "body": "Sent for metal recovery, where copper, silver and a little gold are drawn out."
+          },
+          {
+            "title": "The glass and frame",
+            "icon": "layers",
+            "body": "Aluminium, steel and plastic are separated and recycled as materials."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Five minutes with your phone before our Chennai scrap pickup",
+        "intro": "Your phone is also your wallet and your ID. Move those out before you let it go.",
+        "points": [
+          {
+            "title": "Shift your UPI and bank apps",
+            "icon": "lock",
+            "body": "Set them up on the new handset, then log out on the old one."
+          },
+          {
+            "title": "Save your WhatsApp chats",
+            "icon": "document",
+            "body": "Take a fresh backup and register your number on the new phone."
+          },
+          {
+            "title": "Pull out the SIM",
+            "icon": "chip",
+            "body": "And the memory card. With an eSIM, transfer it before you do anything else."
+          },
+          {
+            "title": "Remove your Google or Apple ID",
+            "icon": "users",
+            "body": "Otherwise the phone stays locked to you even after a reset."
+          },
+          {
+            "title": "Reset it, if it still starts",
+            "icon": "erase",
+            "body": "Choose erase all data in the settings. If it’s dead, leave that part to us."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "What Chennai says about us, before you part with your phone",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Scrap AC Buyers in Chennai",
+    "slug": "ac-recycling",
+    "metaTitle": "Scrap AC Buyers in Chennai | Old AC Disposal & Recycling",
+    "metaDescription": "Scrap AC buyers in Chennai for old split and window units, working or not. Refrigerant gas is recovered safely, and the AC is collected from your home or office.",
+    "breadcrumb": "AC Recycling",
+    "eyebrow": "AC Recycling · Chennai",
+    "heroPoints": [
+      {
+        "text": "Split and window ACs of every brand"
+      },
+      {
+        "text": "Refrigerant gas recovered, not let out"
+      },
+      {
+        "text": "Indoor and outdoor units cleared together"
+      },
+      {
+        "text": "An amount you approve before loading"
+      }
+    ],
+    "primaryCta": "Sell Your Old AC",
+    "whatsappText": "Hi SKV, there’s an old AC I want to scrap in Chennai. Can you share the price?",
+    "trustNotes": [
+      {
+        "text": "Gas recovered"
+      },
+      {
+        "text": "All brands"
+      },
+      {
+        "text": "Clear pricing"
+      }
+    ],
+    "hero": {
+      "photo": "old-ac",
+      "imageAlt": "Illustration of a split AC with its outdoor unit connected to a refrigerant gas recovery cylinder",
+      "pill": "Split & window",
+      "badge": {
+        "icon": "ac",
+        "title": "Old ACs bought",
+        "subtitle": "Cooling or not"
+      },
+      "note": {
+        "icon": "shield",
+        "title": "Safe gas recovery",
+        "subtitle": "Part of every pickup"
+      }
+    },
+    "why": {
+      "title": "Why an old AC in Chennai should go to a proper recycler",
+      "intro": "An air conditioner is the one appliance you shouldn’t let just anyone cut open. There’s pressurised gas inside, and it does real harm once it escapes.",
+      "reasons": [
+        {
+          "icon": "ac",
+          "title": "Gas Dealt With First",
+          "body": "The refrigerant is taken out safely before anyone touches the pipes or the compressor."
+        },
+        {
+          "icon": "pricing",
+          "title": "Copper Counted In",
+          "body": "Coils, pipes and the compressor all have metal value, and the price takes them into account."
+        },
+        {
+          "icon": "warehouses",
+          "title": "Room for Bulk Lots",
+          "body": "Replacing every AC in the building? Our warehouses can take the old ones in one go."
+        },
+        {
+          "icon": "records",
+          "title": "Paper Trail Included",
+          "body": "You get a certificate showing the units were recycled, which is handy for office and apartment records."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How old AC disposal works with us in Chennai",
+      "intro": "It helps to know whether the unit is still on the wall, so mention that at the start.",
+      "items": [
+        {
+          "title": "Describe the AC",
+          "body": "Split or window, the tonnage if you know it, and whether it’s still fitted.",
+          "linkLabel": "Start Here",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Receive a Figure",
+          "body": "We confirm what the unit is worth as scrap after seeing it in person or in pictures.",
+          "linkLabel": "Units We Accept",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Let Us Take It",
+          "body": "The AC is loaded, its gas is recovered and the metals move on for recycling.",
+          "linkLabel": "See Our Approvals",
+          "linkHref": "#certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Split and window AC scrap we pick up in Chennai",
+      "intro": "Complete units are best, though we take the odd parts as well.",
+      "items": [
+        {
+          "icon": "ac",
+          "title": "Split ACs",
+          "body": "Wall-mounted indoor units with their outdoor partners.",
+          "pagePath": null
+        },
+        {
+          "icon": "ac",
+          "title": "Window ACs",
+          "body": "Single-box units, including rusted ones from older flats.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "ACs That Don’t Cool",
+          "body": "Leaking, noisy or long past a sensible repair.",
+          "pagePath": null
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Outdoor Units & Compressors",
+          "body": "Condenser units left on a balcony or terrace after an upgrade.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "Copper Pipes & Coils",
+          "body": "Lengths of piping and coils removed during installation work.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Stabilisers & Wiring",
+          "body": "The voltage stabiliser and cable that served the old unit.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "Chennai AC scrap, handled by a company you can look up",
+      "intro": "Anyone with a van can call themselves an AC scrap buyer. Here’s what you can check about us.",
+      "tnpcbNote": "State pollution board permission for collecting e-waste",
+      "iso14001Note": "How we limit harm to air, soil and water",
+      "iso9001Note": "How we keep every job to the same standard",
+      "r2Note": "How we treat equipment once it reaches us"
+    },
+    "faq": {
+      "title": "AC scrap and disposal in Chennai: good questions to ask",
+      "items": [
+        {
+          "question": "Does my AC have to be off the wall before SKV comes?",
+          "answer": "Tell us when you book. A unit that’s still fitted needs a different plan from one already lying on the balcony, so we’ll settle that with you before fixing the visit."
+        },
+        {
+          "question": "How does SKV deal with the gas in an old AC?",
+          "answer": "It’s recovered safely as part of the job rather than released into the air. Only then is the unit taken apart."
+        },
+        {
+          "question": "Will SKV take the outdoor unit if the indoor one is already gone?",
+          "answer": "Yes. A single half of a split AC still has a coil, a motor or a compressor worth recycling."
+        },
+        {
+          "question": "Can SKV clear old ACs while our shop is being renovated?",
+          "answer": "Yes. Share the renovation dates and the number of units, and the collection can be worked into your schedule."
+        },
+        {
+          "question": "Who does AC disposal near me in Chennai?",
+          "answer": "SKV does, in every part of the city. Mention your area and floor when you get in touch."
+        },
+        {
+          "question": "What is refrigerant gas recovery?",
+          "answer": "It means drawing the cooling gas out of an AC or fridge into a sealed cylinder, so it can be reused or destroyed instead of leaking out."
+        },
+        {
+          "question": "What happens if AC pipes are cut without removing the gas?",
+          "answer": "The refrigerant rushes out. It can cause cold burns, some types can catch fire, and most of them trap far more heat than carbon dioxide."
+        },
+        {
+          "question": "Is it better to repair or scrap a ten-year-old AC?",
+          "answer": "If the compressor has failed or the coil leaks again and again, replacing it usually makes more sense. A newer unit also tends to use less electricity."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Find out what your scrap AC is worth in Chennai",
+      "intro": "Share the type, the rough age and how many units there are. We’ll ring you back."
+    },
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Split AC scrap price in Chennai: what moves it up or down",
+        "intro": "Two units of the same size can be worth quite different amounts.",
+        "points": [
+          {
+            "title": "The coil metal",
+            "icon": "magnet",
+            "body": "Copper coils are worth more than aluminium ones, and many newer units use aluminium."
+          },
+          {
+            "title": "The tonnage",
+            "icon": "layers",
+            "body": "A two-ton AC has a heavier compressor and more piping than a one-ton model."
+          },
+          {
+            "title": "What’s still attached",
+            "icon": "tools",
+            "body": "A complete indoor and outdoor pair beats a shell that’s already been stripped."
+          }
+        ]
+      },
+      {
+        "layout": "explainer",
+        "title": "Refrigerant gas recovery: the step no Chennai AC should skip",
+        "intro": "You can’t see it or smell it, but it’s the main reason ACs need a careful recycler.",
+        "body": "The gas in one home AC can warm the planet as much as a tonne or more of carbon dioxide. Keeping it contained is the most useful thing that happens to an old unit.",
+        "points": [
+          {
+            "title": "Find out which gas it is",
+            "icon": "search",
+            "body": "The label on the outdoor unit names it, such as R-22, R-410A or R-32."
+          },
+          {
+            "title": "Draw it out",
+            "icon": "shield",
+            "body": "A recovery machine pulls the refrigerant into a sealed cylinder."
+          },
+          {
+            "title": "Open the unit",
+            "icon": "tools",
+            "body": "With the pressure gone, the compressor, coils and fan motor can come apart."
+          },
+          {
+            "title": "Recycle the rest",
+            "icon": "recycle",
+            "body": "Copper, aluminium, steel and plastic each go their own way."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Chennai AC owners can look us up before calling",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Fridge Scrap Buyers Near You in Chennai",
+    "slug": "refrigerator-recycling",
+    "metaTitle": "Fridge Scrap Buyers Near Me in Chennai",
+    "metaDescription": "Old fridge buyers in Chennai who collect near you: single-door, double-door or dead refrigerators, carried out for you and recycled with safe gas recovery.",
+    "breadcrumb": "Refrigerator Recycling",
+    "eyebrow": "Refrigerator Recycling · Chennai",
+    "heroPoints": [
+      {
+        "text": "Single-door, double-door and deep freezers"
+      },
+      {
+        "text": "Running, noisy or completely dead"
+      },
+      {
+        "text": "Moved out of your kitchen by our people"
+      },
+      {
+        "text": "Cooling gas removed the safe way"
+      }
+    ],
+    "primaryCta": "Sell Your Old Fridge",
+    "whatsappText": "Hi SKV, I want to get rid of an old fridge in Chennai. How much would you pay?",
+    "trustNotes": [
+      {
+        "text": "We carry it"
+      },
+      {
+        "text": "Any condition"
+      },
+      {
+        "text": "Safe gas removal"
+      }
+    ],
+    "hero": {
+      "photo": "old-fridge",
+      "imageAlt": "Illustration of two old refrigerators beside a hand trolley, ready to be collected",
+      "pill": "Any size or brand",
+      "badge": {
+        "icon": "fridge",
+        "title": "Old fridges bought",
+        "subtitle": "Freezers as well"
+      },
+      "note": {
+        "icon": "pickup",
+        "title": "Kitchen to van",
+        "subtitle": "No lifting for you"
+      }
+    },
+    "why": {
+      "title": "An easier way to part with an old fridge in Chennai",
+      "intro": "Too big for the lift, too heavy for two people and too old for an exchange offer. That’s usually when we get the call.",
+      "reasons": [
+        {
+          "icon": "pickup",
+          "title": "Out of the Kitchen, Off Your Mind",
+          "body": "Our people move the fridge from where it stands, so you don’t have to drag it to the gate."
+        },
+        {
+          "icon": "pricing",
+          "title": "Worth Something Even When Dead",
+          "body": "Steel, copper and the compressor still count after the cooling stops."
+        },
+        {
+          "icon": "fridge",
+          "title": "Old Models Welcome",
+          "body": "Faded doors, missing shelves and worn-out seals don’t put us off."
+        },
+        {
+          "icon": "shield",
+          "title": "Gas and Oil Kept Contained",
+          "body": "Both are taken care of before the cabinet is broken down."
+        }
+      ]
+    },
+    "steps": {
+      "title": "From your Chennai kitchen to our truck: old fridge collection",
+      "intro": "Give us the size and the floor you live on, and the rest is simple.",
+      "items": [
+        {
+          "title": "Tell Us the Size",
+          "body": "Litres, number of doors or just a photo with someone standing next to it.",
+          "linkLabel": "Check the Price",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Pick a Day",
+          "body": "Once you’re happy with the amount, choose a time when someone is at home.",
+          "linkLabel": "What We Pick Up",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Watch It Go",
+          "body": "The fridge leaves with us and you’re paid whatever scrap value was agreed.",
+          "linkLabel": "Branch Near You",
+          "linkHref": "#branches"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Old refrigerators we buy from Chennai homes and shops",
+      "intro": "If it once kept something cold, ask us about it.",
+      "items": [
+        {
+          "icon": "fridge",
+          "title": "Single-Door Fridges",
+          "body": "The compact model in most bachelor flats and first kitchens.",
+          "pagePath": null
+        },
+        {
+          "icon": "fridge",
+          "title": "Double-Door Fridges",
+          "body": "Larger frost-free models with a separate freezer on top.",
+          "pagePath": null
+        },
+        {
+          "icon": "ac",
+          "title": "Deep Freezers",
+          "body": "Chest and upright freezers from homes and small shops.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Fridges That Won’t Cool",
+          "body": "Gas leaks, burnt compressors and rusted cabinets.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Stabilisers & Cords",
+          "body": "The stabiliser behind the fridge can leave along with it.",
+          "pagePath": null
+        },
+        {
+          "icon": "washer",
+          "title": "Other Kitchen Appliances",
+          "body": "Microwaves, mixers and washing machines from the same house.",
+          "pagePath": null
+        }
+      ]
+    },
+    "branches": {
+      "title": "Fridge scrap dealers near you: pick a Chennai branch",
+      "intro": "Whichever one is closest will send its people for your refrigerator."
+    },
+    "faq": {
+      "title": "Old fridge buyers in Chennai: what you may want to know",
+      "items": [
+        {
+          "question": "Can SKV take my old fridge on the day the new one arrives?",
+          "answer": "Give us the delivery date as early as you can and we’ll try to match it, so you aren’t left with two fridges in the hall."
+        },
+        {
+          "question": "Does SKV buy a fridge that’s still running?",
+          "answer": "Yes. One that cools properly may be fit for further use, and that’s reflected in what you’re offered."
+        },
+        {
+          "question": "Will SKV accept a fridge with missing shelves or a broken door?",
+          "answer": "Yes. Missing trays, a loose door or a dented side make little difference to the metal inside."
+        },
+        {
+          "question": "Can my washing machine go in the same trip as the fridge?",
+          "answer": "Yes, as long as we know beforehand, so there’s space for both in the vehicle."
+        },
+        {
+          "question": "Is there old fridge collection near me?",
+          "answer": "If you live in Chennai, yes. From Ambattur to the OMR side, our branches share the city between them."
+        },
+        {
+          "question": "Should a fridge be kept upright when it’s moved?",
+          "answer": "Yes, as far as possible. Laying it flat lets compressor oil run into the cooling pipes, which matters if the fridge will be used again."
+        },
+        {
+          "question": "Why can’t I leave an old fridge on the roadside?",
+          "answer": "It may be stripped for copper on the spot, which lets the gas and oil escape. A fridge with its door on is also dangerous for small children who climb in."
+        },
+        {
+          "question": "How long does a refrigerator last?",
+          "answer": "Often ten to fifteen years. Rising power bills, constant running and food spoiling early are signs that it’s near the end."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Ready to sell your old fridge in Chennai?",
+      "intro": "Let us know the size, the floor and whether there’s a lift."
+    },
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Home fridge or shop freezer: clearing either one in Chennai",
+        "intro": "The gas and the metal are much the same. The moving part is what differs.",
+        "points": [
+          {
+            "title": "In a home",
+            "icon": "users",
+            "body": "One fridge, usually in the tightest corner of the kitchen.\n- Floor and lift checked when you book\n- Doorway width worked out early\n- Timed for when you’re in"
+          },
+          {
+            "title": "In a shop",
+            "icon": "building",
+            "body": "Chest freezers and tall coolers, often more than one.\n- Timing agreed with the shop\n- Several units priced as a lot\n- Certificate for the shop’s file"
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "The day before your old fridge is collected in Chennai",
+        "intro": "A fridge that’s dry and empty is lighter, cleaner and much easier to move.",
+        "points": [
+          {
+            "title": "Use up or move the food",
+            "icon": "warehouse",
+            "body": "Don’t forget the ice trays and whatever is hiding at the back."
+          },
+          {
+            "title": "Switch it off overnight",
+            "icon": "plug",
+            "body": "The frost needs several hours to melt, so keep a towel underneath."
+          },
+          {
+            "title": "Wipe it dry",
+            "icon": "clipboard",
+            "body": "Empty the water tray at the back too, or it will spill on the stairs."
+          },
+          {
+            "title": "Tape the doors and shelves",
+            "icon": "tools",
+            "body": "It stops them swinging open halfway down."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Ask other Chennai homes how their fridge pickup went",
     "linkOtherPages": false
   }
 ]

@@ -21,7 +21,10 @@
         "old-computers",
         "laptop-stack",
         "tv-pile",
-        "batteries"
+        "batteries",
+        "old-phones",
+        "old-ac",
+        "old-fridge"
       ],
       "default": "boards",
       "required": true
