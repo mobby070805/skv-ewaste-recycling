@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type React from "react";
 import { Bricolage_Grotesque, DM_Sans, Montserrat } from "next/font/google";
+import { TagManager } from "@/components/layout/TagManager";
 import { brand } from "@/lib/seo";
 import { getPageMeta } from "@/lib/page-content";
 import { getSiteInfo } from "@/lib/settings";
@@ -105,6 +106,7 @@ export default function RootLayout({
           <style>{`.reveal{opacity:1!important;transform:none!important}.reveal.curtain::before{display:none!important}.reveal img{transform:none!important}`}</style>
         </noscript>
         {children}
+        <TagManager />
       </body>
     </html>
   );
