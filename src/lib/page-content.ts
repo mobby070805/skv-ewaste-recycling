@@ -118,13 +118,6 @@ function toPage(p: CmsPage, fallback: CmsPage): PageContent {
   };
 }
 
-/**
- * Pages whose new edition went live with the website before the CMS was redeployed: while the CMS
- * still holds the edition with this "last updated" date, the starting-content file is shown instead.
- * The CMS takes over again as soon as its date changes; remove the entry then.
- */
-const outdatedInCms: Partial<Record<PageSlug, string>> = { "privacy-policy": "30 November 2026" };
-
 /** One main page's content from the CMS (cached; refreshed when the CMS reports an edit). */
 export async function getPageContent(slug: PageSlug): Promise<PageContent> {
   "use cache";
@@ -140,7 +133,6 @@ export async function getPageContent(slug: PageSlug): Promise<PageContent> {
     return toPage(fallback, fallback);
   }
   cacheLife("hours");
-  if (page.lastUpdated && page.lastUpdated === outdatedInCms[slug]) return toPage(fallback, fallback);
   return toPage(page, fallback);
 }
 
