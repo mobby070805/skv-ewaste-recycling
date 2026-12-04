@@ -5,6 +5,8 @@
  * Strapi) and mapped to this shape in lib/service-pages.ts.
  */
 
+import type { SectionDesigns } from "@/lib/page-designs";
+
 import type { CmsImage } from "@/lib/cms";
 
 /** Icons the pillar sections can show; mapped to components in ChennaiSections.tsx. */
@@ -75,7 +77,9 @@ export type HeroPhoto =
   // Drawn for these pages
   | "old-phones"
   | "old-ac"
-  | "old-fridge";
+  | "old-fridge"
+  | "old-appliances"
+  | "printers";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */
@@ -140,6 +144,8 @@ export type PillarContent = {
   } | null;
   /** "Our Branches" section heading and intro. */
   branches: { title: string; intro: string } | null;
+  /** Which design the shared Why, Steps and Offer sections use on this page (lib/page-designs.ts). */
+  design: SectionDesigns;
   /** Off: the page links to no other pages in its content (no card, industry or area links). */
   linkOtherPages: boolean;
   /** Heading for the shared Google/Justdial block on this page; null keeps the default. */

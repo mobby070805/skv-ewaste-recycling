@@ -209,6 +209,7 @@ export interface PillarFeaturePoint extends Struct.ComponentSchema {
         'mobile',
         'pin',
         'plug',
+        'printer',
         'recycle',
         'search',
         'server',
@@ -219,6 +220,7 @@ export interface PillarFeaturePoint extends Struct.ComponentSchema {
         'tv',
         'users',
         'warehouse',
+        'washer',
       ]
     >;
     title: Schema.Attribute.String &
@@ -281,6 +283,8 @@ export interface PillarHero extends Struct.ComponentSchema {
         'old-phones',
         'old-ac',
         'old-fridge',
+        'old-appliances',
+        'printers',
       ]
     > &
       Schema.Attribute.Required &

@@ -24,7 +24,9 @@
         "batteries",
         "old-phones",
         "old-ac",
-        "old-fridge"
+        "old-fridge",
+        "old-appliances",
+        "printers"
       ],
       "default": "boards",
       "required": true

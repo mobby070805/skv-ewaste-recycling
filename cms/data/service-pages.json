@@ -2974,5 +2974,513 @@
     ],
     "findUsTitle": "Ask other Chennai homes how their fridge pickup went",
     "linkOtherPages": false
+  },
+  {
+    "title": "Sell Old Appliances Near You in Chennai",
+    "slug": "home-appliance-scrap-buyers",
+    "metaTitle": "Sell Old Appliances Near Me in Chennai | Washing Machine Scrap",
+    "metaDescription": "Sell old appliances near you in Chennai: washing machines, microwaves, mixers and more, working or not. Doorstep pickup and a fair value agreed first.",
+    "breadcrumb": "Washing Machine & Appliances",
+    "eyebrow": "Home Appliance Scrap · Chennai",
+    "heroPoints": [
+      {
+        "text": "Washing machines, microwaves, mixers and more"
+      },
+      {
+        "text": "Top-load, front-load and semi-automatic"
+      },
+      {
+        "text": "Working, leaking or long since dead"
+      },
+      {
+        "text": "Carried out of your home by our team"
+      }
+    ],
+    "primaryCta": "Sell Your Old Appliances",
+    "whatsappText": "Hi SKV, I have some old home appliances to sell in Chennai. Could you give me a value?",
+    "trustNotes": [
+      {
+        "text": "Doorstep pickup"
+      },
+      {
+        "text": "Any brand"
+      },
+      {
+        "text": "Fair value"
+      }
+    ],
+    "hero": {
+      "photo": "old-appliances",
+      "imageAlt": "Illustration of an old front-load washing machine between a mixer grinder and a microwave",
+      "pill": "Big or small",
+      "badge": {
+        "icon": "washer",
+        "title": "Washing machines",
+        "subtitle": "Front or top load"
+      },
+      "note": {
+        "icon": "pricing",
+        "title": "Value checked first",
+        "subtitle": "Before anything moves"
+      }
+    },
+    "why": {
+      "title": "Selling old appliances in Chennai without hiring a mover",
+      "intro": "The washing machine is too heavy to shift, and the microwave and mixer have sat unused for a year. One call clears the lot.",
+      "reasons": [
+        {
+          "icon": "washer",
+          "title": "Big and Small, One Visit",
+          "body": "The washing machine and the mixer off the kitchen shelf leave in the same trip."
+        },
+        {
+          "icon": "pricing",
+          "title": "The Metal Still Counts",
+          "body": "Motors, steel drums and copper wiring keep their value after an appliance stops working."
+        },
+        {
+          "icon": "pickup",
+          "title": "No Hauling for You",
+          "body": "Our team brings it down the stairs and onto the vehicle."
+        },
+        {
+          "icon": "recycle",
+          "title": "Kept Out of the Dump",
+          "body": "Plastic bodies, steel and circuit boards each go to the right recycler."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How to sell old home appliances in Chennai, step by step",
+      "intro": "A short list of what you’re clearing is the only preparation needed.",
+      "items": [
+        {
+          "title": "Make a Quick List",
+          "body": "Write down each appliance, its brand and whether it still works.",
+          "linkLabel": "Send Your List",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Hear the Value",
+          "body": "We check the items in photos or in person and confirm one amount for the lot.",
+          "linkLabel": "Appliances We Take",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Pickup Day",
+          "body": "Our team carries everything out, and you’re paid for whatever has value.",
+          "linkLabel": "Find a Branch",
+          "linkHref": "#branches"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Washing machines and home appliances we buy in Chennai",
+      "intro": "If it plugs in and lives in your kitchen or utility area, ask us.",
+      "items": [
+        {
+          "icon": "washer",
+          "title": "Washing Machines",
+          "body": "Top-load, front-load and twin-tub semi-automatics.",
+          "pagePath": null
+        },
+        {
+          "icon": "tv",
+          "title": "Microwave & OTG Ovens",
+          "body": "Solo, grill and convection models, plus oven-toaster-grills.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Mixers & Grinders",
+          "body": "Mixer grinders, wet grinders and juicers that have given up.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "Fans & Small Appliances",
+          "body": "Table fans, irons, kettles and toasters.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Dead or Damaged Units",
+          "body": "Leaking drums, burnt motors and broken doors.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "Parts & Motors",
+          "body": "Loose motors, control boards and drums left after repairs.",
+          "pagePath": null
+        }
+      ]
+    },
+    "branches": {
+      "title": "Old appliance pickups from the Chennai branch closest to you",
+      "intro": "Each branch collects from its own part of the city. Choose yours on the map."
+    },
+    "faq": {
+      "title": "Selling home appliances in Chennai: answers before you call",
+      "items": [
+        {
+          "question": "Does SKV buy a washing machine that leaks or won’t spin?",
+          "answer": "Yes. The motor, drum and steel body still have value, so it’s priced on what can be recovered."
+        },
+        {
+          "question": "Can SKV collect just a microwave or a mixer?",
+          "answer": "Yes. A single small appliance is fine, and it’s also easy to add to a bigger pickup."
+        },
+        {
+          "question": "Will SKV take everything when a house is being emptied?",
+          "answer": "Yes. When a family moves or a flat is cleared, the washing machine, kitchen appliances and other electronics can leave in one trip."
+        },
+        {
+          "question": "Can SKV clear several washing machines from a laundry or service apartment?",
+          "answer": "Yes. Share how many there are and they’re counted, priced together and collected on one day."
+        },
+        {
+          "question": "Where can I sell old appliances near me in Chennai?",
+          "answer": "SKV collects from homes across the city. Share your area and a list of the appliances, and the nearest branch arranges the pickup."
+        },
+        {
+          "question": "What is an old washing machine worth as scrap?",
+          "answer": "It depends on the type, the condition and how complete it is. A fully automatic machine with its motor and steel drum is usually worth more than a stripped semi-automatic."
+        },
+        {
+          "question": "Can a washing machine be recycled?",
+          "answer": "Almost all of it. The steel drum and cabinet, the copper in the motor, the plastic tub and the control board are each recovered."
+        },
+        {
+          "question": "Why shouldn’t an old microwave be opened at home?",
+          "answer": "A capacitor inside can hold a dangerous electric charge even after the plug is pulled. Leave the casing closed and let a recycler handle it."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Clearing out appliances in Chennai? Send us the list",
+      "intro": "Name the items and their rough age. We’ll call to fix a day."
+    },
+    "features": [
+      {
+        "layout": "checklist",
+        "title": "Before our Chennai team collects your washing machine",
+        "intro": "A few minutes with a towel and a spanner makes moving it far easier.",
+        "points": [
+          {
+            "title": "Drain the last water",
+            "icon": "tools",
+            "body": "Run a short drain or spin cycle, so nothing sloshes out on the stairs."
+          },
+          {
+            "title": "Close the tap, then remove the hoses",
+            "icon": "plug",
+            "body": "Turn off the water inlet first, then unscrew the inlet and drain hoses."
+          },
+          {
+            "title": "Check inside the drum",
+            "icon": "search",
+            "body": "Coins, socks and hairpins often hide behind the rubber door seal."
+          },
+          {
+            "title": "Unplug and coil the cable",
+            "icon": "clipboard",
+            "body": "Tape it to the back so it doesn’t drag along the floor."
+          }
+        ]
+      },
+      {
+        "layout": "factors",
+        "title": "Old washing machine scrap value in Chennai: what makes the difference",
+        "intro": "Two machines that look alike can fetch quite different amounts.",
+        "points": [
+          {
+            "title": "Type of machine",
+            "icon": "layers",
+            "body": "Fully automatic models have a control board and a heavier motor, so they usually beat a semi-automatic."
+          },
+          {
+            "title": "Working or not",
+            "icon": "search",
+            "body": "One that still runs a full wash can find another home. A dead one is weighed up for its steel and copper."
+          },
+          {
+            "title": "The drum and motor",
+            "icon": "magnet",
+            "body": "A stainless-steel drum and an intact motor add the most scrap value."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Read Chennai reviews before we collect your appliances",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Printer Scrap Buyers in Chennai",
+    "slug": "printer-scrap-buyers",
+    "metaTitle": "Printer Scrap Buyers Near Me in Chennai | Old Printer Disposal",
+    "metaDescription": "Printer scrap buyers in Chennai for laser, inkjet and multifunction printers, scanners and toner cartridges. Office printer storage is wiped before recycling.",
+    "breadcrumb": "Printer Recycling",
+    "eyebrow": "Printer Recycling · Chennai",
+    "heroPoints": [
+      {
+        "text": "Laser, inkjet and multifunction printers"
+      },
+      {
+        "text": "Scanners, copiers and toner cartridges too"
+      },
+      {
+        "text": "Office printer storage wiped before recycling"
+      },
+      {
+        "text": "From one home printer to a whole floor"
+      }
+    ],
+    "primaryCta": "Sell Your Old Printer",
+    "whatsappText": "Hello SKV, we have old printers and cartridges in Chennai. Can you collect and price them?",
+    "trustNotes": [
+      {
+        "text": "Toner taken too"
+      },
+      {
+        "text": "Data cleared"
+      },
+      {
+        "text": "Any brand"
+      }
+    ],
+    "hero": {
+      "photo": "printers",
+      "imageAlt": "A white multifunction office printer with a touchscreen on a counter",
+      "pill": "Toner cartridges too",
+      "badge": {
+        "icon": "printer",
+        "title": "Printers & copiers",
+        "subtitle": "Laser or inkjet"
+      },
+      "note": {
+        "icon": "erase",
+        "title": "Stored scans erased",
+        "subtitle": "On office machines"
+      }
+    },
+    "why": {
+      "title": "Why Chennai offices hand their old printers to SKV",
+      "intro": "A printer outlives its welcome long before it stops working. When it goes, the toner and the memory inside need handling as well.",
+      "reasons": [
+        {
+          "icon": "printer",
+          "title": "Every Kind of Printer",
+          "body": "Desktop inkjets, office lasers, multifunction copiers and scanners."
+        },
+        {
+          "icon": "erase",
+          "title": "Scans and Copies Wiped",
+          "body": "Office machines that keep documents on a drive have that storage cleared or destroyed."
+        },
+        {
+          "icon": "recycle",
+          "title": "Toner Kept Contained",
+          "body": "Used cartridges are collected sealed, so the fine powder stays off your floor."
+        },
+        {
+          "icon": "records",
+          "title": "Paperwork for Your Records",
+          "body": "Businesses get a recycling certificate to close the printer’s entry in their asset list."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Old printer disposal in Chennai, in three steps",
+      "intro": "A photo of the model sticker on the back is the quickest start.",
+      "items": [
+        {
+          "title": "Count the Machines",
+          "body": "Note the printers, scanners and boxes of used cartridges you want gone.",
+          "linkLabel": "Request a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Get It Priced",
+          "body": "Working office printers and dead home inkjets are valued differently, and you hear the figure first.",
+          "linkLabel": "What We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "We Collect & Wipe",
+          "body": "Our team takes everything away and clears any printer storage before recycling.",
+          "linkLabel": "Printer FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Printers, scanners and toner we take across Chennai",
+      "intro": "From the inkjet on a home desk to the copier in the corridor.",
+      "items": [
+        {
+          "icon": "printer",
+          "title": "Inkjet Printers",
+          "body": "Home and small-office models, with or without ink.",
+          "pagePath": null
+        },
+        {
+          "icon": "printer",
+          "title": "Laser Printers",
+          "body": "Mono and colour lasers that are slow, jammed or retired.",
+          "pagePath": null
+        },
+        {
+          "icon": "records",
+          "title": "Multifunction Copiers",
+          "body": "Print, scan and copy machines from office floors.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Scanners",
+          "body": "Flatbed and document scanners of any age.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "Toner & Ink Cartridges",
+          "body": "Empty or part-used cartridges, kept sealed in a bag.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "Printer Parts",
+          "body": "Drums, fusers, boards and paper trays left after repairs.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Chennai workplaces that clear their printers through us",
+      "intro": "Wherever paper gets printed, old machines pile up. These are some of the places we collect from.",
+      "items": [
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Floor printers and copiers retired in refresh cycles"
+        },
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Passbook and receipt printers from branch counters"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Printers and scanners leaving with documented disposal"
+        },
+        {
+          "icon": "office",
+          "title": "Schools & Colleges",
+          "body": "Lab and staff-room printers at the end of their life"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Label and barcode printers from plants and stores"
+        },
+        {
+          "icon": "records",
+          "title": "Print Shops",
+          "body": "Worn-out copiers and wide-format machines"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Selling an old printer in Chennai: common questions",
+      "items": [
+        {
+          "question": "Does SKV erase the storage inside office printers?",
+          "answer": "Yes. Multifunction machines that keep scanned or printed documents on a drive have it wiped or destroyed before the printer is recycled."
+        },
+        {
+          "question": "Will SKV take used toner cartridges on their own?",
+          "answer": "Yes. Keep them in their boxes or a sealed bag, and we’ll collect them with or without a printer."
+        },
+        {
+          "question": "Can SKV collect printers from several floors of an office?",
+          "answer": "Yes. The machines are counted floor by floor, collected in one visit and covered by one recycling certificate."
+        },
+        {
+          "question": "Does SKV buy printers that jam or show error codes?",
+          "answer": "Yes. Faults lower the value, but the motors, boards and metal frame still count."
+        },
+        {
+          "question": "Where can I sell an old printer near me in Chennai?",
+          "answer": "SKV collects across the city from three branches. Tell us your area and how many printers there are."
+        },
+        {
+          "question": "Can old printers go in household waste?",
+          "answer": "No. They contain circuit boards and leftover toner, so they count as e-waste and belong with an authorised recycler."
+        },
+        {
+          "question": "Can toner cartridges be recycled?",
+          "answer": "Yes. The plastic shell and metal parts are recovered, and the leftover toner is removed so it doesn’t spill."
+        },
+        {
+          "question": "Is it worth repairing an old printer?",
+          "answer": "A worn roller is a cheap fix. A failed print head on an inexpensive inkjet or a dead fuser on an old laser usually costs close to a new machine."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Sell your old printers and cartridges in Chennai",
+      "intro": "Tell us how many machines there are and roughly which models. We’ll call to arrange it."
+    },
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Home inkjet or office copier: printer recycling in Chennai",
+        "intro": "Both are welcome. The office machine just needs one more step.",
+        "points": [
+          {
+            "title": "A home printer",
+            "icon": "printer",
+            "body": "Usually an inkjet that stopped printing.\n- A photo is enough to quote\n- Ink cartridges taken along\n- Collected from your door"
+          },
+          {
+            "title": "An office copier",
+            "icon": "building",
+            "body": "A multifunction machine that has printed for years.\n- Storage drive wiped or destroyed\n- Toner sealed before moving\n- Certificate for your files"
+          }
+        ]
+      },
+      {
+        "layout": "explainer",
+        "title": "Toner cartridge recycling in Chennai: the route after pickup",
+        "intro": "A spent cartridge is mostly plastic, but the powder inside needs care.",
+        "body": "Toner is a very fine powder. Sealed, it’s harmless to move; spilled, it spreads easily, so cartridges stay bagged from your office to ours.",
+        "points": [
+          {
+            "title": "Bagged on site",
+            "icon": "truck",
+            "body": "Cartridges are packed in sealed bags before they leave your premises."
+          },
+          {
+            "title": "Sorted by type",
+            "icon": "layers",
+            "body": "Toner, ink and drum units are kept apart."
+          },
+          {
+            "title": "Emptied and taken apart",
+            "icon": "tools",
+            "body": "Leftover toner is removed and the shell is dismantled."
+          },
+          {
+            "title": "Materials recovered",
+            "icon": "recycle",
+            "body": "The plastic and metal parts go on to be recycled."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Check what Chennai offices say before booking a printer pickup",
+    "linkOtherPages": false
   }
 ]

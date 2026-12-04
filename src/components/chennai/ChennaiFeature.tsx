@@ -16,6 +16,7 @@ import {
   MobileIcon,
   PinIcon,
   PlugIcon,
+  PrinterIcon,
   RecycleIcon,
   SearchCheckIcon,
   ServerIcon,
@@ -26,6 +27,7 @@ import {
   TvIcon,
   UsersIcon,
   WarehouseIcon,
+  WasherIcon,
 } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { container } from "@/components/ui/Section";
@@ -62,6 +64,7 @@ export const featureIcons: Record<string, Icon> = {
   mobile: MobileIcon,
   pin: PinIcon,
   plug: PlugIcon,
+  printer: PrinterIcon,
   recycle: RecycleIcon,
   search: SearchCheckIcon,
   server: ServerIcon,
@@ -72,6 +75,7 @@ export const featureIcons: Record<string, Icon> = {
   tv: TvIcon,
   users: UsersIcon,
   warehouse: WarehouseIcon,
+  washer: WasherIcon,
 };
 
 const display = "font-display";

@@ -30,6 +30,7 @@
         "mobile",
         "pin",
         "plug",
+        "printer",
         "recycle",
         "search",
         "server",
@@ -39,7 +40,8 @@
         "truck",
         "tv",
         "users",
-        "warehouse"
+        "warehouse",
+        "washer"
       ]
     },
     "body": {

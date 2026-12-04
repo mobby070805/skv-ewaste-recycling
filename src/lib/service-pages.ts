@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import startingPages from "../../cms/data/service-pages.json";
 import { CMS_TAG, get, type CmsImage } from "@/lib/cms";
+import { pageDesigns } from "@/lib/page-designs";
 import { livePages } from "@/lib/pages";
 import type { HeroPhoto, IconKey, PageFeature, PillarContent } from "@/lib/pillar";
 
@@ -74,7 +75,13 @@ const fallback = startingPages as CmsServicePage[];
  * from the starting-content file until the CMS has them. Empty this list once
  * the CMS is deployed, or unpublishing one of them there won't take it down.
  */
-const notInCmsYet = ["mobile-scrap-buyers", "ac-recycling", "refrigerator-recycling"];
+const notInCmsYet = [
+  "mobile-scrap-buyers",
+  "ac-recycling",
+  "refrigerator-recycling",
+  "home-appliance-scrap-buyers",
+  "printer-scrap-buyers",
+];
 const builtIn = (slug: string) => fallback.find((p) => p.slug === slug);
 
 const toKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -88,6 +95,8 @@ const renamedPaths: Record<string, string> = {
   "/chennai/computer-scrap": "/chennai/computer-scrap-buyers",
   "/chennai/laptop-scrap": "/chennai/laptop-scrap-buyers",
   "/chennai/mobile-tablet-scrap": "/chennai/mobile-scrap-buyers",
+  "/chennai/washing-machine-appliance-recycling": "/chennai/home-appliance-scrap-buyers",
+  "/chennai/printer-recycling": "/chennai/printer-scrap-buyers",
 };
 const currentPath = (p: string | null | undefined) => (p ? (renamedPaths[p] ?? p) : null);
 
@@ -152,6 +161,7 @@ function toPillar(p: CmsServicePage): PillarContent {
     branches: p.branches ? { title: p.branches.title, intro: p.branches.intro } : null,
     findUsTitle: p.findUsTitle || null,
     linkOtherPages: p.linkOtherPages ?? true,
+    design: pageDesigns(p.slug),
     features: (p.features ?? []).map((f) => ({
       layout: f.layout,
       title: f.title,

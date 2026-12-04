@@ -21,6 +21,8 @@ import batteries from "@/assets/images/handle-batteries.webp";
 import oldAc from "@/assets/images/art-old-ac.webp";
 import oldFridge from "@/assets/images/art-old-fridge.webp";
 import oldPhones from "@/assets/images/art-old-phones.webp";
+import oldAppliances from "@/assets/images/art-old-appliances.webp";
+import printers from "@/assets/images/handle-printers.webp";
 import {
   AcIcon,
   BankIcon,
@@ -187,6 +189,8 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "old-phones": oldPhones,
   "old-ac": oldAc,
   "old-fridge": oldFridge,
+  "old-appliances": oldAppliances,
+  printers,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -205,6 +209,8 @@ const heroFocus: Record<HeroPhoto, string> = {
   "old-phones": "object-center",
   "old-ac": "object-center",
   "old-fridge": "object-center",
+  "old-appliances": "object-center",
+  printers: "object-[22%_50%]",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
@@ -453,7 +459,8 @@ export async function ChennaiFigures() {
  * the cards: the photo fills whatever space the text leaves and sits level
  * with the bottom of the last row.
  */
-export function ChennaiWhy({ content: c }: Props) {
+/** Why, "tiles": heading, intro and photo on the left, two columns of tiles on the right. */
+function WhyTiles({ content: c }: Props) {
   return (
     <section aria-labelledby="why-heading" className={`overflow-hidden bg-white ${sectionY}`}>
       <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 xl:gap-20`}>
@@ -520,7 +527,8 @@ export function ChennaiWhy({ content: c }: Props) {
 
 /* ---------- 4. How it works ---------- */
 
-export function ChennaiSteps({ content: c }: Props) {
+/** Steps, "cards": three cards joined by arrows. */
+function StepsCards({ content: c }: Props) {
   return (
     <section id="how-it-works" aria-labelledby="steps-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
       <div className={container}>
@@ -583,7 +591,8 @@ const tileColumns = (n: number): 3 | 4 => {
   return fill(3) > fill(4) ? 3 : 4;
 };
 
-export function ChennaiCategories({ content: c, live: livePaths }: LiveProps) {
+/** Offer, "grid": icon cards that fill every row. */
+function OfferGrid({ content: c, live: livePaths }: LiveProps) {
   const width = tileWidth[tileColumns(c.offer.items.length)];
   return (
     <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
@@ -617,6 +626,297 @@ export function ChennaiCategories({ content: c, live: livePaths }: LiveProps) {
       </div>
     </section>
   );
+}
+
+/* ---------- Other designs for Why, Steps and Offer (picked per page in lib/page-designs.ts) ---------- */
+
+/** Why, "band": a deep-green band, heading beside the intro, reasons in open columns. */
+function WhyBand({ content: c }: Props) {
+  const n = c.why.reasons.length;
+  return (
+    <section aria-labelledby="why-heading" className={`relative isolate overflow-hidden bg-[#01341c] text-white ${sectionY}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 -left-32 -z-10 size-[32rem] rounded-full bg-[#3d9f25]/25 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -bottom-48 -z-10 size-[30rem] rounded-full bg-[#0f6b34]/45 blur-3xl" />
+      <div className={container}>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-14">
+          <div>
+            <p className={`${display} text-[0.75rem] font-bold tracking-[0.12em] text-[#a6dd86] uppercase max-md:text-center`}>Why choose SKV</p>
+            <h2 id="why-heading" className={`${h2} mt-4 !text-white`}>
+              {c.why.title}
+            </h2>
+          </div>
+          <div className="max-md:text-center">
+            <p className="text-[clamp(1rem,0.93rem+0.3vw,1.1rem)] leading-[1.7] text-white/75">{c.why.intro}</p>
+            <a href="#quote" className={`${solidBtn} mt-6 max-lg:hidden`}>
+              {c.primaryCta} <Arrow />
+            </a>
+          </div>
+        </div>
+        <ul className={`mt-12 grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:mt-16 ${n % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"} lg:gap-x-10`}>
+          {c.why.reasons.map((r, i) => {
+            const I = icons[r.icon];
+            return (
+              <Reveal as="li" key={r.title} delay={(i % 4) * 70} className="border-t border-white/15 pt-6">
+                <div className="flex items-center justify-between">
+                  <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-[#3d9f25] text-white shadow-[0_10px_24px_-10px_rgba(61,159,37,0.9)] sm:size-12">
+                    <I className="size-5 sm:size-6" strokeWidth={1.7} />
+                  </span>
+                  <span aria-hidden="true" className={`${display} text-[0.78rem] font-bold tracking-[0.08em] text-white/35 tabular-nums`}>
+                    0{i + 1}
+                  </span>
+                </div>
+                <h3 className={`${display} mt-5 text-[1rem] leading-snug font-bold sm:text-[1.12rem]`}>{r.title}</h3>
+                <p className="mt-2 text-[0.86rem] leading-[1.55] text-white/70 sm:text-[0.95rem] sm:leading-[1.6]">{r.body}</p>
+              </Reveal>
+            );
+          })}
+        </ul>
+        <div className="mt-10 text-center lg:hidden">
+          <a href="#quote" className={solidBtn}>
+            {c.primaryCta} <Arrow />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Why, "list": heading and button on the left, reasons as a ruled list on the right. */
+function WhyList({ content: c }: Props) {
+  return (
+    <section aria-labelledby="why-heading" className={`bg-white ${sectionY}`}>
+      <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16`}>
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow>Why choose SKV</Eyebrow>
+          <h2 id="why-heading" className={`${h2} mt-5`}>
+            {c.why.title}
+          </h2>
+          <p className={intro}>{c.why.intro}</p>
+          <a href="#quote" className={`${solidBtn} mt-8 max-lg:hidden`}>
+            {c.primaryCta} <Arrow />
+          </a>
+        </div>
+        <ol className="border-t border-[#e6e4dc]">
+          {c.why.reasons.map((r, i) => {
+            const I = icons[r.icon];
+            return (
+              <Reveal as="li" key={r.title} delay={(i % 4) * 60} className="group flex gap-4 border-b border-[#e6e4dc] py-5 sm:gap-6 sm:py-7">
+                <span
+                  aria-hidden="true"
+                  className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-[#3d9f25] text-[#2f8a1b] transition-colors duration-300 group-hover:bg-[#3d9f25] group-hover:text-white sm:size-14"
+                >
+                  <I className="size-5 sm:size-6" strokeWidth={1.7} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between gap-4">
+                    <span className={`${display} text-[1.02rem] leading-snug font-bold text-[#141414] sm:text-[1.2rem]`}>{r.title}</span>
+                    <span aria-hidden="true" className={`${display} text-[0.78rem] font-bold text-[#b5b5b5] tabular-nums`}>
+                      0{i + 1}
+                    </span>
+                  </span>
+                  <span className="mt-1.5 block text-[0.9rem] leading-[1.6] text-[#474747] sm:text-[0.98rem]">{r.body}</span>
+                </span>
+              </Reveal>
+            );
+          })}
+        </ol>
+        <a href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
+          {c.primaryCta} <Arrow />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function ChennaiWhy({ content: c }: Props) {
+  if (c.design.why === "band") return <WhyBand content={c} />;
+  if (c.design.why === "list") return <WhyList content={c} />;
+  return <WhyTiles content={c} />;
+}
+
+const stepsPill = `${display} inline-block rounded-full bg-[#e3efdc] px-4 py-1.5 text-[0.7rem] font-bold tracking-[0.08em] text-[#1f5f2a] uppercase`;
+const stepLink = `${display} group mt-4 inline-flex items-center gap-2 text-[0.88rem] font-bold text-[#1f6b2a] hover:text-[#141414]`;
+
+/** Steps, "line": open steps joined by a line through their numbers (a vertical line on phones). */
+function StepsLine({ content: c }: Props) {
+  return (
+    <section id="how-it-works" aria-labelledby="steps-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
+      <div className={container}>
+        <div className="text-center">
+          <p className={stepsPill}>How it works</p>
+        </div>
+        <div className="mt-5">
+          <Centred id="steps-heading" title={c.steps.title}>
+            {c.steps.intro}
+          </Centred>
+        </div>
+        <ol className="relative mt-12 grid gap-8 lg:mt-16 lg:grid-cols-3 lg:gap-10">
+          <span aria-hidden="true" className="absolute top-7 right-[16%] left-[16%] hidden h-0.5 bg-gradient-to-r from-[#3d9f25] via-[#a6dd86] to-[#3d9f25] lg:block" />
+          <span aria-hidden="true" className="absolute top-4 bottom-4 left-7 w-0.5 bg-gradient-to-b from-[#3d9f25] to-[#cfe6c2] lg:hidden" />
+          {c.steps.items.map((s, i) => (
+            <Reveal as="li" key={s.title} delay={i * 90} className="relative grid grid-cols-[auto_1fr] gap-x-5 lg:block lg:text-center">
+              <span
+                className={`${display} relative grid size-14 place-items-center rounded-full bg-white text-[1.25rem] font-extrabold text-[#2f8a1b] shadow-[0_12px_28px_-14px_rgba(1,52,28,0.5)] ring-2 ring-[#3d9f25] lg:mx-auto`}
+              >
+                {i + 1}
+              </span>
+              <span className="pt-2 lg:block lg:pt-0">
+                <h3 className={`${display} text-[1.1rem] font-bold text-[#141414] lg:mt-6 lg:text-[1.2rem]`}>{s.title}</h3>
+                <p className="mx-auto mt-2 max-w-[22rem] text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
+                <a href={s.link.href} className={stepLink}>
+                  {s.link.label} <Arrow />
+                </a>
+              </span>
+            </Reveal>
+          ))}
+        </ol>
+        <div className="mt-12 text-center">
+          <a href="#quote" className={solidBtn}>
+            {c.primaryCta} <Arrow />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Steps, "split": heading and button on the left, steps as large-number rows on the right. */
+function StepsSplit({ content: c }: Props) {
+  return (
+    <section id="how-it-works" aria-labelledby="steps-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
+      <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16`}>
+        <div className="lg:sticky lg:top-28 lg:self-start max-md:text-center">
+          <p className={stepsPill}>How it works</p>
+          <h2 id="steps-heading" className={`${h2} mt-5`}>
+            {c.steps.title}
+          </h2>
+          <p className={intro}>{c.steps.intro}</p>
+          <a href="#quote" className={`${solidBtn} mt-8 max-lg:hidden`}>
+            {c.primaryCta} <Arrow />
+          </a>
+        </div>
+        <ol className="space-y-4">
+          {c.steps.items.map((s, i) => (
+            <Reveal
+              as="li"
+              key={s.title}
+              delay={i * 90}
+              className="flex gap-5 rounded-[1.1rem] bg-white p-6 shadow-[0_20px_44px_-36px_rgba(1,52,28,0.6)] ring-1 ring-[#e6e4dc] sm:gap-7 sm:p-7"
+            >
+              <span aria-hidden="true" className={`${display} w-10 shrink-0 text-[2.6rem] leading-[0.9] font-extrabold text-[#3d9f25] sm:w-14 sm:text-[3.2rem]`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0">
+                <h3 className={`${display} text-[1.1rem] font-bold text-[#141414] sm:text-[1.2rem]`}>{s.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
+                <a href={s.link.href} className={stepLink}>
+                  {s.link.label} <Arrow />
+                </a>
+              </span>
+            </Reveal>
+          ))}
+        </ol>
+        <a href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
+          {c.primaryCta} <Arrow />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function ChennaiSteps({ content: c }: Props) {
+  if (c.design.steps === "line") return <StepsLine content={c} />;
+  if (c.design.steps === "split") return <StepsSplit content={c} />;
+  return <StepsCards content={c} />;
+}
+
+/** An item's VIEW DETAILS link, shown once the item's own page is live. */
+function ItemLink({ item, live }: { item: PillarContent["offer"]["items"][number]; live: ReadonlySet<string> }) {
+  if (!item.path || !live.has(item.path)) return null;
+  return (
+    <Link
+      href={item.path}
+      className={`${display} group mt-3 inline-flex items-center gap-2 text-[0.75rem] font-bold tracking-[0.05em] text-[#1f6b2a] uppercase hover:text-[#141414]`}
+    >
+      View details <Arrow />
+      <span className="sr-only">: {item.title}</span>
+    </Link>
+  );
+}
+
+/** Offer, "list": heading beside the intro, items in a ruled two-column list without boxes. */
+function OfferList({ content: c, live }: LiveProps) {
+  return (
+    <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
+      <div className={container}>
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2 id="offer-heading" className={h2}>
+            {c.offer.title}
+          </h2>
+          <p className={`${intro} lg:mt-0 lg:pb-1 max-md:mx-auto max-md:text-center`}>{c.offer.intro}</p>
+        </div>
+        <ul className="mt-10 grid border-t border-[#e6e4dc] sm:grid-cols-2 sm:gap-x-10 lg:mt-12 lg:gap-x-16">
+          {c.offer.items.map((item, i) => (
+            <Reveal as="li" key={item.key} delay={(i % 2) * 60} className="flex items-start gap-4 border-b border-[#e6e4dc] py-5 sm:py-6">
+              <Tile Icon={icons[item.icon]} />
+              <span className="min-w-0">
+                <h3 className={`${display} text-[1rem] leading-snug font-bold text-[#141414] sm:text-[1.08rem]`}>{item.title}</h3>
+                <p className="mt-1 text-[0.9rem] leading-[1.55] text-[#5e5e5e]">{item.body}</p>
+                <ItemLink item={item} live={live} />
+              </span>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Offer, "split": heading and an enquiry button on the left, two columns of cards on the right. */
+function OfferSplit({ content: c, live }: LiveProps) {
+  return (
+    <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
+      <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16`}>
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 id="offer-heading" className={h2}>
+            {c.offer.title}
+          </h2>
+          <p className={intro}>{c.offer.intro}</p>
+          <a href="#quote" className={`${lineBtn} mt-8 max-lg:hidden`}>
+            Ask about an item <Arrow />
+          </a>
+        </div>
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
+          {c.offer.items.map((item, i) => (
+            <Reveal
+              as="li"
+              key={item.key}
+              delay={(i % 2) * 70}
+              className="flex flex-col rounded-[1rem] bg-[#f8f7f2] p-4 ring-1 ring-[#ebe8e0] transition-colors duration-300 hover:bg-white hover:ring-[#3d9f25]/40 sm:p-6"
+            >
+              <span className="flex items-center justify-between">
+                <Tile Icon={icons[item.icon]} className="bg-white" />
+                <span aria-hidden="true" className={`${display} text-[0.75rem] font-bold text-[#b5b5b5] tabular-nums`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </span>
+              <h3 className={`${display} mt-4 text-[0.95rem] leading-snug font-bold text-[#141414] sm:mt-5 sm:text-[1.08rem]`}>{item.title}</h3>
+              <p className="mt-1.5 text-[0.85rem] leading-[1.5] text-[#5e5e5e] sm:text-[0.92rem]">{item.body}</p>
+              <span className="mt-auto">
+                <ItemLink item={item} live={live} />
+              </span>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function ChennaiCategories({ content: c, live }: LiveProps) {
+  if (c.design.offer === "list") return <OfferList content={c} live={live} />;
+  if (c.design.offer === "split") return <OfferSplit content={c} live={live} />;
+  return <OfferGrid content={c} live={live} />;
 }
 
 /* ---------- 6. Industries ---------- */

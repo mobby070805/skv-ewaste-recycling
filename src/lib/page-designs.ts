@@ -1,0 +1,36 @@
+/**
+ * Which design each shared section uses on each Chennai service page, so that
+ * pages built from the same parts don't all look alike. Each page has its own
+ * mix, and no section repeats the look of that page's own "page sections"
+ * (a dark "band" Why never sits beside a dark "factors" section), and no page
+ * has three "heading on the left, items on the right" sections in a row.
+ *
+ * - why:   tiles (text and photo beside 2-column tiles) · band (deep green, open columns) · list (heading beside a ruled list)
+ * - steps: cards (three cards with arrows) · line (numbers joined by a line) · split (heading beside large-number rows)
+ * - offer: grid (icon cards) · list (ruled two-column list) · split (heading beside the cards)
+ */
+export type SectionDesigns = {
+  why: "tiles" | "band" | "list";
+  steps: "cards" | "line" | "split";
+  offer: "grid" | "list" | "split";
+};
+
+const defaultDesigns: SectionDesigns = { why: "tiles", steps: "cards", offer: "grid" };
+
+const designs: Record<string, SectionDesigns> = {
+  "e-waste-recycling-service": { why: "tiles", steps: "line", offer: "grid" },
+  "corporate-e-waste-recycling-service": { why: "list", steps: "split", offer: "grid" },
+  "hard-disk-degaussing-service": { why: "band", steps: "cards", offer: "list" },
+  "office-demolition-service": { why: "list", steps: "line", offer: "split" },
+  "computer-scrap-buyers": { why: "tiles", steps: "split", offer: "list" },
+  "laptop-scrap-buyers": { why: "band", steps: "line", offer: "split" },
+  "tv-recycling": { why: "list", steps: "cards", offer: "split" },
+  "battery-recycling": { why: "band", steps: "line", offer: "grid" },
+  "mobile-scrap-buyers": { why: "list", steps: "cards", offer: "list" },
+  "ac-recycling": { why: "tiles", steps: "line", offer: "split" },
+  "refrigerator-recycling": { why: "band", steps: "split", offer: "list" },
+  "home-appliance-scrap-buyers": { why: "band", steps: "cards", offer: "split" },
+  "printer-scrap-buyers": { why: "tiles", steps: "line", offer: "list" },
+};
+
+export const pageDesigns = (slug: string): SectionDesigns => designs[slug] ?? defaultDesigns;
