@@ -4,7 +4,7 @@
   "sections": [],
   "metaTitle": "Privacy Policy",
   "metaDescription": "How SKV E-Waste Recycling Pvt. Ltd. collects, uses and protects the information you share through this website, including enquiry form details.",
-  "lastUpdated": "30 November 2026",
+  "lastUpdated": "4 December 2026",
   "content": [
     {
       "type": "paragraph",
@@ -209,6 +209,20 @@
               "text": " when you submit the form, your IP address is used briefly to limit repeated submissions. It is not stored with your enquiry."
             }
           ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
+              "text": "Analytics data:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " Google Analytics records how the site is used, such as the pages you view, the links you click, whether you start or send a form, your approximate location, and your device and browser type. If you enter a phone number, email or address on this website, Google may also receive it in scrambled (hashed) form to help measure enquiries."
+            }
+          ]
         }
       ]
     },
@@ -361,6 +375,20 @@
           "children": [
             {
               "type": "text",
+              "text": "Google Analytics:",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": " the analytics data described above is collected and processed by Google on our behalf."
+            }
+          ]
+        },
+        {
+          "type": "list-item",
+          "children": [
+            {
+              "type": "text",
               "text": "Google Maps:",
               "bold": true
             },
@@ -424,7 +452,7 @@
       "children": [
         {
           "type": "text",
-          "text": "This website does not use analytics, advertising or social media tracking cookies. When an embedded Google Map loads, Google may set its own cookies under the "
+          "text": "This website uses Google Analytics, loaded through Google Tag Manager, to count visits and see which pages are useful. It sets cookies in your browser to tell visits apart. We do not use advertising or social media tracking cookies. When an embedded Google Map loads, Google may set its own cookies under the "
         },
         {
           "type": "link",
