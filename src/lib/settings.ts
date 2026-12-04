@@ -32,7 +32,7 @@ export type Stat = { value: number; suffix: string; label: string };
 export type Settings = {
   name: string;
   legalName: string;
-  /** e.g. "+91 95147 51475" */
+  /** e.g. "+91 95 1475 1475", see easyPhone() */
   phoneDisplay: string;
   /** e.g. "tel:+919514751475" */
   phoneHref: string;
@@ -75,12 +75,22 @@ type CmsSettings = {
   founderLinkedin?: string | null;
 };
 
+/**
+ * How the number is shown everywhere on the site: +91 95 1475 1475, so people remember the
+ * repeated 1475, however it is spaced in the CMS. Non-breaking spaces keep it on one line.
+ * Numbers that aren't a 10-digit Indian mobile are shown as written.
+ */
+function easyPhone(phone: string) {
+  const m = phone.replace(/[^\d+]/g, "").match(/^\+91(\d{2})(\d{4})(\d{4})$/);
+  return m ? ["+91", m[1], m[2], m[3]].join("\u00a0") : phone;
+}
+
 function toSettings(s: CmsSettings): Settings {
   const phone = s.phone.trim();
   return {
     name: s.companyName,
     legalName: s.legalName,
-    phoneDisplay: phone,
+    phoneDisplay: easyPhone(phone),
     phoneHref: `tel:${phone.replace(/[^\d+]/g, "")}`,
     phoneSchema: phone.replace(/\s+/g, "-"),
     whatsappNumber: s.whatsappNumber.replace(/\D/g, ""),
