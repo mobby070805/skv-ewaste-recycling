@@ -3482,5 +3482,522 @@
     ],
     "findUsTitle": "Check what Chennai offices say before booking a printer pickup",
     "linkOtherPages": false
+  },
+  {
+    "title": "Electrical Waste Recycling in Chennai",
+    "slug": "electrical-waste-recycling",
+    "metaTitle": "Electrical Waste Recycling Near Me in Chennai | Cable Scrap",
+    "metaDescription": "Electrical waste recycling in Chennai for cable and wire scrap, switchgear and tube lights. Collected from homes, sites and factories, with the value agreed first.",
+    "breadcrumb": "Electrical Waste & Cables",
+    "eyebrow": "Electrical Waste · Chennai",
+    "heroPoints": [
+      {
+        "text": "Cables, wires and wiring offcuts"
+      },
+      {
+        "text": "Switchgear, MCBs and distribution boards"
+      },
+      {
+        "text": "Tube lights and CFLs packed unbroken"
+      },
+      {
+        "text": "From a home rewiring to a factory shutdown"
+      }
+    ],
+    "primaryCta": "Clear Your Electrical Waste",
+    "whatsappText": "Hi SKV, I have electrical waste and old cables to clear in Chennai. Can you collect it?",
+    "trustNotes": [
+      {
+        "text": "Copper & aluminium"
+      },
+      {
+        "text": "Tube lights too"
+      },
+      {
+        "text": "Site pickup"
+      }
+    ],
+    "hero": {
+      "photo": "electrical-waste",
+      "imageAlt": "Illustration of a cable drum, a distribution board with breakers, a coil of copper wire and two tube lights",
+      "pill": "Offcuts to full drums",
+      "badge": {
+        "icon": "electrical",
+        "title": "Cables & wires",
+        "subtitle": "Copper or aluminium"
+      },
+      "note": {
+        "icon": "pricing",
+        "title": "Priced on the metal",
+        "subtitle": "Told before pickup"
+      }
+    },
+    "why": {
+      "title": "Electrical waste in Chennai doesn’t belong in a corner of the store room",
+      "intro": "Cable offcuts, pulled-out switchboards and dead tube lights pile up after every rewiring or plant upgrade. They still hold copper, and some of them hold mercury.",
+      "reasons": [
+        {
+          "icon": "electrical",
+          "title": "Cables Sorted by Metal",
+          "body": "Copper and aluminium conductors are kept apart, so each is valued for what it is."
+        },
+        {
+          "icon": "recycle",
+          "title": "Tube Lights Handled Whole",
+          "body": "Fluorescent tubes and CFLs travel unbroken, which keeps the mercury inside them contained."
+        },
+        {
+          "icon": "pickup",
+          "title": "Drums and Bundles Lifted",
+          "body": "Heavy cable drums, coils and panels are loaded by our team at your site."
+        },
+        {
+          "icon": "records",
+          "title": "Proof for Facility Teams",
+          "body": "Companies receive a recycling certificate for the switchgear and cabling they hand over."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Electrical waste collection in Chennai takes one call and one visit",
+      "intro": "Rough quantities are enough to begin. Nobody needs to weigh anything first.",
+      "items": [
+        {
+          "title": "Describe the Load",
+          "body": "Tell us what’s there, whether cable coils, old panels, fittings or boxes of tubes, and roughly how much.",
+          "linkLabel": "Send the Details",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree the Value",
+          "body": "Copper cable, aluminium cable, switchgear and lighting are priced separately, then given as one figure.",
+          "linkLabel": "What We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Loaded and Taken",
+          "body": "Our team packs the tubes safely, loads the heavy items and takes everything away for recycling.",
+          "linkLabel": "Common Questions",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Cable, wire and electrical scrap we buy in Chennai",
+      "intro": "Anything that carried current through a building, from the meter board to the light fitting.",
+      "items": [
+        {
+          "icon": "electrical",
+          "title": "Copper Cables & Wires",
+          "body": "House wiring, armoured cable and flexible leads, cut or still on the drum.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "Aluminium Cables",
+          "body": "Service mains, overhead conductor and heavy aluminium power cable.",
+          "pagePath": null
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Switchgear & Panels",
+          "body": "MCBs, isolators, distribution boards and old control panels.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Tube Lights & CFLs",
+          "body": "Fluorescent tubes, compact lamps and the fittings that held them.",
+          "pagePath": null
+        },
+        {
+          "icon": "office",
+          "title": "Switches & Sockets",
+          "body": "Modular switches, plug points, ceiling roses and extension boards.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "Chokes & Transformers",
+          "body": "Ballasts, chokes and small transformers taken out of fittings and machines.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Electrical waste from Chennai’s factories, offices and commercial buildings",
+      "intro": "Wherever a building is rewired or a line is upgraded, cable and fittings are left over. We collect from all of these.",
+      "items": [
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Control panels, motor cable and switchgear from plant upgrades"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Light fittings and floor wiring removed during office refits"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Power and signal cable from towers and exchanges"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Power distribution units and cabling from retired rows"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Tube lights and wiring from building maintenance work"
+        },
+        {
+          "icon": "office",
+          "title": "Commercial Buildings",
+          "body": "Lighting and wiring replaced in malls, hotels and showrooms"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions about clearing electrical waste in Chennai",
+      "items": [
+        {
+          "question": "Does SKV buy cable offcuts and short lengths?",
+          "answer": "Yes. Short pieces and mixed offcuts are collected with the rest and valued on the metal they contain."
+        },
+        {
+          "question": "Will SKV collect broken tube lights?",
+          "answer": "Yes. Put the pieces in a closed container, tape it shut and tell us at booking, so it travels apart from the rest."
+        },
+        {
+          "question": "Can SKV take old distribution boards and panels from a factory?",
+          "answer": "Yes. Once your electrician has isolated and disconnected them, our team loads the boards, panels and cable in one trip."
+        },
+        {
+          "question": "Can SKV collect electrical scrap during a plant shutdown?",
+          "answer": "Yes. Share the shutdown dates and the pickup is planned around them, so the scrap leaves while the line is down."
+        },
+        {
+          "question": "Where can I find electrical waste recycling near me in Chennai?",
+          "answer": "SKV collects across Chennai from three branches. Share your area and what needs clearing, and the closest one sends a vehicle."
+        },
+        {
+          "question": "How do I dispose of electrical waste safely?",
+          "answer": "Keep it out of household bins. Disconnect anything still wired in, keep tubes unbroken and hand everything to an authorised e-waste recycler."
+        },
+        {
+          "question": "How should tube lights be disposed of?",
+          "answer": "Don’t break them or throw them away with other rubbish. They contain a small amount of mercury, so pack them whole for a recycler that collects lighting waste."
+        },
+        {
+          "question": "Is it worth stripping copper wire yourself?",
+          "answer": "Rarely. Stripping by hand takes hours for a small gain, and burning off the insulation gives off toxic smoke. A buyer values the copper inside either way."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Have electrical waste to clear in Chennai? Tell us what’s there",
+      "intro": "List the cables, fittings and tubes with rough amounts. We’ll call back to set a pickup day."
+    },
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Copper or aluminium? Reading the cable scrap rate in Chennai",
+        "intro": "Two bundles of the same weight can be worth very different amounts.",
+        "points": [
+          {
+            "title": "The metal inside",
+            "icon": "layers",
+            "body": "Copper conductors are worth far more than aluminium ones of the same size."
+          },
+          {
+            "title": "How much is insulation",
+            "icon": "search",
+            "body": "Thin house wire is mostly plastic by weight, while thick power cable carries more metal in every kilo."
+          },
+          {
+            "title": "Sorted or mixed",
+            "icon": "clipboard",
+            "body": "Cable kept apart from fittings and tubes is quicker to value than one mixed heap."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Packing electrical waste in Chennai so nothing breaks on the way",
+        "intro": "Most of the work is keeping tubes whole and cables apart.",
+        "points": [
+          {
+            "title": "Keep tube lights whole",
+            "icon": "shield",
+            "body": "Leave them in their old boxes or wrap them in newspaper. A broken tube releases mercury vapour."
+          },
+          {
+            "title": "Disconnect before removing",
+            "icon": "plug",
+            "body": "Have an electrician switch off and disconnect anything still wired in, such as an old board."
+          },
+          {
+            "title": "Coil or bundle the cable",
+            "icon": "tools",
+            "body": "Tie loose lengths so they can be lifted without tangling."
+          },
+          {
+            "title": "Separate copper from aluminium",
+            "icon": "layers",
+            "body": "If you know which is which, keep them in different piles."
+          },
+          {
+            "title": "Mention the heavy items",
+            "icon": "truck",
+            "body": "Name any drums, panels or transformers when you book, so the right vehicle comes."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Chennai reviews to read before you book an electrical waste pickup",
+    "linkOtherPages": false
+  },
+  {
+    "title": "PCB Scrap Buyers in Chennai",
+    "slug": "pcb-scrap-buyers",
+    "metaTitle": "PCB Scrap Buyers in Chennai | Motherboard & Circuit Board Scrap",
+    "metaDescription": "PCB scrap buyers in Chennai for motherboards, circuit boards, RAM and processors. Boards are sorted by grade and priced first, then sent on for metal recovery.",
+    "breadcrumb": "PCB & Components",
+    "eyebrow": "PCB Scrap · Chennai",
+    "heroPoints": [
+      {
+        "text": "Motherboards, RAM and processors"
+      },
+      {
+        "text": "Loose boards from repairs and production"
+      },
+      {
+        "text": "Sorted by grade before they’re priced"
+      },
+      {
+        "text": "One bag or many cartons"
+      }
+    ],
+    "primaryCta": "Sell Your PCB Scrap",
+    "whatsappText": "Hello SKV, we have circuit boards to sell in Chennai. What would this PCB scrap fetch?",
+    "trustNotes": [
+      {
+        "text": "Graded boards"
+      },
+      {
+        "text": "Any quantity"
+      },
+      {
+        "text": "Pickup arranged"
+      }
+    ],
+    "hero": {
+      "photo": "pcb-pile",
+      "imageAlt": "A pile of used circuit boards from phones and electronics spread across a blue mat",
+      "pill": "Boards by grade",
+      "badge": {
+        "icon": "pcb",
+        "title": "Motherboards",
+        "subtitle": "And loose boards"
+      },
+      "note": {
+        "icon": "pricing",
+        "title": "Graded, then priced",
+        "subtitle": "Before collection"
+      }
+    },
+    "why": {
+      "title": "PCB scrap in Chennai is worth more once it’s sorted, so we sort it",
+      "intro": "A box of mixed boards is hard to price by eye. We separate them first, so the good boards aren’t averaged down by the rest.",
+      "reasons": [
+        {
+          "icon": "pcb",
+          "title": "Graded, Not Lumped",
+          "body": "Motherboards, memory and low-grade power boards are counted apart."
+        },
+        {
+          "icon": "pricing",
+          "title": "A Figure Before We Load",
+          "body": "You hear the value for the lot before anything leaves your premises."
+        },
+        {
+          "icon": "recycle",
+          "title": "Sent On for Metal Recovery",
+          "body": "Boards travel on for recovery of the copper, gold and other metals they hold."
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Factory Rejects Welcome",
+          "body": "Faulty boards and surplus stock from assembly lines are bought too."
+        }
+      ]
+    },
+    "steps": {
+      "title": "PCB scrap pickup in Chennai: three moves from box to payment",
+      "intro": "Clear photos of the boards, component side up, are the quickest way to start.",
+      "items": [
+        {
+          "title": "Share Photos",
+          "body": "Send pictures of the boards with a rough count or weight.",
+          "linkLabel": "Send Photos",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Hear the Grade",
+          "body": "We tell you which boards fall into which grade and what the lot is worth.",
+          "linkLabel": "Boards We Buy",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Pickup & Payment",
+          "body": "Our team collects the boards, and you’re paid the amount agreed.",
+          "linkLabel": "PCB Questions",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Motherboards and circuit boards we buy across Chennai",
+      "intro": "If it came out of an electronic device and has chips on it, it probably belongs here.",
+      "items": [
+        {
+          "icon": "pcb",
+          "title": "Motherboards",
+          "body": "Desktop and server motherboards, with or without the processor.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Server & Network Boards",
+          "body": "Line cards, controller boards and boards from switches and routers.",
+          "pagePath": null
+        },
+        {
+          "icon": "computer",
+          "title": "RAM & Processors",
+          "body": "Memory sticks and CPUs pulled from old machines.",
+          "pagePath": null
+        },
+        {
+          "icon": "mobile",
+          "title": "Phone & Laptop Boards",
+          "body": "Logic boards from phones, tablets and laptops.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Power Supply & TV Boards",
+          "body": "Lower-grade boards from power units, TVs and appliances.",
+          "pagePath": null
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Production Rejects",
+          "body": "Faulty or surplus boards from electronics assembly.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "Licensed to handle circuit board scrap in Chennai: our credentials",
+      "intro": "Boards carry lead solder and other substances that need controlled handling. These are the standards we work to.",
+      "tnpcbNote": "Holds TNPCB authorisation to collect e-waste across Tamil Nadu",
+      "iso14001Note": "Environmental management certified under ISO 14001 and checked by external audit",
+      "iso9001Note": "Quality management certified to ISO 9001:2015",
+      "r2Note": "Certified to R2v3 for responsible electronics recycling"
+    },
+    "faq": {
+      "title": "PCB scrap buyers in Chennai: questions sellers ask",
+      "items": [
+        {
+          "question": "Does SKV buy loose RAM and processors on their own?",
+          "answer": "Yes. Memory sticks and CPUs are counted separately from the boards, since they’re valued differently."
+        },
+        {
+          "question": "Will SKV buy boards from a repair shop or service centre?",
+          "answer": "Yes. Boards replaced during repairs can be collected whenever a box fills up, or all at once in a clear-out."
+        },
+        {
+          "question": "Can SKV take rejected boards from an electronics factory?",
+          "answer": "Yes. Faulty, surplus or scrapped production boards are graded, collected in bulk and covered by paperwork for the company."
+        },
+        {
+          "question": "Does SKV pay for boards with parts still attached?",
+          "answer": "Yes. Boards are bought as they are. Just mention heat sinks, batteries or metal brackets so they’re taken into account."
+        },
+        {
+          "question": "Who buys PCB scrap near me in Chennai?",
+          "answer": "SKV collects circuit board scrap all over Chennai. Send photos and your area, and the nearest branch arranges collection."
+        },
+        {
+          "question": "How is gold recovered from e-waste?",
+          "answer": "Boards are shredded, and the metal is then smelted and chemically refined in industrial plants that separate gold, silver, copper and palladium. It can’t be done safely at home."
+        },
+        {
+          "question": "Are circuit boards hazardous?",
+          "answer": "They can be. Lead solder, flame retardants and small batteries mean boards shouldn’t be burned or dumped. Recycled properly, they’re a source of valuable metals."
+        },
+        {
+          "question": "Why is PCB scrap worth more than other e-waste?",
+          "answer": "Because of the precious metals. A tonne of computer boards typically holds far more gold than a tonne of mined ore."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Got boards to sell in Chennai? Send us your PCB scrap details",
+      "intro": "Photos and a rough weight or count are plenty. We’ll call with the grade and price."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "Gold recovery from e-waste: where Chennai PCB scrap ends up",
+        "intro": "The metal in a circuit board is small in amount but well worth recovering.",
+        "body": "Gold sits in thin plating on connector pins and chips, and copper runs through every layer of the board. Getting them back takes industrial processes, so boards are collected, sorted and sent on rather than broken up by hand.",
+        "points": [
+          {
+            "title": "Collected and counted",
+            "icon": "truck",
+            "body": "Boards leave your premises bagged and listed."
+          },
+          {
+            "title": "Sorted by grade",
+            "icon": "layers",
+            "body": "High-grade boards are kept apart from low-grade ones."
+          },
+          {
+            "title": "Parts taken off",
+            "icon": "tools",
+            "body": "Batteries, heat sinks and large metal parts come off first."
+          },
+          {
+            "title": "Metals recovered",
+            "icon": "recycle",
+            "body": "Specialist refiners extract the gold, silver, copper and palladium."
+          }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "High-grade or low-grade: how PCB scrap is valued in Chennai",
+        "intro": "Boards look alike at a glance. What’s on them decides the grade.",
+        "points": [
+          {
+            "title": "High-grade boards",
+            "icon": "chip",
+            "body": "Dense boards with gold-plated contacts.\n- Motherboards and RAM\n- Server and network cards\n- Phone and laptop logic boards"
+          },
+          {
+            "title": "Low-grade boards",
+            "icon": "plug",
+            "body": "Larger boards with fewer, bigger parts.\n- Power supply boards\n- TV and monitor boards\n- Appliance control boards"
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Read reviews of SKV from Chennai before selling your PCB scrap",
+    "linkOtherPages": false
   }
 ]

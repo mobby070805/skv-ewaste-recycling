@@ -38,8 +38,8 @@ export const categories: { key: IconKey; title: string; body: string; path: stri
   { key: "fridge", title: "Refrigerator Recycling", body: "Single and double-door fridges and freezers", path: "/chennai/refrigerator-recycling" },
   { key: "washer", title: "Washing Machine & Appliances", body: "Washing machines, microwaves and mixers", path: "/chennai/home-appliance-scrap-buyers" },
   { key: "printer", title: "Printer Recycling", body: "Laser and inkjet printers, scanners and toner cartridges", path: "/chennai/printer-scrap-buyers" },
-  { key: "electrical", title: "Electrical Waste & Cables", body: "Wires, cables, switchgear and tube lights", path: "/chennai/electrical-waste-cable-recycling" },
-  { key: "pcb", title: "PCB & Components", body: "Circuit boards, motherboards and RAM", path: "/chennai/pcb-component-recycling" },
+  { key: "electrical", title: "Electrical Waste & Cables", body: "Wires, cables, switchgear and tube lights", path: "/chennai/electrical-waste-recycling" },
+  { key: "pcb", title: "PCB & Components", body: "Circuit boards, motherboards and RAM", path: "/chennai/pcb-scrap-buyers" },
   { key: "solar", title: "Solar Panel Recycling", body: "Solar panels and inverters", path: "/chennai/solar-panel-recycling" },
 ];
 

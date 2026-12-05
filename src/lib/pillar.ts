@@ -79,7 +79,9 @@ export type HeroPhoto =
   | "old-ac"
   | "old-fridge"
   | "old-appliances"
-  | "printers";
+  | "printers"
+  | "electrical-waste"
+  | "pcb-pile";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */
