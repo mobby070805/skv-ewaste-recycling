@@ -28,7 +28,8 @@
         "old-appliances",
         "printers",
         "electrical-waste",
-        "pcb-pile"
+        "pcb-pile",
+        "solar-panels"
       ],
       "default": "boards",
       "required": true

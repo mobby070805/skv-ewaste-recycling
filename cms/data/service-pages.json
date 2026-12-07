@@ -3999,5 +3999,255 @@
     ],
     "findUsTitle": "Read reviews of SKV from Chennai before selling your PCB scrap",
     "linkOtherPages": false
+  },
+  {
+    "title": "Solar Panel Recycling in Chennai",
+    "slug": "solar-panel-recycling",
+    "metaTitle": "Solar Panel Recycling in Chennai | Solar Inverter Disposal",
+    "metaDescription": "Solar panel recycling in Chennai for old, cracked or weak panels, plus solar inverter disposal. Collected from homes, rooftops and plants, with the value agreed first.",
+    "breadcrumb": "Solar Panel Recycling",
+    "eyebrow": "Solar Waste · Chennai",
+    "heroPoints": [
+      {
+        "text": "Mono and poly panels of any wattage"
+      },
+      {
+        "text": "Inverters, charge controllers and DC cable"
+      },
+      {
+        "text": "Cracked, yellowed or simply worn out"
+      },
+      {
+        "text": "From a single rooftop to a full plant"
+      }
+    ],
+    "primaryCta": "Recycle Your Solar Panels",
+    "whatsappText": "Hi SKV, our old solar panels and inverter in Chennai need recycling. When could you pick them up?",
+    "trustNotes": [
+      {
+        "text": "Panels & inverters"
+      },
+      {
+        "text": "Any wattage"
+      },
+      {
+        "text": "Bulk loads"
+      }
+    ],
+    "hero": {
+      "photo": "solar-panels",
+      "imageAlt": "Illustration of a solar panel on a ground stand wired to an inverter, with two old panels standing nearby, one cracked",
+      "pill": "Rooftop or plant",
+      "badge": {
+        "icon": "solar",
+        "title": "Solar panels",
+        "subtitle": "Any make or size"
+      },
+      "note": {
+        "icon": "pricing",
+        "title": "Count, then quote",
+        "subtitle": "Before collection"
+      }
+    },
+    "why": {
+      "title": "Solar waste management in Chennai, panel by panel",
+      "intro": "Panels are built to last decades, so few owners plan for the day they come down. When it comes, the glass, the aluminium and the inverter each need the right route.",
+      "reasons": [
+        {
+          "icon": "solar",
+          "title": "Panels of Any Age",
+          "body": "Early polycrystalline modules and newer mono panels are both accepted."
+        },
+        {
+          "icon": "electrical",
+          "title": "Inverters Included",
+          "body": "String inverters, charge controllers and DC cabling leave on the same visit."
+        },
+        {
+          "icon": "pickup",
+          "title": "Stacked and Strapped",
+          "body": "Panels travel flat and secured, so the glass isn’t shattered on the way."
+        },
+        {
+          "icon": "records",
+          "title": "Paperwork for Asset Owners",
+          "body": "Businesses retiring a plant get a recycling certificate for the panels removed."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Clearing solar panels in Chennai, from count to collection",
+      "intro": "The label on the back of each panel tells us most of what we need.",
+      "items": [
+        {
+          "title": "Count and Photograph",
+          "body": "Note how many panels there are, take a photo of one rear label and list any inverters going too.",
+          "linkLabel": "Send the Count",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Get the Figure",
+          "body": "Panels, inverters and cable are valued together, and you hear the amount before pickup.",
+          "linkLabel": "What We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Collected Flat",
+          "body": "Our team stacks and straps the panels and takes them away with the rest of the equipment.",
+          "linkLabel": "Solar FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Solar panels, inverters and solar scrap we collect in Chennai",
+      "intro": "Everything that made, stored or carried power in your solar setup.",
+      "items": [
+        {
+          "icon": "solar",
+          "title": "Solar Panels",
+          "body": "Mono, poly and thin-film panels, whole or cracked.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Solar Inverters",
+          "body": "String, hybrid and off-grid inverters that have failed or been replaced.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "Charge Controllers",
+          "body": "PWM and MPPT controllers from off-grid and backup systems.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "Solar Batteries",
+          "body": "Lead-acid and lithium banks that stored the panels’ output.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "Mounting Frames",
+          "body": "Aluminium rails and steel stands left after a system is taken down.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "DC Cable & Connectors",
+          "body": "Solar cable, MC4 connectors and junction boxes.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "Credentials behind every solar panel we collect in Chennai",
+      "intro": "Panels can contain lead in their solder, so how they’re handled is regulated. Here’s what we hold.",
+      "tnpcbNote": "Tamil Nadu Pollution Control Board authorisation for e-waste collection",
+      "iso14001Note": "ISO 14001 environmental system covering how waste is handled",
+      "iso9001Note": "ISO 9001:2015 quality standard applied across our operations",
+      "r2Note": "R2v3 responsible recycling certification for electronics"
+    },
+    "faq": {
+      "title": "Solar panel recycling in Chennai: what owners ask us",
+      "items": [
+        {
+          "question": "Does SKV take solar panels that still produce some power?",
+          "answer": "Yes. Weak but working panels are valued as they are, and you hear the figure before they’re collected."
+        },
+        {
+          "question": "Will SKV collect a solar inverter without the panels?",
+          "answer": "Yes. A failed or replaced inverter can be collected on its own or with other electronics."
+        },
+        {
+          "question": "Can SKV clear panels from a commercial rooftop or solar plant?",
+          "answer": "Yes. Share the panel count and where they’re stored, and the collection is planned for that volume, with a recycling certificate for the business."
+        },
+        {
+          "question": "Does SKV accept broken or shattered panels?",
+          "answer": "Yes. Keep the glass taped in place and tell us how many are damaged, so they’re packed apart from the others."
+        },
+        {
+          "question": "How do I dispose of a solar inverter?",
+          "answer": "As e-waste, not general scrap. Once it’s switched off and disconnected from the panels and battery, give it to a recycler licensed for electronics."
+        },
+        {
+          "question": "What is solar waste management?",
+          "answer": "It’s the handling of solar equipment at the end of its life: collecting panels, inverters and batteries, separating the glass, metals and electronics, and keeping hazardous parts out of landfill."
+        },
+        {
+          "question": "How long do solar panels last?",
+          "answer": "Usually 25 to 30 years, losing a little output each year. Many come down earlier when an owner upgrades to more efficient panels."
+        },
+        {
+          "question": "Should a damaged solar panel be repaired or replaced?",
+          "answer": "A loose connector or a faulty junction box can often be repaired. Cracked glass lets moisture reach the cells, so a cracked panel is usually replaced."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Old solar panels in Chennai? Send us the count",
+      "intro": "Tell us how many panels and inverters there are and where they’re kept. We’ll call back to plan the pickup."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "Inside an old solar panel: what solar panel recycling in Chennai recovers",
+        "intro": "By weight, a panel is mostly glass. The small parts are the valuable ones.",
+        "body": "Roughly three quarters of a typical crystalline panel is glass, held in an aluminium frame. The silicon cells, fine silver lines and copper ribbons are a small share of the weight but much of the value worth recovering.",
+        "points": [
+          {
+            "title": "Frame and junction box off",
+            "icon": "tools",
+            "body": "The aluminium frame and the box with its cables come away first."
+          },
+          {
+            "title": "Glass separated",
+            "icon": "layers",
+            "body": "The front glass is lifted from the laminated layer of cells."
+          },
+          {
+            "title": "Cells and metals recovered",
+            "icon": "chip",
+            "body": "Silicon, silver and copper are taken out of that layer."
+          },
+          {
+            "title": "Inverters as e-waste",
+            "icon": "plug",
+            "body": "Their boards and casings follow the usual electronics route."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Taking panels down before a Chennai solar collection: what to check",
+        "intro": "A panel produces power whenever light reaches it, even after it’s off the roof.",
+        "points": [
+          {
+            "title": "Isolate the system first",
+            "icon": "plug",
+            "body": "Switch off the inverter and the DC isolator before anyone touches the wiring."
+          },
+          {
+            "title": "Leave removal to your installer",
+            "icon": "tools",
+            "body": "Panels on a roof are best taken down by the people who fitted them."
+          },
+          {
+            "title": "Lay them face down",
+            "icon": "shield",
+            "body": "With the glass facing the floor, a panel stops producing power at its connectors."
+          },
+          {
+            "title": "Keep cracked panels in one piece",
+            "icon": "layers",
+            "body": "Tape broken glass in place rather than picking the pieces out."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Look up our Chennai reviews before your solar panel pickup",
+    "linkOtherPages": false
   }
 ]

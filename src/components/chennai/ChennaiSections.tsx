@@ -25,6 +25,7 @@ import oldAppliances from "@/assets/images/art-old-appliances.webp";
 import printers from "@/assets/images/handle-printers.webp";
 import electricalWaste from "@/assets/images/art-electrical-waste.webp";
 import pcbPile from "@/assets/images/alt-boards-pile.webp";
+import solarPanels from "@/assets/images/art-solar-panels.webp";
 import {
   AcIcon,
   BankIcon,
@@ -195,6 +196,7 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   printers,
   "electrical-waste": electricalWaste,
   "pcb-pile": pcbPile,
+  "solar-panels": solarPanels,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -217,6 +219,7 @@ const heroFocus: Record<HeroPhoto, string> = {
   printers: "object-[22%_50%]",
   "electrical-waste": "object-center",
   "pcb-pile": "object-center",
+  "solar-panels": "object-center",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {

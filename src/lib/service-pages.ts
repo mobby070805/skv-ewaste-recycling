@@ -83,6 +83,7 @@ const notInCmsYet = [
   "printer-scrap-buyers",
   "electrical-waste-recycling",
   "pcb-scrap-buyers",
+  "solar-panel-recycling",
 ];
 const builtIn = (slug: string) => fallback.find((p) => p.slug === slug);
 
