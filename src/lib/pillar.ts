@@ -82,7 +82,9 @@ export type HeroPhoto =
   | "printers"
   | "electrical-waste"
   | "pcb-pile"
-  | "solar-panels";
+  | "solar-panels"
+  | "itad-laptop"
+  | "server-rack";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */

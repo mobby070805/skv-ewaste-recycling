@@ -4249,5 +4249,522 @@
     ],
     "findUsTitle": "Look up our Chennai reviews before your solar panel pickup",
     "linkOtherPages": false
+  },
+  {
+    "title": "IT Asset Disposition in Chennai",
+    "slug": "it-asset-disposition",
+    "metaTitle": "IT Asset Disposition in Chennai | ITAD Services & Buyback",
+    "metaDescription": "ITAD services in Chennai: certified data erasure, IT asset recovery and bulk laptop buyback for companies, with an erasure report per device and the rest recycled.",
+    "breadcrumb": "IT Asset Disposition",
+    "eyebrow": "ITAD Services · Chennai",
+    "heroPoints": [
+      {
+        "text": "Laptops, desktops and servers retired in bulk"
+      },
+      {
+        "text": "Blancco erasure with a report for each device"
+      },
+      {
+        "text": "Working machines bought back after the wipe"
+      },
+      {
+        "text": "Matched against your asset tags and serials"
+      }
+    ],
+    "primaryCta": "Plan Your ITAD Project",
+    "whatsappText": "Hello SKV, our company is retiring IT equipment in Chennai. Can we discuss ITAD and buyback?",
+    "trustNotes": [
+      {
+        "text": "Erasure reports"
+      },
+      {
+        "text": "Buyback value"
+      },
+      {
+        "text": "Asset-tag matching"
+      }
+    ],
+    "hero": {
+      "photo": "itad-laptop",
+      "imageAlt": "Illustration of a laptop showing a completed data wipe, a stack of asset-tagged laptops, a signed-off checklist and a server",
+      "pill": "Wipe, resell, recycle",
+      "badge": {
+        "icon": "erase",
+        "title": "Certified erasure",
+        "subtitle": "Report per device"
+      },
+      "note": {
+        "icon": "pricing",
+        "title": "Value recovered",
+        "subtitle": "From working IT"
+      }
+    },
+    "why": {
+      "title": "Why ITAD in Chennai is more than handing over old laptops",
+      "intro": "A retired laptop is a data risk, a possible resale and an e-waste duty all at once. An ITAD project deals with all three in one pass.",
+      "reasons": [
+        {
+          "icon": "erase",
+          "title": "Data Removed First",
+          "body": "Drives are wiped with Blancco software or physically destroyed before any machine is graded or moved on."
+        },
+        {
+          "icon": "pricing",
+          "title": "Value From Working Kit",
+          "body": "Machines fit for another user are bought back once the wipe is confirmed."
+        },
+        {
+          "icon": "records",
+          "title": "Matched to Your Register",
+          "body": "Collected devices are checked against your asset tags and serial numbers."
+        },
+        {
+          "icon": "recycle",
+          "title": "Everything Else Recycled",
+          "body": "Hardware with no reuse value goes on to authorised recycling, with records kept."
+        }
+      ]
+    },
+    "steps": {
+      "title": "IT asset disposition in Chennai, from asset list to final report",
+      "intro": "Your asset register is the starting point for everything that follows.",
+      "items": [
+        {
+          "title": "Share the Register",
+          "body": "Send the list of devices, sites and serial numbers, or a rough count if there’s no list yet.",
+          "linkLabel": "Start a Project",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Wipe and Grade",
+          "body": "Devices are erased or destroyed, then working ones are graded for buyback and the value is agreed.",
+          "linkLabel": "What We Cover",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Reports and Payment",
+          "body": "You receive the erasure reports and recycling records, with payment for anything bought back.",
+          "linkLabel": "ITAD Questions",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "ITAD services we deliver for Chennai businesses",
+      "intro": "Choose the parts your project needs, or hand us the whole retirement.",
+      "items": [
+        {
+          "icon": "erase",
+          "title": "Blancco Data Erasure",
+          "body": "Software wiping that keeps drives usable and logs each erasure.",
+          "pagePath": null
+        },
+        {
+          "icon": "magnet",
+          "title": "Degaussing & Shredding",
+          "body": "For drives that must be destroyed rather than reused.",
+          "pagePath": null
+        },
+        {
+          "icon": "laptop",
+          "title": "Bulk Laptop Buyback",
+          "body": "Working company laptops and desktops bought after a full wipe.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Server & Storage Recovery",
+          "body": "Servers, storage arrays and their drives assessed for reuse or recycling.",
+          "pagePath": null
+        },
+        {
+          "icon": "records",
+          "title": "Asset Reconciliation",
+          "body": "Collected devices checked off against your asset tags and serials.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "Certified Recycling",
+          "body": "Equipment with no reuse value recycled, with paperwork for your files.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "R2v3 and more: the standards behind ITAD in Chennai with SKV",
+      "intro": "R2v3 was written for exactly this work: reusing and recycling electronics with data security and downstream handling under control.",
+      "tnpcbNote": "Holds TNPCB authorisation as both a collector and a bulk consumer of e-waste",
+      "iso14001Note": "Environmental impact managed under an ISO 14001 system",
+      "iso9001Note": "Consistent processes certified to ISO 9001:2015",
+      "r2Note": "R2v3, the responsible recycling standard covering data security and the resale of used electronics"
+    },
+    "faq": {
+      "title": "ITAD in Chennai: what IT and finance teams ask",
+      "items": [
+        {
+          "question": "How does SKV decide which devices to buy back?",
+          "answer": "Machines recent enough to resell are graded on condition after the wipe, and the rest are recycled. You see the graded list and the value before anything is paid."
+        },
+        {
+          "question": "Can SKV collect old laptops during a hardware refresh?",
+          "answer": "Yes. Old machines can be collected in batches as the new ones are rolled out, so nobody is left without a laptop."
+        },
+        {
+          "question": "Does SKV include servers and storage in an ITAD project?",
+          "answer": "Yes. Servers, storage arrays and the drives inside them are handled like laptops: data destroyed first, then reused or recycled."
+        },
+        {
+          "question": "What happens if a device on our list isn’t collected?",
+          "answer": "It shows up in the reconciliation against your asset register, so missing or extra items are spotted at collection, not at audit time."
+        },
+        {
+          "question": "Who provides ITAD services in Chennai?",
+          "answer": "SKV plans ITAD projects for Chennai companies from three city branches and more than 15 warehouses. Share your device count to get started."
+        },
+        {
+          "question": "What is IT asset remarketing?",
+          "answer": "Reselling working IT equipment once its data is wiped, so a company recovers part of what it paid. Laptops, desktops and servers in good condition often find a second user."
+        },
+        {
+          "question": "Is ITAD the same as e-waste recycling?",
+          "answer": "No. Recycling is one part of it. ITAD also covers data destruction, records for each device and recovering value from equipment that still works."
+        },
+        {
+          "question": "What does ITAD cost?",
+          "answer": "It depends on how many devices there are, how their data must be destroyed and how much can be resold. Resale value can offset some or all of the cost."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Retiring company IT in Chennai? Start your ITAD project here",
+      "intro": "Share the device count, locations and timing. We’ll come back with a plan for the collection and the buyback."
+    },
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Bulk laptop buyback for companies in Chennai: what sets the value",
+        "intro": "Laptop for laptop, one company’s batch can fetch far more than another’s.",
+        "points": [
+          {
+            "title": "Age and processor",
+            "icon": "layers",
+            "body": "Recent generations resell readily, while machines five or more years old are usually worth parts or scrap."
+          },
+          {
+            "title": "Condition and completeness",
+            "icon": "search",
+            "body": "Clean screens and keyboards, batteries that hold a charge and chargers in the box all add value."
+          },
+          {
+            "title": "Locks removed",
+            "icon": "lock",
+            "body": "Machines still tied to a BIOS password or device management can’t be resold, so they’re valued lower."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "What your Chennai ITAD team needs from IT before collection day",
+        "intro": "A little preparation keeps the reconciliation clean and the buyback value up.",
+        "points": [
+          {
+            "title": "Export the asset list",
+            "icon": "clipboard",
+            "body": "Include serial numbers, asset tags, models and the site each device sits at."
+          },
+          {
+            "title": "Flag devices that hold data",
+            "icon": "shield",
+            "body": "Mark which ones store data, and which need destroying rather than erasing."
+          },
+          {
+            "title": "Release management locks",
+            "icon": "lock",
+            "body": "Clear BIOS passwords and unenrol devices from remote management so they can be reused."
+          },
+          {
+            "title": "Keep chargers with laptops",
+            "icon": "plug",
+            "body": "Bag each charger with its machine, since complete sets fetch more."
+          },
+          {
+            "title": "Name a contact per site",
+            "icon": "users",
+            "body": "Someone who can sign off the count when devices are collected."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Check SKV’s Chennai reviews before you choose an ITAD partner",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Server Recycling in Chennai",
+    "slug": "server-networking-recycling",
+    "metaTitle": "Server Recycling in Chennai | Data Centre Decommissioning",
+    "metaDescription": "Server recycling in Chennai: servers, storage, routers, switches, racks and UPS units decommissioned and removed, with drives destroyed before recycling.",
+    "breadcrumb": "Server & Networking",
+    "eyebrow": "Server Recycling · Chennai",
+    "heroPoints": [
+      {
+        "text": "Rack and tower servers, storage arrays"
+      },
+      {
+        "text": "Switches, routers and firewalls"
+      },
+      {
+        "text": "Racks, PDUs and UPS units"
+      },
+      {
+        "text": "Drives erased or destroyed, with records"
+      }
+    ],
+    "primaryCta": "Clear Your Server Room",
+    "whatsappText": "Hi SKV, we’re decommissioning servers and network equipment in Chennai. Can you take a look?",
+    "trustNotes": [
+      {
+        "text": "Drives destroyed"
+      },
+      {
+        "text": "Racks removed"
+      },
+      {
+        "text": "Any brand"
+      }
+    ],
+    "hero": {
+      "photo": "server-rack",
+      "imageAlt": "A server rack with network switches, patch cables and rack-mounted servers",
+      "pill": "Comms room or data hall",
+      "badge": {
+        "icon": "server",
+        "title": "Servers & storage",
+        "subtitle": "Rack or tower"
+      },
+      "note": {
+        "icon": "rack",
+        "title": "Racks taken down",
+        "subtitle": "UPS and PDUs too"
+      }
+    },
+    "why": {
+      "title": "Server recycling in Chennai where the drives are dealt with first",
+      "intro": "A retired server is heavy, valuable and full of data. The order things happen in matters.",
+      "reasons": [
+        {
+          "icon": "erase",
+          "title": "Storage Destroyed or Erased",
+          "body": "Server and array drives are wiped with Blancco, degaussed or shredded, with records to match."
+        },
+        {
+          "icon": "rack",
+          "title": "Racks Unbolted and Removed",
+          "body": "Empty cabinets, rails, PDUs and cable management leave with the equipment."
+        },
+        {
+          "icon": "server",
+          "title": "Every Brand, Every Form",
+          "body": "Rack, blade and tower servers, plus storage shelves and network gear."
+        },
+        {
+          "icon": "pricing",
+          "title": "Value in Newer Kit",
+          "body": "Servers and switches fit for reuse are assessed for buyback value."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Data centre decommissioning in Chennai, in three stages",
+      "intro": "A list of what’s in each rack lets us plan the people and vehicles needed.",
+      "items": [
+        {
+          "title": "List the Racks",
+          "body": "Share what’s installed, rack by rack, with photos if there’s no inventory.",
+          "linkLabel": "Send the List",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree the Plan",
+          "body": "We set the removal date, the data destruction method and any buyback value.",
+          "linkLabel": "Equipment We Take",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "De-rack and Remove",
+          "body": "Our crew takes out the equipment and racks, then the drives and hardware are processed.",
+          "linkLabel": "Server FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Servers, network gear and racks we take from Chennai sites",
+      "intro": "From one comms cabinet to rows of racks in a data hall.",
+      "items": [
+        {
+          "icon": "server",
+          "title": "Rack & Tower Servers",
+          "body": "1U to 4U rack servers, blade chassis and pedestal units.",
+          "pagePath": null
+        },
+        {
+          "icon": "erase",
+          "title": "Storage Arrays",
+          "body": "SAN and NAS shelves, tape libraries and the drives inside them.",
+          "pagePath": null
+        },
+        {
+          "icon": "telecom",
+          "title": "Switches & Routers",
+          "body": "Core and access switches, routers, firewalls and wireless controllers.",
+          "pagePath": null
+        },
+        {
+          "icon": "rack",
+          "title": "Racks & Cabinets",
+          "body": "Server racks, network cabinets, rails and blanking panels.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "UPS & PDUs",
+          "body": "UPS units, battery cabinets and power distribution strips.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Patch & Trunk Cabling",
+          "body": "Copper and fibre patch leads, trunk cables and patch panels.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Chennai sectors that send us servers and network equipment",
+      "intro": "Wherever IT runs on racks, hardware is replaced every few years.",
+      "items": [
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Whole rows retired during hardware refreshes"
+        },
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Servers and network gear from branch networks"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Routers, switches and line cards from exchanges"
+        },
+        {
+          "icon": "corporates",
+          "title": "IT Companies",
+          "body": "Server rooms emptied when workloads move to the cloud"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Departmental servers retired with records for audits"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Plant servers and industrial network switches"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Server and network equipment recycling in Chennai: your questions",
+      "items": [
+        {
+          "question": "Does SKV destroy the drives inside servers and storage arrays?",
+          "answer": "Yes. Every drive is wiped with Blancco when it will be reused, or degaussed or shredded when it won’t, and the method used is recorded."
+        },
+        {
+          "question": "Does SKV buy used servers and switches?",
+          "answer": "Yes. Recent servers, switches and routers can have resale value once their drives are wiped, and that value is agreed before removal."
+        },
+        {
+          "question": "Can SKV collect network equipment on its own?",
+          "answer": "Yes. Network gear is welcome by itself, whether it’s one firewall or a stack of retired switches."
+        },
+        {
+          "question": "Can SKV work alongside a phased data centre migration?",
+          "answer": "Yes. Equipment can be removed rack by rack as workloads move, so the hall empties in step with the migration."
+        },
+        {
+          "question": "What is data centre decommissioning?",
+          "answer": "Retiring a data centre or part of one: shutting systems down, destroying data, removing servers, network gear, racks and power equipment, then reselling or recycling what comes out."
+        },
+        {
+          "question": "Who buys server scrap in Chennai?",
+          "answer": "SKV buys and recycles server scrap across Chennai. Share the models and quantities, and we’ll value and collect them."
+        },
+        {
+          "question": "Can routers and switches be recycled?",
+          "answer": "Yes. Their boards, metal cases and power supplies are recovered like other IT. Reset them to factory settings first, since a saved configuration can hold passwords and network details."
+        },
+        {
+          "question": "Is it safe to sell a used server?",
+          "answer": "Only once its drives are wiped, or removed and destroyed. RAID controllers, management cards and backup tapes can hold data too, so check all of them."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Decommissioning servers in Chennai? Tell us what’s in the racks",
+      "intro": "A rough count per rack is plenty to start. We’ll call to plan the removal."
+    },
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "A comms room or a full data hall: two scales of server recycling in Chennai",
+        "intro": "The work is the same in principle. What changes is the planning.",
+        "points": [
+          {
+            "title": "A comms room",
+            "icon": "server",
+            "body": "One or two racks inside an office.\n- Cleared in a single visit\n- Drives listed before they leave\n- Racks and UPS taken too"
+          },
+          {
+            "title": "A data hall",
+            "icon": "building",
+            "body": "Rows of racks in a dedicated facility.\n- Removal phased rack by rack\n- Inventory checked as each rack empties\n- Records for every drive"
+          }
+        ]
+      },
+      {
+        "layout": "explainer",
+        "title": "Server scrap in Chennai: what’s inside a rack, and where each part goes",
+        "intro": "Servers carry more recoverable metal than most office IT.",
+        "body": "A server is mostly steel and aluminium, with copper in its power supplies and heat sinks and precious metals on its boards and memory. Batteries in UPS units and on RAID controllers are taken out and handled separately.",
+        "points": [
+          {
+            "title": "Drives out first",
+            "icon": "erase",
+            "body": "Every drive is removed, then erased or destroyed."
+          },
+          {
+            "title": "Boards and memory sorted",
+            "icon": "chip",
+            "body": "Motherboards, RAM and processors go on for precious-metal recovery."
+          },
+          {
+            "title": "Batteries separated",
+            "icon": "battery",
+            "body": "UPS and controller batteries go to battery recycling."
+          },
+          {
+            "title": "Metal recovered",
+            "icon": "recycle",
+            "body": "Steel chassis, aluminium and copper are sent for reuse."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Read Chennai reviews of SKV before your server room clearance",
+    "linkOtherPages": false
   }
 ]

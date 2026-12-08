@@ -29,7 +29,9 @@
         "printers",
         "electrical-waste",
         "pcb-pile",
-        "solar-panels"
+        "solar-panels",
+        "itad-laptop",
+        "server-rack"
       ],
       "default": "boards",
       "required": true

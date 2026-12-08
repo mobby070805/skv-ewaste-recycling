@@ -84,6 +84,8 @@ const notInCmsYet = [
   "electrical-waste-recycling",
   "pcb-scrap-buyers",
   "solar-panel-recycling",
+  "it-asset-disposition",
+  "server-networking-recycling",
 ];
 const builtIn = (slug: string) => fallback.find((p) => p.slug === slug);
 
@@ -102,6 +104,8 @@ const renamedPaths: Record<string, string> = {
   "/chennai/printer-recycling": "/chennai/printer-scrap-buyers",
   "/chennai/electrical-waste-cable-recycling": "/chennai/electrical-waste-recycling",
   "/chennai/pcb-component-recycling": "/chennai/pcb-scrap-buyers",
+  "/chennai/it-asset-recovery": "/chennai/it-asset-disposition",
+  "/chennai/infrastructure-disposal": "/chennai/server-networking-recycling",
 };
 const currentPath = (p: string | null | undefined) => (p ? (renamedPaths[p] ?? p) : null);
 
