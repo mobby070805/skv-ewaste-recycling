@@ -4,7 +4,7 @@ import { getSiteInfo, type SiteInfo } from "@/lib/settings";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
-import { ServicesGrid, ServicesHelp, ServicesHero } from "@/components/services/ServicesSections";
+import { ServicesByItem, ServicesGrid, ServicesHelp, ServicesHero } from "@/components/services/ServicesSections";
 import { mainServices } from "@/lib/site";
 
 
@@ -81,6 +81,7 @@ export default async function ServicesPage() {
       <main id="main" className="center-headings">
         <ServicesHero />
         <ServicesGrid />
+        <ServicesByItem />
         <ServicesHelp />
       </main>
       <Footer />

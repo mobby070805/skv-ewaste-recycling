@@ -14,8 +14,19 @@ import { isLive } from "@/lib/pages";
  * will redirect home.
  */
 
+/** The bare domain answers too; send it to the www address in one hop, path and all. */
+const bareHost = "skvewasterecycling.com";
+const wwwOrigin = "https://www.skvewasterecycling.com";
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  if (host === bareHost) {
+    const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+    // A page that isn't here goes straight to the www homepage, as it would on www.
+    const target = isLive(path) ? path + request.nextUrl.search : "/";
+    return NextResponse.redirect(new URL(target, wwwOrigin), 301);
+  }
   const path =
     pathname.length > 1 && pathname.endsWith("/")
       ? pathname.replace(/\/+$/, "")

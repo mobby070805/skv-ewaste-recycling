@@ -9,7 +9,7 @@ import { CheckCircleIcon, PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { Reveal } from "@/components/ui/Reveal";
-import { bg, container, sectionY } from "@/components/ui/Section";
+import { Eyebrow, Heading, Lede, bg, container, sectionY } from "@/components/ui/Section";
 import { isLive } from "@/lib/pages";
 import { getSection, paragraphs } from "@/lib/page-content";
 import { getSettings, whatsappLink } from "@/lib/settings";
@@ -154,6 +154,78 @@ export async function ServicesGrid() {
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+/**
+ * Links to the item pages under each main service, so every one of them is reachable
+ * from a main page. The item pages themselves link nowhere (linkOtherPages is off).
+ */
+const itemGroups = [
+  {
+    title: "Household & business e-waste",
+    note: "Single items or full loads, collected from homes, shops and offices.",
+    links: [
+      ["Computer Scrap Buyers", "/chennai/computer-scrap-buyers"],
+      ["Laptop Scrap Buyers", "/chennai/laptop-scrap-buyers"],
+      ["Mobile & Tablet Scrap", "/chennai/mobile-scrap-buyers"],
+      ["Old TV Recycling", "/chennai/tv-recycling"],
+      ["Battery Recycling", "/chennai/battery-recycling"],
+      ["AC Recycling", "/chennai/ac-recycling"],
+      ["Refrigerator Recycling", "/chennai/refrigerator-recycling"],
+      ["Washing Machines & Appliances", "/chennai/home-appliance-scrap-buyers"],
+      ["Printer Recycling", "/chennai/printer-scrap-buyers"],
+      ["Electrical Waste & Cables", "/chennai/electrical-waste-recycling"],
+      ["PCB & Components", "/chennai/pcb-scrap-buyers"],
+      ["Solar Panel Recycling", "/chennai/solar-panel-recycling"],
+    ],
+  },
+  {
+    title: "Company IT & compliance",
+    note: "For businesses retiring equipment in bulk, with records to match.",
+    links: [
+      ["IT Asset Disposition (ITAD)", "/chennai/it-asset-disposition"],
+      ["Server & Networking Equipment", "/chennai/server-networking-recycling"],
+      ["UPS & Inverter Batteries", "/chennai/ups-battery-disposal"],
+      ["Recycling Certificates", "/chennai/e-waste-recycling-certificate"],
+    ],
+  },
+] as const;
+
+export function ServicesByItem() {
+  return (
+    <section aria-labelledby="services-items-heading" className={`bg-white ${sectionY}`}>
+      <div className={container}>
+        <div className="mx-auto max-w-[46rem] text-center">
+          <Eyebrow className="justify-center">By item</Eyebrow>
+          <Heading id="services-items-heading">Scrap and recycling services in Chennai, item by item</Heading>
+          <Lede className="mx-auto">Every item below has a page of its own: what we accept, how the pickup runs and the questions people ask most.</Lede>
+        </div>
+        <div className="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-6">
+          {itemGroups.map((g) => (
+            <div key={g.title} className="rounded-[1.1rem] border border-[#e6e3da] bg-[#faf8f3] p-5 sm:p-7">
+              <h3 className="font-display text-[1.2rem] leading-tight font-extrabold text-[#141414]">{g.title}</h3>
+              <p className="mt-1.5 text-[0.9rem] leading-[1.55] text-[#5e5e5e]">{g.note}</p>
+              <ul className={`mt-5 grid grid-cols-2 gap-2 sm:gap-2.5 ${g.links.length > 6 ? "xl:grid-cols-3" : "lg:grid-cols-1"}`}>
+                {g.links.map(([name, path]) => (
+                  <li key={path}>
+                    <Link
+                      href={path}
+                      className="group flex h-full items-center justify-between gap-3 rounded-lg border border-[#e6e3da] bg-white px-3 py-2.5 font-display text-[0.8rem] leading-snug font-semibold sm:px-4 sm:py-3 sm:text-[0.9rem] text-[#141414] transition-colors hover:border-[#3d9f25] hover:text-[#1f6b2a]"
+                    >
+                      {name}
+                      <span aria-hidden="true" className="text-[#3d9f25] transition-transform duration-300 group-hover:translate-x-0.5">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
