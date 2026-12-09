@@ -18,19 +18,31 @@ import { isLive } from "@/lib/pages";
 const bareHost = "skvewasterecycling.com";
 const wwwOrigin = "https://www.skvewasterecycling.com";
 
+/**
+ * Old-site pages that have a matching page here, so the ranking they earned goes
+ * to that page rather than the homepage. Paths without the trailing slash.
+ */
+const oldPages: Record<string, string> = {
+  "/ewaste-recycling": "/chennai/e-waste-recycling-service",
+};
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(":")[0].toLowerCase();
-  if (host === bareHost) {
-    const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-    // A page that isn't here goes straight to the www homepage, as it would on www.
-    const target = isLive(path) ? path + request.nextUrl.search : "/";
-    return NextResponse.redirect(new URL(target, wwwOrigin), 301);
-  }
   const path =
     pathname.length > 1 && pathname.endsWith("/")
       ? pathname.replace(/\/+$/, "")
       : pathname;
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  const bare = host === bareHost;
+
+  const moved = oldPages[path.toLowerCase()];
+  if (moved) return NextResponse.redirect(new URL(moved, bare ? wwwOrigin : request.url), 301);
+
+  if (bare) {
+    // A page that isn't here goes straight to the www homepage, as it would on www.
+    const target = isLive(path) ? path + request.nextUrl.search : "/";
+    return NextResponse.redirect(new URL(target, wwwOrigin), 301);
+  }
 
   if (isLive(path)) {
     // Real page: normalise a trailing slash ourselves, since the built-in
