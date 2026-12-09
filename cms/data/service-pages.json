@@ -453,55 +453,31 @@
     },
     "offer": {
       "title": "Corporate e-waste services across Chennai",
-      "intro": "Eight services that cover every stage of retiring business IT, managed by one team in Chennai.",
+      "intro": "Four services for retiring business IT in Chennai, from the data on it to the paperwork that follows.",
       "items": [
         {
-          "icon": "recycle",
-          "title": "E-Waste Recycling",
-          "body": "Retired office electronics dismantled, segregated and recycled through authorised processes.",
-          "pagePath": "/chennai/e-waste-recycling"
-        },
-        {
           "icon": "laptop",
-          "title": "IT Asset Recovery",
-          "body": "Laptops, desktops and servers assessed for reuse, buyback or recycling once their data is cleared.",
+          "title": "IT Asset Disposition (ITAD)",
+          "body": "Retired laptops, desktops and servers wiped with Blancco, checked against your asset register, then bought back or recycled.",
           "pagePath": "/chennai/it-asset-recovery"
         },
         {
-          "icon": "magnet",
-          "title": "HDD Degaussing",
-          "body": "Drives exposed to a strong magnetic field so the data on them can never be read again.",
-          "pagePath": "/chennai/hdd-degaussing"
-        },
-        {
-          "icon": "erase",
-          "title": "Blancco Data Erasing",
-          "body": "Software wipes logged device by device, so hardware stays usable and every erasure is on record.",
-          "pagePath": "/chennai/blancco-data-erasing"
-        },
-        {
-          "icon": "shield",
-          "title": "Data Sanitisation",
-          "body": "Wiping, degaussing or physical destruction, picked per storage type and what happens to it next.",
-          "pagePath": "/chennai/data-sanitisation"
-        },
-        {
-          "icon": "office",
-          "title": "IT Office Demolition",
-          "body": "Workstations, partitions, ceilings, cabling and flooring cleared from offices that are closing or moving.",
-          "pagePath": "/chennai/it-office-demolition"
-        },
-        {
-          "icon": "pricing",
-          "title": "Desktop & Laptop Buyback",
-          "body": "Machines that still have resale value earn you a return, after a full data wipe.",
-          "pagePath": "/chennai/desktop-and-laptop-buyback"
-        },
-        {
           "icon": "rack",
-          "title": "Infrastructure Disposal",
-          "body": "Server racks, UPS units, switches and structured cabling decommissioned and taken away.",
+          "title": "Server & Networking Equipment",
+          "body": "Servers, storage, switches, routers and racks decommissioned and removed, with every drive destroyed first.",
           "pagePath": "/chennai/infrastructure-disposal"
+        },
+        {
+          "icon": "battery",
+          "title": "UPS & Inverter Batteries",
+          "body": "SMF and tubular batteries from UPS units and inverters, valued on inspection and passed to authorised recyclers.",
+          "pagePath": "/chennai/ups-battery-disposal"
+        },
+        {
+          "icon": "records",
+          "title": "Recycling Certificates",
+          "body": "A certificate for each pickup, plus destruction records and equipment lists ready for audit.",
+          "pagePath": "/chennai/e-waste-recycling-certificate"
         }
       ]
     },
@@ -4765,6 +4741,518 @@
       }
     ],
     "findUsTitle": "Read Chennai reviews of SKV before your server room clearance",
+    "linkOtherPages": false
+  },
+  {
+    "title": "UPS Battery Scrap Buyers in Chennai",
+    "slug": "ups-battery-disposal",
+    "metaTitle": "UPS Battery Scrap Buyers in Chennai | Inverter & SMF Batteries",
+    "metaDescription": "UPS battery scrap buyers in Chennai for SMF, tubular and inverter batteries. Bulk lots collected from offices and sites, with a disposal certificate for companies.",
+    "breadcrumb": "UPS & Inverter Batteries",
+    "eyebrow": "UPS Battery Scrap · Chennai",
+    "heroPoints": [
+      {
+        "text": "SMF batteries from online and offline UPS units"
+      },
+      {
+        "text": "Tubular and flat-plate inverter batteries"
+      },
+      {
+        "text": "Battery cabinets and strings of any size"
+      },
+      {
+        "text": "A disposal certificate for business lots"
+      }
+    ],
+    "primaryCta": "Sell Your UPS Batteries",
+    "whatsappText": "Hello SKV, we have used UPS and inverter batteries in Chennai. Could you inspect and collect them?",
+    "trustNotes": [
+      {
+        "text": "SMF & tubular"
+      },
+      {
+        "text": "Bulk lots"
+      },
+      {
+        "text": "Certificate given"
+      }
+    ],
+    "hero": {
+      "photo": "ups-batteries",
+      "imageAlt": "Illustration of a tower UPS beside a rack of sealed batteries and a tall tubular inverter battery",
+      "pill": "Lead-acid batteries",
+      "badge": {
+        "icon": "battery",
+        "title": "SMF & tubular",
+        "subtitle": "UPS or inverter"
+      },
+      "note": {
+        "icon": "pricing",
+        "title": "Checked, then valued",
+        "subtitle": "Before collection"
+      }
+    },
+    "why": {
+      "title": "Old UPS batteries in Chennai still hold value, and still need care",
+      "intro": "A UPS battery that no longer holds a charge is mostly lead and plastic, both worth recovering. It also holds acid, so where it ends up matters.",
+      "reasons": [
+        {
+          "icon": "battery",
+          "title": "SMF and Tubular Alike",
+          "body": "Sealed maintenance-free blocks and tall tubular inverter cells are both accepted."
+        },
+        {
+          "icon": "pricing",
+          "title": "Valued on Inspection",
+          "body": "Type, count and condition are checked, and the value is confirmed before collection."
+        },
+        {
+          "icon": "pickup",
+          "title": "Heavy Strings Lifted",
+          "body": "Battery cabinets and long strings are unloaded and carried out by our team."
+        },
+        {
+          "icon": "records",
+          "title": "Certificate for Companies",
+          "body": "Business lots come with a disposal certificate for your files."
+        }
+      ]
+    },
+    "steps": {
+      "title": "From the battery room to recycling: UPS battery disposal in Chennai",
+      "intro": "The label on one battery and a count are all we need to begin.",
+      "items": [
+        {
+          "title": "Count and Photograph",
+          "body": "Share how many batteries there are, a photo of one label and where they’re kept.",
+          "linkLabel": "Send Details",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Inspection and Value",
+          "body": "We check the batteries and confirm what the lot is worth before anything moves.",
+          "linkLabel": "Batteries We Take",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Collected Upright",
+          "body": "Our team loads the batteries upright, and they go on to authorised battery recycling.",
+          "linkLabel": "Battery FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Inverter, SMF and UPS batteries we buy across Chennai",
+      "intro": "Lead-acid batteries of every size, from a home inverter to a data centre string.",
+      "items": [
+        {
+          "icon": "battery",
+          "title": "SMF / VRLA Batteries",
+          "body": "Sealed 12V blocks from online and offline UPS units.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Tubular Inverter Batteries",
+          "body": "Tall tubular and flat-plate batteries from home and shop inverters.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Battery Cabinets & Strings",
+          "body": "Complete strings and the cabinets that held them.",
+          "pagePath": null
+        },
+        {
+          "icon": "rack",
+          "title": "UPS Units",
+          "body": "Tower and rack-mount UPS units, with or without batteries.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Emergency Light Batteries",
+          "body": "Small sealed batteries from emergency lights and alarm panels.",
+          "pagePath": null
+        },
+        {
+          "icon": "shield",
+          "title": "Leaking or Bulged Units",
+          "body": "Damaged lead-acid batteries, kept upright and packed apart.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "SKV’s certifications, and where Chennai UPS batteries go after pickup",
+      "intro": "Every UPS battery we take ends up with an authorised battery recycler. Below are the certifications that cover the rest of our operation.",
+      "tnpcbNote": "TNPCB authorisation as an e-waste collector in Tamil Nadu",
+      "iso14001Note": "ISO 14001 certified environmental management",
+      "iso9001Note": "ISO 9001:2015 certified quality management system",
+      "r2Note": "R2v3 certification for electronics recycling practices"
+    },
+    "faq": {
+      "title": "UPS and inverter battery scrap in Chennai: what sellers ask",
+      "items": [
+        {
+          "question": "Does SKV buy inverter batteries from homes?",
+          "answer": "Yes. A single tubular or flat-plate inverter battery can be collected from your home, and our team carries it out."
+        },
+        {
+          "question": "Can SKV collect the old batteries when our UPS is re-batteried?",
+          "answer": "Yes. They can be picked up on the day the new ones go in, so the old set doesn’t sit in the battery room."
+        },
+        {
+          "question": "Will SKV take the UPS units along with the batteries?",
+          "answer": "Yes. Tower and rack UPS units, their battery cabinets and the batteries can all leave in one collection."
+        },
+        {
+          "question": "Does SKV accept leaking lead-acid batteries?",
+          "answer": "Yes. Tell us when you book, so they’re kept upright, packed apart and handled with gloves."
+        },
+        {
+          "question": "Who buys UPS batteries near me in Chennai?",
+          "answer": "SKV does, all over the city. Tell us the battery type, how many and your locality, and a branch close to you will come and inspect them."
+        },
+        {
+          "question": "How do I know a UPS battery needs replacing?",
+          "answer": "Short backup times, a UPS that beeps or shows a battery fault, and swollen or hot cases are the usual signs."
+        },
+        {
+          "question": "Why shouldn’t old batteries go to informal scrap dealers?",
+          "answer": "Lead-acid batteries are often broken open by hand to get at the lead, which spills acid and lead dust. India’s battery waste rules expect them to reach registered recyclers instead."
+        },
+        {
+          "question": "Can a dead inverter battery be recharged?",
+          "answer": "Sometimes. One that was only deeply discharged may recover with a slow charge, but a battery with worn plates or dried cells won’t hold backup and is best recycled."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Replacing UPS batteries in Chennai? Tell us what’s coming out",
+      "intro": "Battery type, count and location are enough. We’ll call to arrange the inspection."
+    },
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Heavier is better? How UPS battery scrap is priced in Chennai",
+        "intro": "Lead gives a scrap battery its value, so weight matters most.",
+        "points": [
+          {
+            "title": "Weight and size",
+            "icon": "layers",
+            "body": "Bigger batteries carry more lead, so a large tubular cell is worth more than a small SMF block."
+          },
+          {
+            "title": "Casing intact",
+            "icon": "shield",
+            "body": "Cracked or leaking cases need extra handling and fetch less."
+          },
+          {
+            "title": "How many there are",
+            "icon": "battery",
+            "body": "A full string, or several UPS units’ worth, is valued better than a single battery."
+          }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "SMF or tubular: the two lead-acid batteries Chennai offices and homes retire",
+        "intro": "Both are lead-acid inside. They differ in how they’re built and where they’re used.",
+        "points": [
+          {
+            "title": "SMF / VRLA",
+            "icon": "battery",
+            "body": "Sealed, compact and maintenance-free.\n- Found in office and server UPS units\n- Never topped up with water\n- Usually 3 to 5 years of service"
+          },
+          {
+            "title": "Tubular",
+            "icon": "plug",
+            "body": "Tall, refillable cells built for deep discharge.\n- Found in home and shop inverters\n- Topped up with distilled water\n- Often 5 years or more"
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "What Chennai customers say about SKV, before you sell your UPS batteries",
+    "linkOtherPages": false
+  },
+  {
+    "title": "E-Waste Recycling Certificate for Companies in Chennai",
+    "slug": "e-waste-recycling-certificate",
+    "metaTitle": "E-Waste Recycling Certificate for Companies in Chennai",
+    "metaDescription": "E-waste recycling certificates for Chennai companies: a certificate with every pickup, data destruction records per device and equipment lists for audits.",
+    "breadcrumb": "Recycling Certificates",
+    "eyebrow": "E-Waste Certificates · Chennai",
+    "heroPoints": [
+      {
+        "text": "A recycling certificate with every pickup"
+      },
+      {
+        "text": "Data destruction certificates per device"
+      },
+      {
+        "text": "Equipment listed by asset tag or serial"
+      },
+      {
+        "text": "Paperwork your auditors can file"
+      }
+    ],
+    "primaryCta": "Get Certified Disposal",
+    "whatsappText": "Hi SKV, we need e-waste disposed of with a recycling certificate for our company in Chennai. Can you help?",
+    "trustNotes": [
+      {
+        "text": "Every pickup"
+      },
+      {
+        "text": "Per-device records"
+      },
+      {
+        "text": "Audit-ready"
+      }
+    ],
+    "hero": {
+      "photo": "certificate",
+      "imageAlt": "Illustration of an e-waste recycling certificate with a green seal, beside a clipboard of ticked items and a stamp",
+      "pill": "Proof on paper",
+      "badge": {
+        "icon": "records",
+        "title": "Recycling certificate",
+        "subtitle": "With every pickup"
+      },
+      "note": {
+        "icon": "erase",
+        "title": "Data destruction",
+        "subtitle": "Recorded per device"
+      }
+    },
+    "why": {
+      "title": "In Chennai, a recycling pickup isn’t finished until the certificate arrives",
+      "intro": "Handing over old equipment is the easy part. Showing later where it went, and that its data was destroyed, is what auditors and compliance teams ask for.",
+      "reasons": [
+        {
+          "icon": "records",
+          "title": "Certificate With Every Pickup",
+          "body": "Each collection is covered by a recycling certificate for the equipment listed."
+        },
+        {
+          "icon": "erase",
+          "title": "Destruction Proven Per Device",
+          "body": "Erased or destroyed drives each get their own report or certificate."
+        },
+        {
+          "icon": "inspection",
+          "title": "Your Asset List Reflected",
+          "body": "Equipment can be recorded by asset tag or serial number, so it matches your register."
+        },
+        {
+          "icon": "certified",
+          "title": "An Authorised Collector",
+          "body": "TNPCB authorisation stands behind every record we issue."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How e-waste disposal certificates are issued to Chennai companies",
+      "intro": "A certificate can only be as complete as the list it’s built from.",
+      "items": [
+        {
+          "title": "Agree What’s Recorded",
+          "body": "Tell us the details your auditors need, such as asset tags, serials or an internal format.",
+          "linkLabel": "Request a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Collect and Process",
+          "body": "Equipment is collected, data is destroyed as agreed and the items are matched to your list.",
+          "linkLabel": "What You Receive",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Receive the Paperwork",
+          "body": "The recycling certificate and any data destruction records are issued for the job.",
+          "linkLabel": "Certificate FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Compliance documents Chennai companies receive from SKV",
+      "intro": "Each document is agreed per job and speaks only for the items it names.",
+      "items": [
+        {
+          "icon": "records",
+          "title": "Recycling Certificate",
+          "body": "Confirms the listed equipment was collected for recycling.",
+          "pagePath": null
+        },
+        {
+          "icon": "erase",
+          "title": "Data Destruction Certificate",
+          "body": "Records how drives were erased, degaussed or shredded.",
+          "pagePath": null
+        },
+        {
+          "icon": "computer",
+          "title": "Blancco Erasure Reports",
+          "body": "One report for each device wiped with Blancco software.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Equipment Lists",
+          "body": "Items collected, recorded by asset tag or serial number where needed.",
+          "pagePath": null
+        },
+        {
+          "icon": "pickup",
+          "title": "Handover Records",
+          "body": "Collection records signed off when equipment leaves your site.",
+          "pagePath": null
+        },
+        {
+          "icon": "office",
+          "title": "Formats for Your Files",
+          "body": "Details arranged to suit internal or EPR reporting, agreed in advance.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Chennai organisations that file our e-waste certificates",
+      "intro": "Anyone answerable to an auditor, a regulator or a board needs proof of disposal.",
+      "items": [
+        {
+          "icon": "corporates",
+          "title": "IT Companies",
+          "body": "Certificates for every laptop refresh and office move"
+        },
+        {
+          "icon": "banks",
+          "title": "Banks & Financial Services",
+          "body": "Disposal and destruction records for compliance reviews"
+        },
+        {
+          "icon": "government",
+          "title": "Government & Public Sector",
+          "body": "Documented disposal of publicly owned equipment"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Records for retired plant electronics and controls"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Drive-level destruction records for client audits"
+        },
+        {
+          "icon": "office",
+          "title": "Commercial Establishments",
+          "body": "Proof of disposal for shops, hotels and offices"
+        }
+      ]
+    },
+    "faq": {
+      "title": "E-waste certificates for companies in Chennai: common questions",
+      "items": [
+        {
+          "question": "Does every SKV pickup come with a recycling certificate?",
+          "answer": "Yes. Each collection is covered by a recycling certificate for the equipment listed in it."
+        },
+        {
+          "question": "Can SKV list our asset tags or serial numbers on the paperwork?",
+          "answer": "Yes. Share them before the pickup and the collection is recorded against them, so the records match your asset register."
+        },
+        {
+          "question": "Does SKV issue a separate certificate for data destruction?",
+          "answer": "Yes. Data destruction is recorded on its own, with a Blancco report for each wiped device and certificates for drives that were degaussed or shredded."
+        },
+        {
+          "question": "Can SKV’s certificate follow our company’s own format?",
+          "answer": "Tell us the format before the job. Paperwork is issued as agreed for each pickup, so it can be planned to match what your team files."
+        },
+        {
+          "question": "What is an e-waste recycling certificate?",
+          "answer": "A document from the company that collected your e-waste, confirming which equipment was handed over for recycling and when. Companies keep it as proof of responsible disposal."
+        },
+        {
+          "question": "What is EPR in e-waste?",
+          "answer": "Extended Producer Responsibility. Under India’s e-waste rules, makers and importers of electronics must make sure a share of what they sell is collected and recycled, tracked through the Central Pollution Control Board’s portal."
+        },
+        {
+          "question": "Who oversees e-waste management in Tamil Nadu?",
+          "answer": "The state’s Pollution Control Board (TNPCB) oversees it locally, following rules framed nationally and run through the Central Pollution Control Board."
+        },
+        {
+          "question": "Why do auditors ask for e-waste disposal certificates?",
+          "answer": "Because retired IT stays on the books until its disposal is proven. A certificate shows the assets left the company properly, and destruction records show their data went with them."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Need certified e-waste disposal in Chennai? Tell us what’s going",
+      "intro": "Share the equipment, the sites and what your paperwork must show. We’ll plan the pickup and the certificate together."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "E-waste management in Tamil Nadu: where your company’s certificate fits",
+        "intro": "Each handover in the chain leaves a record. Yours is the first.",
+        "body": "A business generating large volumes of e-waste should give it only to approved handlers and keep a trail of each handover. In Tamil Nadu, TNPCB is the body that authorises collectors such as SKV. The certificate you receive is your proof of that handover.",
+        "points": [
+          {
+            "title": "Your company",
+            "icon": "building",
+            "body": "Lists the equipment being retired and hands it over."
+          },
+          {
+            "title": "Authorised collector",
+            "icon": "truck",
+            "body": "SKV collects it under TNPCB authorisation and records what was taken."
+          },
+          {
+            "title": "Data destruction",
+            "icon": "erase",
+            "body": "Drives are erased or destroyed, with a record for each one."
+          },
+          {
+            "title": "Recycling",
+            "icon": "recycle",
+            "body": "The equipment moves on to recycling, and the certificate closes your side of the chain."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "What to send before a Chennai pickup for a clean recycling certificate",
+        "intro": "A few details up front save corrections later.",
+        "points": [
+          {
+            "title": "Your company name and site",
+            "icon": "document",
+            "body": "The legal name and address you want shown on the certificate."
+          },
+          {
+            "title": "The equipment list",
+            "icon": "clipboard",
+            "body": "Asset tags or serial numbers for anything your register tracks."
+          },
+          {
+            "title": "Which devices hold data",
+            "icon": "shield",
+            "body": "So the right destruction method is used and recorded."
+          },
+          {
+            "title": "Any required format",
+            "icon": "layers",
+            "body": "Internal or EPR reporting formats your team has to follow."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Look up SKV’s Google and Justdial listings before you book certified disposal",
     "linkOtherPages": false
   }
 ]

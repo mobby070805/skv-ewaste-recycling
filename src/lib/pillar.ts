@@ -84,7 +84,9 @@ export type HeroPhoto =
   | "pcb-pile"
   | "solar-panels"
   | "itad-laptop"
-  | "server-rack";
+  | "server-rack"
+  | "ups-batteries"
+  | "certificate";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */

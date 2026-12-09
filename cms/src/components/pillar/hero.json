@@ -31,7 +31,9 @@
         "pcb-pile",
         "solar-panels",
         "itad-laptop",
-        "server-rack"
+        "server-rack",
+        "ups-batteries",
+        "certificate"
       ],
       "default": "boards",
       "required": true

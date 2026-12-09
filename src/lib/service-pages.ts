@@ -86,6 +86,8 @@ const notInCmsYet = [
   "solar-panel-recycling",
   "it-asset-disposition",
   "server-networking-recycling",
+  "ups-battery-disposal",
+  "e-waste-recycling-certificate",
 ];
 const builtIn = (slug: string) => fallback.find((p) => p.slug === slug);
 
@@ -96,6 +98,12 @@ const toKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
  * 2026). A card in the CMS that still points at the old address links to the
  * new page instead.
  */
+/**
+ * Pages whose service cards changed after they were added to the CMS. Until the CMS copy is
+ * updated, the cards (title, intro and items) come from the built-in copy.
+ */
+const offerFromBuiltIn = ["corporate-e-waste-recycling-service"];
+
 const renamedPaths: Record<string, string> = {
   "/chennai/computer-scrap": "/chennai/computer-scrap-buyers",
   "/chennai/laptop-scrap": "/chennai/laptop-scrap-buyers",
@@ -224,7 +232,9 @@ export async function getServicePage(slug: string): Promise<PillarContent | null
     const local = builtIn(slug);
     return local ? toPillar(local) : null;
   }
-  const page = res.data[0] ?? (notInCmsYet.includes(slug) ? builtIn(slug) : undefined);
+  const cms = res.data[0];
+  const local = offerFromBuiltIn.includes(slug) ? builtIn(slug) : undefined;
+  const page = cms ? (local ? { ...cms, offer: local.offer } : cms) : notInCmsYet.includes(slug) ? builtIn(slug) : undefined;
   if (page) cacheLife("hours");
   // Missing pages are rechecked often, in case one is published under this address.
   else cacheLife("minutes");

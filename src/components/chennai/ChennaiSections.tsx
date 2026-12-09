@@ -28,6 +28,8 @@ import pcbPile from "@/assets/images/alt-boards-pile.webp";
 import solarPanels from "@/assets/images/art-solar-panels.webp";
 import itadLaptop from "@/assets/images/art-itad.webp";
 import serverRack from "@/assets/images/handle-servers.webp";
+import upsBatteries from "@/assets/images/art-ups-batteries.webp";
+import certificate from "@/assets/images/art-certificate.webp";
 import {
   AcIcon,
   BankIcon,
@@ -201,6 +203,8 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "solar-panels": solarPanels,
   "itad-laptop": itadLaptop,
   "server-rack": serverRack,
+  "ups-batteries": upsBatteries,
+  certificate,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -226,6 +230,8 @@ const heroFocus: Record<HeroPhoto, string> = {
   "solar-panels": "object-center",
   "itad-laptop": "object-center",
   "server-rack": "object-center",
+  "ups-batteries": "object-center",
+  certificate: "object-center",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
