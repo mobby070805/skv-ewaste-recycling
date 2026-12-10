@@ -30,6 +30,9 @@ import itadLaptop from "@/assets/images/art-itad.webp";
 import serverRack from "@/assets/images/handle-servers.webp";
 import upsBatteries from "@/assets/images/art-ups-batteries.webp";
 import certificate from "@/assets/images/art-certificate.webp";
+import blancco from "@/assets/images/art-blancco.webp";
+import shredding from "@/assets/images/art-shredding.webp";
+import storageMedia from "@/assets/images/art-storage-media.webp";
 import {
   AcIcon,
   BankIcon,
@@ -205,6 +208,9 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "server-rack": serverRack,
   "ups-batteries": upsBatteries,
   certificate,
+  blancco,
+  shredding,
+  "storage-media": storageMedia,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -232,6 +238,9 @@ const heroFocus: Record<HeroPhoto, string> = {
   "server-rack": "object-center",
   "ups-batteries": "object-center",
   certificate: "object-center",
+  blancco: "object-center",
+  shredding: "object-center",
+  "storage-media": "object-center",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
@@ -604,26 +613,34 @@ function StepsCards({ content: c }: Props) {
  * over, there or in the two-per-row phone layout, sit centred under the row above.
  */
 const tileWidth = {
+  2: "basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-1.25rem)/2)]",
   3: "basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]",
   4: "basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-3.75rem)/4)]",
 } as const;
-const tileColumns = (n: number): 3 | 4 => {
+const tileColumns = (n: number): 2 | 3 | 4 => {
+  if (n <= 2) return 2;
   const fill = (cols: number) => (n % cols === 0 ? 1 : (n % cols) / cols);
   return fill(3) > fill(4) ? 3 : 4;
 };
 
-/** Offer, "grid": icon cards that fill every row. */
-function OfferGrid({ content: c, live: livePaths }: LiveProps) {
-  const width = tileWidth[tileColumns(c.offer.items.length)];
+/** Offer, "grid": icon cards that fill every row. Also draws the related-services cards. */
+function OfferGrid({
+  content: c,
+  live: livePaths,
+  block = c.offer,
+  id = "what-we-do",
+  tone = "bg-white",
+}: LiveProps & { block?: PillarContent["offer"]; id?: string; tone?: string }) {
+  const width = tileWidth[tileColumns(block.items.length)];
   return (
-    <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
+    <section id={id} aria-labelledby={`${id}-heading`} className={`scroll-mt-24 ${tone} ${sectionY}`}>
       <div className={container}>
-        <h2 id="offer-heading" className={h2}>
-          {c.offer.title}
+        <h2 id={`${id}-heading`} className={h2}>
+          {block.title}
         </h2>
-        <p className={intro}>{c.offer.intro}</p>
+        <p className={intro}>{block.intro}</p>
         <ul className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-5">
-          {c.offer.items.map((item, i) => {
+          {block.items.map((item, i) => {
             // VIEW DETAILS appears once the item's own page is live.
             const live = item.path ? livePaths.has(item.path) : false;
             return (
@@ -932,6 +949,12 @@ function OfferSplit({ content: c, live }: LiveProps) {
       </div>
     </section>
   );
+}
+
+/** Related services: cards linking to this service's own item pages. */
+export function ChennaiServices({ content: c, live }: LiveProps) {
+  if (!c.services) return null;
+  return <OfferGrid content={c} live={live} block={c.services} id="related-services" tone="bg-[#faf8f3]" />;
 }
 
 export function ChennaiCategories({ content: c, live }: LiveProps) {

@@ -33,7 +33,10 @@
         "itad-laptop",
         "server-rack",
         "ups-batteries",
-        "certificate"
+        "certificate",
+        "blancco",
+        "shredding",
+        "storage-media"
       ],
       "default": "boards",
       "required": true

@@ -12,6 +12,7 @@ import {
   ChennaiFigures,
   ChennaiHero,
   ChennaiIndustries,
+  ChennaiServices,
   ChennaiSteps,
   ChennaiWhy,
 } from "@/components/chennai/ChennaiSections";
@@ -178,6 +179,7 @@ export async function PillarBody({ content, live: livePaths }: { content: Pillar
       {content.features[0] && <ChennaiFeature feature={content.features[0]} index={0} />}
       <ChennaiSteps content={content} />
       <ChennaiCategories content={content} live={live} />
+      <ChennaiServices content={content} live={live} />
       {content.features.slice(1).map((f, i) => (
         <ChennaiFeature key={f.title} feature={f} index={i + 1} />
       ))}

@@ -86,7 +86,10 @@ export type HeroPhoto =
   | "itad-laptop"
   | "server-rack"
   | "ups-batteries"
-  | "certificate";
+  | "certificate"
+  | "blancco"
+  | "shredding"
+  | "storage-media";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */
@@ -134,6 +137,12 @@ export type PillarContent = {
     intro: string;
     items: readonly { key: string; icon: IconKey; title: string; body: string; path: string | null }[];
   };
+  /** Optional "related services" cards, shown after "What we do"; each links to its page once live. */
+  services: {
+    title: string;
+    intro: string;
+    items: readonly { key: string; icon: IconKey; title: string; body: string; path: string | null }[];
+  } | null;
   /** Optional sections (null hides them): smaller landing pages leave some out. */
   industries: {
     title: string;

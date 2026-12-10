@@ -50,8 +50,9 @@ export async function Faq() {
             </details>
           ))}
         </div>
-        {/* The button closes the section, after the questions. */}
-        <div>
+        {/* The button closes the section, after the questions. On wide screens it sits under them
+            in the right column: in the left one, the pinned intro would slide over it. */}
+        <div className="lg:col-start-2">
           <a href="#enquiry" className={`${outlineBtn} w-full sm:w-auto`}>
             Ask Our Team <Arrow />
           </a>

@@ -98,6 +98,12 @@
       "repeatable": false,
       "required": true
     },
+    "services": {
+      "type": "component",
+      "component": "pillar.offer",
+      "repeatable": false,
+      "required": false
+    },
     "industries": {
       "type": "component",
       "component": "pillar.industries",

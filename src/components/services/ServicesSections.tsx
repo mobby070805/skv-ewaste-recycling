@@ -182,13 +182,16 @@ const itemGroups = [
     ],
   },
   {
-    title: "Company IT & compliance",
-    note: "For businesses retiring equipment in bulk, with records to match.",
+    title: "Company IT & data destruction",
+    note: "For businesses retiring equipment and the data on it, with records to match.",
     links: [
       ["IT Asset Disposition (ITAD)", "/chennai/it-asset-disposition"],
       ["Server & Networking Equipment", "/chennai/server-networking-recycling"],
       ["UPS & Inverter Batteries", "/chennai/ups-battery-disposal"],
       ["Recycling Certificates", "/chennai/e-waste-recycling-certificate"],
+      ["Blancco Data Erasure", "/chennai/blancco-data-erasure"],
+      ["Hard Disk Shredding", "/chennai/hard-disk-shredding"],
+      ["SSD & Storage Media", "/chennai/ssd-media-destruction"],
     ],
   },
 ] as const;

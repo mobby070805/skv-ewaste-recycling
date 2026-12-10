@@ -780,6 +780,30 @@
         }
       ]
     },
+    "services": {
+      "title": "More ways we destroy drive data in Chennai",
+      "intro": "Degaussing suits magnetic drives being retired. For devices you’ll reuse, or storage a magnet can’t reach, these services cover the rest.",
+      "items": [
+        {
+          "icon": "erase",
+          "title": "Blancco Data Erasure",
+          "body": "Certified software wipes that leave each machine working, ready to reuse or resell, with a report per device.",
+          "pagePath": "/chennai/blancco-data-erasure"
+        },
+        {
+          "icon": "shield",
+          "title": "Hard Disk Shredding",
+          "body": "Hard drives and SSDs torn into fragments when physical destruction is required, then sent for recycling.",
+          "pagePath": "/chennai/hard-disk-shredding"
+        },
+        {
+          "icon": "pcb",
+          "title": "SSD & Storage Media",
+          "body": "SSDs and every smaller format, from USB sticks and SD cards to tape cartridges and handsets.",
+          "pagePath": "/chennai/ssd-media-destruction"
+        }
+      ]
+    },
     "industries": {
       "title": "Chennai organisations that degauss their drives with us",
       "intro": "Anyone holding data they are obliged to protect, from bank branches to back-office IT.",
@@ -5253,6 +5277,752 @@
       }
     ],
     "findUsTitle": "Look up SKV’s Google and Justdial listings before you book certified disposal",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Data Erasure Services in Chennai",
+    "slug": "blancco-data-erasure",
+    "metaTitle": "Data Erasure Services in Chennai | Blancco Certified Wiping",
+    "metaDescription": "Data erasure services in Chennai with Blancco software: drives wiped so devices can be reused, and a report and certificate for every erased device.",
+    "breadcrumb": "Blancco Data Erasure",
+    "eyebrow": "Blancco Data Erasure · Chennai",
+    "heroPoints": [
+      {
+        "text": "Wiped with Blancco software, drive by drive"
+      },
+      {
+        "text": "Hard drives and SSDs, laptops to servers"
+      },
+      {
+        "text": "Devices stay usable for reuse or resale"
+      },
+      {
+        "text": "Erasure report and certificate per device"
+      }
+    ],
+    "primaryCta": "Book Data Erasure",
+    "whatsappText": "Hello SKV, we need Blancco data erasure for company devices in Chennai. Can you help?",
+    "trustNotes": [
+      {
+        "text": "Blancco software"
+      },
+      {
+        "text": "Per-device report"
+      },
+      {
+        "text": "Reuse-ready"
+      }
+    ],
+    "hero": {
+      "photo": "blancco",
+      "imageAlt": "Drawing of a laptop screen confirming a finished wipe, beside two hard drives and an erasure report",
+      "pill": "Certified erasure",
+      "badge": {
+        "icon": "erase",
+        "title": "Blancco wiping",
+        "subtitle": "Every sector cleared"
+      },
+      "note": {
+        "icon": "records",
+        "title": "Erasure report",
+        "subtitle": "One per device"
+      }
+    },
+    "why": {
+      "title": "Data erasure in Chennai that keeps your hardware worth something",
+      "intro": "Shredding a working laptop destroys its value along with its data. Software erasure removes the data and leaves the machine ready for its next owner.",
+      "reasons": [
+        {
+          "icon": "erase",
+          "title": "Blancco Does the Wiping",
+          "body": "Recognised erasure software overwrites the storage and checks the result itself."
+        },
+        {
+          "icon": "records",
+          "title": "A Record for Every Device",
+          "body": "Each erased device gets its own report and certificate, ready for audit."
+        },
+        {
+          "icon": "pricing",
+          "title": "Value Kept in the Machine",
+          "body": "Erased laptops and desktops with resale value can earn you a return."
+        },
+        {
+          "icon": "certified",
+          "title": "Backed by R2v3",
+          "body": "Our R2v3, ISO and TNPCB credentials sit behind every wipe."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How Blancco data erasure runs for Chennai companies",
+      "intro": "The device count and what happens to the machines afterwards decide the plan.",
+      "items": [
+        {
+          "title": "Share the Device List",
+          "body": "Tell us how many laptops, desktops or servers there are and whether they’ll be reused.",
+          "linkLabel": "Request Erasure",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Erase and Verify",
+          "body": "Each drive is wiped with Blancco and the software confirms the erasure finished.",
+          "linkLabel": "Devices We Erase",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Reports Handed Over",
+          "body": "Each device’s erasure report and certificate comes back to you, checked against your list.",
+          "linkLabel": "Erasure FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Devices we erase with Blancco across Chennai",
+      "intro": "Anything with storage that’s worth keeping in use.",
+      "items": [
+        {
+          "icon": "laptop",
+          "title": "Laptops",
+          "body": "Business notebooks being refreshed, returned or resold.",
+          "pagePath": null
+        },
+        {
+          "icon": "computer",
+          "title": "Desktops & Workstations",
+          "body": "Office PCs and high-end workstations with their drives still fitted.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Servers",
+          "body": "Rack and tower servers, erased in place of pulling every disk.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "SSDs & NVMe Drives",
+          "body": "Solid-state storage, which degaussing can’t touch.",
+          "pagePath": null
+        },
+        {
+          "icon": "rack",
+          "title": "Loose Hard Drives",
+          "body": "Spare and removed drives that still work.",
+          "pagePath": null
+        },
+        {
+          "icon": "records",
+          "title": "Reports per Device",
+          "body": "Erasure evidence tied to each serial number.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "Certifications behind SKV’s data erasure service in Chennai",
+      "intro": "Blancco handles the wiping. These certifications cover how we run everything around it.",
+      "tnpcbNote": "TNPCB licence covering e-waste collection in the state",
+      "iso14001Note": "ISO 14001 environmental management system",
+      "iso9001Note": "Quality managed to ISO 9001:2015",
+      "r2Note": "R2v3 responsible recycling, data security included"
+    },
+    "faq": {
+      "title": "Blancco data erasure in Chennai: questions answered",
+      "items": [
+        {
+          "question": "Which devices can SKV erase with Blancco?",
+          "answer": "Laptops, desktops, workstations and servers, along with loose hard drives and SSDs. If a device has working storage, it can usually be erased."
+        },
+        {
+          "question": "Does SKV use Blancco on SSDs as well as hard drives?",
+          "answer": "Yes. SSDs can’t be degaussed, so certified software erasure is the route for any that will be used again."
+        },
+        {
+          "question": "Can erased laptops still earn us money?",
+          "answer": "Often, yes. Machines that keep resale value after the wipe can be bought back, which is the main reason to erase rather than destroy."
+        },
+        {
+          "question": "Will each erasure report match our serial numbers?",
+          "answer": "Yes. Reports are produced per device, so they can be checked against the serials on your asset list."
+        },
+        {
+          "question": "What is Blancco?",
+          "answer": "A data erasure software maker. Its tools overwrite every accessible area of a drive, verify the result and produce a tamper-proof report."
+        },
+        {
+          "question": "What is NIST 800-88 data sanitization?",
+          "answer": "A US government guideline that sorts sanitisation into three levels: Clear, Purge and Destroy. Many company policies refer to it, and Blancco’s software supports erasure to its methods."
+        },
+        {
+          "question": "Is data erasure the same as data destruction?",
+          "answer": "No. Erasure removes the data and keeps the device working. Destruction, by degaussing or shredding, ruins the media so it can only be recycled."
+        },
+        {
+          "question": "What is a certificate of data destruction?",
+          "answer": "A signed record that the data on named devices was removed or destroyed, listing each one with its serial number and the method used."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Planning data erasure in Chennai? Tell us about the devices",
+      "intro": "Share the number of devices and whether they’ll be reused, and we’ll arrange the erasure."
+    },
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Erase to reuse, or destroy to retire: two routes for Chennai devices",
+        "intro": "The plan for each device after collection decides how its data is dealt with.",
+        "points": [
+          {
+            "title": "Blancco erasure",
+            "icon": "erase",
+            "body": "The device keeps working once the data is gone.\n- Laptops, desktops and servers for resale\n- SSDs that will be used again\n- A report for every device"
+          },
+          {
+            "title": "Physical destruction",
+            "icon": "shred",
+            "body": "The media is made unreadable, then recycled.\n- Dead drives software can’t reach\n- Storage your policy rules out reusing\n- Degaussed or shredded"
+          }
+        ]
+      },
+      {
+        "layout": "explainer",
+        "title": "Inside a Blancco wipe on a Chennai company laptop",
+        "intro": "What the software does between switching on and the final report.",
+        "body": "Formatting or deleting files leaves the data on the drive for recovery tools to find. Blancco overwrites the storage itself, then checks its own work before producing a report.",
+        "points": [
+          {
+            "title": "Drive detected",
+            "icon": "search",
+            "body": "The software identifies the device and every drive fitted in it."
+          },
+          {
+            "title": "Storage overwritten",
+            "icon": "erase",
+            "body": "Each accessible area of the drive is written over with the chosen method."
+          },
+          {
+            "title": "Result verified",
+            "icon": "shield",
+            "body": "The erasure is checked before the drive is marked as clean."
+          },
+          {
+            "title": "Report produced",
+            "icon": "document",
+            "body": "A report records the device, its serial number and the outcome."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Check SKV’s Google and Justdial reviews before you book data erasure",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Hard Disk Shredding in Chennai",
+    "slug": "hard-disk-shredding",
+    "metaTitle": "Hard Disk Shredding in Chennai | HDD Shredder Service",
+    "metaDescription": "Hard disk shredding in Chennai for drives that must be physically destroyed: hard drives and SSDs collected, checked against your list, shredded and recorded.",
+    "breadcrumb": "Hard Disk Shredding",
+    "eyebrow": "Hard Disk Shredding · Chennai",
+    "heroPoints": [
+      {
+        "text": "Hard drives and SSDs physically destroyed"
+      },
+      {
+        "text": "Each drive checked against your list first"
+      },
+      {
+        "text": "Shredding recorded on your paperwork"
+      },
+      {
+        "text": "Fragments sent on for authorised recycling"
+      }
+    ],
+    "primaryCta": "Book Drive Shredding",
+    "whatsappText": "Hello SKV, I need old hard drives shredded in Chennai. Could you arrange a pickup?",
+    "trustNotes": [
+      {
+        "text": "HDDs & SSDs"
+      },
+      {
+        "text": "Counted first"
+      },
+      {
+        "text": "Recorded"
+      }
+    ],
+    "hero": {
+      "photo": "shredding",
+      "imageAlt": "Illustration of a hard drive going into an industrial shredder, with a box of drives and a ticked checklist",
+      "pill": "Physical destruction",
+      "badge": {
+        "icon": "shield",
+        "title": "Drives shredded",
+        "subtitle": "No data left to find"
+      },
+      "note": {
+        "icon": "inspection",
+        "title": "Counted first",
+        "subtitle": "Against your list"
+      }
+    },
+    "why": {
+      "title": "Hard drive shredding in Chennai for data that has to be gone for good",
+      "intro": "Some drives can’t be wiped and some policies won’t accept a wipe alone. Shredding leaves nothing to recover and nothing to argue about.",
+      "reasons": [
+        {
+          "icon": "shield",
+          "title": "Nothing Left to Read",
+          "body": "A shredded platter or memory chip can’t be put back together."
+        },
+        {
+          "icon": "inspection",
+          "title": "Counted Before Shredding",
+          "body": "Drives are matched to your serials or asset tags before destruction."
+        },
+        {
+          "icon": "magnet",
+          "title": "Works on Any Drive",
+          "body": "Hard drives, SSDs and drives that no longer power up."
+        },
+        {
+          "icon": "records",
+          "title": "Destruction on Record",
+          "body": "Shredded drives appear on the paperwork your auditors receive."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Getting your drives shredded in Chennai, from count to record",
+      "intro": "Drives stay accounted for from the moment we collect them.",
+      "items": [
+        {
+          "title": "Count Your Drives",
+          "body": "Let us know how many there are, what type and where they’re stored.",
+          "linkLabel": "Book Shredding",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Match and Collect",
+          "body": "Each drive is checked against your list and moved under secure handling.",
+          "linkLabel": "Drives We Shred",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Shred and Record",
+          "body": "The drives are shredded, the destruction is recorded and the pieces go for recycling.",
+          "linkLabel": "Shredding FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Drives and storage we shred for Chennai clients",
+      "intro": "Storage of every kind, once it’s ready to be retired.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Desktop Hard Drives",
+          "body": "3.5-inch disks taken out of retired office PCs.",
+          "pagePath": null
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Hard Drives",
+          "body": "2.5-inch disks from old notebooks, fitted or loose.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "SSDs & Flash Media",
+          "body": "Solid-state drives, which a magnetic field won’t erase.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Server & NAS Drives",
+          "body": "Disks from servers, arrays and network storage.",
+          "pagePath": null
+        },
+        {
+          "icon": "shield",
+          "title": "Failed or Damaged Drives",
+          "body": "Drives that won’t start, so software can’t wipe them.",
+          "pagePath": null
+        },
+        {
+          "icon": "magnet",
+          "title": "Drives Already Degaussed",
+          "body": "For policies that ask for a second, physical step.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Chennai sectors that ask us to shred their hard drives",
+      "intro": "Where a leaked record would be a serious problem, physical destruction is usually the rule.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks & Financial Services",
+          "body": "Account and card data on retired drives"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Failed disks from client storage"
+        },
+        {
+          "icon": "government",
+          "title": "Government & Public Sector",
+          "body": "Drives holding citizen and departmental records"
+        },
+        {
+          "icon": "corporates",
+          "title": "IT & BPO Companies",
+          "body": "Drives carrying client data under contract"
+        },
+        {
+          "icon": "office",
+          "title": "Hospitals & Clinics",
+          "body": "Patient records on old practice computers"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Design files and plant records on old systems"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Shredding hard disks in Chennai: what customers want to know",
+      "items": [
+        {
+          "question": "Which drives does SKV shred?",
+          "answer": "Hard drives from desktops, laptops and servers, SSDs and other flash storage, plus failed drives that software can’t wipe."
+        },
+        {
+          "question": "Can SKV degauss drives and then shred them?",
+          "answer": "Yes. If your policy asks for both, tell us when you book and the two steps are done one after the other."
+        },
+        {
+          "question": "Will the shredding appear on our destruction records?",
+          "answer": "Yes. Shredded drives are recorded on the paperwork for the job, alongside any that were degaussed or erased."
+        },
+        {
+          "question": "What happens to the shredded pieces?",
+          "answer": "They’re recycled with the rest of our e-waste through authorised channels, so the metals are recovered."
+        },
+        {
+          "question": "Can data be recovered from a shredded hard drive?",
+          "answer": "No. Shredding tears the platters or memory chips into small fragments, and the data stored on them is destroyed with them."
+        },
+        {
+          "question": "Is shredding better than drilling holes in a hard drive?",
+          "answer": "Yes. A drilled platter still has intact sections that specialist labs can read. A shredded one doesn’t."
+        },
+        {
+          "question": "What is a hard drive shredder?",
+          "answer": "A heavy machine with rotating steel cutters that grips a drive and tears it apart, casing, platters and circuit board together."
+        },
+        {
+          "question": "Where can I get hard drives shredded near me in Chennai?",
+          "answer": "Our teams cover every part of Chennai. Share your locality and drive count, and a nearby branch will come and collect them."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Old drives piling up in a Chennai office? We’ll shred them",
+      "intro": "Share the count, the drive types and your location, and we’ll arrange collection and shredding."
+    },
+    "features": [
+      {
+        "layout": "factors",
+        "title": "When shredding is the right call for Chennai hard drives",
+        "intro": "Erasure keeps a drive usable. These are the cases where that isn’t the goal.",
+        "points": [
+          {
+            "title": "The drive won’t start",
+            "icon": "plug",
+            "body": "Software can’t wipe a dead drive, but a shredder can destroy it."
+          },
+          {
+            "title": "It’s an SSD being retired",
+            "icon": "chip",
+            "body": "Flash storage ignores magnets, so shredding is the sure end for it."
+          },
+          {
+            "title": "Your policy says so",
+            "icon": "document",
+            "body": "Some contracts and regulators expect physical destruction, not a wipe."
+          }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "Degaussing or shredding: two ways Chennai drives are destroyed",
+        "intro": "Both leave the data beyond recovery. They suit different drives.",
+        "points": [
+          {
+            "title": "Degaussing",
+            "icon": "magnet",
+            "body": "A powerful magnetic field scrambles the data.\n- Hard drives and backup tapes only\n- The drive stays in one piece\n- No effect on SSDs"
+          },
+          {
+            "title": "Shredding",
+            "icon": "shred",
+            "body": "Steel cutters tear the drive into fragments.\n- Hard drives, SSDs and flash media\n- Nothing usable remains\n- Often asked for on top of degaussing"
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Reviews of SKV on Google and Justdial, before your drives are shredded",
+    "linkOtherPages": false
+  },
+  {
+    "title": "SSD Data Destruction in Chennai",
+    "slug": "ssd-media-destruction",
+    "metaTitle": "SSD Data Destruction in Chennai | Pen Drives, Tapes & Phones",
+    "metaDescription": "SSD data destruction in Chennai, plus pen drives, memory cards, backup tapes and company phones, each wiped or destroyed by the method its storage needs.",
+    "breadcrumb": "SSD & Storage Media",
+    "eyebrow": "SSD & Media Destruction · Chennai",
+    "heroPoints": [
+      {
+        "text": "SSDs wiped for reuse or shredded for good"
+      },
+      {
+        "text": "Pen drives and memory cards destroyed"
+      },
+      {
+        "text": "Backup tapes degaussed, cartridge by cartridge"
+      },
+      {
+        "text": "Company phones wiped, or destroyed if dead"
+      }
+    ],
+    "primaryCta": "Book Media Destruction",
+    "whatsappText": "Hello SKV, we have SSDs, pen drives and other storage media in Chennai that need data destruction. Can you help?",
+    "trustNotes": [
+      {
+        "text": "SSDs & flash"
+      },
+      {
+        "text": "Tapes & phones"
+      },
+      {
+        "text": "Method per media"
+      }
+    ],
+    "hero": {
+      "photo": "storage-media",
+      "imageAlt": "Drawing of an SSD, a backup tape cartridge, memory cards, a pen drive and a phone showing a completed wipe",
+      "pill": "Every storage type",
+      "badge": {
+        "icon": "pcb",
+        "title": "SSDs & flash",
+        "subtitle": "Wiped or shredded"
+      },
+      "note": {
+        "icon": "records",
+        "title": "Recorded",
+        "subtitle": "Media by media"
+      }
+    },
+    "why": {
+      "title": "SSD and media data destruction in Chennai, matched to what holds the data",
+      "intro": "A magnet that clears a hard drive does nothing to an SSD or a pen drive. We pick the method by how each piece of media stores its data.",
+      "reasons": [
+        {
+          "icon": "pcb",
+          "title": "Flash Handled Properly",
+          "body": "SSDs, pen drives and memory cards are erased or shredded, never just degaussed."
+        },
+        {
+          "icon": "magnet",
+          "title": "Tapes Degaussed",
+          "body": "Backup cartridges are magnetic, so a degausser clears every one."
+        },
+        {
+          "icon": "mobile",
+          "title": "Phones Included",
+          "body": "Company handsets are wiped, and any that won’t start are destroyed."
+        },
+        {
+          "icon": "records",
+          "title": "Each Piece Recorded",
+          "body": "The destruction is written up, so loose media doesn’t slip through."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Clearing SSDs and loose media in Chennai, step by step",
+      "intro": "Small media is easy to lose, so it’s counted before anything else.",
+      "items": [
+        {
+          "title": "Gather and Count",
+          "body": "Collect the SSDs, pen drives, cards, tapes and phones, and tell us roughly how many of each.",
+          "linkLabel": "Book a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Sorted by Media",
+          "body": "Flash, magnetic tape and phones are separated, because each one needs a different method.",
+          "linkLabel": "Media We Take",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Destroyed and Logged",
+          "body": "Everything is wiped, degaussed or shredded, and the result is recorded for your files.",
+          "linkLabel": "Media FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Storage media we destroy across Chennai, and how",
+      "intro": "Six kinds of storage, each with its own route to unreadable.",
+      "items": [
+        {
+          "icon": "pcb",
+          "title": "SSDs",
+          "body": "Erased if they’ll be reused, shredded if they’re being retired.",
+          "pagePath": null
+        },
+        {
+          "icon": "shield",
+          "title": "Pen Drives",
+          "body": "USB flash drives from desks and drawers, shredded.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Memory Cards",
+          "body": "SD and microSD cards from cameras, phones and devices.",
+          "pagePath": null
+        },
+        {
+          "icon": "magnet",
+          "title": "Backup Tapes",
+          "body": "Tape cartridges from old backup and archive systems, degaussed.",
+          "pagePath": null
+        },
+        {
+          "icon": "mobile",
+          "title": "Company Phones & Tablets",
+          "body": "Wiped, or physically destroyed when they won’t switch on.",
+          "pagePath": null
+        },
+        {
+          "icon": "rack",
+          "title": "External Drives",
+          "body": "Portable disks, sorted by whether they’re magnetic or flash.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "Credentials behind our SSD and media destruction in Chennai",
+      "intro": "The same approvals cover a single pen drive and a crate of tapes.",
+      "tnpcbNote": "Tamil Nadu Pollution Control Board e-waste authorisation",
+      "iso14001Note": "Environmental management certified to ISO 14001",
+      "iso9001Note": "ISO 9001:2015 quality system in daily operation",
+      "r2Note": "R2v3 standard, with data security at its core"
+    },
+    "faq": {
+      "title": "SSD and storage media destruction in Chennai: answers",
+      "items": [
+        {
+          "question": "How does SKV deal with an SSD that holds company data?",
+          "answer": "It depends on what happens next. An SSD that will be used again gets certified software erasure; one being retired is shredded."
+        },
+        {
+          "question": "Does SKV destroy old backup tapes?",
+          "answer": "Yes. Tape cartridges are magnetic, so they’re degaussed, which leaves the data on them unreadable."
+        },
+        {
+          "question": "Can SKV wipe our company’s mobile phones?",
+          "answer": "Yes. Handsets are wiped, and any phone that won’t switch on is physically destroyed instead, so its memory chip can’t be read."
+        },
+        {
+          "question": "Will SKV take a box of loose pen drives and memory cards?",
+          "answer": "Yes. Small flash media is shredded. Give us a rough count when you book so the total can be checked."
+        },
+        {
+          "question": "Is deleting files from an SSD enough?",
+          "answer": "No. SSDs spread data across spare blocks to even out wear, so copies of deleted files can stay on the chips. Erasure software or shredding is needed."
+        },
+        {
+          "question": "How do you destroy a pen drive?",
+          "answer": "Shred it. The memory chip inside a pen drive keeps data until it’s physically broken, and breaking it by hand often misses the chip."
+        },
+        {
+          "question": "How should old backup tapes be disposed of?",
+          "answer": "Degauss them first, so the data is gone, then recycle the cartridges. Tapes left in a store room still hold readable backups."
+        },
+        {
+          "question": "Does a factory reset wipe a phone completely?",
+          "answer": "On most recent phones it makes the stored data unreadable, but older handsets can leave recoverable data behind, and a dead phone can’t be reset at all."
+        }
+      ]
+    },
+    "quote": {
+      "title": "SSDs, pen drives or tapes to clear in Chennai? Let us know",
+      "intro": "Tell us the media types, roughly how many and where they are, and we’ll plan the destruction."
+    },
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Why SSD data destruction in Chennai needs more than a delete",
+        "intro": "Flash storage hides data in places a normal delete never reaches.",
+        "points": [
+          {
+            "title": "Spare blocks",
+            "icon": "layers",
+            "body": "SSDs keep extra space out of sight, and old data can sit there untouched."
+          },
+          {
+            "title": "Wear levelling",
+            "icon": "chip",
+            "body": "Writes are spread across the chips, so one file can exist in several places."
+          },
+          {
+            "title": "No magnet works",
+            "icon": "magnet",
+            "body": "Flash doesn’t store data magnetically, so a degausser leaves it intact."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Rounding up stray storage before a Chennai media pickup",
+        "intro": "Small media hides in desks and cupboards. A quick sweep finds most of it.",
+        "points": [
+          {
+            "title": "Check desk drawers",
+            "icon": "search",
+            "body": "Pen drives and memory cards collect there for years."
+          },
+          {
+            "title": "Collect retired phones",
+            "icon": "mobile",
+            "body": "Old company handsets often sit in an IT cupboard, still holding data."
+          },
+          {
+            "title": "Open the backup room",
+            "icon": "layers",
+            "body": "Tape cartridges from systems long since replaced are easy to forget."
+          },
+          {
+            "title": "Keep it all in one box",
+            "icon": "lock",
+            "body": "One locked container makes the count at pickup quick and certain."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Google and Justdial reviews of SKV, for anyone clearing old storage media",
     "linkOtherPages": false
   }
 ]

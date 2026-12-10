@@ -44,6 +44,7 @@ type CmsServicePage = {
   why: { title: string; intro: string; reasons: Card[] };
   steps: { title: string; intro: string; items: { title: string; body: string; linkLabel: string; linkHref: string }[] };
   offer: { title: string; intro: string; items: (Card & { pagePath?: string | null })[] };
+  services?: { title: string; intro: string; items: (Card & { pagePath?: string | null })[] } | null;
   industries?: {
     title: string;
     intro: string;
@@ -88,6 +89,9 @@ const notInCmsYet = [
   "server-networking-recycling",
   "ups-battery-disposal",
   "e-waste-recycling-certificate",
+  "blancco-data-erasure",
+  "hard-disk-shredding",
+  "ssd-media-destruction",
 ];
 const builtIn = (slug: string) => fallback.find((p) => p.slug === slug);
 
@@ -99,10 +103,13 @@ const toKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
  * new page instead.
  */
 /**
- * Pages whose service cards changed after they were added to the CMS. Until the CMS copy is
- * updated, the cards (title, intro and items) come from the built-in copy.
+ * Parts of pages that changed after the pages were added to the CMS. Until the CMS copy is
+ * updated, those parts come from the built-in copy.
  */
-const offerFromBuiltIn = ["corporate-e-waste-recycling-service"];
+const fromBuiltIn: Record<string, readonly ("offer" | "services")[]> = {
+  "corporate-e-waste-recycling-service": ["offer"],
+  "hard-disk-degaussing-service": ["services"],
+};
 
 const renamedPaths: Record<string, string> = {
   "/chennai/computer-scrap": "/chennai/computer-scrap-buyers",
@@ -116,6 +123,18 @@ const renamedPaths: Record<string, string> = {
   "/chennai/infrastructure-disposal": "/chennai/server-networking-recycling",
 };
 const currentPath = (p: string | null | undefined) => (p ? (renamedPaths[p] ?? p) : null);
+
+const cards = (b: CmsServicePage["offer"]) => ({
+  title: b.title,
+  intro: b.intro,
+  items: b.items.map((o, n) => ({
+    key: `${n}-${toKey(o.title)}`,
+    icon: o.icon,
+    title: o.title,
+    body: o.body,
+    path: currentPath(o.pagePath),
+  })),
+});
 
 function toPillar(p: CmsServicePage): PillarContent {
   const i = p.industries;
@@ -145,17 +164,8 @@ function toPillar(p: CmsServicePage): PillarContent {
       intro: p.steps.intro,
       items: p.steps.items.map((s) => ({ title: s.title, body: s.body, link: { label: s.linkLabel, href: s.linkHref } })),
     },
-    offer: {
-      title: p.offer.title,
-      intro: p.offer.intro,
-      items: p.offer.items.map((o, n) => ({
-        key: `${n}-${toKey(o.title)}`,
-        icon: o.icon,
-        title: o.title,
-        body: o.body,
-        path: currentPath(o.pagePath),
-      })),
-    },
+    offer: cards(p.offer),
+    services: p.services?.items?.length ? cards(p.services) : null,
     industries: i ? {
       title: i.title,
       intro: i.intro,
@@ -213,6 +223,7 @@ const fullPage = {
   "populate[why][populate][reasons]": "true",
   "populate[steps][populate][items]": "true",
   "populate[offer][populate][items]": "true",
+  "populate[services][populate][items]": "true",
   "populate[industries][populate][items]": "true",
   "populate[certifications]": "true",
   "populate[branches]": "true",
@@ -233,8 +244,15 @@ export async function getServicePage(slug: string): Promise<PillarContent | null
     return local ? toPillar(local) : null;
   }
   const cms = res.data[0];
-  const local = offerFromBuiltIn.includes(slug) ? builtIn(slug) : undefined;
-  const page = cms ? (local ? { ...cms, offer: local.offer } : cms) : notInCmsYet.includes(slug) ? builtIn(slug) : undefined;
+  const parts = fromBuiltIn[slug];
+  const local = parts ? builtIn(slug) : undefined;
+  const page = cms
+    ? local && parts
+      ? { ...cms, ...Object.fromEntries(parts.map((k) => [k, local[k]])) }
+      : cms
+    : notInCmsYet.includes(slug)
+      ? builtIn(slug)
+      : undefined;
   if (page) cacheLife("hours");
   // Missing pages are rechecked often, in case one is published under this address.
   else cacheLife("minutes");
