@@ -1062,7 +1062,7 @@
           "icon": "computer",
           "title": "Workstations & Desks",
           "body": "Desk runs, pods and the computers sitting on them.",
-          "pagePath": null
+          "pagePath": "/chennai/workstation-dismantling"
         },
         {
           "icon": "office",
@@ -6023,6 +6023,286 @@
       }
     ],
     "findUsTitle": "Google and Justdial reviews of SKV, for anyone clearing old storage media",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Workstation Dismantling in Chennai",
+    "slug": "workstation-dismantling",
+    "metaTitle": "Workstation Dismantling in Chennai | Cubicles & Modular Furniture",
+    "metaDescription": "Workstation dismantling in Chennai: cubicles, desk runs and modular office furniture taken apart and removed, with the computers on them wiped and recycled.",
+    "breadcrumb": "Workstation Dismantling",
+    "eyebrow": "Workstation Dismantling · Chennai",
+    "heroPoints": [
+      {
+        "text": "Modular workstations and cubicles taken apart"
+      },
+      {
+        "text": "Screens, worktops and pedestals carried out"
+      },
+      {
+        "text": "Computers on the desks wiped, then recycled"
+      },
+      {
+        "text": "Desk cabling pulled before the furniture goes"
+      }
+    ],
+    "primaryCta": "Book Workstation Removal",
+    "whatsappText": "Hello SKV, we have office workstations in Chennai that need dismantling and removal. Can you help?",
+    "trustNotes": [
+      {
+        "text": "Cubicles & desk runs"
+      },
+      {
+        "text": "Desk IT handled"
+      },
+      {
+        "text": "One crew"
+      }
+    ],
+    "hero": {
+      "photo": "cubicles",
+      "imageAlt": "Drawing of an office workstation with its screen panel and pedestal, beside a worktop and panels already taken off",
+      "pill": "Modular furniture removal",
+      "badge": {
+        "icon": "office",
+        "title": "Cubicles & desks",
+        "subtitle": "Taken apart on site"
+      },
+      "note": {
+        "icon": "computer",
+        "title": "Desk IT",
+        "subtitle": "Wiped and recycled"
+      }
+    },
+    "why": {
+      "title": "Why Chennai offices choose SKV for workstation dismantling",
+      "intro": "Rows of desks look simple until they have to leave the building. Our crew takes the system apart, deals with the IT sitting on it and leaves the floor empty.",
+      "reasons": [
+        {
+          "icon": "office",
+          "title": "Made for Modular Systems",
+          "body": "Panel-and-frame workstations are taken apart section by section, not broken up where they stand."
+        },
+        {
+          "icon": "lock",
+          "title": "Desk IT Cleared Safely",
+          "body": "Drives in the computers on each desk are wiped or destroyed before anything goes."
+        },
+        {
+          "icon": "pickup",
+          "title": "Row by Row if Needed",
+          "body": "Desks can be cleared as each team moves out, so the rest of the floor keeps working."
+        },
+        {
+          "icon": "recycle",
+          "title": "Disposed of Responsibly",
+          "body": "Electronics from the desks are recycled under our authorisation; panels and frames leave for green disposal."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Clearing workstations from a Chennai office, start to finish",
+      "intro": "Seat count first, then a plan, then an empty floor.",
+      "items": [
+        {
+          "title": "Count the Seats",
+          "body": "Tell us how many workstations there are, which floor they’re on and when the space must be empty.",
+          "linkLabel": "Get a Plan",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree What Goes",
+          "body": "Mark the desks, chairs and machines moving with you, and we plan the rest around your dates.",
+          "linkLabel": "What We Clear",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Dismantle and Clear",
+          "body": "Our crew unbolts the workstations, deals with the IT and carries every piece out.",
+          "linkLabel": "Dismantling FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Workstation parts our Chennai crew takes apart and removes",
+      "intro": "From the cubicle walls down to the cables under each desk.",
+      "items": [
+        {
+          "icon": "office",
+          "title": "Cubicle Panels",
+          "body": "Fabric and board screens between seats, unbolted from their frames.",
+          "pagePath": null
+        },
+        {
+          "icon": "warehouses",
+          "title": "Linear Desk Runs",
+          "body": "Long benches of shared worktops, taken down a section at a time.",
+          "pagePath": null
+        },
+        {
+          "icon": "corporates",
+          "title": "Cluster Pods",
+          "body": "Groups of desks facing each other, split back into parts.",
+          "pagePath": null
+        },
+        {
+          "icon": "records",
+          "title": "Pedestals & Drawer Units",
+          "body": "Mobile and fixed pedestals, carried out once you’ve emptied them.",
+          "pagePath": null
+        },
+        {
+          "icon": "contact",
+          "title": "Office Chairs",
+          "body": "Task chairs and visitor seating, cleared along with the desks.",
+          "pagePath": null
+        },
+        {
+          "icon": "computer",
+          "title": "Desk Computers & Screens",
+          "body": "Wiped or destroyed, then bought back if working or recycled.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Desk Cabling & Power",
+          "body": "Cable trays, grommets and power strips under the worktops.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Cabin Desks & Storage",
+          "body": "Manager desks, side units and storage cupboards.",
+          "pagePath": null
+        }
+      ]
+    },
+    "industries": {
+      "title": "Chennai workplaces where we dismantle workstations",
+      "intro": "Anywhere rows of desks need to go, whether that’s one floor or several.",
+      "items": [
+        {
+          "icon": "corporates",
+          "title": "IT & Tech Park Offices",
+          "body": "Open floors packed with developer desks"
+        },
+        {
+          "icon": "contact",
+          "title": "Contact Centres",
+          "body": "Long runs of agent seats and headsets"
+        },
+        {
+          "icon": "banks",
+          "title": "Bank & Insurance Offices",
+          "body": "Back offices with desks and secure IT"
+        },
+        {
+          "icon": "computer",
+          "title": "Training Centres",
+          "body": "Classroom desks with a PC at every seat"
+        },
+        {
+          "icon": "government",
+          "title": "Government Departments",
+          "body": "Offices being refurbished or moved"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Plant Admin Blocks",
+          "body": "Office floors on factory sites"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Workstation dismantling in Chennai: your questions answered",
+      "items": [
+        {
+          "question": "Does SKV dismantle modular workstations and cubicles in Chennai?",
+          "answer": "Yes. Desk runs, pods, cubicle screens and pedestals are taken apart on site and carried out of the building by our crew."
+        },
+        {
+          "question": "What happens to the PCs on the workstations SKV removes?",
+          "answer": "Their drives are wiped or destroyed first. Machines that still work can go through buyback, and the rest are recycled through our authorised process."
+        },
+        {
+          "question": "Can SKV clear one floor of workstations rather than a whole office?",
+          "answer": "Yes. You choose the scope, from a few rows of desks to a single floor or a full site, and we plan the crew to match."
+        },
+        {
+          "question": "What happens to the furniture once SKV has dismantled it?",
+          "answer": "It’s taken away with everything else. Electronics go for recycling, and non-electronic waste such as panels and frames goes for eco-friendly disposal."
+        },
+        {
+          "question": "What is cubicle dismantling?",
+          "answer": "Taking apart the panel walls, worktops and frames of a cubicle system so the pieces can be moved out, instead of trying to shift whole cubicles through doors and lifts."
+        },
+        {
+          "question": "How long does it take to dismantle office workstations?",
+          "answer": "It depends on the seat count, how the system is fixed together and when the lifts are free. Share those details and you’ll get a schedule before work starts."
+        },
+        {
+          "question": "Should desk cabling be disconnected before workstations are removed?",
+          "answer": "Yes. Power and data at each desk have to be safely disconnected first. Our crew pulls the desk cabling as part of the job, so you don’t need a separate electrician."
+        },
+        {
+          "question": "Do desk pedestals need to be emptied before removal?",
+          "answer": "Yes. Clear out papers, keys and personal items first. Anything left in a drawer leaves with the furniture, and locked pedestals slow the crew down."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Workstations to clear from a Chennai office? Tell us",
+      "intro": "Share the seat count, the floor and your move-out date, and we’ll call to plan the dismantling."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "Where each part of a workstation goes after a Chennai clearance",
+        "intro": "A workstation is furniture, wiring and IT fixed together. Each part leaves the floor by its own route.",
+        "body": "Nothing is left behind on the floor for your facility team to sort out once the crew has gone.",
+        "points": [
+          {
+            "title": "Computers and screens",
+            "icon": "desktop",
+            "body": "Each drive is erased or broken up first. PCs still in working order qualify for buyback; others get recycled."
+          },
+          {
+            "title": "Desk cabling",
+            "icon": "plug",
+            "body": "Power and data cables at the desks are pulled out and recycled with the other e-waste."
+          },
+          {
+            "title": "Panels and worktops",
+            "icon": "tools",
+            "body": "Screens, worktops and frames are unbolted and carried out in sections."
+          },
+          {
+            "title": "Pedestals and chairs",
+            "icon": "truck",
+            "body": "Taken away with the rest, and anything non-electronic goes for eco-friendly disposal."
+          }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "Workstation dismantling or a full office strip-out in Chennai?",
+        "intro": "Our crews do both jobs. Which one you need depends on what stays behind.",
+        "points": [
+          {
+            "title": "Workstation dismantling",
+            "icon": "desktop",
+            "body": "Only the desks and what’s on them leave.\n- Workstations, pedestals and chairs taken apart and removed\n- Desk IT wiped, then bought back or recycled\n- Walls, ceilings and floors left as they are"
+          },
+          {
+            "title": "Full office strip-out",
+            "icon": "building",
+            "body": "The whole fit-out comes out.\n- Partitions, false ceilings and flooring removed as well\n- Server rooms and building cabling cleared\n- The space handed back as an empty shell"
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Read SKV reviews on Google and Justdial before clearing your workstations",
     "linkOtherPages": false
   }
 ]

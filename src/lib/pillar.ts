@@ -89,7 +89,8 @@ export type HeroPhoto =
   | "certificate"
   | "blancco"
   | "shredding"
-  | "storage-media";
+  | "storage-media"
+  | "cubicles";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */

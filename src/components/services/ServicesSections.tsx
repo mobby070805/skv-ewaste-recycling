@@ -182,7 +182,7 @@ const itemGroups = [
     ],
   },
   {
-    title: "Company IT & data destruction",
+    title: "Company IT, data & office clearance",
     note: "For businesses retiring equipment and the data on it, with records to match.",
     links: [
       ["IT Asset Disposition (ITAD)", "/chennai/it-asset-disposition"],
@@ -192,6 +192,7 @@ const itemGroups = [
       ["Blancco Data Erasure", "/chennai/blancco-data-erasure"],
       ["Hard Disk Shredding", "/chennai/hard-disk-shredding"],
       ["SSD & Storage Media", "/chennai/ssd-media-destruction"],
+      ["Workstation Dismantling", "/chennai/workstation-dismantling"],
     ],
   },
 ] as const;

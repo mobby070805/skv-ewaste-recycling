@@ -36,7 +36,8 @@
         "certificate",
         "blancco",
         "shredding",
-        "storage-media"
+        "storage-media",
+        "cubicles"
       ],
       "default": "boards",
       "required": true

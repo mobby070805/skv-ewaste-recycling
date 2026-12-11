@@ -33,6 +33,7 @@ import certificate from "@/assets/images/art-certificate.webp";
 import blancco from "@/assets/images/art-blancco.webp";
 import shredding from "@/assets/images/art-shredding.webp";
 import storageMedia from "@/assets/images/art-storage-media.webp";
+import cubicles from "@/assets/images/art-cubicles.webp";
 import {
   AcIcon,
   BankIcon,
@@ -211,6 +212,7 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   blancco,
   shredding,
   "storage-media": storageMedia,
+  cubicles,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -241,6 +243,7 @@ const heroFocus: Record<HeroPhoto, string> = {
   blancco: "object-center",
   shredding: "object-center",
   "storage-media": "object-center",
+  cubicles: "object-center",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
