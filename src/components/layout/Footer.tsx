@@ -5,7 +5,7 @@ import { FacebookBrandLogo, InstagramBrandLogo, LinkedInBrandLogo } from "@/comp
 import { container } from "@/components/ui/Section";
 import {
   certifications,
-  navLinks,
+  footerCompanyLinks,
   serviceNames,
   serviceSlug,
 } from "@/lib/site";
@@ -77,7 +77,7 @@ export async function Footer() {
           <nav aria-label="Footer — company" className="lg:col-span-2">
             <h2 className={heading}>Company</h2>
             <ul className="mt-4 space-y-0.5 lg:mt-5 lg:space-y-3">
-              {navLinks.map((l) => (
+              {footerCompanyLinks.map((l) => (
                 <li key={l.href} className={l.label === "Home" ? "max-md:hidden" : ""}>
                   <Link href={l.href} className={linkCls}>
                     {l.label}

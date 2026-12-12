@@ -20,9 +20,15 @@ export const navLinks = [
   { label: "Home", href: "/#top" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Industries", href: "/#industries" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+] as const;
+
+/** Footer "Company" column: the header links plus Industries, which was taken out of the header. */
+export const footerCompanyLinks = [
+  ...navLinks.slice(0, 3),
+  { label: "Industries", href: "/#industries" },
+  ...navLinks.slice(3),
 ] as const;
 
 /** Service names, also used as the enquiry form's options. */
