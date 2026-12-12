@@ -42,6 +42,8 @@ const designs: Record<string, SectionDesigns> = {
   "hard-disk-shredding": { why: "list", steps: "split", offer: "list" },
   "ssd-media-destruction": { why: "tiles", steps: "cards", offer: "list" },
   "workstation-dismantling": { why: "band", steps: "cards", offer: "grid" },
+  "it-infrastructure-removal": { why: "band", steps: "split", offer: "split" },
+  "office-relocation-clearance": { why: "tiles", steps: "split", offer: "split" },
 };
 
 export const pageDesigns = (slug: string): SectionDesigns => designs[slug] ?? defaultDesigns;

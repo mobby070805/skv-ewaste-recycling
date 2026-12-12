@@ -93,6 +93,8 @@ const notInCmsYet = [
   "hard-disk-shredding",
   "ssd-media-destruction",
   "workstation-dismantling",
+  "it-infrastructure-removal",
+  "office-relocation-clearance",
 ];
 const builtIn = (slug: string) => fallback.find((p) => p.slug === slug);
 
@@ -110,7 +112,7 @@ const toKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const fromBuiltIn: Record<string, readonly ("offer" | "services")[]> = {
   "corporate-e-waste-recycling-service": ["offer"],
   "hard-disk-degaussing-service": ["services"],
-  "office-demolition-service": ["offer"],
+  "office-demolition-service": ["services"],
 };
 
 const renamedPaths: Record<string, string> = {

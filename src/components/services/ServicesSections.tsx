@@ -1,9 +1,10 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import laptops from "@/assets/images/handle-laptops.webp";
-import workstations from "@/assets/images/itam-workstations.webp";
-import boards from "@/assets/images/ops-boards.webp";
-import hdd from "@/assets/images/service-hdd.webp";
+import corporateSorting from "@/assets/images/card-corporate-sorting.webp";
+import degaussingDrive from "@/assets/images/card-degaussing-drive.webp";
+// A larger copy of the homepage photo, so it stays sharp when cropped to the tall card box.
+import ewasteSorting from "@/assets/images/svc-card-ewaste-sorting.webp";
+import officeClearance from "@/assets/images/card-office-clearance.webp";
 import { EnquiryLink } from "@/components/ui/EnquiryLink";
 import { CheckCircleIcon, PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
@@ -25,23 +26,27 @@ type ServiceName = (typeof mainServices)[number]["name"];
 
 const details: Record<
   ServiceName,
-  { image: StaticImageData; alt: string }
+  { image: StaticImageData; alt: string; focus: string }
 > = {
   "E-Waste Recycling": {
-    image: boards,
-    alt: "Sorted circuit boards recovered from old electronics",
+    image: ewasteSorting,
+    alt: "Workers sorting circuit boards and old electronics on a recycling line",
+    focus: "object-[22%_50%]",
   },
   "Corporate E-Waste Recycling": {
-    image: laptops,
-    alt: "Stack of retired company laptops awaiting secure disposal",
+    image: corporateSorting,
+    alt: "Crates of retired company laptops and IT being sorted at a recycling yard",
+    focus: "object-[50%_45%]",
   },
   "Hard Disk Degaussing": {
-    image: hdd,
-    alt: "Open hard disk drive showing its platter and read arm",
+    image: degaussingDrive,
+    alt: "Technician handling an opened hard disk drive before data destruction",
+    focus: "object-[55%_50%]",
   },
   "Office Demolition": {
-    image: workstations,
-    alt: "Open-plan office floor of workstations ready to be cleared",
+    image: officeClearance,
+    alt: "Untidy office floor of old desks, monitors and chairs due for clearance",
+    focus: "object-[50%_50%]",
   },
 };
 
@@ -107,9 +112,10 @@ export async function ServicesGrid() {
                     alt={d.alt}
                     fill
                     placeholder="blur"
-                    // From 640px the photo is cropped to fill a tall box, so it must be wide enough to cover the box's height.
-                    sizes="(min-width: 640px) 820px, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    // From 640px the photo is cropped to fill a tall, narrow box, so its full height is needed:
+                    // ask for a wide copy so the original size is served instead of a smaller, stretched one.
+                    sizes="(min-width: 640px) 1200px, 100vw"
+                    className={`object-cover ${d.focus} transition-transform duration-700 group-hover:scale-[1.04]`}
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 font-display text-[0.72rem] font-bold text-[#141414] tabular-nums">
                     0{i + 1}
@@ -193,6 +199,8 @@ const itemGroups = [
       ["Hard Disk Shredding", "/chennai/hard-disk-shredding"],
       ["SSD & Storage Media", "/chennai/ssd-media-destruction"],
       ["Workstation Dismantling", "/chennai/workstation-dismantling"],
+      ["Server Room Removal", "/chennai/it-infrastructure-removal"],
+      ["Office Relocation Clearance", "/chennai/office-relocation-clearance"],
     ],
   },
 ] as const;

@@ -37,7 +37,9 @@
         "blancco",
         "shredding",
         "storage-media",
-        "cubicles"
+        "cubicles",
+        "server-room",
+        "office-move"
       ],
       "default": "boards",
       "required": true

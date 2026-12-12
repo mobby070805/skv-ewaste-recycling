@@ -1062,7 +1062,7 @@
           "icon": "computer",
           "title": "Workstations & Desks",
           "body": "Desk runs, pods and the computers sitting on them.",
-          "pagePath": "/chennai/workstation-dismantling"
+          "pagePath": null
         },
         {
           "icon": "office",
@@ -1248,7 +1248,31 @@
       }
     ],
     "findUsTitle": "See our Chennai listings before booking an office demolition",
-    "linkOtherPages": true
+    "linkOtherPages": true,
+    "services": {
+      "title": "Smaller office clearance jobs we handle in Chennai",
+      "intro": "Not every job is a full strip-out. These services cover one part of the office at a time.",
+      "items": [
+        {
+          "icon": "office",
+          "title": "Workstation Dismantling",
+          "body": "Cubicles, desk runs and pedestals taken apart, and the PCs on each desk cleared of data.",
+          "pagePath": "/chennai/workstation-dismantling"
+        },
+        {
+          "icon": "rack",
+          "title": "Server Room Removal",
+          "body": "Racks, cable runs, server room cooling and backup power cleared from the comms room.",
+          "pagePath": "/chennai/it-infrastructure-removal"
+        },
+        {
+          "icon": "pickup",
+          "title": "Office Relocation Clearance",
+          "body": "Old IT and e-waste left behind by a move, bought or recycled before handover.",
+          "pagePath": "/chennai/office-relocation-clearance"
+        }
+      ]
+    }
   },
   {
     "title": "Computer Scrap Buyers in Chennai",
@@ -6303,6 +6327,494 @@
       }
     ],
     "findUsTitle": "Read SKV reviews on Google and Justdial before clearing your workstations",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Server Room Dismantling in Chennai",
+    "slug": "it-infrastructure-removal",
+    "metaTitle": "Server Room Dismantling in Chennai | Racks, Cabling, AC & UPS",
+    "metaDescription": "Server room dismantling in Chennai: racks, structured cabling, precision AC and UPS systems removed, drives destroyed and the hardware recycled or bought back.",
+    "breadcrumb": "IT Infrastructure Removal",
+    "eyebrow": "IT Infrastructure Removal · Chennai",
+    "heroPoints": [
+      {
+        "text": "Racks emptied, unbolted and carried out"
+      },
+      {
+        "text": "Structured cabling pulled from trays and floors"
+      },
+      {
+        "text": "Precision AC gas recovered before removal"
+      },
+      {
+        "text": "UPS systems and battery strings taken away"
+      }
+    ],
+    "primaryCta": "Plan Server Room Removal",
+    "whatsappText": "Hello SKV, we need a server room in Chennai dismantled, including racks, cabling, AC and UPS. Can you help?",
+    "trustNotes": [
+      {
+        "text": "Racks & cabling"
+      },
+      {
+        "text": "AC & UPS"
+      },
+      {
+        "text": "Drives destroyed"
+      }
+    ],
+    "hero": {
+      "photo": "server-room",
+      "imageAlt": "Drawing of a server rack, a precision air conditioner, a UPS cabinet and a coil of network cable in an empty room",
+      "pill": "Structured cabling removal",
+      "badge": {
+        "icon": "rack",
+        "title": "Racks & servers",
+        "subtitle": "Unbolted and removed"
+      },
+      "note": {
+        "icon": "battery",
+        "title": "UPS & AC",
+        "subtitle": "Cleared with the room"
+      }
+    },
+    "why": {
+      "title": "Why Chennai companies trust SKV to dismantle server rooms",
+      "intro": "A server room holds more than servers. Cooling, power, cabling and the data on every drive all have to leave safely, and in the right order.",
+      "reasons": [
+        {
+          "icon": "lock",
+          "title": "Data Gone Before Hardware Goes",
+          "body": "Each drive is software-wiped, degaussed or shredded, and we note which method it got."
+        },
+        {
+          "icon": "rack",
+          "title": "Cabinets Unbolted",
+          "body": "Racks are emptied, freed from the floor and carried out with their rails and power strips."
+        },
+        {
+          "icon": "ac",
+          "title": "Cooling Handled Safely",
+          "body": "Refrigerant is recovered from server room ACs before any pipe is cut."
+        },
+        {
+          "icon": "pricing",
+          "title": "Value Recovered",
+          "body": "Recent servers and switches are assessed for buyback once their drives are clean."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How a Chennai server room is taken apart, stage by stage",
+      "intro": "Data first, then equipment, then the room itself.",
+      "items": [
+        {
+          "title": "Survey the Room",
+          "body": "List the racks, AC units, UPS and cabling, or let us walk the room with you.",
+          "linkLabel": "Book a Survey",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Clear the Data",
+          "body": "Server and storage drives are erased or destroyed, and each one is logged.",
+          "linkLabel": "Our Credentials",
+          "linkHref": "#certifications"
+        },
+        {
+          "title": "Strip the Infrastructure",
+          "body": "Equipment, racks, cooling, power and cabling come out, ready for buyback or recycling.",
+          "linkLabel": "What We Remove",
+          "linkHref": "#what-we-do"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Server room infrastructure we remove across Chennai",
+      "intro": "Everything that kept the room running, from the floor tiles up to the cable trays.",
+      "items": [
+        {
+          "icon": "server",
+          "title": "Servers & Storage",
+          "body": "Rack servers, blade chassis and storage shelves, with their drives dealt with first.",
+          "pagePath": null
+        },
+        {
+          "icon": "rack",
+          "title": "Racks & Network Cabinets",
+          "body": "Floor-standing and wall-mounted cabinets, plus their rails and blanking panels.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Structured Cabling",
+          "body": "Copper and fibre runs, patch panels and the trays that carried them.",
+          "pagePath": null
+        },
+        {
+          "icon": "shield",
+          "title": "Switches & Firewalls",
+          "body": "Core switches, routers and firewalls from the comms room.",
+          "pagePath": null
+        },
+        {
+          "icon": "ac",
+          "title": "Precision AC Units",
+          "body": "Server room cooling units, with refrigerant recovered before removal.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "UPS & Battery Strings",
+          "body": "UPS units, battery cabinets and every sealed block inside them.",
+          "pagePath": null
+        },
+        {
+          "icon": "warehouses",
+          "title": "Raised Floor Panels",
+          "body": "Floor tiles and pedestals lifted to reach the cabling below.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "PDUs & Power Feeds",
+          "body": "Rack power strips and the feed cables that supplied them.",
+          "pagePath": null
+        }
+      ]
+    },
+    "certifications": {
+      "title": "Certifications behind our server room dismantling in Chennai",
+      "intro": "Data, metals and refrigerant all leave under the same approvals.",
+      "tnpcbNote": "Authorised by Tamil Nadu’s pollution board to handle e-waste",
+      "iso14001Note": "Environmental management certification for our recycling",
+      "iso9001Note": "Certified quality management, to ISO 9001:2015",
+      "r2Note": "R2v3 certified for data security and responsible recycling"
+    },
+    "faq": {
+      "title": "Server room dismantling in Chennai: common questions",
+      "items": [
+        {
+          "question": "Does SKV remove precision AC units from server rooms?",
+          "answer": "Yes. The refrigerant is recovered first, then the indoor and outdoor units are disconnected and taken away for recycling."
+        },
+        {
+          "question": "Does SKV take patch panels and cable trays along with the cabling?",
+          "answer": "Yes. Patch panels, trays and the copper and fibre runs between them come out together, so nothing is left hanging in the ceiling."
+        },
+        {
+          "question": "Can SKV remove racks that are bolted to the floor?",
+          "answer": "Yes. Floor-fixed cabinets are unbolted and carried out, and wall-mounted network cabinets are taken down as well."
+        },
+        {
+          "question": "Does SKV keep a record of the drives destroyed in a server room?",
+          "answer": "Yes. Each drive’s method, whether software wipe, degaussing or shredding, is recorded so your auditors can see what happened to it."
+        },
+        {
+          "question": "What does structured cabling removal involve?",
+          "answer": "Confirming which runs are no longer live, then cutting and pulling the dead ones out of trays, risers and floor voids, together with patch panels and wall outlets."
+        },
+        {
+          "question": "Is old network cable worth anything as scrap?",
+          "answer": "Copper data and power cable has metal value. Fibre has little, but both should reach an authorised recycler instead of a roadside scrap heap."
+        },
+        {
+          "question": "What is a precision AC?",
+          "answer": "A cooling unit built for server rooms. It runs all day and controls humidity as well as temperature, keeping equipment steadier than an ordinary comfort AC can."
+        },
+        {
+          "question": "What should be done before a server room is shut down?",
+          "answer": "Back up or migrate whatever is still needed, power systems down in order, label anything that’s moving and confirm which drives must be destroyed."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Server room to clear in Chennai? Let’s plan it",
+      "intro": "Tell us the rack count, the AC and UPS units and your deadline, and we’ll call to set a plan."
+    },
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Server room dismantling or just server recycling in Chennai?",
+        "intro": "Sometimes only the hardware goes. Sometimes the whole room does.",
+        "points": [
+          {
+            "title": "Hardware only",
+            "icon": "server",
+            "body": "The servers and network kit leave, and the room stays as it is.\n- Servers, storage and switches removed\n- Drives erased or destroyed\n- Racks, cabling and cooling left in place"
+          },
+          {
+            "title": "Full room dismantling",
+            "icon": "building",
+            "body": "The room is emptied back to bare walls and floor.\n- Racks, cabling and raised floor removed too\n- Precision AC and UPS taken out\n- Space ready to hand back or refit"
+          }
+        ]
+      },
+      {
+        "layout": "factors",
+        "title": "What makes server room dismantling in Chennai harder than it looks",
+        "intro": "Three things in a server room cause trouble if they’re pulled out carelessly.",
+        "points": [
+          {
+            "title": "Live data",
+            "icon": "erase",
+            "body": "Drives in servers, storage and backup units hold everything until they’re wiped or destroyed."
+          },
+          {
+            "title": "Cooling gas",
+            "icon": "shield",
+            "body": "Cutting AC pipes before the gas is recovered lets it escape into the room and the air outside."
+          },
+          {
+            "title": "Heavy batteries",
+            "icon": "battery",
+            "body": "UPS strings are heavy and hold acid, so they’re lifted and packed upright, never dragged."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Planning a server room teardown? Check SKV on Google and Justdial",
+    "linkOtherPages": false
+  },
+  {
+    "title": "Office Clearance in Chennai",
+    "slug": "office-relocation-clearance",
+    "metaTitle": "Office Clearance in Chennai | Relocation E-Waste Disposal",
+    "metaDescription": "Office clearance in Chennai for moves and closures: old computers, printers and other e-waste left behind are bought, collected and recycled, with drives wiped.",
+    "breadcrumb": "Office Relocation Clearance",
+    "eyebrow": "Office Relocation & Clearance · Chennai",
+    "heroPoints": [
+      {
+        "text": "Old computers and printers bought or recycled"
+      },
+      {
+        "text": "Leftover e-waste collected before handover"
+      },
+      {
+        "text": "Every drive left behind wiped or destroyed"
+      },
+      {
+        "text": "Recycling certificate for the collection"
+      }
+    ],
+    "primaryCta": "Book an Office Clearance",
+    "whatsappText": "Hello SKV, we’re moving office in Chennai and need old computers and e-waste cleared. Can you help?",
+    "trustNotes": [
+      {
+        "text": "IT bought back"
+      },
+      {
+        "text": "E-waste recycled"
+      },
+      {
+        "text": "Before handover"
+      }
+    ],
+    "hero": {
+      "photo": "office-move",
+      "imageAlt": "Drawing of packed moving boxes, an old monitor, a computer tower and a loaded trolley ready for an office clearance",
+      "pill": "Moving-day clearance",
+      "badge": {
+        "icon": "pickup",
+        "title": "Left-behind IT",
+        "subtitle": "Bought or recycled"
+      },
+      "note": {
+        "icon": "records",
+        "title": "Certificate",
+        "subtitle": "For the collection"
+      }
+    },
+    "why": {
+      "title": "Why Chennai offices on the move call SKV for clearance",
+      "intro": "Moving is when old equipment finally gets dealt with. We take what isn’t going to the new address and give you a record of where it went.",
+      "reasons": [
+        {
+          "icon": "pricing",
+          "title": "Paid for What Still Sells",
+          "body": "Working computers, laptops and network gear are valued before collection."
+        },
+        {
+          "icon": "recycle",
+          "title": "The Rest Recycled",
+          "body": "Dead machines, cables and printers are priced on what can be salvaged, then recycled."
+        },
+        {
+          "icon": "lock",
+          "title": "Drives Dealt With",
+          "body": "Storage in every machine you leave behind is wiped or destroyed before it goes."
+        },
+        {
+          "icon": "records",
+          "title": "Paperwork for Your Files",
+          "body": "A recycling certificate covers the collection, useful for audits and asset registers."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Clearing a Chennai office before the move, in three steps",
+      "intro": "Agree what goes, collect it, and hand the keys back clean.",
+      "items": [
+        {
+          "title": "List What Stays Behind",
+          "body": "Share the equipment you’re not taking, with photos or a rough count.",
+          "linkLabel": "Ask for a Quote",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree Value and Date",
+          "body": "Items with resale value are priced, and pickup is booked ahead of your handover.",
+          "linkLabel": "What We Clear",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Collect and Certify",
+          "body": "Our team carries everything out, deals with the drives and issues the certificate.",
+          "linkLabel": "Clearance FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "What we clear from Chennai offices on the move",
+      "intro": "The equipment and electronics that aren’t making the trip.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Old Desktops & Monitors",
+          "body": "Working or dead, from desks and storerooms alike.",
+          "pagePath": null
+        },
+        {
+          "icon": "laptop",
+          "title": "Retired Laptops",
+          "body": "Spares and returned machines that never went back into use.",
+          "pagePath": null
+        },
+        {
+          "icon": "printer",
+          "title": "Printers & Copiers",
+          "body": "Office printers, scanners and multifunction machines.",
+          "pagePath": null
+        },
+        {
+          "icon": "rack",
+          "title": "Comms Room Equipment",
+          "body": "Switches, routers and the odd tower server.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "UPS & Inverters",
+          "body": "Backup units and the batteries inside them.",
+          "pagePath": null
+        },
+        {
+          "icon": "mobile",
+          "title": "Phones & Desk Handsets",
+          "body": "Company mobiles and desk IP phones.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Cables & Accessories",
+          "body": "Power cords, chargers, keyboards and mice in bulk.",
+          "pagePath": null
+        },
+        {
+          "icon": "ac",
+          "title": "ACs & Appliances",
+          "body": "Units staying behind when the lease ends, from ACs to fridges.",
+          "pagePath": null
+        }
+      ]
+    },
+    "branches": {
+      "title": "Chennai branches that handle our office clearances",
+      "intro": "A team from the branch closest to your old office does the collection."
+    },
+    "faq": {
+      "title": "Office clearance in Chennai: questions before you move",
+      "items": [
+        {
+          "question": "Does SKV buy old computers when an office is shifting?",
+          "answer": "Yes. Working machines are priced for reuse, and dead ones on the metals and parts they still hold. You see the figure before anything is moved."
+        },
+        {
+          "question": "Can SKV clear e-waste from our old office after we’ve moved out?",
+          "answer": "Yes, provided we can get into the premises before your handover date. Share the access details when you book."
+        },
+        {
+          "question": "Does SKV give a certificate for an office clearance?",
+          "answer": "Yes. Each clearance comes with a recycling certificate, handy when old assets are written off the books."
+        },
+        {
+          "question": "Will SKV take furniture during an office clearance?",
+          "answer": "Yes, if you need it. Workstations and other furniture can be dismantled and taken away in the same job as the electronics."
+        },
+        {
+          "question": "What is office clearance?",
+          "answer": "Emptying an office of everything that isn’t moving on, such as old equipment, electronics and furniture, so the space can be handed back to the landlord."
+        },
+        {
+          "question": "How do you dispose of e-waste when relocating an office?",
+          "answer": "List what’s staying behind, make sure every drive is wiped or destroyed, and hand the lot to an authorised recycler who issues a certificate. Don’t leave it for the landlord."
+        },
+        {
+          "question": "How early should an office clearance be booked before a move?",
+          "answer": "A couple of weeks ahead is sensible. It leaves time to list the items, agree prices and fit the pickup in before the handover."
+        },
+        {
+          "question": "Who is responsible for e-waste left in a rented office?",
+          "answer": "Usually the tenant. Equipment left behind is still the company’s e-waste, and India’s e-waste rules expect bulk consumers to send it to authorised recyclers."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Moving office in Chennai? Plan the clearance with us",
+      "intro": "Share the old office address, what’s staying behind and your handover date. We’ll call back with a plan and a price."
+    },
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Why an office move in Chennai is the right time to clear e-waste",
+        "intro": "Moving forces decisions that sit on hold the rest of the year.",
+        "points": [
+          {
+            "title": "Storerooms get opened",
+            "icon": "warehouse",
+            "body": "Cupboards of old monitors and dead CPUs are finally emptied."
+          },
+          {
+            "title": "Nothing pays to move twice",
+            "icon": "truck",
+            "body": "Shifting broken equipment to a new office costs money and space for nothing."
+          },
+          {
+            "title": "Asset lists get checked",
+            "icon": "clipboard",
+            "body": "Registers are reconciled during a move, so disposals need a paper trail."
+          }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "Office clearance in Chennai: how leftover equipment is valued",
+        "intro": "Not everything you leave behind is scrap, and even scrap has a price.",
+        "points": [
+          {
+            "title": "Working equipment",
+            "icon": "desktop",
+            "body": "Priced for reuse.\n- Computers and laptops that still run\n- Recent switches, routers and printers\n- Wiped before they’re resold"
+          },
+          {
+            "title": "Dead or outdated equipment",
+            "icon": "recycle",
+            "body": "Priced as scrap.\n- Valued on the metals and parts inside\n- Taken apart for authorised recycling\n- Covered by the recycling certificate"
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Before your office move, see SKV’s Google and Justdial reviews",
     "linkOtherPages": false
   }
 ]
