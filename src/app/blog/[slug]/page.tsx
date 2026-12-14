@@ -48,7 +48,7 @@ export default function ArticlePage({ params }: PageProps<"/blog/[slug]">) {
       >
         Skip to content
       </a>
-      <Header current="/blog" enquiry="/contact#enquiry" />
+      <Header current="/blog" />
       <main id="main">
         <Suspense fallback={<ArticleSkeleton />}>
           <ArticleView params={params} />

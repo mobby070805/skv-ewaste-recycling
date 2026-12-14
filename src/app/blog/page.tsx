@@ -43,7 +43,7 @@ export default function BlogPage() {
       >
         Skip to content
       </a>
-      <Header current="/blog" enquiry="/contact#enquiry" />
+      <Header current="/blog" />
       <main id="main" className="center-headings">
         <BlogHero />
         <section aria-label="Articles" className={`${bg.ivory} pb-16 sm:pb-20 lg:pb-24`}>

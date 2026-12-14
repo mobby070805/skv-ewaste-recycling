@@ -87,7 +87,7 @@ export default async function AboutPage() {
       >
         Skip to content
       </a>
-      <Header current="/about" enquiry="#enquiry" />
+      <Header current="/about" />
       <main id="main" className="center-headings">
         <AboutHero />
         <WhatWeDo />

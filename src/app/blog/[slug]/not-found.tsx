@@ -7,7 +7,7 @@ import { bg, container } from "@/components/ui/Section";
 export default function ArticleNotFound() {
   return (
     <>
-      <Header current="/blog" enquiry="/contact#enquiry" />
+      <Header current="/blog" />
       <main id="main" className={`${bg.ivory} py-20 sm:py-28`}>
         <div className={`${container} max-w-[40rem] text-center`}>
           <h1 className="font-display text-[clamp(1.9rem,1.3rem+2vw,2.8rem)] leading-tight font-[760] tracking-[-0.02em] text-[#141414]">

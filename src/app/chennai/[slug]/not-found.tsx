@@ -8,7 +8,7 @@ import { navLinks } from "@/lib/site";
 export default function ServicePageNotFound() {
   return (
     <>
-      <Header current={navLinks.find((l) => l.label === "Services")?.href} enquiry="/contact#enquiry" />
+      <Header current={navLinks.find((l) => l.label === "Services")?.href} />
       <main id="main" className={`${bg.ivory} py-20 sm:py-28`}>
         <div className={`${container} max-w-[40rem] text-center`}>
           <h1 className="font-display text-[clamp(1.9rem,1.3rem+2vw,2.8rem)] leading-tight font-[760] tracking-[-0.02em] text-[#141414]">

@@ -144,7 +144,7 @@ export function PillarShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       {/* Every pillar page is a service page, so "Services" is underlined in the menu. */}
-      <Header current={navLinks.find((l) => l.label === "Services")?.href} enquiry="#quote" />
+      <Header current={navLinks.find((l) => l.label === "Services")?.href} />
       {/* Phones: every section heading is centred (globals.css .center-headings). */}
       <main id="main" className="center-headings">{children}</main>
       <Footer />

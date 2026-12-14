@@ -8,7 +8,7 @@ import { LeafIcon, MailIcon, PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { isLive } from "@/lib/pages";
 import { whatsappLink, type Contact } from "@/lib/contact";
-import { certifications, enquiryHref, mainServices, navLinks } from "@/lib/site";
+import { certifications, mainServices, navLinks } from "@/lib/site";
 
 /** Service pages listed under "Services": only those already live (lib/pages.ts), in P1–P4 order. */
 const servicePages = mainServices.filter((m) => isLive(m.path));
@@ -17,12 +17,12 @@ const servicePages = mainServices.filter((m) => isLive(m.path));
  * Utility bar + main navigation, as in the approved homepage design.
  * `current` is the nav href of the page being shown (e.g. "/about"); leave it
  * out on the homepage, where the link for the section in view is highlighted.
- * `enquiry` is where the pickup buttons go; pages with their own form pass
- * its anchor so visitors stay on the page.
+ * `enquiry` is where the pickup buttons go: the Contact page, except on the
+ * Contact page itself, which passes its form's anchor.
  */
 export function HeaderClient({
   current,
-  enquiry = enquiryHref,
+  enquiry = "/contact",
   contact: site,
 }: { current?: string; enquiry?: string; contact: Contact }) {
   const [open, setOpen] = useState(false);
