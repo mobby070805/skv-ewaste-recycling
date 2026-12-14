@@ -45,9 +45,9 @@ const methodsFor = (site: Settings, sec: Section): { label: string; value: strin
   },
 ];
 
+/** Heading and intro beside the booking form. */
 export async function ContactHero() {
-  const [settings, sec] = await Promise.all([getSettings(), getSection("contact", "contact.hero")]);
-  const methods = methodsFor(settings, sec);
+  const [sec, form] = await Promise.all([getSection("contact", "contact.hero"), getSection("contact", "contact.callback")]);
   return (
     <section aria-labelledby="contact-page-heading" className={`${bg.ivory} pb-14 sm:pb-16 lg:pb-20`}>
       <div className={`${container} pt-8 sm:pt-10 lg:pt-12`}>
@@ -80,7 +80,34 @@ export async function ContactHero() {
           </p>
         </div>
 
-        {/* Three columns on tablets; stacked rows beside the heading on desktop. */}
+        {/* The booking form beside the heading; on phones it follows the intro. */}
+        <div id="enquiry" className="scroll-mt-28 rounded-[1rem] border border-[#ebe8e0] bg-white p-6 shadow-[0_24px_48px_-32px_rgba(1,52,28,0.35)] sm:p-8">
+          <h2 id="contact-form-heading" className="font-display text-[1.5rem] font-extrabold tracking-[-0.015em] text-[#141414] lg:text-[1.7rem]">
+            {form.heading}
+          </h2>
+          <p className="mt-2 mb-7 text-[0.96rem] leading-[1.6] text-[#474747]">
+            {form.intro}
+          </p>
+          <LeadForm />
+        </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Call, WhatsApp and email beside the office map. */
+export async function ContactBook() {
+  const [settings, hero, offices] = await Promise.all([
+    getSettings(),
+    getSection("contact", "contact.hero"),
+    getSection("contact", "contact.offices"),
+  ]);
+  const methods = methodsFor(settings, hero);
+  return (
+    <section aria-labelledby="contact-offices-heading" className={`bg-white ${sectionY}`}>
+      <div className={`${container} grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 xl:gap-20`}>
+        {/* Call, WhatsApp and email: three columns on tablets, stacked rows beside the map on desktop. */}
         <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-1">
           {methods.map((m, i) => (
             <Reveal as="li" key={m.label} delay={i * 80}>
@@ -109,29 +136,6 @@ export async function ContactHero() {
             </Reveal>
           ))}
         </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Booking form beside the office map. */
-export async function ContactBook() {
-  const [form, offices] = await Promise.all([getSection("contact", "contact.callback"), getSection("contact", "contact.offices")]);
-  return (
-    <section aria-labelledby="contact-book-heading" className={`bg-white ${sectionY}`}>
-      <div className={`${container} grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 xl:gap-20`}>
-        {/* Phones and tablets: the booking form comes after the offices, closing the section. */}
-        <div id="enquiry" className="scroll-mt-28 rounded-[1rem] border border-[#ebe8e0] bg-[#faf8f3] p-6 max-lg:order-last sm:p-8">
-          <h2 id="contact-book-heading" className="font-display text-[1.5rem] font-extrabold tracking-[-0.015em] text-[#141414] lg:text-[1.7rem]">
-            {form.heading}
-          </h2>
-          <p className="mt-2 mb-7 text-[0.96rem] leading-[1.6] text-[#474747]">
-            {form.intro}
-          </p>
-          <LeadForm />
-        </div>
-
         <div>
           <Eyebrow>{offices.eyebrow}</Eyebrow>
           <Heading id="contact-offices-heading">{offices.heading}</Heading>
