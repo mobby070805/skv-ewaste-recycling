@@ -4,61 +4,42 @@ import { useEffect, useState } from "react";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 /**
- * Phones and tablets: a bar fixed to the bottom with Call, WhatsApp and Free
- * quote, so a way to act is always one tap away. It hides while the hero's
- * own buttons (#lp-hero-cta) are on screen, where it would only repeat them.
- * "Free quote" opens the quote pop-up (QuoteDialog).
+ * Floating Call and WhatsApp buttons, bottom right, on every screen size.
+ * They appear once the hero's own buttons (#lp-hero-cta) are scrolled past,
+ * where they would only repeat them.
  */
-export function LandingActionBar({
-  phoneHref,
-  whatsappHref,
-  quoteLabel,
-}: {
-  phoneHref: string;
-  whatsappHref: string;
-  quoteLabel: string;
-}) {
-  const [hidden, setHidden] = useState(false);
+export function LandingFloaters({ phoneHref, phoneDisplay, whatsappHref }: { phoneHref: string; phoneDisplay: string; whatsappHref: string }) {
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const targets = ["lp-hero-cta"].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
-    if (!targets.length || !("IntersectionObserver" in window)) return;
-    const inView = new Set<Element>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) inView.add(e.target);
-          else inView.delete(e.target);
-        }
-        setHidden(inView.size > 0);
-      },
-      { threshold: 0.25 },
-    );
-    targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
+    const hero = document.getElementById("lp-hero-cta");
+    if (!hero) return;
+    const onScroll = () => setShow(hero.getBoundingClientRect().bottom < 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
-  const btn =
-    "flex h-12 items-center justify-center gap-2 rounded-xl font-[family-name:var(--font-hero)] text-[0.82rem] font-bold transition-transform active:scale-[0.97]";
+  const fab =
+    "grid size-14 place-items-center rounded-full text-white shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0a5c1f]";
 
   return (
     <div
-      inert={hidden}
-      className={`fixed inset-x-0 bottom-0 z-50 border-t border-[#e4e1d8] bg-white/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-18px_rgba(1,52,28,0.45)] backdrop-blur transition-transform duration-300 lg:hidden ${
-        hidden ? "translate-y-full" : "translate-y-0"
+      inert={!show}
+      className={`fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex flex-col gap-3 transition-[transform,opacity] duration-500 sm:right-6 sm:bottom-6 ${
+        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      <div className="mx-auto grid max-w-[34rem] grid-cols-[1fr_1fr_1.45fr] gap-2">
-        <a href={phoneHref} className={`${btn} border-[1.5px] border-[#0a5c1f] text-[#0a5c1f]`}>
-          <PhoneIcon className="size-[1.1rem]" strokeWidth={2} /> Call
-        </a>
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#25D366] text-white`}>
-          <WhatsAppIcon className="size-[1.15rem]" /> WhatsApp
-        </a>
-        <a href="#quote" className={`${btn} bg-[#3d9f25] text-white shadow-[0_10px_20px_-12px_rgba(1,52,28,0.9)]`}>
-          {quoteLabel} <span aria-hidden="true">→</span>
-        </a>
-      </div>
+      <a href={phoneHref} aria-label={`Call now: ${phoneDisplay}`} className={`${fab} bg-[#3d9f25]`}>
+        <PhoneIcon className="size-6" />
+      </a>
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className={`${fab} bg-[#25D366]`}>
+        <WhatsAppIcon className="size-7" />
+      </a>
     </div>
   );
 }

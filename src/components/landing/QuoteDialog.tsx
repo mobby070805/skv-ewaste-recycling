@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 /**
  * The quote form in a pop-up. Every link to "#quote" on the page (hero,
- * header, section buttons, the phone bottom bar) opens it instead of
+ * header, section buttons, closing section) opens it instead of
  * scrolling; a visit that arrives with #quote in the address opens it too.
  * Closes with the × button, Escape or a click on the dimmed backdrop.
  */

@@ -88,8 +88,8 @@ export const landingPages: LandingPage[] = [
     metaDescription:
       "Old computers, TVs, ACs or batteries to clear? SKV inspects for free, quotes before collection and recycles at an authorised facility. For households, shops and offices anywhere in Chennai.",
     hero: {
-      title: "Turn Your Old IT & Electronic Assets",
-      accent: "into Value",
+      title: "Your E-Waste Is Worth Money.",
+      accent: "Sell It Today!",
       intro: "We collect, recycle and buy your e-waste with a secure, compliant and eco-friendly process.",
       image: ewasteToCash,
       imageAlt: "Old monitors, a laptop, a printer and network equipment, with arrows to a green rupee wallet and gold coins",

@@ -5,7 +5,7 @@ import iso14001 from "@/assets/images/cert-iso14001.webp";
 import r2 from "@/assets/images/cert-r2.webp";
 import tnpcb from "@/assets/images/cert-tnpcb.webp";
 import logo from "@/assets/images/skv-logo.webp";
-import { LandingActionBar, LandingHeaderShadow } from "@/components/landing/LandingClient";
+import { LandingFloaters, LandingHeaderShadow } from "@/components/landing/LandingClient";
 import { QuoteDialog } from "@/components/landing/QuoteDialog";
 import {
   AcIcon,
@@ -33,7 +33,6 @@ import {
   UsersIcon,
   WarehouseIcon,
   WasherIcon,
-  WhatsAppIcon,
 } from "@/components/ui/Icons";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { MobileLabel } from "@/components/ui/MobileLabel";
@@ -129,21 +128,10 @@ export async function LandingPageView({ page }: { page: Content }) {
       >
         <div className={`${frame} flex h-16 items-center justify-between gap-4 lg:h-[4.6rem]`}>
           <Image src={logo} alt={s.legalName} priority unoptimized className="h-8 w-auto sm:h-9 lg:h-10" />
-          <div className="flex items-center gap-3 sm:gap-5">
-            <a
-              href={s.phoneHref}
-              className={`${heroFont} flex items-center gap-2 text-[0.92rem] font-bold text-[#141414] hover:text-[#0a5c1f]`}
-              aria-label={`Call ${s.phoneDisplay}`}
-            >
-              <span className="grid size-10 place-items-center rounded-full bg-[#e5f3d7] text-[#0a5c1f]">
-                <PhoneIcon className="size-[1.15rem]" strokeWidth={2} />
-              </span>
-              <span className="max-sm:hidden">{s.phoneDisplay}</span>
-            </a>
-            <a href="#quote" className={`${cta} h-11 px-5 text-[0.85rem] max-lg:hidden`}>
-              {page.form.submit} <span aria-hidden="true">→</span>
-            </a>
-          </div>
+          {/* One button: Book Now opens the quote pop-up; calling is on the floating buttons. */}
+          <a href="#quote" className={`${heroFont} inline-flex h-10 items-center justify-center rounded-full bg-[#3d9f25] px-5 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_10px_22px_-12px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] lg:px-6 lg:text-[0.88rem]`}>
+            {page.hero.ctaShort}
+          </a>
         </div>
       </header>
 
@@ -157,7 +145,7 @@ export async function LandingPageView({ page }: { page: Content }) {
           </svg>
 
           {/* Phones: headline, image, tiles, buttons (the design's order). Desktop: words, tiles and buttons left, image right. */}
-          <div className={`${frame} relative grid items-center gap-x-12 pt-5 pb-9 sm:pt-10 sm:pb-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pt-14 lg:pb-28`}>
+          <div className={`${frame} relative grid items-center gap-x-12 pt-5 pb-9 sm:pt-10 sm:pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-28`}>
             {/* Phones and tablets: centred, in line with the image, tiles and buttons below; desktop: left beside the image. */}
             <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
               <h1
@@ -180,8 +168,8 @@ export async function LandingPageView({ page }: { page: Content }) {
               alt={page.hero.imageAlt}
               priority
               quality={85}
-              sizes="(min-width: 1024px) 46rem, 100vw"
-              className="mt-3 h-auto w-full mix-blend-multiply sm:mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0"
+              sizes="(min-width: 1024px) 54rem, 100vw"
+              className="mt-3 h-auto w-full mix-blend-multiply [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent),linear-gradient(to_bottom,transparent,black_6%,black_94%,transparent)] sm:mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:w-[110%] lg:max-w-none lg:justify-self-start"
             />
 
             <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
@@ -202,17 +190,17 @@ export async function LandingPageView({ page }: { page: Content }) {
               </ul>
 
               {/* Both buttons in one row; phones use the shorter labels. The first opens the quote pop-up. */}
-              <div id="lp-hero-cta" className="mt-5 grid grid-cols-[1.55fr_1fr] gap-2.5 sm:flex sm:gap-3">
+              <div id="lp-hero-cta" className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
                 <a
                   href="#quote"
-                  className={`${heroFont} flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:px-8 sm:text-[0.92rem]`}
+                  className={`${heroFont} flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
                 >
                   <span className="sm:hidden">{page.hero.ctaShort}</span>
                   <span className="max-sm:hidden">{page.hero.cta}</span>
                 </a>
                 <a
                   href={s.phoneHref}
-                  className={`${heroFont} group flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0a5c1f] bg-white px-4 text-[0.84rem] font-semibold whitespace-nowrap text-[#141414] transition-colors hover:bg-[#0a5c1f] hover:text-white sm:px-6 sm:text-[0.92rem]`}
+                  className={`${heroFont} group flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0a5c1f] bg-white px-4 text-[0.84rem] font-semibold whitespace-nowrap text-[#141414] transition-colors hover:bg-[#0a5c1f] hover:text-white sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
                 >
                   <PhoneIcon className="size-[1.1rem] text-[#0a5c1f] group-hover:text-white" strokeWidth={2} />
                   <span className="sm:hidden">{page.hero.callShort}</span>
@@ -420,8 +408,8 @@ export async function LandingPageView({ page }: { page: Content }) {
           <div className={`${frame} relative py-16 text-center lg:py-20`}>
             <h2 id="lp-close" className={`${h2} mx-auto max-w-[34rem]`}>{page.closing.title}</h2>
             <p className="mx-auto mt-3 max-w-[32rem] text-[1.05rem] leading-[1.6] text-white/80">{page.closing.body}</p>
-            {/* Same pill buttons as the hero, in one row; phones use short labels so all three fit. */}
-            <div className={`${heroFont} mx-auto mt-7 grid max-w-[34rem] grid-cols-[1.35fr_1fr_1.15fr] gap-2 sm:flex sm:max-w-none sm:justify-center sm:gap-3`}>
+            {/* Same pill buttons as the hero, in one row: quote and call (WhatsApp is on the floating buttons). */}
+            <div className={`${heroFont} mx-auto mt-7 grid max-w-[24rem] grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:justify-center sm:gap-3`}>
               <a
                 href="#quote"
                 className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#3d9f25] px-3 text-[0.82rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(0,0,0,0.7)] transition-colors hover:bg-[#2f8a1b] sm:px-6 sm:text-[0.92rem]"
@@ -437,21 +425,13 @@ export async function LandingPageView({ page }: { page: Content }) {
                 <span className="sm:hidden">Call</span>
                 <span className="max-sm:hidden">{s.phoneDisplay}</span>
               </a>
-              <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-3 text-[0.82rem] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#1fb957] sm:px-6 sm:text-[0.92rem]"
-              >
-                <WhatsAppIcon className="size-[1.1rem] shrink-0" /> WhatsApp
-              </a>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="bg-[#012616] text-white/70">
-        <div className={`${frame} flex flex-col gap-4 pt-8 pb-[calc(6rem+env(safe-area-inset-bottom))] text-[0.83rem] leading-[1.6] sm:flex-row sm:items-end sm:justify-between lg:pb-8`}>
+        <div className={`${frame} flex flex-col gap-4 pt-8 pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-[0.83rem] leading-[1.6] sm:flex-row sm:items-end sm:justify-between lg:pb-8`}>
           <div>
             <p className={`${heroFont} font-bold text-white`}>{s.legalName}</p>
             {head && <p className="mt-1 max-w-[30rem]">{head.lines.join(" ")}</p>}
@@ -472,7 +452,7 @@ export async function LandingPageView({ page }: { page: Content }) {
         </p>
       </QuoteDialog>
 
-      <LandingActionBar phoneHref={s.phoneHref} whatsappHref={wa} quoteLabel="Free quote" />
+      <LandingFloaters phoneHref={s.phoneHref} phoneDisplay={s.phoneDisplay} whatsappHref={wa} />
     </>
   );
 }
