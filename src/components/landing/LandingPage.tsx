@@ -10,25 +10,40 @@ import { QuoteDialog } from "@/components/landing/QuoteDialog";
 import {
   AcIcon,
   AwardIcon,
+  BankIcon,
   BatteryIcon,
   BuildingIcon,
+  CalendarCheckIcon,
   ClipboardCheckIcon,
   ChevronIcon,
   ChipIcon,
   DesktopIcon,
+  DocumentIcon,
+  DriveEraseIcon,
+  FactoryIcon,
   FridgeIcon,
+  GovernmentIcon,
   LaptopIcon,
+  LayersIcon,
   LockIcon,
+  MagnetIcon,
   MobileIcon,
   PhoneIcon,
   PinIcon,
   PlugIcon,
   PrinterIcon,
+  RackIcon,
   RecycleIcon,
+  RouterIcon,
   SearchCheckIcon,
+  ServerIcon,
   ShieldIcon,
+  ShredIcon,
   SolarIcon,
   TagIcon,
+  ToolsIcon,
+  TowerIcon,
+  TruckIcon,
   TvIcon,
   UsersIcon,
   WarehouseIcon,
@@ -86,6 +101,22 @@ const icons: Record<LandingIcon, Icon> = {
   warehouse: WarehouseIcon,
   recycle: RecycleIcon,
   rupee: RupeeIcon,
+  truck: TruckIcon,
+  server: ServerIcon,
+  router: RouterIcon,
+  rack: RackIcon,
+  tower: TowerIcon,
+  magnet: MagnetIcon,
+  erase: DriveEraseIcon,
+  shred: ShredIcon,
+  document: DocumentIcon,
+  calendar: CalendarCheckIcon,
+  layers: LayersIcon,
+  tools: ToolsIcon,
+  bank: BankIcon,
+  factory: FactoryIcon,
+  government: GovernmentIcon,
+  users: UsersIcon,
 };
 
 /** Certification marks, named as on the homepage. */
@@ -126,10 +157,10 @@ export async function LandingPageView({ page }: { page: Content }) {
         id="lp-header"
         className="sticky top-0 z-40 border-b border-transparent bg-[#faf8f3]/92 backdrop-blur transition-shadow data-[scrolled]:border-[#ebe8e0] data-[scrolled]:shadow-[0_10px_30px_-22px_rgba(1,52,28,0.5)]"
       >
-        <div className={`${frame} flex h-16 items-center justify-between gap-4 lg:h-[4.6rem]`}>
+        <div className={`${frame} flex h-14 items-center justify-between gap-4 sm:h-16 lg:h-[4.6rem]`}>
           <Image src={logo} alt={s.legalName} priority unoptimized className="h-8 w-auto sm:h-9 lg:h-10" />
           {/* One button: Book Now opens the quote pop-up; calling is on the floating buttons. */}
-          <a href="#quote" className={`${heroFont} inline-flex h-10 items-center justify-center rounded-full bg-[#3d9f25] px-5 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_10px_22px_-12px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] lg:px-6 lg:text-[0.88rem]`}>
+          <a href="#quote" className={`${heroFont} inline-flex h-9 items-center justify-center rounded-full bg-[#3d9f25] px-5 text-[0.84rem] sm:h-10 font-bold whitespace-nowrap text-white shadow-[0_10px_22px_-12px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] lg:px-6 lg:text-[0.88rem]`}>
             {page.hero.ctaShort}
           </a>
         </div>
@@ -144,13 +175,13 @@ export async function LandingPageView({ page }: { page: Content }) {
             <path fill="#c3e3ad" opacity="0.6" d="M0 95c240-30 480-30 760 0s500 20 680-5v30H0Z" />
           </svg>
 
-          {/* Phones: headline, image, tiles, buttons (the design's order). Desktop: words, tiles and buttons left, image right. */}
-          <div className={`${frame} relative grid items-center gap-x-12 pt-5 pb-9 sm:pt-10 sm:pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-28`}>
+          {/* Phones: headline, image, tiles, buttons (the design's order), kept tight so the certifications show on the first screen. Desktop: words, tiles and buttons left, image right. */}
+          <div className={`${frame} relative grid items-center gap-x-12 pt-3 pb-4 sm:pt-10 sm:pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-28`}>
             {/* Phones and tablets: centred, in line with the image, tiles and buttons below; desktop: left beside the image. */}
             <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
               <h1
                 id="lp-title"
-                className={`${heroFont} text-[clamp(2.1rem,1.2rem+4vw,3.9rem)] leading-[1.07] font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
+                className={`${heroFont} text-[1.7rem] leading-[1.07] min-[400px]:text-[1.85rem] sm:text-[clamp(2.1rem,1.2rem+4vw,3.9rem)] font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
               >
                 {page.hero.title}{" "}
                 <span className="relative inline-block text-[#0a5c1f]">
@@ -160,47 +191,61 @@ export async function LandingPageView({ page }: { page: Content }) {
                   </svg>
                 </span>
               </h1>
-              <p className="mx-auto mt-5 max-w-[34rem] text-[1rem] leading-[1.55] text-[#2b2b2b] sm:mt-6 sm:text-[1.15rem] lg:mx-0">{page.hero.intro}</p>
+              <p className="mx-auto mt-3 max-w-[34rem] text-[0.92rem] leading-[1.5] text-[#2b2b2b] sm:mt-6 sm:leading-[1.55] sm:text-[1.15rem] lg:mx-0">{page.hero.intro}</p>
             </div>
 
-            <Image
-              src={page.hero.image}
-              alt={page.hero.imageAlt}
-              priority
-              quality={85}
-              sizes="(min-width: 1024px) 54rem, 100vw"
-              className="mt-3 h-auto w-full mix-blend-multiply [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent),linear-gradient(to_bottom,transparent,black_6%,black_94%,transparent)] sm:mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:w-[110%] lg:max-w-none lg:justify-self-start"
-            />
+            {/* Illustrations blend into the background with soft edges; photos sit in a rounded frame. */}
+            {page.hero.photo ? (
+              <Image
+                src={page.hero.image}
+                alt={page.hero.imageAlt}
+                priority
+                quality={85}
+                sizes="(min-width: 1024px) 38rem, 100vw"
+                className={`mt-3 w-full rounded-[1.25rem] object-cover sm:rounded-[1.75rem] shadow-[0_30px_60px_-34px_rgba(1,52,28,0.75)] sm:mt-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 ${
+                  page.hero.photo === "full" ? "h-auto lg:w-[112%] lg:max-w-none lg:justify-self-start" : "aspect-[16/10] sm:aspect-[4/3] lg:aspect-[5/4.4]"
+                }`}
+              />
+            ) : (
+              <Image
+                src={page.hero.image}
+                alt={page.hero.imageAlt}
+                priority
+                quality={85}
+                sizes="(min-width: 1024px) 54rem, 100vw"
+                className="mt-1 h-auto w-full mix-blend-multiply [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent),linear-gradient(to_bottom,transparent,black_6%,black_94%,transparent)] sm:mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:w-[110%] lg:max-w-none lg:justify-self-start"
+              />
+            )}
 
             <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
-              <ul className="mt-2 grid grid-cols-3 gap-2.5 sm:mt-4 sm:gap-4 lg:mt-8">
+              <ul className="mt-2.5 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-4 lg:mt-8">
                 {page.hero.pillars.map(({ icon, title, sub }) => {
                   const I = icons[icon];
                   return (
                     <li
                       key={title}
-                      className="flex flex-col items-center rounded-2xl bg-white px-1.5 py-3 text-center shadow-[0_0_0_1px_#edf0e8,0_18px_34px_-24px_rgba(1,52,28,0.45)] sm:px-3 sm:py-5"
+                      className="flex flex-col items-center rounded-2xl bg-white px-1 py-1.5 text-center shadow-[0_0_0_1px_#edf0e8,0_18px_34px_-24px_rgba(1,52,28,0.45)] sm:px-3 sm:py-5"
                     >
-                      <I className="size-9 text-[#0a5c1f] sm:size-11" strokeWidth={1.7} />
-                      <p className={`${heroFont} mt-2.5 text-[0.82rem] leading-tight font-bold text-[#141414] sm:text-[1rem]`}>{title}</p>
-                      <p className="mt-0.5 text-[0.78rem] leading-tight text-[#3a3a3a] sm:text-[0.92rem]">{sub}</p>
+                      <I className="size-6 text-[#0a5c1f] sm:size-11" strokeWidth={1.7} />
+                      <p className={`${heroFont} mt-1.5 text-[0.76rem] leading-tight font-bold text-[#141414] sm:mt-2.5 sm:text-[1rem]`}>{title}</p>
+                      <p className="mt-0.5 text-[0.7rem] leading-tight text-[#3a3a3a] sm:text-[0.92rem]">{sub}</p>
                     </li>
                   );
                 })}
               </ul>
 
               {/* Both buttons in one row; phones use the shorter labels. The first opens the quote pop-up. */}
-              <div id="lp-hero-cta" className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+              <div id="lp-hero-cta" className="mt-3 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
                 <a
                   href="#quote"
-                  className={`${heroFont} flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
+                  className={`${heroFont} flex h-11 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 sm:h-12 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
                 >
                   <span className="sm:hidden">{page.hero.ctaShort}</span>
                   <span className="max-sm:hidden">{page.hero.cta}</span>
                 </a>
                 <a
                   href={s.phoneHref}
-                  className={`${heroFont} group flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0a5c1f] bg-white px-4 text-[0.84rem] font-semibold whitespace-nowrap text-[#141414] transition-colors hover:bg-[#0a5c1f] hover:text-white sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
+                  className={`${heroFont} group flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] sm:h-12 border-[#0a5c1f] bg-white px-4 text-[0.84rem] font-semibold whitespace-nowrap text-[#141414] transition-colors hover:bg-[#0a5c1f] hover:text-white sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
                 >
                   <PhoneIcon className="size-[1.1rem] text-[#0a5c1f] group-hover:text-white" strokeWidth={2} />
                   <span className="sm:hidden">{page.hero.callShort}</span>
@@ -212,11 +257,11 @@ export async function LandingPageView({ page }: { page: Content }) {
         </section>
 
         {/* Certifications (logos and names) and the key figures, as on the homepage's phone layout. */}
-        <section aria-label="Certifications and key values" className="bg-[#faf8f3] pt-6 pb-10 sm:py-14">
+        <section aria-label="Certifications and key values" className="bg-[#faf8f3] pt-3 pb-10 sm:py-14">
           <div className={`${frame} grid items-center gap-8 lg:grid-cols-2 lg:gap-12`}>
             <div>
               <MobileLabel>Our Certifications</MobileLabel>
-              <ul className="mt-5 grid grid-cols-4">
+              <ul className="mt-3 grid grid-cols-4 sm:mt-5">
                 {certs.map((c, i) => (
                   <li
                     key={c.name}
@@ -224,8 +269,8 @@ export async function LandingPageView({ page }: { page: Content }) {
                       i > 0 ? "before:absolute before:top-2 before:bottom-2 before:left-0 before:w-px before:bg-[#e2dfd6]" : ""
                     }`}
                   >
-                    <Image src={c.src} alt={c.alt} sizes="120px" className="h-[3.1rem] w-auto object-contain sm:h-[3.8rem]" />
-                    <p className={`${heroFont} mt-2.5 text-[0.78rem] leading-tight font-bold whitespace-nowrap text-[#141414] max-[380px]:text-[0.7rem] sm:text-[0.9rem]`}>{c.name}</p>
+                    <Image src={c.src} alt={c.alt} sizes="120px" className="h-10 w-auto object-contain sm:h-[3.8rem]" />
+                    <p className={`${heroFont} mt-1.5 text-[0.78rem] leading-tight font-bold whitespace-nowrap sm:mt-2.5 text-[#141414] max-[380px]:text-[0.7rem] sm:text-[0.9rem]`}>{c.name}</p>
                     <p className="mt-1 text-[0.66rem] leading-snug font-medium text-[#474747] sm:text-[0.78rem]">{c.desc}</p>
                   </li>
                 ))}

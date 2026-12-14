@@ -1,6 +1,12 @@
 import type { StaticImageData } from "next/image";
 import ewasteToCash from "@/assets/images/lp-ewaste-to-cash.webp";
 import warehouse from "@/assets/images/gallery-collection.webp";
+import corporateBanner from "@/assets/images/lp-corporate-ewaste.webp";
+import serverRacks from "@/assets/images/handle-servers.webp";
+import degaussBanner from "@/assets/images/lp-hdd-degaussing.webp";
+import openDrive from "@/assets/images/data-hdd-open.webp";
+import demolitionBanner from "@/assets/images/lp-office-demolition.webp";
+import emptyOffice from "@/assets/images/service-office.webp";
 
 /**
  * Landing pages for paid ads, at /lp/chennai/<slug> (adLandingBase in
@@ -12,7 +18,8 @@ import warehouse from "@/assets/images/gallery-collection.webp";
  * phone layout (the client approved them for these pages); no Google or
  * Justdial logos.
  *
- * The hero image (old IT equipment traded for cash) was supplied by the client.
+ * The e-waste page's hero image (old IT equipment traded for cash) was
+ * supplied by the client, as were the banners on the other three pages.
  *
  * Wording is written for each page and is not shared with the service pages.
  */
@@ -40,7 +47,23 @@ export type LandingIcon =
   | "certified"
   | "warehouse"
   | "recycle"
-  | "rupee";
+  | "rupee"
+  | "truck"
+  | "server"
+  | "router"
+  | "rack"
+  | "tower"
+  | "magnet"
+  | "erase"
+  | "shred"
+  | "document"
+  | "calendar"
+  | "layers"
+  | "tools"
+  | "bank"
+  | "factory"
+  | "government"
+  | "users";
 
 export type LandingPage = {
   slug: string;
@@ -55,6 +78,12 @@ export type LandingPage = {
     intro: string;
     image: StaticImageData;
     imageAlt: string;
+    /**
+     * A photo or designed banner in a rounded frame, rather than an
+     * illustration on white: "cover" crops it to 4:3, "full" shows it whole
+     * (for client artwork with words in it).
+     */
+    photo?: "cover" | "full";
     /** Three tiles under the image. */
     pillars: { icon: LandingIcon; title: string; sub: string }[];
     /** Main button (opens the quote pop-up) and the call button beside it; phones show the short labels. */
@@ -217,6 +246,413 @@ export const landingPages: LandingPage[] = [
       cta: "Get my free quote",
     },
     whatsappText: "Hello SKV, I saw your ad. Please share a free quote for collecting my e-waste in Chennai.",
+  },  {
+    slug: "corporate-e-waste-recycling-service",
+    service: "Corporate E-Waste Recycling",
+    metaTitle: "Bulk IT Disposal for Companies, Chennai | Data Destroyed | SKV",
+    metaDescription:
+      "Retiring laptops, desktops or servers? SKV collects from your offices, destroys the data on every drive, buys back working machines and hands over papers for your audit file.",
+    hero: {
+      title: "Retiring Office IT?",
+      accent: "We Buy, Wipe & Recycle.",
+      intro: "Bulk IT pickup across Chennai, every drive wiped or destroyed, papers for your audit.",
+      image: corporateBanner,
+      imageAlt: "Office monitors, laptops, servers, switches and a printer, with green arrows to a rupee wallet and gold coins",
+      photo: "full",
+      pillars: [
+        { icon: "truck", title: "Bulk Pickup", sub: "From Every Site" },
+        { icon: "lock", title: "Data Erased", sub: "Before Disposal" },
+        { icon: "rupee", title: "Buyback", sub: "for Working Kit" },
+      ],
+      cta: "Request a Quote",
+      ctaShort: "Book Now",
+      call: "Speak to Our Team",
+      callShort: "Call Us",
+    },
+    form: {
+      title: "Get a corporate quote",
+      intro: "Share a contact name and number. We’ll ring to note your device counts, office locations and preferred dates.",
+      submit: "Request my quote",
+      note: "Quoting is free and doesn’t commit you to a booking.",
+    },
+    items: {
+      title: "Every kind of business IT, collected in bulk",
+      intro: "A rough count per device type is enough to start. Exact numbers get confirmed at handover.",
+      cta: "Quote my equipment",
+      list: [
+        { icon: "desktop", label: "Desktops & workstations" },
+        { icon: "laptop", label: "Business laptops" },
+        { icon: "server", label: "Servers & storage" },
+        { icon: "router", label: "Switches & routers" },
+        { icon: "rack", label: "Racks & cabinets" },
+        { icon: "battery", label: "UPS & inverter batteries" },
+        { icon: "printer", label: "Printers & copiers" },
+        { icon: "tv", label: "Monitors & screens" },
+        { icon: "mobile", label: "Company phones & tablets" },
+        { icon: "chip", label: "Hard drives & SSDs" },
+        { icon: "tower", label: "Telecom equipment" },
+        { icon: "plug", label: "Cabling & accessories" },
+      ],
+    },
+    audiences: {
+      title: "Built for teams that answer to auditors",
+      intro: "Whoever signs off the disposal gets a single partner and a clear paper trail.",
+      list: [
+        {
+          icon: "office",
+          title: "IT & corporate offices",
+          body: "Laptop refresh cycles, retired desktops and spare stock cleared without pausing the working day.",
+        },
+        {
+          icon: "bank",
+          title: "Banks & finance",
+          body: "Drives that held customer records are destroyed and documented, ready for any inspection.",
+        },
+        {
+          icon: "factory",
+          title: "Manufacturers",
+          body: "Plant PCs, control-room screens and backup batteries removed along with the admin block’s IT.",
+        },
+      ],
+    },
+    steps: {
+      title: "From asset list to certificate in three steps",
+      intro: "Scope and price are fixed with you before a single device is collected.",
+      cta: "Plan my IT disposal",
+      list: [
+        {
+          title: "Send your inventory",
+          body: "Device types, rough quantities and the office addresses involved, by form, phone or WhatsApp.",
+        },
+        {
+          title: "Approve the plan",
+          body: "We set out the data method for each device, the pickup dates and the price. Work begins once you sign off.",
+        },
+        {
+          title: "Handover and paperwork",
+          body: "Our crew loads and transports it all, usable machines go to buyback, and the remainder is recycled with records issued.",
+        },
+      ],
+    },
+    reasons: {
+      title: "Why Chennai companies pick SKV for IT disposal",
+      intro: "An authorised recycler that runs the data work, the logistics and the documents itself.",
+      image: serverRacks,
+      imageAlt: "Server racks with network switches and orange patch cables in a data room",
+      list: [
+        { icon: "erase", title: "Blancco wipes", body: "Machines headed for reuse are erased with Blancco, and each gets its own report." },
+        { icon: "shred", title: "Degauss or shred", body: "Drives being retired are degaussed or physically shredded instead." },
+        { icon: "users", title: "One coordinator", body: "A single contact schedules every site, vehicle and loading crew." },
+        { icon: "document", title: "Audit-ready files", body: "Certificates and handover lists that slot straight into your compliance records." },
+        { icon: "certified", title: "Credentials on file", body: "TNPCB-authorised collector holding R2v3 plus both ISO 9001 and ISO 14001." },
+        { icon: "warehouse", title: "Room for big refreshes", body: "More than 15 warehouses keep large lots secure until they are processed." },
+      ],
+    },
+    faq: {
+      title: "Questions from IT and admin teams",
+      list: [
+        {
+          q: "Can you collect from several offices?",
+          a: "Yes. Our Ambattur, Arumbakkam and Taramani branches schedule pickups for every site on your list.",
+        },
+        {
+          q: "Do you pay for old company laptops?",
+          a: "Machines that can still be used are wiped and offered for buyback, and you hear what they’re worth before anything is taken.",
+        },
+        {
+          q: "How is the data on our devices destroyed?",
+          a: "Devices going back into use get a Blancco wipe with an individual report; drives being retired are degaussed or shredded.",
+        },
+        {
+          q: "What documents do we receive afterwards?",
+          a: "A recycling certificate for the pickup, a Blancco report per erased device and destruction records for retired drives.",
+        },
+        {
+          q: "Will the collection disrupt our staff?",
+          a: "No. Dates are agreed with you in advance, and floors can be cleared one at a time while people carry on working.",
+        },
+        {
+          q: "Are you authorised to take company e-waste?",
+          a: "Yes. SKV is a TNPCB-authorised collector, so handing bulk IT to us gives you the authorised-handler record India’s e-waste rules call for.",
+        },
+      ],
+    },
+    closing: {
+      title: "Clearing out old IT this quarter?",
+      body: "Send your device list and you’ll get a pickup plan and a price in return.",
+      cta: "Request my quote",
+    },
+    whatsappText: "Hello SKV, I saw your ad. We have office IT equipment to dispose of in Chennai. Please share a quote.",
+  },
+  {
+    slug: "hard-disk-degaussing-service",
+    service: "Hard Disk Degaussing",
+    metaTitle: "Hard Drive Degaussing in Chennai | Documented Data Destruction | SKV",
+    metaDescription:
+      "Old hard drives still hold your data. SKV degausses them so nothing can be recovered, checks each one against your list and gives you a written record of destruction.",
+    hero: {
+      title: "Old Hard Drives Hold Your Data.",
+      accent: "Destroy It for Good.",
+      intro: "We degauss retired drives so no file can be recovered, then give you written proof.",
+      image: degaussBanner,
+      imageAlt: "Hard drive going into a degaussing machine beside a stack of drives and a sign reading data permanently destroyed",
+      photo: "full",
+      pillars: [
+        { icon: "magnet", title: "Degaussed", sub: "Beyond Recovery" },
+        { icon: "search", title: "Checked", sub: "Against Your List" },
+        { icon: "document", title: "Proof", sub: "on Paper" },
+      ],
+      cta: "Book Degaussing",
+      ctaShort: "Book Now",
+      call: "Ask an Expert",
+      callShort: "Call Us",
+    },
+    form: {
+      title: "Book your degaussing",
+      intro: "Give us a name and number. We’ll call to ask how many drives you have and where they’re kept.",
+      submit: "Book degaussing",
+      note: "The quote is free. Collection is arranged only after you approve it.",
+    },
+    items: {
+      title: "Drives and media we make unreadable",
+      intro: "Loose or still fitted, working or long dead. SSDs aren’t magnetic, so those are erased or shredded instead.",
+      cta: "Quote my drives",
+      list: [
+        { icon: "desktop", label: "Desktop & laptop drives" },
+        { icon: "server", label: "Server & NAS drives" },
+        { icon: "chip", label: "External backup drives" },
+        { icon: "layers", label: "Backup tapes" },
+        { icon: "printer", label: "Copier & printer disks" },
+        { icon: "magnet", label: "Failed or dead disks" },
+      ],
+    },
+    audiences: {
+      title: "When a drive must never be read again",
+      intro: "For anyone holding records they are bound to protect.",
+      list: [
+        {
+          icon: "bank",
+          title: "Banks & insurers",
+          body: "Account and transaction data on retired branch PCs and servers, destroyed with a record for compliance.",
+        },
+        {
+          icon: "office",
+          title: "IT & back offices",
+          body: "Batches of disks pulled during a laptop refresh or a server swap, handled in one collection.",
+        },
+        {
+          icon: "government",
+          title: "Public offices",
+          body: "Departments that need disposal they can prove, with every drive matched to its serial number.",
+        },
+      ],
+    },
+    steps: {
+      title: "Degaussed and documented in three steps",
+      intro: "Each drive is tracked from your desk to the degausser.",
+      cta: "Book my degaussing",
+      list: [
+        {
+          title: "Count your drives",
+          body: "Tell us the rough number, the drive types and the site, through the form, a call or WhatsApp.",
+        },
+        {
+          title: "We verify and collect",
+          body: "Serials get checked against your list, then the batch travels under secure handling.",
+        },
+        {
+          title: "Erased, recorded, recycled",
+          body: "Every drive passes through the degausser, the destruction is written up, and the spent shells are recycled.",
+        },
+      ],
+    },
+    reasons: {
+      title: "Why Chennai trusts SKV to destroy drive data",
+      intro: "A certified recycler running a documented chain, not a scrap dealer with a magnet.",
+      image: openDrive,
+      imageAlt: "Opened hard disk showing its silver platter and read arm",
+      list: [
+        { icon: "magnet", title: "Stronger than the drive", body: "A powerful magnetic pulse scrambles what’s stored, leaving recovery software nothing to find." },
+        { icon: "plug", title: "No power needed", body: "The disk doesn’t have to spin up, so damaged and failed drives are covered too." },
+        { icon: "search", title: "Nothing goes missing", body: "Counts and serial numbers are reconciled with your asset list first." },
+        { icon: "document", title: "Records for auditors", body: "A written record of each batch shows the data was destroyed." },
+        { icon: "shred", title: "SSDs handled too", body: "Flash storage a magnet can’t touch gets certified erasure or shredding." },
+        { icon: "certified", title: "Certified recycler", body: "R2v3, a standard that covers data security, alongside ISO and TNPCB approval." },
+      ],
+    },
+    faq: {
+      title: "Degaussing questions, answered",
+      list: [
+        {
+          q: "Can the data come back after degaussing?",
+          a: "No. The field wipes out the magnetic patterns your files were written in, so recovery tools are left with nothing to read.",
+        },
+        {
+          q: "Will the drive still work afterwards?",
+          a: "Usually not, as its factory tracks are wiped too. To reuse a drive, ask for certified software erasure instead.",
+        },
+        {
+          q: "Do broken drives need to power on?",
+          a: "No. Degaussing works on a disk that won’t start, so dead drives can go in the same batch.",
+        },
+        {
+          q: "Can you degauss SSDs?",
+          a: "SSDs keep data on chips rather than magnetic platters, so we destroy them by certified erasure or shredding.",
+        },
+        {
+          q: "What proof do we get?",
+          a: "Every batch is written up, so your compliance team holds evidence of destruction. Mention any format you need when booking.",
+        },
+        {
+          q: "What happens to the drives afterwards?",
+          a: "They’re taken apart, and their metal and components are recycled through our authorised channel.",
+        },
+      ],
+    },
+    closing: {
+      title: "Got a box of old drives in a cupboard?",
+      body: "Tell us how many and we’ll arrange a documented destruction.",
+      cta: "Book my degaussing",
+    },
+    whatsappText: "Hello SKV, I saw your ad. We have hard drives to degauss in Chennai. Please share a quote.",
+  },
+  {
+    slug: "office-demolition-service",
+    service: "Office Demolition",
+    metaTitle: "Office Clearance & IT Demolition, Chennai | One Crew | SKV",
+    metaDescription:
+      "Vacating an office? SKV strips out desks, partitions, ceilings, cabling and server rooms, wipes or destroys each drive and recycles the IT, scheduled around your move.",
+    hero: {
+      title: "Moving Out of Your Office?",
+      accent: "We Clear Every Floor.",
+      intro: "Furniture, interiors, cabling and IT cleared by one crew, with no data left on any drive.",
+      image: demolitionBanner,
+      imageAlt: "Workers in hard hats tearing down office partitions beside a pile of old computers and a green recycling bin",
+      photo: "full",
+      pillars: [
+        { icon: "tools", title: "Full Strip-Out", sub: "Interiors & IT" },
+        { icon: "lock", title: "Drives Wiped", sub: "or Destroyed" },
+        { icon: "calendar", title: "On Your Dates", sub: "Before Handover" },
+      ],
+      cta: "Plan My Clearance",
+      ctaShort: "Book Now",
+      call: "Call Our Team",
+      callShort: "Call Us",
+    },
+    form: {
+      title: "Plan your office clearance",
+      intro: "Leave your details and we’ll phone to discuss the address, the space and your handover date.",
+      submit: "Plan my clearance",
+      note: "Scoping the job is free, and you approve the plan before we start.",
+    },
+    items: {
+      title: "Everything between the floor and the ceiling",
+      intro: "Part of a floor or the entire building, taken out in a single coordinated job.",
+      cta: "Quote my clearance",
+      list: [
+        { icon: "desktop", label: "Workstations & desks" },
+        { icon: "office", label: "Cabins & glass partitions" },
+        { icon: "layers", label: "False ceiling grids" },
+        { icon: "tools", label: "Raised floors & carpet tiles" },
+        { icon: "plug", label: "Data & power cabling" },
+        { icon: "rack", label: "Server racks" },
+        { icon: "battery", label: "UPS & battery backups" },
+        { icon: "router", label: "Switches & routers" },
+        { icon: "printer", label: "Printers & copiers" },
+        { icon: "tv", label: "Monitors & screens" },
+        { icon: "laptop", label: "PCs & laptops" },
+        { icon: "chip", label: "Drives & storage media" },
+      ],
+    },
+    audiences: {
+      title: "Offices we empty across Chennai",
+      intro: "Whether it’s a small branch or several floors of a tech park.",
+      list: [
+        {
+          icon: "office",
+          title: "Companies relocating",
+          body: "Floors handed back after a move or merger, stripped to a bare shell on schedule.",
+        },
+        {
+          icon: "bank",
+          title: "Bank branches closing",
+          body: "Counters, cabins and the branch’s IT removed, with customer data destroyed first.",
+        },
+        {
+          icon: "server",
+          title: "Server room shutdowns",
+          body: "Racks, UPS units and network wiring unplugged and hauled out during the same visit.",
+        },
+      ],
+    },
+    steps: {
+      title: "How we empty your office in three steps",
+      intro: "Worked back from your handover date, so nothing is left to the last day.",
+      cta: "Plan my clearance",
+      list: [
+        {
+          title: "Describe the space",
+          body: "Share the address, the approximate floor area and what must go. The form, WhatsApp or a phone call all work.",
+        },
+        {
+          title: "Fix scope and dates",
+          body: "We agree what comes out, the method for each drive and a phased schedule that fits your move.",
+        },
+        {
+          title: "Strip, clear, recycle",
+          body: "The crew dismantles the fit-out, removes the debris and sends the IT for recycling or buyback.",
+        },
+      ],
+    },
+    reasons: {
+      title: "Why Chennai offices hire SKV to clear out",
+      intro: "One contractor for the dismantling and the technology, instead of three to coordinate.",
+      image: emptyOffice,
+      imageAlt: "Cleared office floor with tall windows and a single meeting table",
+      list: [
+        { icon: "tools", title: "One crew, one plan", body: "Walls, ceilings and flooring go out with the PCs and servers, on a single schedule." },
+        { icon: "lock", title: "Data dealt with", body: "Any drive found in a desk or rack is wiped or destroyed before the IT leaves." },
+        { icon: "calendar", title: "Phased around your move", body: "Teams keep working until their area is empty, then that area is cleared." },
+        { icon: "recycle", title: "Responsible disposal", body: "Rubble leaves for green disposal, while electronics go to authorised recycling." },
+        { icon: "rupee", title: "Value from working kit", body: "Computers with resale value can go to buyback after a full wipe." },
+        { icon: "certified", title: "Licensed for e-waste", body: "A TNPCB-authorised collector, certified to R2v3 and ISO standards." },
+      ],
+    },
+    faq: {
+      title: "Before you book an office clearance",
+      list: [
+        {
+          q: "Can you clear the office while staff are still there?",
+          a: "Yes. The work is phased, so each area is cleared once its team has moved out.",
+        },
+        {
+          q: "Do you remove raised floors and cabling?",
+          a: "Yes. Floor panels, carpet tiles, cable trays and the wiring underneath all come out with the rest of the fit-out.",
+        },
+        {
+          q: "What happens to the computers left behind?",
+          a: "We wipe or destroy the drives first. Usable machines can then go to buyback, and the rest is recycled through an authorised process.",
+        },
+        {
+          q: "Do you work in tech parks?",
+          a: "Yes, along with multi-tenant blocks and standalone buildings. We even run a branch inside TIDEL Park, Taramani.",
+        },
+        {
+          q: "Can you take out a server room?",
+          a: "Yes. Racks, UPS units, switches and their cabling are disconnected and removed in the same job.",
+        },
+        {
+          q: "When should we get in touch?",
+          a: "Once your handover date is fixed, so the work can be planned backwards from that day.",
+        },
+      ],
+    },
+    closing: {
+      title: "Handover date coming up?",
+      body: "Tell us about the space and we’ll plan the clearance around it.",
+      cta: "Plan my clearance",
+    },
+    whatsappText: "Hello SKV, I saw your ad. Please share a quote to clear our office in Chennai.",
   },
 ];
 
