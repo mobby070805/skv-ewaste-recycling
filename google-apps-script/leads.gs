@@ -9,7 +9,7 @@
  *
  * Every booking submitted on the website is added as a new row on the
  * "Leads" tab (created with headings on the first lead), and a copy is
- * emailed to NOTIFY_EMAIL. The "Status" column starts as "New" for the sales
+ * emailed to NOTIFY_EMAIL, with NOTIFY_CC copied in. The "Status" column starts as "New" for the sales
  * team to update.
  *
  * Bookings from the ad landing pages (/lp/…) go to the "Ads Leads" tab
@@ -21,8 +21,12 @@
 const SECRET = "PASTE-THE-SAME-SECRET-AS-THE-WEBSITE";
 const SHEET_NAME = "Leads";
 const ADS_SHEET_NAME = "Ads Leads";
-/** Where each new lead is emailed. Separate several addresses with commas. */
-const NOTIFY_EMAIL = "info@skvewaste.com";
+/**
+ * Where each new lead is emailed, website and ad leads alike. Separate
+ * several addresses with commas; NOTIFY_CC can be left as "".
+ */
+const NOTIFY_EMAIL = "info@skvewaste.com,venkatesh@skvewaste.com";
+const NOTIFY_CC = "vencky2020@gmail.com";
 const TIMEZONE = "Asia/Kolkata";
 
 const HEADERS = [
@@ -111,7 +115,7 @@ function tab(name, headers) {
 }
 
 /**
- * Emails the lead to NOTIFY_EMAIL. The row is already saved, so a mail
+ * Emails the lead to NOTIFY_EMAIL, copying NOTIFY_CC. The row is already saved, so a mail
  * problem (e.g. the daily sending limit) is logged and never loses the lead.
  */
 function notify(lead, received, sheet, fromAd) {
@@ -133,6 +137,7 @@ function notify(lead, received, sheet, fromAd) {
   try {
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
+      cc: NOTIFY_CC,
       subject: (fromAd ? "New ad lead: " : "New website lead: ") + name + " (" + phone + ")",
       body: lines.join(String.fromCharCode(10)),
       name: "SKV Website",
