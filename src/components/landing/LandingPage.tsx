@@ -155,7 +155,7 @@ export async function LandingPageView({ page }: { page: Content }) {
       <LandingHeaderShadow />
       <header
         id="lp-header"
-        className="sticky top-0 z-40 border-b border-transparent bg-[#faf8f3]/92 backdrop-blur transition-shadow data-[scrolled]:border-[#ebe8e0] data-[scrolled]:shadow-[0_10px_30px_-22px_rgba(1,52,28,0.5)]"
+        className="sticky top-0 z-40 border-b border-transparent bg-white/92 backdrop-blur transition-shadow data-[scrolled]:border-[#ebe8e0] data-[scrolled]:shadow-[0_10px_30px_-22px_rgba(1,52,28,0.5)]"
       >
         <div className={`${frame} flex h-14 items-center justify-between gap-4 sm:h-16 lg:h-[4.6rem]`}>
           <Image src={logo} alt={s.legalName} priority unoptimized className="h-8 w-auto sm:h-9 lg:h-10" />
@@ -168,15 +168,11 @@ export async function LandingPageView({ page }: { page: Content }) {
 
       <main>
         {/* Hero, as in the client's design: headline, image, three tiles and two buttons. The form opens in a pop-up (QuoteDialog). */}
-        <section aria-labelledby="lp-title" className="relative overflow-hidden bg-gradient-to-b from-white via-[#f7faf3] to-[#eef6e8]">
-          <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-40 size-[30rem] rounded-full bg-[#e5f3d7]/70 blur-3xl" />
-          <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-7 w-full text-[#d7ecc8] sm:h-16 lg:h-24">
-            <path fill="currentColor" d="M0 70c180-40 420-60 720-20s540 30 720-10v80H0Z" />
-            <path fill="#c3e3ad" opacity="0.6" d="M0 95c240-30 480-30 760 0s500 20 680-5v30H0Z" />
-          </svg>
+        <section aria-labelledby="lp-title" className="relative overflow-hidden bg-white">
+          {/* Plain white, so the green buttons stand out. */}
 
           {/* Phones: headline, image, tiles, buttons (the design's order), kept tight so the certifications show on the first screen. Desktop: words, tiles and buttons left, image right. */}
-          <div className={`${frame} relative grid items-center gap-x-12 pt-3 pb-4 sm:pt-10 sm:pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-28`}>
+          <div className={`${frame} relative grid items-center gap-x-12 pt-3 pb-4 sm:pt-10 sm:pb-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-20`}>
             {/* Phones and tablets: centred, in line with the image, tiles and buttons below; desktop: left beside the image. */}
             <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
               <h1
