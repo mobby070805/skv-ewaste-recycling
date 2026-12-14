@@ -9,6 +9,8 @@
  * WhatsApp instead.
  */
 
+import { adLandingBase } from "@/lib/pages";
+
 const LIMITS = {
   name: 120,
   company: 160,
@@ -73,6 +75,7 @@ export async function POST(request: Request) {
       ...lead,
       channel: "Website form",
       page: referer.slice(0, 200),
+      ...adDetails(referer),
     },
   };
 
@@ -95,4 +98,29 @@ export async function POST(request: Request) {
     console.error("[leads] sheet request failed:", err);
     return json({ ok: false, error: "Could not record lead" }, 502);
   }
+}
+
+/**
+ * Leads sent from an ad landing page (/lp/…) are marked as ad leads, so the
+ * sheet's script files them on its "Ads Leads" tab, with the campaign details
+ * the ad link carried (utm_* tags and Google's click ID).
+ */
+function adDetails(referer: string) {
+  let url: URL;
+  try {
+    url = new URL(referer);
+  } catch {
+    return {};
+  }
+  if (!url.pathname.startsWith(adLandingBase)) return {};
+  const q = (key: string) => (url.searchParams.get(key) ?? "").slice(0, 120);
+  return {
+    channel: "Ad landing page",
+    source: "ads",
+    landingPage: url.pathname,
+    utmSource: q("utm_source"),
+    utmCampaign: q("utm_campaign"),
+    utmTerm: q("utm_term"),
+    gclid: q("gclid"),
+  };
 }

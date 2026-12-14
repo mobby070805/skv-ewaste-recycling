@@ -11,10 +11,16 @@
  * "Leads" tab (created with headings on the first lead), and a copy is
  * emailed to NOTIFY_EMAIL. The "Status" column starts as "New" for the sales
  * team to update.
+ *
+ * Bookings from the ad landing pages (/lp/…) go to the "Ads Leads" tab
+ * instead, with the campaign details from the ad link. Run
+ * createAdsLeadsTab once from the editor to add that tab straight away;
+ * otherwise it is created with the first ad lead.
  */
 
 const SECRET = "PASTE-THE-SAME-SECRET-AS-THE-WEBSITE";
 const SHEET_NAME = "Leads";
+const ADS_SHEET_NAME = "Ads Leads";
 /** Where each new lead is emailed. Separate several addresses with commas. */
 const NOTIFY_EMAIL = "info@skvewaste.com";
 const TIMEZONE = "Asia/Kolkata";
@@ -34,6 +40,21 @@ const HEADERS = [
 ];
 const FIELDS = ["name", "company", "phone", "email", "service", "location", "message", "channel", "page"];
 
+const ADS_HEADERS = [
+  "Received (IST)",
+  "Name",
+  "Phone",
+  "Service",
+  "Location",
+  "Landing page",
+  "Ad source",
+  "Campaign",
+  "Keyword",
+  "Google click ID",
+  "Status",
+];
+const ADS_FIELDS = ["name", "phone", "service", "location", "landingPage", "utmSource", "utmCampaign", "utmTerm", "gclid"];
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -41,11 +62,13 @@ function doPost(e) {
     const body = JSON.parse(e.postData.contents);
     if (!SECRET || body.secret !== SECRET) return reply({ ok: false, error: "unauthorised" });
 
-    const sheet = leadsSheet();
     const lead = body.lead || {};
+    const fromAd = lead.source === "ads";
+    const sheet = fromAd ? adsSheet() : leadsSheet();
+    const fields = fromAd ? ADS_FIELDS : FIELDS;
     const received = Utilities.formatDate(new Date(), TIMEZONE, "yyyy-MM-dd HH:mm");
-    sheet.appendRow([received].concat(FIELDS.map((k) => cell(lead[k]))).concat(["New"]));
-    notify(lead, received, sheet);
+    sheet.appendRow([received].concat(fields.map((k) => cell(lead[k]))).concat(["New"]));
+    notify(lead, received, sheet, fromAd);
     return reply({ ok: true });
   } catch (err) {
     return reply({ ok: false, error: String(err) });
@@ -60,13 +83,29 @@ function doGet() {
 }
 
 function leadsSheet() {
+  const isNew = !SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  const sheet = tab(SHEET_NAME, HEADERS);
+  if (isNew) sheet.setColumnWidth(8, 360);
+  return sheet;
+}
+
+function adsSheet() {
+  return tab(ADS_SHEET_NAME, ADS_HEADERS);
+}
+
+/** Run once from the editor (select it, then Run) to add the "Ads Leads" tab before the first ad lead. */
+function createAdsLeadsTab() {
+  adsSheet();
+}
+
+/** The named tab, created with a bold, frozen heading row if it doesn't exist or is empty. */
+function tab(name, headers) {
   const book = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = book.getSheetByName(SHEET_NAME) || book.insertSheet(SHEET_NAME);
+  const sheet = book.getSheetByName(name) || book.insertSheet(name);
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
+    sheet.appendRow(headers);
     sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#e5f3d7");
-    sheet.setColumnWidth(8, 360);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#e5f3d7");
   }
   return sheet;
 }
@@ -75,12 +114,12 @@ function leadsSheet() {
  * Emails the lead to NOTIFY_EMAIL. The row is already saved, so a mail
  * problem (e.g. the daily sending limit) is logged and never loses the lead.
  */
-function notify(lead, received, sheet) {
+function notify(lead, received, sheet, fromAd) {
   if (!NOTIFY_EMAIL) return;
   const name = String(lead.name || "").trim();
   const phone = String(lead.phone || "").trim();
   const lines = [
-    "New booking from the website",
+    fromAd ? "New booking from an ad landing page" : "New booking from the website",
     "",
     "Name: " + name,
     "Phone: " + phone,
@@ -88,13 +127,13 @@ function notify(lead, received, sheet) {
     "Service: " + (String(lead.service || "").trim() || "General enquiry"),
     "Page: " + (String(lead.page || "").trim() || "Unknown"),
     "Received: " + received + " IST",
-    "",
-    "Leads sheet: " + sheet.getParent().getUrl(),
   ];
+  if (fromAd) lines.push("Campaign: " + (String(lead.utmCampaign || "").trim() || "Not tagged"));
+  lines.push("", "Leads sheet: " + sheet.getParent().getUrl());
   try {
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
-      subject: "New website lead: " + name + " (" + phone + ")",
+      subject: (fromAd ? "New ad lead: " : "New website lead: ") + name + " (" + phone + ")",
       body: lines.join(String.fromCharCode(10)),
       name: "SKV Website",
     });

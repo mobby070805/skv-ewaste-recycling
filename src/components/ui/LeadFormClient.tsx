@@ -25,7 +25,20 @@ type Status = "idle" | "sending" | "sent" | "error";
  * own). A homepage service card's link selects its service through
  * SELECT_SERVICE_EVENT.
  */
-export function LeadFormClient({ defaultService = "", contact: site }: { defaultService?: string; contact: Contact }) {
+export function LeadFormClient({
+  defaultService = "",
+  submitLabel = "Book Now",
+  compact = false,
+  contact: site,
+}: {
+  defaultService?: string;
+  /** Text on the submit button; the ad landing pages use their own. */
+  submitLabel?: string;
+  /** Ad landing pages: tighter spacing and no service dropdown (the page's service is sent), so the button fits on a phone's first screen. */
+  compact?: boolean;
+  contact: Contact;
+}) {
+  const input = compact ? field.replace("mt-2 ", "mt-1.5 ").replace("py-3 ", "py-2.5 ") : field;
   const [status, setStatus] = useState<Status>("idle");
   const [service, setService] = useState<string>(defaultService);
   const [name, setName] = useState("");
@@ -55,6 +68,10 @@ export function LeadFormClient({ defaultService = "", contact: site }: { default
       });
       const out = (await res.json().catch(() => null)) as { ok?: boolean } | null;
       if (res.ok && out?.ok) {
+        // For Google Tag Manager: a "generate_lead" event lets an ads conversion tag count real submissions.
+        const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+        w.dataLayer = w.dataLayer ?? [];
+        w.dataLayer.push({ event: "generate_lead", lead_service: service || "Not specified", lead_page: window.location.pathname });
         setName(String(data.name ?? "").trim().split(/\s+/)[0] ?? "");
         setStatus("sent");
         form.reset();
@@ -91,7 +108,7 @@ export function LeadFormClient({ defaultService = "", contact: site }: { default
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form onSubmit={onSubmit} className={compact ? "space-y-3.5" : "space-y-5"}>
       {/* Spam trap: hidden from people, often filled in by bots */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="lead-website">Website</label>
@@ -101,7 +118,7 @@ export function LeadFormClient({ defaultService = "", contact: site }: { default
         <label htmlFor="lead-name" className={labelCls}>
           Name <span aria-hidden="true">*</span>
         </label>
-        <input id="lead-name" name="name" required minLength={2} autoComplete="name" className={field} />
+        <input id="lead-name" name="name" required minLength={2} autoComplete="name" className={input} />
       </div>
       <div>
         <label htmlFor="lead-phone" className={labelCls}>
@@ -116,10 +133,10 @@ export function LeadFormClient({ defaultService = "", contact: site }: { default
           autoComplete="tel"
           pattern="[0-9+\s\-\(\)]{7,}"
           title="Please enter a valid phone number"
-          className={field}
+          className={input}
         />
       </div>
-      <div>
+      <div className={compact ? "hidden" : undefined}>
         <label htmlFor="lead-service" className={labelCls}>
           Service
         </label>
@@ -127,7 +144,7 @@ export function LeadFormClient({ defaultService = "", contact: site }: { default
           id="lead-service"
           value={service}
           onChange={(e) => setService(e.target.value)}
-          className={`${field} ${service ? "" : "text-[#8f8f8f]"}`}
+          className={`${input} ${service ? "" : "text-[#8f8f8f]"}`}
         >
           <option value="">Select a service</option>
           {mainServices.map((m) => (
@@ -146,12 +163,12 @@ export function LeadFormClient({ defaultService = "", contact: site }: { default
           name="location"
           autoComplete="address-level2"
           placeholder="Area or city"
-          className={field}
+          className={input}
         />
       </div>
 
       <button type="submit" disabled={status === "sending"} className={`${primaryBtn} w-full disabled:cursor-wait disabled:opacity-70`}>
-        {status === "sending" ? "Sending…" : "Book Now"}
+        {status === "sending" ? "Sending…" : submitLabel}
         {status !== "sending" && <span aria-hidden="true">→</span>}
       </button>
 

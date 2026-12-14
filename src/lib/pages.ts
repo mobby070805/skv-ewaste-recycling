@@ -31,11 +31,18 @@ export const livePages: { path: string; changeFrequency: ChangeFrequency; priori
 const livePaths = new Set(livePages.map((p) => p.path));
 
 /**
+ * Landing pages for paid ads (/lp/chennai/<service>, lib/landing-pages.ts).
+ * Kept out of the sitemap and marked noindex, so they
+ * never compete with the service pages in search.
+ */
+export const adLandingBase = "/lp/chennai/";
+
+/**
  * Sections whose pages come from the CMS: any single path under them is
  * allowed through (e.g. /blog/some-article, /chennai/some-landing-page). A
  * missing page shows the site's not-found page rather than redirecting home.
  */
-const cmsSections = ["/blog/", "/chennai/"];
+const cmsSections = ["/blog/", "/chennai/", adLandingBase];
 
 export const isLive = (path: string) =>
   livePaths.has(path) || cmsSections.some((s) => path.startsWith(s) && !path.slice(s.length).includes("/"));

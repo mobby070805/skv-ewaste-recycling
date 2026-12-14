@@ -1,0 +1,478 @@
+import Image from "next/image";
+import type { ComponentType, SVGProps } from "react";
+import iso9001 from "@/assets/images/cert-iso9001.webp";
+import iso14001 from "@/assets/images/cert-iso14001.webp";
+import r2 from "@/assets/images/cert-r2.webp";
+import tnpcb from "@/assets/images/cert-tnpcb.webp";
+import logo from "@/assets/images/skv-logo.webp";
+import { LandingActionBar, LandingHeaderShadow } from "@/components/landing/LandingClient";
+import { QuoteDialog } from "@/components/landing/QuoteDialog";
+import {
+  AcIcon,
+  AwardIcon,
+  BatteryIcon,
+  BuildingIcon,
+  ClipboardCheckIcon,
+  ChevronIcon,
+  ChipIcon,
+  DesktopIcon,
+  FridgeIcon,
+  LaptopIcon,
+  LockIcon,
+  MobileIcon,
+  PhoneIcon,
+  PinIcon,
+  PlugIcon,
+  PrinterIcon,
+  RecycleIcon,
+  SearchCheckIcon,
+  ShieldIcon,
+  SolarIcon,
+  TagIcon,
+  TvIcon,
+  UsersIcon,
+  WarehouseIcon,
+  WasherIcon,
+  WhatsAppIcon,
+} from "@/components/ui/Icons";
+import { LeadForm } from "@/components/ui/LeadForm";
+import { MobileLabel } from "@/components/ui/MobileLabel";
+import type { LandingIcon, LandingPage as Content } from "@/lib/landing-pages";
+import { getSettings, whatsappLink } from "@/lib/settings";
+
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+
+const HomeIcon: Icon = (p) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}>
+    <path d="M3.5 10.5 12 3.5l8.5 7M5.5 9v11.5h13V9" />
+    <path d="M10 20.5v-6h4v6" />
+  </svg>
+);
+
+const ShopIcon: Icon = (p) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}>
+    <path d="M4 9.5 5.5 4h13L20 9.5a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3 0Z" />
+    <path d="M5 11.5v9h14v-9M9.5 20.5v-5h5v5" />
+  </svg>
+);
+
+const RupeeIcon: Icon = (p) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}>
+    <circle cx="12" cy="12" r="9.5" />
+    <path d="M8.5 7.5h7M8.5 10.5h7M11 7.5c2.2 0 3.2 1.3 3.2 3s-1.3 3-3.7 3H8.5l5.5 4" />
+  </svg>
+);
+
+const icons: Record<LandingIcon, Icon> = {
+  desktop: DesktopIcon,
+  laptop: LaptopIcon,
+  tv: TvIcon,
+  mobile: MobileIcon,
+  battery: BatteryIcon,
+  ac: AcIcon,
+  fridge: FridgeIcon,
+  washer: WasherIcon,
+  printer: PrinterIcon,
+  plug: PlugIcon,
+  chip: ChipIcon,
+  solar: SolarIcon,
+  home: HomeIcon,
+  shop: ShopIcon,
+  office: BuildingIcon,
+  search: SearchCheckIcon,
+  tag: TagIcon,
+  lock: LockIcon,
+  shield: ShieldIcon,
+  certified: AwardIcon,
+  warehouse: WarehouseIcon,
+  recycle: RecycleIcon,
+  rupee: RupeeIcon,
+};
+
+/** Certification marks, named as on the homepage. */
+const certs = [
+  { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company", name: "ISO 9001", desc: "Quality Management" },
+  { src: iso14001, alt: "ISO 14001 Environmental Management System", name: "ISO 14001", desc: "Environmental Management" },
+  { src: r2, alt: "R2v3 Certified Responsible Recycling", name: "R2 Certified", desc: "Responsible Recycling" },
+  { src: tnpcb, alt: "Tamil Nadu Pollution Control Board (TNPCB)", name: "TNPCB", desc: "Authorised Collector" },
+];
+
+/** Icons for the four key figures, as in the homepage's strip. */
+const statIcons: Icon[] = [ClipboardCheckIcon, UsersIcon, BuildingIcon, PinIcon];
+
+/** Page width: narrower than the main site, so lines stay short and the form stays close. */
+const frame = "mx-auto w-full max-w-[76rem] px-5 sm:px-8";
+const heroFont = "font-[family-name:var(--font-hero)]";
+const h2 = "font-display text-[clamp(1.7rem,1.15rem+2vw,2.6rem)] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance";
+const lede = "mt-3 text-[1rem] leading-[1.65] text-[#4a4a4a] sm:text-[1.06rem]";
+const cta =
+  `${heroFont} inline-flex h-[3.4rem] items-center justify-center gap-2.5 rounded-xl bg-[#3d9f25] px-7 text-[0.95rem] font-bold text-white shadow-[0_16px_30px_-16px_rgba(1,52,28,0.95)] transition-colors hover:bg-[#2f8a1b]`;
+
+/**
+ * An ad landing page: one service, one goal. A header with no menu, the form
+ * beside the opening pitch, short persuasive sections that each end in a
+ * button back to the form, and on phones a Call / WhatsApp / Quote bar that
+ * never leaves the screen. No links lead away except the legal pages.
+ */
+export async function LandingPageView({ page }: { page: Content }) {
+  const s = await getSettings();
+  const wa = whatsappLink(s, page.whatsappText);
+  const head = s.offices.find((o) => o.headOffice) ?? s.offices[0];
+  const stats = s.stats.slice(0, 4);
+
+  return (
+    <>
+      <LandingHeaderShadow />
+      <header
+        id="lp-header"
+        className="sticky top-0 z-40 border-b border-transparent bg-[#faf8f3]/92 backdrop-blur transition-shadow data-[scrolled]:border-[#ebe8e0] data-[scrolled]:shadow-[0_10px_30px_-22px_rgba(1,52,28,0.5)]"
+      >
+        <div className={`${frame} flex h-16 items-center justify-between gap-4 lg:h-[4.6rem]`}>
+          <Image src={logo} alt={s.legalName} priority unoptimized className="h-8 w-auto sm:h-9 lg:h-10" />
+          <div className="flex items-center gap-3 sm:gap-5">
+            <a
+              href={s.phoneHref}
+              className={`${heroFont} flex items-center gap-2 text-[0.92rem] font-bold text-[#141414] hover:text-[#0a5c1f]`}
+              aria-label={`Call ${s.phoneDisplay}`}
+            >
+              <span className="grid size-10 place-items-center rounded-full bg-[#e5f3d7] text-[#0a5c1f]">
+                <PhoneIcon className="size-[1.15rem]" strokeWidth={2} />
+              </span>
+              <span className="max-sm:hidden">{s.phoneDisplay}</span>
+            </a>
+            <a href="#quote" className={`${cta} h-11 px-5 text-[0.85rem] max-lg:hidden`}>
+              {page.form.submit} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        {/* Hero, as in the client's design: headline, image, three tiles and two buttons. The form opens in a pop-up (QuoteDialog). */}
+        <section aria-labelledby="lp-title" className="relative overflow-hidden bg-gradient-to-b from-white via-[#f7faf3] to-[#eef6e8]">
+          <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-40 size-[30rem] rounded-full bg-[#e5f3d7]/70 blur-3xl" />
+          <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-7 w-full text-[#d7ecc8] sm:h-16 lg:h-24">
+            <path fill="currentColor" d="M0 70c180-40 420-60 720-20s540 30 720-10v80H0Z" />
+            <path fill="#c3e3ad" opacity="0.6" d="M0 95c240-30 480-30 760 0s500 20 680-5v30H0Z" />
+          </svg>
+
+          {/* Phones: headline, image, tiles, buttons (the design's order). Desktop: words, tiles and buttons left, image right. */}
+          <div className={`${frame} relative grid items-center gap-x-12 pt-5 pb-9 sm:pt-10 sm:pb-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pt-14 lg:pb-28`}>
+            {/* Phones and tablets: centred, in line with the image, tiles and buttons below; desktop: left beside the image. */}
+            <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
+              <h1
+                id="lp-title"
+                className={`${heroFont} text-[clamp(2.1rem,1.2rem+4vw,3.9rem)] leading-[1.07] font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
+              >
+                {page.hero.title}{" "}
+                <span className="relative inline-block text-[#0a5c1f]">
+                  {page.hero.accent}
+                  <svg aria-hidden="true" viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2 left-[8%] h-[0.28em] w-[88%] text-[#7cc35d]">
+                    <path d="M3 10C55 3 130 2 197 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                  </svg>
+                </span>
+              </h1>
+              <p className="mx-auto mt-5 max-w-[34rem] text-[1rem] leading-[1.55] text-[#2b2b2b] sm:mt-6 sm:text-[1.15rem] lg:mx-0">{page.hero.intro}</p>
+            </div>
+
+            <Image
+              src={page.hero.image}
+              alt={page.hero.imageAlt}
+              priority
+              quality={85}
+              sizes="(min-width: 1024px) 46rem, 100vw"
+              className="mt-3 h-auto w-full mix-blend-multiply sm:mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0"
+            />
+
+            <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+              <ul className="mt-2 grid grid-cols-3 gap-2.5 sm:mt-4 sm:gap-4 lg:mt-8">
+                {page.hero.pillars.map(({ icon, title, sub }) => {
+                  const I = icons[icon];
+                  return (
+                    <li
+                      key={title}
+                      className="flex flex-col items-center rounded-2xl bg-white px-1.5 py-3 text-center shadow-[0_0_0_1px_#edf0e8,0_18px_34px_-24px_rgba(1,52,28,0.45)] sm:px-3 sm:py-5"
+                    >
+                      <I className="size-9 text-[#0a5c1f] sm:size-11" strokeWidth={1.7} />
+                      <p className={`${heroFont} mt-2.5 text-[0.82rem] leading-tight font-bold text-[#141414] sm:text-[1rem]`}>{title}</p>
+                      <p className="mt-0.5 text-[0.78rem] leading-tight text-[#3a3a3a] sm:text-[0.92rem]">{sub}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {/* Both buttons in one row; phones use the shorter labels. The first opens the quote pop-up. */}
+              <div id="lp-hero-cta" className="mt-5 grid grid-cols-[1.55fr_1fr] gap-2.5 sm:flex sm:gap-3">
+                <a
+                  href="#quote"
+                  className={`${heroFont} flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:px-8 sm:text-[0.92rem]`}
+                >
+                  <span className="sm:hidden">{page.hero.ctaShort}</span>
+                  <span className="max-sm:hidden">{page.hero.cta}</span>
+                </a>
+                <a
+                  href={s.phoneHref}
+                  className={`${heroFont} group flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0a5c1f] bg-white px-4 text-[0.84rem] font-semibold whitespace-nowrap text-[#141414] transition-colors hover:bg-[#0a5c1f] hover:text-white sm:px-6 sm:text-[0.92rem]`}
+                >
+                  <PhoneIcon className="size-[1.1rem] text-[#0a5c1f] group-hover:text-white" strokeWidth={2} />
+                  <span className="sm:hidden">{page.hero.callShort}</span>
+                  <span className="max-sm:hidden">{page.hero.call}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Certifications (logos and names) and the key figures, as on the homepage's phone layout. */}
+        <section aria-label="Certifications and key values" className="bg-[#faf8f3] pt-6 pb-10 sm:py-14">
+          <div className={`${frame} grid items-center gap-8 lg:grid-cols-2 lg:gap-12`}>
+            <div>
+              <MobileLabel>Our Certifications</MobileLabel>
+              <ul className="mt-5 grid grid-cols-4">
+                {certs.map((c, i) => (
+                  <li
+                    key={c.name}
+                    className={`relative flex flex-col items-center px-1 text-center ${
+                      i > 0 ? "before:absolute before:top-2 before:bottom-2 before:left-0 before:w-px before:bg-[#e2dfd6]" : ""
+                    }`}
+                  >
+                    <Image src={c.src} alt={c.alt} sizes="120px" className="h-[3.1rem] w-auto object-contain sm:h-[3.8rem]" />
+                    <p className={`${heroFont} mt-2.5 text-[0.78rem] leading-tight font-bold whitespace-nowrap text-[#141414] max-[380px]:text-[0.7rem] sm:text-[0.9rem]`}>{c.name}</p>
+                    <p className="mt-1 text-[0.66rem] leading-snug font-medium text-[#474747] sm:text-[0.78rem]">{c.desc}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl bg-[#edf3e4] px-2 pt-5 pb-5 sm:px-4">
+              <MobileLabel>Our Key Values</MobileLabel>
+              <ul className="mt-4 grid grid-cols-4">
+                {stats.map((st, i) => {
+                  const I = statIcons[i % statIcons.length];
+                  return (
+                    <li
+                      key={st.label}
+                      className={`relative flex flex-col items-center px-1 text-center ${
+                        i > 0 ? "before:absolute before:top-1 before:bottom-1 before:left-0 before:w-px before:bg-[#d3dccb]" : ""
+                      }`}
+                    >
+                      <I className="size-8 text-[#2c8a35]" strokeWidth={1.5} />
+                      <p className={`${heroFont} mt-2 text-[1.2rem] leading-none font-extrabold tracking-[-0.02em] text-[#141414] sm:text-[1.45rem]`}>
+                        {st.value}
+                        {st.suffix}
+                      </p>
+                      <p className="mt-1.5 text-[0.7rem] leading-snug font-medium text-[#2b2b2b] sm:text-[0.8rem]">{st.label}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* What we collect */}
+        <section aria-labelledby="lp-items" className="bg-white py-14 sm:py-18 lg:py-22">
+          <div className={frame}>
+            <div className="mx-auto max-w-[40rem] text-center">
+              <h2 id="lp-items" className={`${h2} text-[#141414]`}>{page.items.title}</h2>
+              <p className={lede}>{page.items.intro}</p>
+            </div>
+            <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-9 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
+              {page.items.list.map(({ icon, label }) => {
+                const I = icons[icon];
+                return (
+                  <li
+                    key={label}
+                    className="flex items-center gap-2.5 rounded-2xl border border-[#ebe8e0] bg-[#faf8f3] px-2.5 py-2.5 transition-colors hover:border-[#bfe0ad] hover:bg-[#f3f9ee] sm:flex-col sm:gap-3 sm:px-3 sm:py-5 sm:text-center"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-[#0a5c1f] shadow-[0_6px_16px_-10px_rgba(1,52,28,0.6)] sm:size-12">
+                      <I className="size-5 sm:size-6" />
+                    </span>
+                    <span className={`${heroFont} text-[0.8rem] leading-snug font-semibold text-[#141414] sm:text-[0.84rem]`}>{label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-9 flex justify-center">
+              <a href="#quote" className={cta}>
+                {page.items.cta} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Who it's for */}
+        <section aria-labelledby="lp-who" className="bg-[#faf8f3] py-14 sm:py-18 lg:py-22">
+          <div className={frame}>
+            <div className="mx-auto max-w-[40rem] text-center">
+              <h2 id="lp-who" className={`${h2} text-[#141414]`}>{page.audiences.title}</h2>
+              <p className={lede}>{page.audiences.intro}</p>
+            </div>
+            <ul className="mt-9 grid gap-4 md:grid-cols-3">
+              {page.audiences.list.map(({ icon, title, body }) => {
+                const I = icons[icon];
+                return (
+                  <li key={title} className="rounded-2xl bg-white p-6 shadow-[0_0_0_1px_#ebe8e0,0_24px_40px_-34px_rgba(1,52,28,0.6)]">
+                    <span className="grid size-12 place-items-center rounded-xl bg-[#01341c] text-[#9fdc84]">
+                      <I className="size-6" />
+                    </span>
+                    <h3 className="mt-4 font-display text-[1.25rem] font-extrabold text-[#141414]">{title}</h3>
+                    <p className="mt-2 text-[0.97rem] leading-[1.6] text-[#4a4a4a]">{body}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section aria-labelledby="lp-steps" className="bg-white py-14 sm:py-18 lg:py-22">
+          <div className={frame}>
+            <div className="mx-auto max-w-[40rem] text-center">
+              <h2 id="lp-steps" className={`${h2} text-[#141414]`}>{page.steps.title}</h2>
+              <p className={lede}>{page.steps.intro}</p>
+            </div>
+            <ol className="relative mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
+              <span aria-hidden="true" className="absolute top-7 right-[16%] left-[16%] hidden border-t-2 border-dashed border-[#bfe0ad] md:block" />
+              {page.steps.list.map((st, i) => (
+                <li key={st.title} className="relative flex gap-4 rounded-2xl border border-[#ebe8e0] bg-white p-5 md:flex-col md:items-center md:border-0 md:bg-transparent md:p-0 md:text-center">
+                  <span className={`${heroFont} relative grid size-14 shrink-0 place-items-center rounded-full bg-[#01341c] text-[1.35rem] font-extrabold text-white ring-8 ring-white`}>
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[1.2rem] font-extrabold text-[#141414] md:mt-2">{st.title}</h3>
+                    <p className="mt-1.5 text-[0.96rem] leading-[1.6] text-[#4a4a4a] md:mx-auto md:max-w-[19rem]">{st.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 flex justify-center">
+              <a href="#quote" className={cta}>
+                {page.steps.cta} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Why SKV */}
+        <section aria-labelledby="lp-why" className="bg-[#faf8f3] py-14 sm:py-18 lg:py-22">
+          <div className={`${frame} grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14`}>
+            <div className="relative">
+              <Image
+                src={page.reasons.image}
+                alt={page.reasons.imageAlt}
+                quality={85}
+                sizes="(min-width: 1024px) 32rem, 100vw"
+                className="aspect-[4/3] w-full rounded-[1.5rem] object-cover shadow-[0_30px_60px_-40px_rgba(1,52,28,0.7)] lg:aspect-[4/4.4]"
+              />
+              <div className="absolute -bottom-5 left-5 rounded-2xl bg-[#01341c] px-5 py-4 text-white shadow-[0_18px_36px_-18px_rgba(1,52,28,0.9)] sm:left-8">
+                <p className={`${heroFont} text-[1.8rem] leading-none font-extrabold`}>
+                  {stats.find((x) => /warehouse/i.test(x.label))?.value ?? 15}+
+                </p>
+                <p className="mt-1 text-[0.8rem] font-medium text-white/90">Warehouses in our network</p>
+              </div>
+            </div>
+            <div>
+              <h2 id="lp-why" className={`${h2} text-[#141414]`}>{page.reasons.title}</h2>
+              <p className={lede}>{page.reasons.intro}</p>
+              <ul className="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                {page.reasons.list.map(({ icon, title, body }) => {
+                  const I = icons[icon];
+                  return (
+                    <li key={title} className="flex gap-3.5">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-[#0a5c1f] shadow-[0_0_0_1px_#e3e8dc]">
+                        <I className="size-[1.35rem]" />
+                      </span>
+                      <div>
+                        <h3 className="font-display text-[1.05rem] font-bold text-[#141414]">{title}</h3>
+                        <p className="mt-1 text-[0.93rem] leading-[1.55] text-[#4a4a4a]">{body}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Questions */}
+        <section aria-labelledby="lp-faq" className="bg-white py-14 sm:py-18 lg:py-22">
+          <div className={`${frame} max-w-[50rem]`}>
+            <h2 id="lp-faq" className={`${h2} text-center text-[#141414]`}>{page.faq.title}</h2>
+            <div className="mt-8 divide-y divide-[#ebe8e0] rounded-2xl border border-[#ebe8e0]">
+              {page.faq.list.map((f, i) => (
+                <details key={f.q} className="group px-5 sm:px-6" open={i === 0}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-display text-[1.05rem] font-bold text-[#141414] sm:text-[1.1rem]">{f.q}</h3>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#e5f3d7] text-[#0a5c1f] transition-transform group-open:rotate-180">
+                      <ChevronIcon className="size-4" strokeWidth={2} />
+                    </span>
+                  </summary>
+                  <p className="-mt-1 pb-5 text-[0.97rem] leading-[1.65] text-[#4a4a4a]">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Closing call to action */}
+        <section aria-labelledby="lp-close" className="relative overflow-hidden bg-[#01341c] text-white">
+          <div aria-hidden="true" className="pointer-events-none absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-[#0a5c1f]/70 blur-3xl" />
+          <div className={`${frame} relative py-16 text-center lg:py-20`}>
+            <h2 id="lp-close" className={`${h2} mx-auto max-w-[34rem]`}>{page.closing.title}</h2>
+            <p className="mx-auto mt-3 max-w-[32rem] text-[1.05rem] leading-[1.6] text-white/80">{page.closing.body}</p>
+            {/* Same pill buttons as the hero, in one row; phones use short labels so all three fit. */}
+            <div className={`${heroFont} mx-auto mt-7 grid max-w-[34rem] grid-cols-[1.35fr_1fr_1.15fr] gap-2 sm:flex sm:max-w-none sm:justify-center sm:gap-3`}>
+              <a
+                href="#quote"
+                className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#3d9f25] px-3 text-[0.82rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(0,0,0,0.7)] transition-colors hover:bg-[#2f8a1b] sm:px-6 sm:text-[0.92rem]"
+              >
+                <span className="sm:hidden">Free Quote</span>
+                <span className="max-sm:hidden">{page.closing.cta}</span>
+              </a>
+              <a
+                href={s.phoneHref}
+                className="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-white/80 px-3 text-[0.82rem] font-semibold whitespace-nowrap transition-colors hover:bg-white hover:text-[#01341c] sm:px-6 sm:text-[0.92rem]"
+              >
+                <PhoneIcon className="size-4 shrink-0" strokeWidth={2} />
+                <span className="sm:hidden">Call</span>
+                <span className="max-sm:hidden">{s.phoneDisplay}</span>
+              </a>
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-3 text-[0.82rem] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#1fb957] sm:px-6 sm:text-[0.92rem]"
+              >
+                <WhatsAppIcon className="size-[1.1rem] shrink-0" /> WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-[#012616] text-white/70">
+        <div className={`${frame} flex flex-col gap-4 pt-8 pb-[calc(6rem+env(safe-area-inset-bottom))] text-[0.83rem] leading-[1.6] sm:flex-row sm:items-end sm:justify-between lg:pb-8`}>
+          <div>
+            <p className={`${heroFont} font-bold text-white`}>{s.legalName}</p>
+            {head && <p className="mt-1 max-w-[30rem]">{head.lines.join(" ")}</p>}
+          </div>
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
+            <a href="/privacy-policy" className="underline-offset-4 hover:text-white hover:underline">Privacy policy</a>
+            <a href="/terms-of-use" className="underline-offset-4 hover:text-white hover:underline">Terms of use</a>
+          </p>
+        </div>
+      </footer>
+
+      <QuoteDialog title={page.form.title}>
+        <p className="mt-2 mb-5 text-[0.95rem] leading-[1.55] text-[#4a4a4a]">{page.form.intro}</p>
+        <LeadForm defaultService={page.service} submitLabel={page.form.submit} compact />
+        <p className="mt-4 flex items-start gap-2 text-[0.85rem] leading-[1.5] text-[#4a4a4a]">
+          <ShieldIcon className="mt-0.5 size-4 shrink-0 text-[#0a5c1f]" strokeWidth={1.8} />
+          {page.form.note}
+        </p>
+      </QuoteDialog>
+
+      <LandingActionBar phoneHref={s.phoneHref} whatsappHref={wa} quoteLabel="Free quote" />
+    </>
+  );
+}
