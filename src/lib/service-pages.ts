@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import industryData from "../../cms/data/industry-pages.json";
 import startingPages from "../../cms/data/service-pages.json";
 import { CMS_TAG, get, type CmsImage } from "@/lib/cms";
 import { pageDesigns } from "@/lib/page-designs";
@@ -17,6 +18,15 @@ import type { HeroPhoto, IconKey, PageFeature, PillarContent } from "@/lib/pilla
 
 export const servicePageBase = "/chennai/";
 export const servicePagePath = (slug: string) => `${servicePageBase}${slug}`;
+
+/**
+ * Industry pages (e.g. e-waste disposal for banks), at /industries/<slug>.
+ * Built like a service page but kept out of the CMS's service pages, so they
+ * never appear under /chennai/. Their copy is cms/data/industry-pages.json
+ * until industry pages are added to the CMS.
+ */
+export const industryPageBase = "/industries/";
+export const industryPagePath = (slug: string) => `${industryPageBase}${slug}`;
 
 type Card = { icon: IconKey; title: string; body: string };
 
@@ -140,10 +150,10 @@ const cards = (b: CmsServicePage["offer"]) => ({
   })),
 });
 
-function toPillar(p: CmsServicePage): PillarContent {
+function toPillar(p: CmsServicePage, base = servicePageBase): PillarContent {
   const i = p.industries;
   return {
-    path: servicePagePath(p.slug),
+    path: `${base}${p.slug}`,
     metaTitle: p.metaTitle || null,
     description: p.metaDescription,
     shareImage: p.shareImage ?? null,
@@ -284,6 +294,17 @@ export async function getServicePageList(): Promise<{ slug: string; updatedAt: s
   ];
 }
 
+const industryPages = industryData as CmsServicePage[];
+
+/** One industry page by its slug, or null if there is none. */
+export async function getIndustryPage(slug: string): Promise<PillarContent | null> {
+  const page = industryPages.find((p) => p.slug === slug);
+  return page ? toPillar(page, industryPageBase) : null;
+}
+
+/** Slugs of all industry pages. */
+export const getIndustryPageList = () => industryPages.map((p) => ({ slug: p.slug }));
+
 /**
  * Every live path: the site's fixed pages (lib/pages.ts) plus the published
  * service pages. Links that wait for their page, such as area chips and
@@ -291,5 +312,9 @@ export async function getServicePageList(): Promise<{ slug: string; updatedAt: s
  */
 export async function getLivePaths(): Promise<ReadonlySet<string>> {
   const pages = await getServicePageList();
-  return new Set([...livePages.map((p) => p.path), ...pages.map((p) => servicePagePath(p.slug))]);
+  return new Set([
+    ...livePages.map((p) => p.path),
+    ...pages.map((p) => servicePagePath(p.slug)),
+    ...getIndustryPageList().map((p) => industryPagePath(p.slug)),
+  ]);
 }

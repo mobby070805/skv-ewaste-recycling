@@ -45,7 +45,7 @@ export type AdRegion = (typeof adRegions)[number];
  * allowed through (e.g. /blog/some-article, /chennai/some-landing-page). A
  * missing page shows the site's not-found page rather than redirecting home.
  */
-const cmsSections = ["/blog/", "/chennai/", ...adRegions.map((r) => `${adLandingBase}${r}/`)];
+const cmsSections = ["/blog/", "/chennai/", "/industries/", ...adRegions.map((r) => `${adLandingBase}${r}/`)];
 
 export const isLive = (path: string) =>
   livePaths.has(path) || cmsSections.some((s) => path.startsWith(s) && !path.slice(s.length).includes("/"));

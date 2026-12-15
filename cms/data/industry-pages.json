@@ -1,0 +1,223 @@
+[
+  {
+    "title": "E-Waste Disposal for Banks in Chennai",
+    "slug": "banks",
+    "metaTitle": "E-Waste Disposal for Banks in Chennai | Secure Data Destruction",
+    "metaDescription": "Bank e-waste management in Chennai: branch PCs, servers and drives collected, customer data destroyed by erasure, degaussing or shredding, and records kept for your auditors.",
+    "breadcrumb": "E-Waste Disposal for Banks",
+    "eyebrow": "Bank E-Waste Management · Chennai",
+    "heroPoints": [
+      { "text": "Branch and back-office IT collected on agreed dates" },
+      { "text": "Customer data destroyed before anything is recycled" },
+      { "text": "Each drive checked against your serial list" },
+      { "text": "Destruction records your inspectors can read" }
+    ],
+    "primaryCta": "Request a Bank Pickup",
+    "whatsappText": "Hello SKV, we’re retiring IT from our bank branches in Chennai and need secure disposal. Please get in touch.",
+    "trustNotes": [
+      { "text": "Data destroyed first" },
+      { "text": "Records per batch" },
+      { "text": "TNPCB-authorised" }
+    ],
+    "hero": {
+      "photo": "bank-branch",
+      "imageAlt": "Illustration of a bank building, a branch computer and a hard drive beneath a green security shield",
+      "pill": "Proof for auditors",
+      "badge": { "icon": "lock", "title": "Data destroyed", "subtitle": "Erase, degauss or shred" },
+      "note": { "icon": "inspection", "title": "Serials matched", "subtitle": "Nothing unaccounted for" }
+    },
+    "why": {
+      "title": "Why Chennai banks trust SKV with their retired IT",
+      "intro": "A bank’s old computers still hold account numbers, statements and staff logins long after they are switched off. Our process is built around destroying that data and proving it was done.",
+      "reasons": [
+        { "icon": "lock", "title": "Data Gone Before Disposal", "body": "Each drive gets a Blancco wipe, a degausser or the shredder, depending on whether the machine will see another user." },
+        { "icon": "records", "title": "A Trail for Inspections", "body": "Erasure reports, destruction records and a recycling certificate give compliance a complete file." },
+        { "icon": "inspection", "title": "Counts That Reconcile", "body": "Serial numbers and asset tags are checked against your register, so no device goes missing on the way." },
+        { "icon": "certified", "title": "Licensed for This Work", "body": "TNPCB authorisation, plus R2v3, a recycling standard with data security written into it." }
+      ]
+    },
+    "steps": {
+      "title": "Bank e-waste in Chennai, from branch inventory to destruction record",
+      "intro": "Three stages, each one leaving paperwork behind it.",
+      "items": [
+        { "title": "List Devices and Branches", "body": "Send the equipment types, rough counts and branch addresses by form, phone or email.", "linkLabel": "Request a Pickup", "linkHref": "#quote" },
+        { "title": "Agree the Destruction Method", "body": "We confirm which devices get software erasure and which are degaussed or shredded, along with dates and price.", "linkLabel": "What We Collect", "linkHref": "#what-we-do" },
+        { "title": "Collect, Destroy, Record", "body": "Equipment is removed, its data destroyed, and the records and certificate go to your compliance team.", "linkLabel": "Bank FAQs", "linkHref": "#faq" }
+      ]
+    },
+    "offer": {
+      "title": "Branch and back-office equipment we take from Chennai banks",
+      "intro": "From one branch’s hardware refresh to a regional office clear-out.",
+      "items": [
+        { "icon": "computer", "title": "Branch PCs & Laptops", "body": "Teller, manager and back-office machines, with storage wiped or destroyed first.", "pagePath": null },
+        { "icon": "server", "title": "Servers & Storage", "body": "Branch servers and storage boxes, every drive dealt with before removal.", "pagePath": null },
+        { "icon": "magnet", "title": "Loose Drives & Tapes", "body": "Spare disks and archive tapes degaussed or shredded.", "pagePath": null },
+        { "icon": "printer", "title": "Printers & Scanners", "body": "Copiers and scanners, including the disks inside that keep page images.", "pagePath": null },
+        { "icon": "battery", "title": "UPS Batteries", "body": "Backup batteries from branch power systems, passed to authorised recyclers.", "pagePath": null },
+        { "icon": "rack", "title": "Network Gear & Racks", "body": "Switches, routers and cabinets from the branch comms room.", "pagePath": null }
+      ]
+    },
+    "services": null,
+    "industries": null,
+    "certifications": {
+      "title": "Credentials Chennai banks can verify before handing over e-waste",
+      "intro": "Bank procurement wants proof before any vendor gets near customer data. Here is SKV’s.",
+      "tnpcbNote": "TNPCB-authorised e-waste collector and bulk consumer",
+      "iso14001Note": "ISO 14001 certified for environmental management",
+      "iso9001Note": "ISO 9001:2015 certified for quality management",
+      "r2Note": "R2v3, the responsible recycling standard with data security requirements built in"
+    },
+    "branches": null,
+    "findUsTitle": "How Chennai banks and businesses rate SKV on Google and Justdial",
+    "linkOtherPages": false,
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Where customer data hides in a Chennai bank branch’s old equipment",
+        "intro": "It isn’t only on the teller’s PC. List these too when you plan a disposal.",
+        "points": [
+          { "title": "PCs and branch servers", "icon": "server", "body": "Account records, statements and scanned documents saved locally or on the branch server." },
+          { "title": "Printers and copiers", "icon": "printer", "body": "Built-in disks that quietly store copies of everything scanned or printed." },
+          { "title": "Tapes and external drives", "icon": "layers", "body": "Archives from old backup systems, often forgotten in a storeroom cupboard." }
+        ]
+      },
+      {
+        "layout": "comparison",
+        "title": "Erase or destroy: the right method for a Chennai bank’s drives",
+        "intro": "The choice depends on whether the hardware has another life ahead of it.",
+        "points": [
+          { "title": "Machine will be reused", "icon": "erase", "body": "Software erasure leaves the computer working and the data unrecoverable.\n- Blancco wipe of every drive\n- One report per device\n- Wiped machines may be bought back" },
+          { "title": "Drive is being retired", "icon": "shred", "body": "Physical methods make sure the media can never be read again.\n- Magnetic disks and tapes degaussed\n- SSDs and failed drives shredded\n- Destruction logged for the batch" }
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Bank e-waste in Chennai: what IT and compliance teams ask us",
+      "items": [
+        { "question": "Why do banks in Chennai choose SKV for e-waste disposal?", "answer": "Because data destruction comes first. Every drive is matched to your list, destroyed by the method its media needs, and recorded, all by a TNPCB-authorised, R2v3-certified recycler." },
+        { "question": "Can SKV clear a bank branch that is closing?", "answer": "Yes. Computers, servers, printers, UPS units and network gear are taken from the branch, and no drive leaves with data on it." },
+        { "question": "How does SKV protect customer data between pickup and destruction?", "answer": "Drives are counted against your serial list at collection and stay under secure handling until they are erased, degaussed or shredded." },
+        { "question": "Can SKV destroy backup tapes from a bank’s archive?", "answer": "Yes. Magnetic tape cartridges are degaussed like hard disks, and the destruction is recorded with the rest of the batch." },
+        { "question": "What is bank e-waste management?", "answer": "Handling a bank’s retired electronics end to end: tracking each asset, destroying the data on it, reusing what can be reused and recycling the rest through an authorised handler, with records at every stage." },
+        { "question": "Why do banks need secure data destruction?", "answer": "Old drives can be read with freely available recovery tools. For a bank, one leaked disk can expose customer accounts, so data must be destroyed in a way that can be proven." },
+        { "question": "Can a bank sell its old computers?", "answer": "Only once every drive has been wiped and the wipe documented. Selling to informal buyers without that step puts customer data at risk." },
+        { "question": "How should a bank dispose of an old ATM?", "answer": "An ATM is a computer inside a safe, with a hard drive, a card reader and circuit boards. Its drive should be erased or destroyed, and the machine handed to an authorised e-waste handler rather than sold as metal scrap." }
+      ]
+    },
+    "quote": {
+      "title": "Book secure e-waste disposal for your Chennai bank branches",
+      "intro": "Tell us which branches and roughly what’s going. We’ll reply with dates, a data destruction plan and a price."
+    }
+  },
+  {
+    "title": "E-Waste Disposal for Corporates & IT Companies in Chennai",
+    "slug": "corporates",
+    "metaTitle": "Corporate E-Waste Disposal in Chennai | IT Companies & Offices",
+    "metaDescription": "Corporate e-waste disposal in Chennai for IT companies and offices: bulk laptop disposal after a refresh, desk and comms-room clear-outs, data wiped first and certificates for your records.",
+    "breadcrumb": "E-Waste Disposal for Corporates",
+    "eyebrow": "Office E-Waste Collection · Chennai",
+    "heroPoints": [
+      { "text": "Bulk laptop and desktop disposal after a refresh" },
+      { "text": "Old IT cleared floor by floor, in tech parks too" },
+      { "text": "Data wiped or destroyed before anything leaves" },
+      { "text": "Buyback for machines that still have life in them" }
+    ],
+    "primaryCta": "Book an Office Collection",
+    "whatsappText": "Hello SKV, I saw your page on office e-waste. We have old laptops and IT to clear from our Chennai office.",
+    "trustNotes": [
+      { "text": "Bulk pickups" },
+      { "text": "Data wiped first" },
+      { "text": "Buyback available" }
+    ],
+    "hero": {
+      "photo": "corporate-it",
+      "imageAlt": "Illustration of a stack of company laptops, a desk monitor and a ticked-off asset checklist",
+      "pill": "Refresh-cycle pickups",
+      "badge": { "icon": "laptop", "title": "Laptops in bulk", "subtitle": "Wiped, then valued" },
+      "note": { "icon": "records", "title": "Asset list matched", "subtitle": "Tag by tag" }
+    },
+    "why": {
+      "title": "Why Chennai IT companies and offices pick SKV for e-waste disposal",
+      "intro": "Offices replace laptops, monitors and network kit on a cycle. We keep each round of disposal quick for admin, safe for IT and tidy for the records.",
+      "reasons": [
+        { "icon": "pickup", "title": "Pickups Around the Workday", "body": "Collections are booked at times that suit your facilities team, so desks keep running." },
+        { "icon": "erase", "title": "Wiped Before It Moves", "body": "Machines going on to reuse get Blancco erasure, each with its own report." },
+        { "icon": "pricing", "title": "Money Back on Good Machines", "body": "Recent laptops and desktops can earn you money after a verified wipe." },
+        { "icon": "contact", "title": "One Person to Call", "body": "A single coordinator at SKV handles dates, loading and transport for every collection." }
+      ]
+    },
+    "steps": {
+      "title": "Corporate e-waste disposal in Chennai, one step at a time",
+      "intro": "Made for repeat refresh cycles, not just one-off clear-outs.",
+      "items": [
+        { "title": "Tell Us What’s Going", "body": "Share device types, counts and the office or tech park address.", "linkLabel": "Book a Collection", "linkHref": "#quote" },
+        { "title": "Confirm Value and Dates", "body": "We fix a collection slot, how each device’s data will be handled and any buyback value.", "linkLabel": "What We Take", "linkHref": "#what-we-do" },
+        { "title": "Pickup and Paperwork", "body": "Our team loads everything, the data is dealt with, and your certificate and reports follow.", "linkLabel": "Common Questions", "linkHref": "#faq" }
+      ]
+    },
+    "offer": {
+      "title": "Office e-waste we collect from companies across Chennai",
+      "intro": "Everything an office retires, from the desk to the comms room.",
+      "items": [
+        { "icon": "laptop", "title": "Company Laptops", "body": "Bulk lots from refresh cycles and returned staff machines.", "pagePath": null },
+        { "icon": "computer", "title": "Desktops & Monitors", "body": "Workstations and screens from desks being upgraded.", "pagePath": null },
+        { "icon": "server", "title": "On-Site Servers", "body": "Retired servers and storage boxes from the office.", "pagePath": null },
+        { "icon": "rack", "title": "Switches & Routers", "body": "Network kit from comms rooms and floor cabinets.", "pagePath": null },
+        { "icon": "printer", "title": "Printers & Copiers", "body": "Floor printers and multifunction machines.", "pagePath": null },
+        { "icon": "battery", "title": "UPS & Batteries", "body": "Backup power units with their battery packs.", "pagePath": null }
+      ]
+    },
+    "services": null,
+    "industries": null,
+    "certifications": null,
+    "branches": {
+      "title": "The Chennai branches behind our office e-waste pickups",
+      "intro": "Company collections are scheduled from three city branches, one of them inside TIDEL Park."
+    },
+    "findUsTitle": "Planning a laptop refresh in Chennai? Read SKV’s Google and Justdial reviews",
+    "linkOtherPages": false,
+    "features": [
+      {
+        "layout": "checklist",
+        "title": "Before a bulk laptop disposal: a checklist for Chennai IT and admin teams",
+        "intro": "Settle these in the days before collection and the handover goes smoothly.",
+        "points": [
+          { "title": "Pull the asset report", "icon": "clipboard", "body": "Export serials and asset tags for every machine being retired." },
+          { "title": "Gather machines from leavers", "icon": "users", "body": "Laptops returned by staff who left or moved to new devices belong in the same batch." },
+          { "title": "Unenrol from device management", "icon": "lock", "body": "Remove laptops from MDM and clear firmware passwords so they can be reused." },
+          { "title": "Keep chargers with laptops", "icon": "plug", "body": "A machine handed over with its own charger is worth more." },
+          { "title": "Book the goods lift", "icon": "building", "body": "Reserve the lift and loading bay with building management for the pickup slot." }
+        ]
+      },
+      {
+        "layout": "explainer",
+        "title": "What becomes of your company’s laptops after a Chennai pickup",
+        "intro": "Every machine takes one of a few routes, chosen once it has been checked.",
+        "body": "Whichever way a device goes, its data is dealt with first and the outcome is written down.",
+        "points": [
+          { "title": "Wiped", "icon": "erase", "body": "Storage is erased with Blancco, or the drive is degaussed or shredded." },
+          { "title": "Graded", "icon": "search", "body": "Working machines are checked for condition and resale value." },
+          { "title": "Reused", "icon": "laptop", "body": "Ones worth reselling go through buyback, at a value agreed with you." },
+          { "title": "Recycled", "icon": "recycle", "body": "The remainder is broken down for its metals, boards and plastics under our authorisation." }
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Corporate e-waste disposal in Chennai: questions from IT companies",
+      "items": [
+        { "question": "Will our admin team have one contact at SKV?", "answer": "Yes. One coordinator looks after scheduling, loading and transport, so facilities and IT aren’t chasing several people." },
+        { "question": "Will SKV check the laptops it collects against our asset tags?", "answer": "Yes. Collected machines are ticked off against the serials and tags you share, and any gap is flagged at pickup." },
+        { "question": "Does SKV take monitors, keyboards and other desk accessories too?", "answer": "Yes. Screens, keyboards, mice, docks and cables go in the same collection as the computers." },
+        { "question": "Can SKV help if our company has offices outside Chennai?", "answer": "SKV serves organisations across India and has a Mumbai office in Andheri West alongside its Chennai branches. Mention every location when you ask for a quote." },
+        { "question": "What counts as office e-waste?", "answer": "Anything electronic an office throws out: laptops, desktops, monitors, printers, phones, servers, networking gear, UPS batteries, cables and chargers." },
+        { "question": "Can office e-waste go in the regular garbage?", "answer": "No. Electronics contain hazardous parts and often stored data, so they belong with a licensed e-waste recycler, not in the building’s waste bins." },
+        { "question": "Why shouldn’t companies sell old laptops to local scrap dealers?", "answer": "Informal buyers rarely destroy data or give records, and the parts they can’t sell are often dumped. A company is left with no proof of what happened to its devices." },
+        { "question": "How often should a company dispose of its old IT equipment?", "answer": "Most do it alongside each hardware refresh, rather than letting retired machines pile up in a storeroom where they lose value and carry data risk." }
+      ]
+    },
+    "quote": {
+      "title": "Book an office e-waste collection anywhere in Chennai",
+      "intro": "Share a device count and your office address, and we’ll confirm a slot and any buyback value."
+    }
+  }
+]
