@@ -5,6 +5,7 @@ import iso14001 from "@/assets/images/cert-iso14001.webp";
 import r2 from "@/assets/images/cert-r2.webp";
 import tnpcb from "@/assets/images/cert-tnpcb.webp";
 import logo from "@/assets/images/skv-logo.webp";
+import { HeroDevicesEdges, HeroDevicesRow, HeroDevicesScatter } from "@/components/landing/HeroDevicesArt";
 import { LandingFloaters, LandingHeaderShadow } from "@/components/landing/LandingClient";
 import { QuoteDialog } from "@/components/landing/QuoteDialog";
 import {
@@ -149,6 +150,8 @@ export async function LandingPageView({ page }: { page: Content }) {
   const wa = whatsappLink(s, page.whatsappText);
   const head = s.offices.find((o) => o.headOffice) ?? s.offices[0];
   const stats = s.stats.slice(0, 4);
+  // Drawn-art pages centre the hero words between floating devices.
+  const centred = page.hero.art === "devices";
 
   return (
     <>
@@ -161,20 +164,29 @@ export async function LandingPageView({ page }: { page: Content }) {
           <Image src={logo} alt={s.legalName} priority unoptimized className="h-8 w-auto sm:h-9 lg:h-10" />
           {/* One button: Book Now opens the quote pop-up; calling is on the floating buttons. */}
           <a href="#quote" className={`${heroFont} inline-flex h-9 items-center justify-center rounded-full bg-[#3d9f25] px-5 text-[0.84rem] sm:h-10 font-bold whitespace-nowrap text-white shadow-[0_10px_22px_-12px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] lg:px-6 lg:text-[0.88rem]`}>
-            {page.hero.ctaShort}
+            {page.hero.headerCta ?? page.hero.ctaShort}
           </a>
         </div>
       </header>
 
       <main>
         {/* Hero, as in the client's design: headline, image, three tiles and two buttons. The form opens in a pop-up (QuoteDialog). */}
-        <section aria-labelledby="lp-title" className="relative overflow-hidden bg-white">
-          {/* Plain white, so the green buttons stand out. */}
+        <section
+          aria-labelledby="lp-title"
+          className={`relative overflow-hidden ${centred ? "bg-[linear-gradient(180deg,#e8f5e1_0%,#f3faef_70%,#f7fbf4_100%)]" : "bg-white"}`}
+        >
+          {/* Picture pages: plain white, so the green buttons stand out. Drawn-art pages: light mint, with devices floating around centred words. */}
+          {centred && <HeroDevicesScatter />}
+          {centred && <HeroDevicesEdges />}
 
-          {/* Phones: headline, image, tiles, buttons (the design's order), kept tight so the certifications show on the first screen. Desktop: words, tiles and buttons left, image right. */}
-          <div className={`${frame} relative grid items-center gap-x-12 pt-3 pb-4 sm:pt-10 sm:pb-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-20`}>
+          {/* Phones: headline, image, tiles, buttons (the design's order), kept tight so the certifications show on the first screen. Desktop: words, tiles and buttons left, image right (or all centred between the floating devices). */}
+          <div
+            className={`${frame} relative grid items-center gap-x-12 pt-3 pb-4 sm:pt-10 sm:pb-12 ${
+              centred ? "lg:max-w-[48rem] lg:pt-20 lg:pb-24" : "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-20"
+            }`}
+          >
             {/* Phones and tablets: centred, in line with the image, tiles and buttons below; desktop: left beside the image. */}
-            <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
+            <div className={centred ? "relative text-center" : "text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left"}>
               <h1
                 id="lp-title"
                 className={`${heroFont} text-[1.7rem] leading-[1.07] min-[400px]:text-[1.85rem] sm:text-[clamp(2.1rem,1.2rem+4vw,3.9rem)] font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
@@ -187,11 +199,13 @@ export async function LandingPageView({ page }: { page: Content }) {
                   </svg>
                 </span>
               </h1>
-              <p className="mx-auto mt-3 max-w-[34rem] text-[0.92rem] leading-[1.5] text-[#2b2b2b] sm:mt-6 sm:leading-[1.55] sm:text-[1.15rem] lg:mx-0">{page.hero.intro}</p>
+              <p className={`mx-auto mt-3 max-w-[34rem] text-[0.92rem] leading-[1.5] text-[#2b2b2b] sm:mt-6 sm:leading-[1.55] sm:text-[1.15rem] ${centred ? "" : "lg:mx-0"}`}>{page.hero.intro}</p>
             </div>
 
             {/* Illustrations blend into the background with soft edges; photos sit in a rounded frame. */}
-            {page.hero.photo ? (
+            {centred || !page.hero.image ? (
+              <HeroDevicesRow label={page.hero.imageAlt} />
+            ) : page.hero.photo ? (
               <Image
                 src={page.hero.image}
                 alt={page.hero.imageAlt}
@@ -213,7 +227,7 @@ export async function LandingPageView({ page }: { page: Content }) {
               />
             )}
 
-            <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+            <div className={centred ? "mx-auto w-full max-w-[40rem]" : "lg:col-start-1 lg:row-start-2 lg:self-start"}>
               <ul className="mt-2.5 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-4 lg:mt-8">
                 {page.hero.pillars.map(({ icon, title, sub }) => {
                   const I = icons[icon];
@@ -231,7 +245,7 @@ export async function LandingPageView({ page }: { page: Content }) {
               </ul>
 
               {/* Both buttons in one row; phones use the shorter labels. The first opens the quote pop-up. */}
-              <div id="lp-hero-cta" className="mt-3 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+              <div id="lp-hero-cta" className={`mt-3 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 ${centred ? "sm:justify-center" : ""}`}>
                 <a
                   href="#quote"
                   className={`${heroFont} flex h-11 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 sm:h-12 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
@@ -336,22 +350,65 @@ export async function LandingPageView({ page }: { page: Content }) {
               <h2 id="lp-who" className={`${h2} text-[#141414]`}>{page.audiences.title}</h2>
               <p className={lede}>{page.audiences.intro}</p>
             </div>
-            <ul className="mt-9 grid gap-4 md:grid-cols-3">
-              {page.audiences.list.map(({ icon, title, body }) => {
+            {/* Compact cards: icon beside the words on phones, stacked on wider screens; a faded icon and a green bar add depth. */}
+            <ul className="mt-8 grid gap-3 sm:mt-10 sm:gap-5 md:grid-cols-3">
+              {page.audiences.list.map(({ icon, title, body }, i) => {
                 const I = icons[icon];
                 return (
-                  <li key={title} className="rounded-2xl bg-white p-6 shadow-[0_0_0_1px_#ebe8e0,0_24px_40px_-34px_rgba(1,52,28,0.6)]">
-                    <span className="grid size-12 place-items-center rounded-xl bg-[#01341c] text-[#9fdc84]">
-                      <I className="size-6" />
+                  <li
+                    key={title}
+                    className="group relative flex gap-4 overflow-hidden rounded-[1.35rem] bg-white p-4 pl-5 shadow-[0_0_0_1px_#e8efe3,0_26px_44px_-32px_rgba(1,52,28,0.55)] transition-transform duration-300 hover:-translate-y-1 sm:p-6 md:block md:p-7"
+                  >
+                    <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-[linear-gradient(180deg,#7cc35d,#0a5c1f)] md:inset-x-0 md:top-0 md:bottom-auto md:h-1.5 md:w-auto" />
+                    <I aria-hidden="true" className="pointer-events-none absolute -right-5 -bottom-6 size-28 text-[#eef6e9] sm:size-36" strokeWidth={1.4} />
+                    <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(135deg,#4cb83a,#0a5c1f)] text-white shadow-[0_12px_22px_-12px_rgba(1,52,28,0.9)] md:size-14">
+                      <I className="size-6 md:size-7" />
                     </span>
-                    <h3 className="mt-4 font-display text-[1.25rem] font-extrabold text-[#141414]">{title}</h3>
-                    <p className="mt-2 text-[0.97rem] leading-[1.6] text-[#4a4a4a]">{body}</p>
+                    <div className="relative min-w-0">
+                      <p className={`${heroFont} text-[0.7rem] font-bold tracking-[0.14em] text-[#3d9f25] md:mt-5`}>{String(i + 1).padStart(2, "0")}</p>
+                      <h3 className="mt-0.5 font-display text-[1.12rem] leading-snug font-extrabold text-[#141414] sm:text-[1.25rem]">{title}</h3>
+                      <p className="mt-1.5 text-[0.92rem] leading-[1.55] text-[#4a4a4a] sm:text-[0.97rem]">{body}</p>
+                    </div>
                   </li>
                 );
               })}
             </ul>
           </div>
         </section>
+
+        {/* Cities the ads target (only on pages that list them) */}
+        {page.cities && (
+          <section aria-labelledby="lp-cities" className="relative overflow-hidden bg-[#01341c] py-14 text-white sm:py-18 lg:py-22">
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 size-[30rem] rounded-full bg-[#0a5c1f]/60 blur-3xl" />
+            <div className={`${frame} relative`}>
+              <div className="mx-auto max-w-[40rem] text-center">
+                <h2 id="lp-cities" className={h2}>{page.cities.title}</h2>
+                <p className="mt-3 text-[1rem] leading-[1.65] text-white/80 sm:text-[1.06rem]">{page.cities.intro}</p>
+              </div>
+              <ul className="mt-9 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+                {page.cities.list.map((c, i) => (
+                  <li
+                    key={c.name}
+                    className={`flex items-start gap-2.5 rounded-2xl px-3 py-3 sm:px-4 sm:py-4 ${
+                      i === 0 ? "col-span-2 bg-white text-[#141414] sm:col-span-4" : "bg-white/8 ring-1 ring-white/15"
+                    }`}
+                  >
+                    <PinIcon className={`mt-0.5 size-5 shrink-0 ${i === 0 ? "text-[#2f8a1b]" : "text-[#9fdc84]"}`} strokeWidth={1.8} />
+                    <span>
+                      <span className={`${heroFont} block text-[0.98rem] leading-tight font-bold`}>{c.name}</span>
+                      <span className={`mt-1 block text-[0.8rem] leading-snug ${i === 0 ? "text-[#4a4a4a]" : "text-white/70"}`}>{c.note}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-9 flex justify-center">
+                <a href="#quote" className={cta}>
+                  {page.cities.cta} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* How it works */}
         <section aria-labelledby="lp-steps" className="bg-white py-14 sm:py-18 lg:py-22">
@@ -403,18 +460,21 @@ export async function LandingPageView({ page }: { page: Content }) {
             <div>
               <h2 id="lp-why" className={`${h2} text-[#141414]`}>{page.reasons.title}</h2>
               <p className={lede}>{page.reasons.intro}</p>
-              <ul className="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {/* Two columns of small cards even on phones, so the six reasons read as a tidy grid rather than a long list. */}
+              <ul className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-4">
                 {page.reasons.list.map(({ icon, title, body }) => {
                   const I = icons[icon];
                   return (
-                    <li key={title} className="flex gap-3.5">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-[#0a5c1f] shadow-[0_0_0_1px_#e3e8dc]">
-                        <I className="size-[1.35rem]" />
+                    <li
+                      key={title}
+                      className="relative overflow-hidden rounded-2xl bg-white p-3.5 shadow-[0_0_0_1px_#e6eee1,0_20px_36px_-30px_rgba(1,52,28,0.6)] transition-transform duration-300 hover:-translate-y-1 sm:p-5"
+                    >
+                      <span aria-hidden="true" className="absolute top-0 right-0 size-16 rounded-bl-[2.5rem] bg-[#f0f8eb]" />
+                      <span className="relative grid size-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#4cb83a,#0a5c1f)] text-white shadow-[0_10px_18px_-10px_rgba(1,52,28,0.9)] sm:size-12">
+                        <I className="size-5 sm:size-6" />
                       </span>
-                      <div>
-                        <h3 className="font-display text-[1.05rem] font-bold text-[#141414]">{title}</h3>
-                        <p className="mt-1 text-[0.93rem] leading-[1.55] text-[#4a4a4a]">{body}</p>
-                      </div>
+                      <h3 className="relative mt-3 font-display text-[0.95rem] leading-snug font-bold text-[#141414] sm:text-[1.05rem]">{title}</h3>
+                      <p className="relative mt-1 text-[0.8rem] leading-[1.5] text-[#4a4a4a] sm:text-[0.92rem]">{body}</p>
                     </li>
                   );
                 })}

@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { adLandingBase, type AdRegion } from "@/lib/pages";
 import ewasteToCash from "@/assets/images/lp-ewaste-to-cash.webp";
 import warehouse from "@/assets/images/gallery-collection.webp";
 import corporateBanner from "@/assets/images/lp-corporate-ewaste.webp";
@@ -7,9 +8,10 @@ import degaussBanner from "@/assets/images/lp-hdd-degaussing.webp";
 import openDrive from "@/assets/images/data-hdd-open.webp";
 import demolitionBanner from "@/assets/images/lp-office-demolition.webp";
 import emptyOffice from "@/assets/images/service-office.webp";
+import itPark from "@/assets/images/ind-itpark.webp";
 
 /**
- * Landing pages for paid ads, at /lp/chennai/<slug> (adLandingBase in
+ * Landing pages for paid ads, at /lp/<region>/<slug> (adLandingBase in
  * lib/pages.ts). One focused page per main service: no menu, no links away,
  * one form and call / WhatsApp buttons. Kept out of the sitemap and marked
  * noindex, so they never compete with the service pages in search.
@@ -66,6 +68,8 @@ export type LandingIcon =
   | "users";
 
 export type LandingPage = {
+  /** Area the ads target: the folder under /lp/ (Chennai or all of Tamil Nadu). */
+  region: AdRegion;
   slug: string;
   /** The main service the form preselects (lib/site.ts mainServices name). */
   service: string;
@@ -76,8 +80,12 @@ export type LandingPage = {
     title: string;
     accent: string;
     intro: string;
-    image: StaticImageData;
+    /** Hero picture; leave it out when the page uses drawn art instead. */
+    image?: StaticImageData;
+    /** Description of the hero picture or art, for screen readers. */
     imageAlt: string;
+    /** Drawn, animated art in place of a picture: "devices" floats office IT around a recycling badge (HeroDevicesArt). */
+    art?: "devices";
     /**
      * A photo or designed banner in a rounded frame, rather than an
      * illustration on white: "cover" crops it to 4:3, "full" shows it whole
@@ -91,10 +99,14 @@ export type LandingPage = {
     ctaShort: string;
     call: string;
     callShort: string;
+    /** Header button label, when the short hero label is too long for it (defaults to ctaShort). */
+    headerCta?: string;
   };
   form: { title: string; intro: string; submit: string; note: string };
   items: { title: string; intro: string; cta: string; list: { icon: LandingIcon; label: string }[] };
   audiences: { title: string; intro: string; list: { icon: LandingIcon; title: string; body: string }[] };
+  /** Optional: the cities the page's ads target, shown as place tiles. The first (where the branches are) spans the full row. */
+  cities?: { title: string; intro: string; list: { name: string; note: string }[]; cta: string };
   steps: { title: string; intro: string; cta: string; list: { title: string; body: string }[] };
   reasons: {
     title: string;
@@ -111,6 +123,7 @@ export type LandingPage = {
 
 export const landingPages: LandingPage[] = [
   {
+    region: "chennai",
     slug: "e-waste-recycling-service",
     service: "E-Waste Recycling",
     metaTitle: "E-Waste Collected From Your Door, Chennai | Free Inspection | SKV",
@@ -246,7 +259,9 @@ export const landingPages: LandingPage[] = [
       cta: "Get my free quote",
     },
     whatsappText: "Hello SKV, I saw your ad. Please share a free quote for collecting my e-waste in Chennai.",
-  },  {
+  },
+  {
+    region: "chennai",
     slug: "corporate-e-waste-recycling-service",
     service: "Corporate E-Waste Recycling",
     metaTitle: "Bulk IT Disposal for Companies, Chennai | Data Destroyed | SKV",
@@ -385,6 +400,7 @@ export const landingPages: LandingPage[] = [
     whatsappText: "Hello SKV, I saw your ad. We have office IT equipment to dispose of in Chennai. Please share a quote.",
   },
   {
+    region: "chennai",
     slug: "hard-disk-degaussing-service",
     service: "Hard Disk Degaussing",
     metaTitle: "Hard Drive Degaussing in Chennai | Documented Data Destruction | SKV",
@@ -517,6 +533,7 @@ export const landingPages: LandingPage[] = [
     whatsappText: "Hello SKV, I saw your ad. We have hard drives to degauss in Chennai. Please share a quote.",
   },
   {
+    region: "chennai",
     slug: "office-demolition-service",
     service: "Office Demolition",
     metaTitle: "Office Clearance & IT Demolition, Chennai | One Crew | SKV",
@@ -653,7 +670,171 @@ export const landingPages: LandingPage[] = [
       cta: "Plan my clearance",
     },
     whatsappText: "Hello SKV, I saw your ad. Please share a quote to clear our office in Chennai.",
+  },  {
+    region: "tamilnadu",
+    slug: "corporate-e-waste",
+    service: "Corporate E-Waste Recycling",
+    metaTitle: "Corporate E-Waste Recycling in Tamil Nadu | Authorised Recycler | SKV",
+    metaDescription:
+      "Corporate e-waste management across Tamil Nadu: bulk e-waste disposal, IT asset disposal, server scrap and data centre decommissioning, with an e-waste disposal certificate for your company.",
+    hero: {
+      title: "Clear Your IT Assets. Get Paid for Their Worth.",
+      accent: "Anywhere in Tamil Nadu.",
+      intro: "We collect old computers, laptops, servers and electronic equipment across Tamil Nadu and pay you for their recoverable value.",
+      art: "devices",
+      imageAlt: "A laptop, monitor, server, phone, hard drive and UPS battery floating around a green recycling badge with a rupee coin",
+      pillars: [
+        { icon: "truck", title: "Bulk Pickup", sub: "Statewide" },
+        { icon: "lock", title: "Drives Wiped", sub: "or Shredded" },
+        { icon: "rupee", title: "Paid For", sub: "Usable Kit" },
+      ],
+      cta: "Get My Price →",
+      ctaShort: "Get My Price →",
+      headerCta: "Get My Price",
+      call: "Call Our Team",
+      callShort: "Call Us",
+    },
+    form: {
+      title: "Request a pickup quote",
+      intro: "Give us your name and number. We’ll phone to note your city, device counts and dates.",
+      submit: "Get my quote",
+      note: "There’s no charge for the quote and no obligation to book.",
+    },
+    items: {
+      title: "Bulk e-waste disposal for every kind of company IT",
+      intro: "We recycle and we buy IT scrap too. Approximate numbers per item type are fine; final counts are checked at pickup.",
+      cta: "Price my IT",
+      list: [
+        { icon: "laptop", label: "Laptops in bulk" },
+        { icon: "desktop", label: "Desktop PCs" },
+        { icon: "tv", label: "Monitors" },
+        { icon: "server", label: "Server scrap" },
+        { icon: "chip", label: "Storage drives" },
+        { icon: "router", label: "Network switches" },
+        { icon: "rack", label: "Server racks" },
+        { icon: "battery", label: "UPS batteries" },
+        { icon: "printer", label: "Printers & scanners" },
+        { icon: "mobile", label: "Phones & tablets" },
+        { icon: "tower", label: "Telecom hardware" },
+        { icon: "plug", label: "Cables & chargers" },
+      ],
+    },
+    audiences: {
+      title: "Corporate e-waste management for every workplace",
+      intro: "One team plans the collections, wherever your sites are.",
+      list: [
+        {
+          icon: "office",
+          title: "IT parks & offices",
+          body: "Office e-waste collection for refresh cycles, returned staff laptops and desk clear-outs.",
+        },
+        {
+          icon: "server",
+          title: "Data centres",
+          body: "Data centre decommissioning: servers, storage and racks removed, with every drive destroyed.",
+        },
+        {
+          icon: "factory",
+          title: "Banks & factories",
+          body: "Branch IT, plant PCs, control panels and backup batteries cleared and documented.",
+        },
+      ],
+    },
+    cities: {
+      title: "Corporate e-waste pickups in these Tamil Nadu cities",
+      intro: "Bulk collections are planned from Chennai for companies across the state’s IT and industrial hubs.",
+      list: [
+        { name: "Chennai", note: "Our branches: Ambattur, Arumbakkam and TIDEL Park, Taramani" },
+        { name: "Coimbatore", note: "IT parks and manufacturers" },
+        { name: "Madurai", note: "IT parks and regional offices" },
+        { name: "Trichy", note: "Tech offices and industry" },
+        { name: "Hosur", note: "Electronics and auto plants" },
+        { name: "Salem", note: "Offices and industrial units" },
+        { name: "Tirunelveli", note: "IT park and branch offices" },
+        { name: "Vellore", note: "Campuses and corporate offices" },
+        { name: "Erode", note: "Textile and process industry" },
+      ],
+      cta: "Check pickup for my city",
+    },
+    steps: {
+      title: "Three steps, whichever city you’re in",
+      intro: "Price and plan are settled before collection day.",
+      cta: "Plan my pickup",
+      list: [
+        {
+          title: "Share city and devices",
+          body: "Tell us where the equipment is and roughly what it includes. Use the form, phone us or message on WhatsApp.",
+        },
+        {
+          title: "Get the plan and price",
+          body: "We agree how each device’s data is handled, a collection date and the value of anything reusable.",
+        },
+        {
+          title: "Collected and certified",
+          body: "Our crew does the loading. Working machines are bought back, the remainder is recycled, and your records follow.",
+        },
+      ],
+    },
+    reasons: {
+      title: "Why companies pick SKV among authorised e-waste recyclers in Tamil Nadu",
+      intro: "An e-waste recycling company in Chennai offering e-waste management services from data destruction to the final paperwork.",
+      image: itPark,
+      imageAlt: "Modern office campus with glass buildings beside a landscaped pond",
+      list: [
+        { icon: "erase", title: "Certified erasure", body: "Blancco wipes for machines that will be reused, each logged on its own report." },
+        { icon: "magnet", title: "Physical destruction", body: "Drives that won’t be reused are degaussed or shredded." },
+        { icon: "tag", title: "IT asset disposal with buyback", body: "Usable laptops, desktops and servers earn money back after the wipe." },
+        { icon: "document", title: "Disposal certificate", body: "An e-waste disposal certificate for your company after every collection." },
+        { icon: "certified", title: "Licensed in Tamil Nadu", body: "Authorised by TNPCB, the state’s pollution control board, and R2v3 certified." },
+        { icon: "warehouse", title: "Storage for large lots", body: "Over 15 warehouses keep bulk collections secure until processing." },
+      ],
+    },
+    faq: {
+      title: "Questions from companies across Tamil Nadu",
+      list: [
+        {
+          q: "Do you collect outside Chennai?",
+          a: "Yes. Bulk pickups are arranged for companies in Coimbatore, Madurai, Trichy, Hosur, Salem and other Tamil Nadu cities. Mention your city when you ask for a quote.",
+        },
+        {
+          q: "Are you an IT asset disposal company or IT scrap buyers?",
+          a: "Both. Working machines are wiped and bought back, and non-working computers and server scrap are priced per piece or per kilo before they’re recycled.",
+        },
+        {
+          q: "Do you buy computer scrap in Chennai?",
+          a: "Yes. Our Chennai branches collect computer, laptop and server scrap from offices across the city, with the price agreed before pickup.",
+        },
+        {
+          q: "Can one quote cover offices in several cities?",
+          a: "Yes. List every site and the collections are planned together, with one contact keeping the schedule.",
+        },
+        {
+          q: "How is our data destroyed?",
+          a: "Reusable devices are erased with Blancco and logged one by one; drives headed for disposal are degaussed or shredded.",
+        },
+        {
+          q: "Do you give an e-waste disposal certificate for companies?",
+          a: "Yes. A recycling certificate covers each collection, alongside erasure and destruction records for the drives.",
+        },
+        {
+          q: "Can your records support our EPR e-waste compliance?",
+          a: "Our certificates and collection records go straight into your compliance file. If your EPR or audit team needs a set format, tell us when you request a quote.",
+        },
+        {
+          q: "Do you handle data centre decommissioning?",
+          a: "Yes. Servers, storage, switches and racks are disconnected and removed, drives are destroyed, and everything is documented for your records.",
+        },
+      ],
+    },
+    closing: {
+      title: "Retiring IT at any of your Tamil Nadu sites?",
+      body: "Share the city and a rough device list, and we’ll send back a plan and a price.",
+      cta: "Get my quote",
+    },
+    whatsappText: "Hello SKV, I saw your ad. Our company has IT equipment to dispose of in Tamil Nadu. Please share a quote.",
   },
 ];
 
-export const getLandingPage = (slug: string) => landingPages.find((p) => p.slug === slug);
+export const getLandingPage = (region: string, slug: string) => landingPages.find((p) => p.region === region && p.slug === slug);
+
+export const landingPagePath = (p: LandingPage) => `${adLandingBase}${p.region}/${p.slug}`;

@@ -266,12 +266,99 @@ body {
   }
 }
 
+/* ---------- Ad page hero: floating devices (HeroDevicesArt) ---------- */
+@keyframes lpd-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.5deg);
+  }
+}
+.lpd-float {
+  animation: lpd-float 5.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes lpd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lpd-spin {
+  animation: lpd-spin 70s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes lpd-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.lpd-flow {
+  animation: lpd-flow 1.4s linear infinite;
+}
+@keyframes lpd-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+.lpd-pulse {
+  animation: lpd-pulse 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes lpd-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.lpd-twinkle {
+  animation: lpd-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes lpd-bar {
+  0% {
+    transform: scaleX(0.08);
+  }
+  80%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+.lpd-bar {
+  animation: lpd-bar 3.5s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+@keyframes lpd-led {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.lpd-led {
+  animation: lpd-led 1.6s steps(2, jump-none) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .slide-settle,
-  .slide-progress {
+  .slide-progress,
+  [class^="lpd-"] {
     animation: none !important;
   }
   .scene-img {
