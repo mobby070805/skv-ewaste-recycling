@@ -884,7 +884,7 @@ export function ChennaiSteps({ content: c }: Props) {
 }
 
 /** An item's VIEW DETAILS link, shown once the item's own page is live. */
-function ItemLink({ item, live }: { item: PillarContent["offer"]["items"][number]; live: ReadonlySet<string> }) {
+function ItemLink({ item, live }: { item: { path: string | null; title: string }; live: ReadonlySet<string> }) {
   if (!item.path || !live.has(item.path)) return null;
   return (
     <Link
@@ -996,6 +996,7 @@ export function ChennaiIndustries({ content: c, live }: LiveProps) {
               <div>
                 <h3 className={`${display} text-[1rem] font-bold text-[#141414]`}>{ind.title}</h3>
                 <p className="mt-1 text-[0.9rem] leading-[1.5] text-[#5e5e5e]">{ind.body}</p>
+                <ItemLink item={ind} live={live} />
               </div>
             </Reveal>
           ))}

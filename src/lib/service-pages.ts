@@ -119,6 +119,18 @@ const toKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
  * Parts of pages that changed after the pages were added to the CMS. Until the CMS copy is
  * updated, those parts come from the built-in copy.
  */
+/**
+ * Industry cards that link to an industry page (/industries/…), by service
+ * page slug and card title. Kept here because the CMS's industry cards have
+ * no link field yet; move these into the CMS when it is next updated.
+ */
+const industryCardLinks: Record<string, Record<string, string>> = {
+  "corporate-e-waste-recycling-service": {
+    "Banks & Financial Services": "/industries/banks",
+    "Corporate Offices": "/industries/corporates",
+  },
+};
+
 const fromBuiltIn: Record<string, readonly ("offer" | "services")[]> = {
   "corporate-e-waste-recycling-service": ["offer"],
   "hard-disk-degaussing-service": ["services"],
@@ -183,7 +195,7 @@ function toPillar(p: CmsServicePage, base = servicePageBase): PillarContent {
     industries: i ? {
       title: i.title,
       intro: i.intro,
-      items: i.items.map((x) => ({ key: x.icon, title: x.title, body: x.body })),
+      items: i.items.map((x) => ({ key: x.icon, title: x.title, body: x.body, path: industryCardLinks[p.slug]?.[x.title] ?? null })),
       crossLink:
         i.crossLinkLead && i.crossLinkLabel && i.crossLinkHref
           ? { lead: i.crossLinkLead, label: i.crossLinkLabel, href: currentPath(i.crossLinkHref) ?? i.crossLinkHref }

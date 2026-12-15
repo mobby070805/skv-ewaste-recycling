@@ -153,8 +153,8 @@ export type PillarContent = {
   industries: {
     title: string;
     intro: string;
-    /** Sector cards, worded for this page. */
-    items: readonly { key: IconKey; title: string; body: string }[];
+    /** Sector cards, worded for this page; `path` links a card to its industry page once that page is live. */
+    items: readonly { key: IconKey; title: string; body: string; path: string | null }[];
     /** "Disposing in bulk? See our …" link to a sister page; shown only if that page is live. */
     crossLink: { lead: string; label: string; href: string } | null;
   } | null;
