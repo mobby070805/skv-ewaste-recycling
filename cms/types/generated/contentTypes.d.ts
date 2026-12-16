@@ -684,6 +684,7 @@ export interface ApiServicePageServicePage extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     quote: Schema.Attribute.Component<'pillar.heading', false> &
       Schema.Attribute.Required;
+    services: Schema.Attribute.Component<'pillar.offer', false>;
     shareImage: Schema.Attribute.Media<'images'>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     steps: Schema.Attribute.Component<'pillar.steps', false> &

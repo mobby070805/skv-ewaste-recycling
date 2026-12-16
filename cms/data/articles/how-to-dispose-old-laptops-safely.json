@@ -1,0 +1,151 @@
+{
+  "slug": "how-to-dispose-old-laptops-safely",
+  "title": "How to Dispose of Old Laptops Safely: A Complete Guide",
+  "metaTitle": "How to Dispose of Old Laptops Safely: Complete Guide | SKV",
+  "metaDescription": "Selling, donating or recycling an old laptop? Back up, wipe your data properly, handle the battery safely and choose the right disposal route.",
+  "excerpt": "Before you sell, donate or recycle an old laptop, your data needs to go first. This guide walks through backing up, wiping Windows and Mac laptops, handling batteries and choosing a safe disposal route.",
+  "category": "Guides",
+  "readMinutes": 10,
+  "publishedAt": "2026-12-12T09:00:00+05:30",
+  "updatedAt": "2026-12-12T09:00:00+05:30",
+  "heroAlt": "An open laptop mid-reset with Clean data turned on, beside a disposal checklist and a tag warning not to charge a swollen battery",
+  "tldr": "To dispose of an old laptop safely, copy your files off it, sign out of every account, then wipe it: on Windows pick Reset this PC with **Remove everything** and **Clean data** turned on, and on a recent Mac use **Erase All Content and Settings**. Treat a swollen battery as a fire risk and keep the laptop out of household rubbish. Working machines can be sold or donated; dead ones belong with an authorised e-waste recycler.",
+  "intro": [
+    "An old laptop in a drawer looks harmless, yet it usually knows more about you than your phone: passwords saved in the browser, payslips and tax filings in Downloads, years of family photos, and an email app that never signed out. Deleting files and emptying the Recycle Bin only removes the pointers to that data. The data itself stays on the drive until something overwrites it.",
+    "This guide goes through what to do before the laptop leaves your hands, in the order it should happen: back up, sign out, wipe, check the battery, then decide whether the machine is worth selling, giving away or recycling. Clearing dozens of machines for a company? Jump to the last section."
+  ],
+  "sections": [
+    {
+      "id": "back-up",
+      "title": "Back up your files and sign out of your accounts",
+      "blocks": [
+        { "type": "p", "text": "Start with your files, because every later step is permanent. Copy what you want to keep to an external drive or a cloud service, then open a handful of the copies to be sure they work. Look in the places people forget: Downloads and Desktop, browser bookmarks and saved passwords, WhatsApp Desktop media, and project folders kept outside Documents." },
+        { "type": "p", "text": "Then cut the laptop's ties to you. A reset removes your accounts from the laptop, but signing out first also removes the laptop from your accounts, so it drops off your device lists and can't be used to get back into them." },
+        { "type": "ul", "items": [
+          "**Microsoft account:** switch off Find my device in Windows Settings (under Privacy & security on Windows 11), then remove the laptop from the device list on your Microsoft account page.",
+          "**Apple Account on a Mac:** in System Settings, click your name and choose Sign Out. You'll be asked for your Apple Account password, and Find My is turned off for that Mac.",
+          "**Browsers:** sign out of Chrome, Edge or Firefox so bookmarks and saved passwords stop syncing to the old machine.",
+          "**Paid software:** deactivate apps that limit how many computers can use one licence, such as Microsoft 365 or Adobe apps, so the seat is free for your next laptop.",
+          "**Office laptops:** if your employer manages the device, give it back to the IT team instead of wiping it yourself. Company encryption and device management have their own process."
+        ] },
+        { "type": "callout", "label": "Drive encrypted?", "text": "If BitLocker or device encryption is switched on, save your recovery key from your Microsoft account before you begin. [Microsoft's reset guide](https://support.microsoft.com/en-us/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e) says you'll need it to reset from the recovery screen." }
+      ]
+    },
+    {
+      "id": "wipe",
+      "title": "Wipe the drive properly (Windows and macOS)",
+      "blocks": [
+        { "type": "p", "text": "Formatting a drive or deleting your files is not the same as erasing them, and free recovery tools can often bring them back. Both Windows and macOS have a built-in reset that clears your data and leaves a working system for whoever gets the laptop next. Here's where to find it." },
+        { "type": "table", "head": ["Laptop", "Where the reset lives", "What to pick"], "rows": [
+          ["Windows 11", "Settings > System > Recovery > Reset PC", "Remove everything, with Clean data turned on"],
+          ["Windows 10", "Settings > Update & Security > Recovery > Reset this PC", "Remove everything, then Change settings and turn on Clean data"],
+          ["Mac with Apple silicon or a T2 chip, macOS Monterey 12 or later", "System Settings > General > Transfer or Reset", "Erase All Content and Settings"],
+          ["Older Mac", "macOS Recovery > Disk Utility", "Erase the startup disk, then reinstall macOS"]
+        ], "caption": "Menu paths from Microsoft Support and Apple Support, checked 12 December 2026. Names can shift a little between updates." },
+        { "type": "h3", "text": "On a Windows laptop" },
+        { "type": "p", "text": "Choose **Remove everything**, not Keep my files, and switch on **Clean data** before you confirm. The clean pass takes far longer, sometimes hours on a large hard disk, so connect the charger and leave the laptop alone. [Microsoft warns](https://support.microsoft.com/en-us/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e) that the screen can stay black for a long stretch and that restarting it yourself can make the reset fail." },
+        { "type": "p", "text": "Microsoft is also clear that this built-in erasure is meant for home users and doesn't meet government or industry data erasure standards. For a personal laptop going to a buyer it's a reasonable bar. For company machines, read the bulk section below." },
+        { "type": "h3", "text": "On a Mac" },
+        { "type": "p", "text": "On a Mac with Apple silicon or a T2 chip running macOS Monterey or later, [Erase All Content and Settings](https://support.apple.com/en-us/102664) removes your data, settings and apps but keeps macOS installed. It asks for your login password and your Apple Account password. When the Mac restarts on the setup screen, Apple suggests holding the power button to switch it off rather than setting it up again, so the next owner starts clean." },
+        { "type": "p", "text": "Older Macs take the [longer route](https://support.apple.com/en-us/102773): sign out of iCloud and Messages, start up from macOS Recovery, erase the disk with Disk Utility, then reinstall macOS." },
+        { "type": "h3", "text": "If the laptop won't start" },
+        { "type": "p", "text": "A cracked screen doesn't stop a reset: plug in an external monitor and run it from there. A laptop that won't power on at all can't wipe itself, so either have the drive taken out and destroyed, or hand the whole machine to a recycler who erases or destroys storage before anything else happens to it." }
+      ]
+    },
+    {
+      "id": "battery",
+      "title": "Handle the battery safely",
+      "blocks": [
+        { "type": "p", "text": "A laptop battery is a tightly packed set of lithium-ion cells. When an old or damaged one is crushed, punctured or short-circuited it can overheat and catch fire, which is why a laptop should never go in the household bin or a dry-waste bag, where it may be compacted." },
+        { "type": "p", "text": "Check the battery before the laptop goes anywhere. Warning signs include:" },
+        { "type": "ul", "items": [
+          "A base that rocks on a flat table instead of sitting level",
+          "A trackpad that bulges upward or stops clicking properly",
+          "Gaps opening along the seams of the case",
+          "A laptop that gets unusually hot while it charges"
+        ] },
+        { "type": "callout", "label": "If the battery is swollen:", "text": "stop using and charging the laptop, unplug it, and don't press on the bulge or try to prise out a glued-in battery. Keep it somewhere cool and dry, away from anything that burns, and hand it to a recycler that accepts damaged lithium batteries." },
+        { "type": "p", "text": "Removable batteries from older laptops can go for recycling on their own. Put tape over the metal contacts first, so a key or coin in the same bag can't bridge them. A sealed battery is safer left inside the laptop and handed over with it, because levering it out risks piercing a cell." }
+      ]
+    },
+    {
+      "id": "route",
+      "title": "Sell, donate or recycle: choosing a route",
+      "blocks": [
+        { "type": "p", "text": "With the laptop wiped and the battery checked, its age and condition decide where it should go next." },
+        { "type": "table", "head": ["Route", "Suits", "Watch out for"], "rows": [
+          ["Sell it", "Working laptops a few years old", "Agree the price before handing it over, and never share logins or OTPs with a buyer"],
+          ["Exchange it", "Buying a new laptop from the same brand or shop", "The offer is usually a discount on the new machine, not cash"],
+          ["Donate it", "A working laptop a school, NGO or relative actually needs", "Ask first: a laptop that needs repairs just passes your e-waste on"],
+          ["Scrap or recycle it", "Dead, broken or very old laptops", "Use an authorised e-waste recycler, not a dealer who strips the valuable parts and dumps the rest"]
+        ], "caption": "Whatever the route, wipe the drive first. A buyer's promise to wipe it is not the same as doing it yourself." },
+        { "type": "p", "text": "Informal scrap yards often burn cables and circuit boards to get at the copper and gold, which releases toxic smoke, and nobody checks what happens to the drive. An authorised recycler recovers the same metals under controlled conditions and accounts for the storage." },
+        { "type": "p", "text": "In Chennai, SKV buys laptops in any condition, from one machine at home to an office's whole stock. Each one is checked and priced before pickup, and its storage is erased or destroyed before it is resold or broken down. If you're looking to [sell an old laptop in Chennai](/chennai/laptop-scrap-buyers), you can send the details and get a price first." },
+        { "type": "steps" }
+      ]
+    },
+    {
+      "id": "bulk",
+      "title": "Disposing of laptops in bulk",
+      "blocks": [
+        { "type": "p", "text": "When a company retires laptops, the risk grows with the count. One machine forgotten in a storeroom can hold client files, saved VPN logins or payroll exports. Running a home-style reset on each laptop also leaves no record anyone can audit, and Microsoft itself says its built-in erasure isn't built to industry standards." },
+        { "type": "p", "text": "There's a legal side too. Under India's E-Waste (Management) Rules, 2022, a bulk consumer, meaning an organisation that has used at least 1,000 units of listed electronics in a financial year, must hand its e-waste only to a registered producer, refurbisher or recycler." },
+        { "type": "ul", "items": [
+          "**Keep an asset list:** note every serial number before collection, so each laptop can be matched to what happened to its drive.",
+          "**Use certified erasure or destruction:** software such as Blancco wipes each drive and produces a report for that device. Drives that fail, or aren't worth reusing, can be degaussed or shredded instead.",
+          "**Ask for the paperwork:** a certificate of data destruction and a recycling certificate show auditors where every device ended up.",
+          "**Collect everything at once:** chargers, docking stations and loose batteries go out with the laptops, rather than waiting in a cupboard for another year."
+        ] },
+        { "type": "p", "text": "SKV clears laptop fleets for offices in Chennai and Mumbai, with Blancco erasure reports for each device and certificates for both the data destruction and the recycling. See how our [IT asset disposition service](/chennai/it-asset-disposition) runs, or read about [Blancco data erasure](/chennai/blancco-data-erasure) on its own." }
+      ]
+    }
+  ],
+  "steps": {
+    "label": "How an SKV laptop pickup works",
+    "title": "From your desk to sorted, in three steps",
+    "items": [
+      { "icon": "laptop", "title": "Send the details", "body": "Brand, rough age and condition of each laptop, or just a few photos." },
+      { "icon": "pricing", "title": "Get a checked price", "body": "Every laptop is inspected and priced. Nothing moves until you say yes." },
+      { "icon": "erase", "title": "Erased, collected, paid", "body": "Storage is wiped or destroyed, working units are paid for, the rest is recycled." }
+    ],
+    "note": "Any condition, any quantity",
+    "cta": { "label": "Get a price", "href": "/chennai/laptop-scrap-buyers#quote" },
+    "link": { "label": "What we buy", "href": "/chennai/laptop-scrap-buyers" }
+  },
+  "promo": {
+    "title": "Old laptops?",
+    "highlight": "We buy them.",
+    "body": "Working or dead, one or a hundred. The drive is erased before anything else happens.",
+    "tiles": [
+      { "icon": "laptop", "label": "Working" },
+      { "icon": "recycle", "label": "Dead" },
+      { "icon": "battery", "label": "Batteries" },
+      { "icon": "erase", "label": "Drives" }
+    ],
+    "cta": { "label": "Sell your laptop", "href": "/chennai/laptop-scrap-buyers#quote" },
+    "note": "Doorstep pickup across Chennai"
+  },
+  "faq": [
+    { "question": "Does SKV still erase a laptop I've already reset?", "answer": "Yes. Whatever you did at home, SKV wipes the drive again with certified erasure software, or destroys it, before the laptop is sold on or recycled. Your own reset is still a useful first layer." },
+    { "question": "Can SKV clear the data from a laptop that won't power on?", "answer": "Yes. The drive is erased or physically destroyed first. Only then is the laptop taken apart for its useful parts, with the boards and metals sent for recycling." },
+    { "question": "What does SKV do with a working laptop after buying it?", "answer": "Certified software wipes its storage, and once it's clean the laptop is resold for a second life rather than scrapped." },
+    { "question": "Does SKV collect old laptops in Mumbai?", "answer": "Yes. SKV has an office in Andheri West, and company laptop collections run in Mumbai as well as Chennai. Share your location when you get in touch." },
+    { "question": "Does resetting a laptop delete all data?", "answer": "Not every reset does. Keep my files leaves your documents in place. Remove everything with Clean data turned on (Windows) or Erase All Content and Settings (Mac) removes them and makes recovery much harder." },
+    { "question": "How do I wipe a Windows laptop or MacBook before selling it?", "answer": "On Windows 11, go to Settings > System > Recovery > Reset PC, choose Remove everything and turn on Clean data. On a recent MacBook, use System Settings > General > Transfer or Reset > Erase All Content and Settings. Save your files and log out of your accounts before you start." },
+    { "question": "What should I do with a swollen laptop battery?", "answer": "Stop charging and using the laptop, don't press on it or try to remove the battery, keep it somewhere cool away from flammable things, and give it to an e-waste recycler that takes damaged lithium batteries. It should never go in the household bin." },
+    { "question": "Can I sell a dead or broken laptop?", "answer": "Yes. A laptop that won't switch on still has value in its parts and metals, so scrap buyers and recyclers will usually pay something for it. Expect less than for a working machine, and make sure the buyer takes care of the drive." }
+  ],
+  "author": {
+    "name": "SKV E-Waste Recycling team",
+    "role": "E-waste collection and data destruction",
+    "bio": "Written by the team at SKV E-Waste Recycling Pvt. Ltd., led by founder Venkatesh Elumalai since 2013. We collect, erase and recycle electronics for homes and businesses from Ambattur, Arumbakkam, TIDEL Park Taramani and Andheri West, as a TNPCB-authorised recycler certified to ISO 9001:2015, ISO 14001 and R2v3.",
+    "moreLabel": "About SKV",
+    "moreHref": "/about"
+  },
+  "disclaimer": "Menu names and steps in this guide come from Microsoft and Apple support pages and can change between software updates. If your screens look different, follow the maker's current instructions. This guide is general information, not legal advice.",
+  "related": [
+    { "tag": "Chennai service", "title": "Laptop Scrap Buyers in Chennai", "body": "Working, dead or damaged laptops bought, with the drive erased first.", "href": "/chennai/laptop-scrap-buyers" },
+    { "tag": "Data security", "title": "Blancco Data Erasure", "body": "Certified erasure with a report for every company laptop and drive.", "href": "/chennai/blancco-data-erasure" },
+    { "tag": "Chennai service", "title": "Battery Recycling", "body": "Swollen and worn-out lithium packs collected and recycled safely.", "href": "/chennai/battery-recycling" }
+  ]
+}

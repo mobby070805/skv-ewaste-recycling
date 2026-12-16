@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { Reveal } from "@/components/ui/Reveal";
 import { bg, container } from "@/components/ui/Section";
-import { cmsBaseUrl, cmsImagesUnoptimized, getArticle, getArticles, mediaUrl, type ArticleSummary } from "@/lib/cms";
+import { cmsBaseUrl, cmsImagesUnoptimized, getArticle, mediaUrl } from "@/lib/cms";
+import { getAllArticles, type ListedArticle } from "@/lib/guides";
 import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 
@@ -72,7 +73,7 @@ export async function BlogHero() {
   );
 }
 
-function ArticleCard({ a, index }: { a: ArticleSummary; index: number }) {
+function ArticleCard({ a, index }: { a: ListedArticle; index: number }) {
   return (
     <Reveal as="li" delay={(index % 3) * 80}>
       <Link
@@ -82,10 +83,10 @@ function ArticleCard({ a, index }: { a: ArticleSummary; index: number }) {
         <div className="relative aspect-[16/10] overflow-hidden bg-[radial-gradient(circle_at_30%_30%,#e5f3d7,#cfe5c4)]">
           {a.cover && (
             <Image
-              src={mediaUrl(a.cover.url)}
+              src={a.local ? a.cover.url : mediaUrl(a.cover.url)}
               alt={a.cover.alternativeText ?? ""}
               fill
-              unoptimized={cmsImagesUnoptimized}
+              unoptimized={!a.local && cmsImagesUnoptimized}
               sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
               className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
@@ -113,7 +114,7 @@ function ArticleCard({ a, index }: { a: ArticleSummary; index: number }) {
 
 /** The article grid; reads the CMS, so it streams in behind a placeholder. */
 export async function ArticleList() {
-  const articles = await getArticles();
+  const articles = await getAllArticles();
   if (articles.length === 0) {
     return (
       <div className="rounded-[1rem] border border-dashed border-[#d6d3c9] bg-white p-10 text-center">

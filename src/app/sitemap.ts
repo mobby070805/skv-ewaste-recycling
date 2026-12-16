@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { getArticles } from "@/lib/cms";
+import { getAllArticles } from "@/lib/guides";
 import { livePages } from "@/lib/pages";
 import { getIndustryPageList, getServicePageList, industryPagePath, servicePagePath } from "@/lib/service-pages";
 import { site } from "@/lib/site";
 
-/** Lists every live page (lib/pages.ts), every published service page, the industry pages and every published article. Ad landing pages (/lp/) are left out on purpose. */
+/** Lists every live page (lib/pages.ts), every published service page, the industry pages and every published article and built-in guide. Ad landing pages (/lp/) are left out on purpose. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [servicePages, articles] = await Promise.all([getServicePageList(), getArticles()]);
+  const [servicePages, articles] = await Promise.all([getServicePageList(), getAllArticles()]);
   const edited = new Map(servicePages.map((p) => [servicePagePath(p.slug), p.updatedAt]));
 
   const pages: MetadataRoute.Sitemap = livePages.map((p) => ({
@@ -25,16 +25,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     }));
+  const industries: MetadataRoute.Sitemap = getIndustryPageList().map((p) => ({
+    url: `${site.url}${industryPagePath(p.slug)}`,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
   const posts: MetadataRoute.Sitemap = articles.map((a) => ({
     url: `${site.url}/blog/${a.slug}`,
     lastModified: a.updatedAt,
     changeFrequency: "monthly",
     priority: 0.6,
-  }));
-  const industries: MetadataRoute.Sitemap = getIndustryPageList().map((p) => ({
-    url: `${site.url}${industryPagePath(p.slug)}`,
-    changeFrequency: "monthly",
-    priority: 0.7,
   }));
   return [...pages, ...landing, ...industries, ...posts];
 }

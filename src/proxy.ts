@@ -35,7 +35,9 @@ export function proxy(request: NextRequest) {
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(":")[0].toLowerCase();
   const bare = host === bareHost;
 
-  const moved = oldPages[path.toLowerCase()];
+  // The SEO plan writes blog addresses as /blogs/<slug>; the blog lives at /blog.
+  const blogs = /^\/blogs(\/[^/]+)?$/i.exec(path);
+  const moved = oldPages[path.toLowerCase()] ?? (blogs ? `/blog${blogs[1] ?? ""}` : undefined);
   if (moved) return NextResponse.redirect(new URL(moved, bare ? wwwOrigin : request.url), 301);
 
   if (bare) {

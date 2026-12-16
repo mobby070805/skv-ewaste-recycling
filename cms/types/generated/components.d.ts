@@ -285,6 +285,19 @@ export interface PillarHero extends Struct.ComponentSchema {
         'old-fridge',
         'old-appliances',
         'printers',
+        'electrical-waste',
+        'pcb-pile',
+        'solar-panels',
+        'itad-laptop',
+        'server-rack',
+        'ups-batteries',
+        'certificate',
+        'blancco',
+        'shredding',
+        'storage-media',
+        'cubicles',
+        'server-room',
+        'office-move',
       ]
     > &
       Schema.Attribute.Required &

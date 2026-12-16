@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ArticleSkeleton, ArticleView } from "@/components/blog/BlogSections";
+import { GuideView } from "@/components/blog/GuideView";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { getArticle, mediaUrl } from "@/lib/cms";
+import { getGuide } from "@/lib/guides";
 import { getSettings } from "@/lib/settings";
 import { fullTitle, stripBrand } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const guide = getGuide(slug);
+  if (guide) return guideMetadata(guide, (await getSettings()).name);
   const [a, { name: siteName }] = await Promise.all([getArticle(slug), getSettings()]);
   if (!a) return { title: "Article not found", robots: { index: false } };
 
@@ -38,6 +42,34 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   };
 }
 
+/** A built-in guide's search title is used whole (it already ends with the brand). */
+function guideMetadata(g: NonNullable<ReturnType<typeof getGuide>>, siteName: string): Metadata {
+  const image = { url: g.hero.src, width: g.hero.width, height: g.hero.height, alt: g.heroAlt };
+  return {
+    title: { absolute: g.metaTitle },
+    description: g.metaDescription,
+    alternates: { canonical: `/blog/${g.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/blog/${g.slug}`,
+      siteName,
+      locale: "en_IN",
+      title: g.metaTitle,
+      description: g.metaDescription,
+      publishedTime: g.publishedAt,
+      modifiedTime: g.updatedAt,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title: g.metaTitle, description: g.metaDescription, images: [image.url] },
+  };
+}
+
+/** The article for this address: a built-in guide, or else the CMS article. */
+async function ArticleOrGuide({ params }: { params: Promise<{ slug: string }> }) {
+  const guide = getGuide((await params).slug);
+  return guide ? <GuideView g={guide} /> : <ArticleView params={params} />;
+}
+
 /** Articles live in the CMS; each is rendered on first visit and then cached until it changes. */
 export default function ArticlePage({ params }: PageProps<"/blog/[slug]">) {
   return (
@@ -51,7 +83,7 @@ export default function ArticlePage({ params }: PageProps<"/blog/[slug]">) {
       <Header current="/blog" />
       <main id="main">
         <Suspense fallback={<ArticleSkeleton />}>
-          <ArticleView params={params} />
+          <ArticleOrGuide params={params} />
         </Suspense>
       </main>
       <Footer />

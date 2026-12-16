@@ -4,6 +4,10 @@ import type { NextConfig } from "next";
 const cms = process.env.STRAPI_URL ? new URL(process.env.STRAPI_URL) : null;
 
 const nextConfig: NextConfig = {
+  // Development only: lets a phone on the same Wi-Fi open the dev server at
+  // this computer's network address (shown as "Network" when `next dev`
+  // starts). Update it if that address changes.
+  allowedDevOrigins: ["192.168.0.9"],
   cacheComponents: true,
   partialPrefetching: true,
   // Trailing slashes are handled in src/proxy.ts so old-site URLs such as
