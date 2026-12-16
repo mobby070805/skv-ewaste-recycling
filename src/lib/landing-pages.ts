@@ -14,6 +14,9 @@ import emptyOffice from "@/assets/images/service-office.webp";
 import itPark from "@/assets/images/ind-itpark.webp";
 import hddDark from "@/assets/images/data-hdd-dark.webp";
 import officeClearance from "@/assets/images/card-office-clearance.webp";
+import tnCorporateBanner from "@/assets/images/lp-tn-corporate-ewaste.webp";
+import tnDegaussBanner from "@/assets/images/lp-tn-hdd-degaussing.webp";
+import tnDemolitionBanner from "@/assets/images/lp-tn-office-demolition.webp";
 
 /**
  * Landing pages for paid ads, at /lp/<region>/<slug> (adLandingBase in
@@ -689,11 +692,10 @@ export const landingPages: LandingPage[] = [
     hero: {
       title: "Clear Your IT Assets. Get Paid for Their Worth.",
       accent: "Anywhere in Tamil Nadu.",
-      badge: "TNPCB-authorised recycler",
-      assurance: ["Free quote", "Data wiped", "TN-wide pickup"],
       intro: "We collect old computers, laptops, servers and electronic equipment across Tamil Nadu and pay you for their recoverable value.",
-      art: "devices",
-      imageAlt: "A laptop, monitor, server, phone, hard drive and UPS battery floating around a green recycling badge with a rupee coin",
+      image: tnCorporateBanner,
+      photo: "full",
+      imageAlt: "Office monitors, laptops, servers, network switches and a printer beside a green recycling symbol, with bulk pickup, secure and compliant, and environmentally safe listed",
       pillars: [
         { icon: "truck", title: "Bulk Pickup", sub: "Statewide" },
         { icon: "lock", title: "Drives Wiped", sub: "or Shredded" },
@@ -855,10 +857,9 @@ export const landingPages: LandingPage[] = [
       title: "Erase Every Drive. Leave No Trace.",
       accent: "Anywhere in Tamil Nadu.",
       intro: "We pick up retired drives, wipe them in a degausser and record every batch.",
-      badge: "Certified data destruction",
-      assurance: ["Free quote", "Serials checked", "Batch record"],
-      art: "degaussing",
-      imageAlt: "A degaussing machine with a hard drive going in, beside an open hard drive, an SSD, a backup tape, a magnet and a screen showing a data-erased shield",
+      image: tnDegaussBanner,
+      photo: "full",
+      imageAlt: "A hard disk degaussing machine with a drive inside and a Data Erased screen, beside a stack of hard drives, a laptop showing a lock shield and a certificate of data destruction",
       pillars: [
         { icon: "magnet", title: "Degaussed", sub: "Unrecoverable" },
         { icon: "document", title: "Batch Record", sub: "For Audits" },
@@ -1014,10 +1015,9 @@ export const landingPages: LandingPage[] = [
       title: "Clear Your Office. Hand Back the Keys.",
       accent: "Anywhere in Tamil Nadu.",
       intro: "One crew removes interiors, furniture, cabling and IT, and destroys every drive’s data first.",
-      badge: "Interiors + IT, one crew",
-      assurance: ["Free quote", "Phased work", "Data destroyed"],
-      art: "demolition",
-      imageAlt: "A desk workstation, glass cabin partitions, an office chair, a hammer, moving boxes and a copier floating around the headline",
+      image: tnDemolitionBanner,
+      photo: "full",
+      imageAlt: "A crew in hard hats taking down partitions and false-ceiling panels in an office, with old computers, network switches, cables and metal framing stacked on the floor",
       pillars: [
         { icon: "tools", title: "One Crew", sub: "Floor to Ceiling" },
         { icon: "lock", title: "Data Destroyed", sub: "Before Removal" },

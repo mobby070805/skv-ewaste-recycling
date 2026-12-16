@@ -154,6 +154,12 @@ export async function LandingPageView({ page }: { page: Content }) {
   // Drawn-art pages centre the hero words between floating devices.
   const art = page.hero.art;
   const centred = art !== undefined;
+  // Tamil Nadu pages: split the accent around "Tamil Nadu" (before, name, after).
+  const tnAt = page.region === "tamilnadu" ? page.hero.accent.indexOf("Tamil Nadu") : -1;
+  const tnAccent =
+    tnAt >= 0
+      ? [page.hero.accent.slice(0, tnAt), "Tamil Nadu", page.hero.accent.slice(tnAt + "Tamil Nadu".length)]
+      : null;
 
   return (
     <>
@@ -206,6 +212,14 @@ export async function LandingPageView({ page }: { page: Content }) {
                 } font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
               >
                 {page.hero.title}{" "}
+                {tnAccent ? (
+                  // Tamil Nadu pages: no swoosh, and only the place name in green.
+                  <>
+                    {tnAccent[0]}
+                    <span className="text-[#0a5c1f]">{tnAccent[1]}</span>
+                    {tnAccent[2]}
+                  </>
+                ) : (
                 <span
                   className={`relative inline-block ${
                     centred ? "bg-[linear-gradient(100deg,#0a5c1f_10%,#3d9f25_55%,#0a5c1f_95%)] bg-clip-text text-transparent" : "text-[#0a5c1f]"
@@ -216,6 +230,7 @@ export async function LandingPageView({ page }: { page: Content }) {
                     <path d="M3 10C55 3 130 2 197 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
                   </svg>
                 </span>
+                )}
               </h1>
               <p className={`mx-auto mt-3 max-w-[34rem] text-[0.92rem] leading-[1.5] text-[#2b2b2b] sm:mt-6 sm:leading-[1.55] sm:text-[1.15rem] ${centred ? "" : "lg:mx-0"}`}>{page.hero.intro}</p>
             </div>
@@ -246,6 +261,22 @@ export async function LandingPageView({ page }: { page: Content }) {
             )}
 
             <div className={centred ? "mx-auto w-full max-w-[40rem]" : "lg:col-start-1 lg:row-start-2 lg:self-start"}>
+              {tnAccent ? (
+                // Tamil Nadu pages: the three points as plain ticks on one line (phones and desktop show the titles only, so they fit beside the picture).
+                <ul className="mt-3 flex flex-nowrap justify-center gap-x-3.5 max-[400px]:gap-x-2.5 sm:mt-5 sm:gap-x-6 lg:mt-7 lg:justify-start">
+                  {page.hero.pillars.map(({ title, sub }) => (
+                    <li key={title} className="flex items-center gap-1.5 text-[0.86rem] leading-tight whitespace-nowrap max-[400px]:gap-1 max-[400px]:text-[0.78rem] text-[#141414] sm:text-[1rem]">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 text-[#3d9f25] sm:size-[1.15rem]">
+                        <path d="m4.5 12.5 5 5L19.5 7" />
+                      </svg>
+                      <span>
+                        <span className={`${heroFont} font-bold`}>{title}</span>
+                        <span className="text-[#3a3a3a] max-sm:hidden lg:hidden"> {sub.toLowerCase()}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
               <ul className="mt-2.5 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-4 lg:mt-8">
                 {page.hero.pillars.map(({ icon, title, sub }) => {
                   const I = icons[icon];
@@ -261,9 +292,10 @@ export async function LandingPageView({ page }: { page: Content }) {
                   );
                 })}
               </ul>
+              )}
 
               {/* Both buttons in one row; phones use the shorter labels. The first opens the quote pop-up. */}
-              <div id="lp-hero-cta" className={`mt-3 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 ${centred ? "sm:justify-center" : ""}`}>
+              <div id="lp-hero-cta" className={`${tnAccent ? "mt-4 sm:mt-6" : "mt-3"} grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 ${centred ? "sm:justify-center" : ""}`}>
                 <a
                   href="#quote"
                   className={`${heroFont} flex h-11 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 sm:h-12 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem] ${
