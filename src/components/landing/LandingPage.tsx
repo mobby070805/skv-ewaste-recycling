@@ -151,7 +151,8 @@ export async function LandingPageView({ page }: { page: Content }) {
   const head = s.offices.find((o) => o.headOffice) ?? s.offices[0];
   const stats = s.stats.slice(0, 4);
   // Drawn-art pages centre the hero words between floating devices.
-  const centred = page.hero.art === "devices";
+  const art = page.hero.art;
+  const centred = art !== undefined;
 
   return (
     <>
@@ -176,8 +177,8 @@ export async function LandingPageView({ page }: { page: Content }) {
           className={`relative overflow-hidden ${centred ? "bg-[linear-gradient(180deg,#e8f5e1_0%,#f3faef_70%,#f7fbf4_100%)]" : "bg-white"}`}
         >
           {/* Picture pages: plain white, so the green buttons stand out. Drawn-art pages: light mint, with devices floating around centred words. */}
-          {centred && <HeroDevicesScatter />}
-          {centred && <HeroDevicesEdges />}
+          {art && <HeroDevicesScatter art={art} />}
+          {art && <HeroDevicesEdges art={art} />}
 
           {/* Phones: headline, image, tiles, buttons (the design's order), kept tight so the certifications show on the first screen. Desktop: words, tiles and buttons left, image right (or all centred between the floating devices). */}
           <div
@@ -203,8 +204,8 @@ export async function LandingPageView({ page }: { page: Content }) {
             </div>
 
             {/* Illustrations blend into the background with soft edges; photos sit in a rounded frame. */}
-            {centred || !page.hero.image ? (
-              <HeroDevicesRow label={page.hero.imageAlt} />
+            {art || !page.hero.image ? (
+              <HeroDevicesRow art={art ?? "devices"} label={page.hero.imageAlt} />
             ) : page.hero.photo ? (
               <Image
                 src={page.hero.image}

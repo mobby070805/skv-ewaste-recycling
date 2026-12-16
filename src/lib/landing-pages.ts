@@ -1,5 +1,8 @@
 import type { StaticImageData } from "next/image";
 import { adLandingBase, type AdRegion } from "@/lib/pages";
+
+/** Hero art sets: office IT (corporate e-waste), drives and a degausser, or office furniture and fit-out (demolition). */
+export type HeroArt = "devices" | "degaussing" | "demolition";
 import ewasteToCash from "@/assets/images/lp-ewaste-to-cash.webp";
 import warehouse from "@/assets/images/gallery-collection.webp";
 import corporateBanner from "@/assets/images/lp-corporate-ewaste.webp";
@@ -9,6 +12,8 @@ import openDrive from "@/assets/images/data-hdd-open.webp";
 import demolitionBanner from "@/assets/images/lp-office-demolition.webp";
 import emptyOffice from "@/assets/images/service-office.webp";
 import itPark from "@/assets/images/ind-itpark.webp";
+import hddDark from "@/assets/images/data-hdd-dark.webp";
+import officeClearance from "@/assets/images/card-office-clearance.webp";
 
 /**
  * Landing pages for paid ads, at /lp/<region>/<slug> (adLandingBase in
@@ -84,8 +89,8 @@ export type LandingPage = {
     image?: StaticImageData;
     /** Description of the hero picture or art, for screen readers. */
     imageAlt: string;
-    /** Drawn, animated art in place of a picture: "devices" floats office IT around a recycling badge (HeroDevicesArt). */
-    art?: "devices";
+    /** Drawn, animated objects in place of a picture, matched to the service (HeroDevicesArt): the headline is centred between them. */
+    art?: HeroArt;
     /**
      * A photo or designed banner in a rounded frame, rather than an
      * illustration on white: "cover" crops it to 4:3, "full" shows it whole
@@ -832,6 +837,326 @@ export const landingPages: LandingPage[] = [
       cta: "Get my quote",
     },
     whatsappText: "Hello SKV, I saw your ad. Our company has IT equipment to dispose of in Tamil Nadu. Please share a quote.",
+  },
+  {
+    region: "tamilnadu",
+    slug: "hard-disk-degaussing",
+    service: "Hard Disk Degaussing",
+    metaTitle: "Hard Disk Degaussing in Tamil Nadu | Certified Data Destruction | SKV",
+    metaDescription:
+      "Hard disk degaussing for companies in Chennai, Coimbatore, Madurai, Trichy and across Tamil Nadu: drives collected, serials checked, data destroyed and every batch recorded.",
+    hero: {
+      title: "Retired Hard Drives?",
+      accent: "Degaussed Anywhere in Tamil Nadu.",
+      intro: "We collect drives from offices across the state, erase them in a degausser and record every one.",
+      art: "degaussing",
+      imageAlt: "A degaussing machine with a hard drive going in, beside an open hard drive, an SSD, a backup tape, a magnet and a screen showing a data-erased shield",
+      pillars: [
+        { icon: "magnet", title: "Degaussed", sub: "Unrecoverable" },
+        { icon: "document", title: "Batch Record", sub: "For Audits" },
+        { icon: "truck", title: "Statewide", sub: "Collection" },
+      ],
+      cta: "Get a Quote →",
+      ctaShort: "Get a Quote →",
+      headerCta: "Get a Quote",
+      call: "Call Our Team",
+      callShort: "Call Us",
+    },
+    form: {
+      title: "Ask for a degaussing quote",
+      intro: "Share a name and phone number, and we’ll call back for the city, drive count and drive types.",
+      submit: "Get my quote",
+      note: "Quoting costs nothing, and nothing is collected until you say yes.",
+    },
+    items: {
+      title: "Storage media we degauss for Tamil Nadu companies",
+      intro: "Drives can be loose, still inside machines, working or dead. Flash storage isn’t magnetic, so SSDs are erased or shredded instead.",
+      cta: "Price my drives",
+      list: [
+        { icon: "laptop", label: "Laptop & PC hard disks" },
+        { icon: "server", label: "Server & NAS disks" },
+        { icon: "chip", label: "Portable backup drives" },
+        { icon: "layers", label: "Data backup tapes" },
+        { icon: "printer", label: "Copier hard disks" },
+        { icon: "tools", label: "Crashed or dead disks" },
+      ],
+    },
+    audiences: {
+      title: "Who books degaussing with us",
+      intro: "Organisations that must prove old records can never be read again.",
+      list: [
+        {
+          icon: "bank",
+          title: "Banks & insurers",
+          body: "Drives from branch PCs and regional servers, each one matched to its serial and destroyed on record.",
+        },
+        {
+          icon: "office",
+          title: "IT firms & BPOs",
+          body: "Disks pulled during refresh cycles and server swaps, cleared together in one collection.",
+        },
+        {
+          icon: "government",
+          title: "Hospitals & public offices",
+          body: "Patient and citizen records on retired drives, destroyed with paperwork for your file.",
+        },
+      ],
+    },
+    cities: {
+      title: "Hard disk degaussing for these Tamil Nadu cities",
+      intro: "Our Chennai team plans drive pickups for offices in every part of the state.",
+      list: [
+        { name: "Chennai", note: "Branches in Arumbakkam, Ambattur and Taramani’s TIDEL Park" },
+        { name: "Coimbatore", note: "Tech offices and manufacturing firms" },
+        { name: "Madurai", note: "Regional offices and IT parks" },
+        { name: "Trichy", note: "Banks, hospitals and industry" },
+        { name: "Hosur", note: "Electronics and auto makers" },
+        { name: "Salem", note: "Corporate and branch offices" },
+        { name: "Tirunelveli", note: "Branch networks and IT park" },
+        { name: "Vellore", note: "Hospitals and education campuses" },
+        { name: "Erode", note: "Mills, exporters and offices" },
+      ],
+      cta: "Book for my city",
+    },
+    steps: {
+      title: "How a degaussing job runs",
+      intro: "Every drive is counted before it leaves your premises.",
+      cta: "Start my booking",
+      list: [
+        {
+          title: "Tell us what you have",
+          body: "Roughly how many drives, which kinds and in which city. Use the form, give us a call or send a WhatsApp.",
+        },
+        {
+          title: "Counted and collected",
+          body: "Serial numbers are tallied against your list, and the drives travel in sealed, tracked transport.",
+        },
+        {
+          title: "Degaussed and written up",
+          body: "Each disk passes through the degausser, the batch is documented, and the empty casings go for recycling.",
+        },
+      ],
+    },
+    reasons: {
+      title: "Why Tamil Nadu offices choose SKV for degaussing",
+      intro: "Certified, documented destruction from a recycler licensed in the state.",
+      image: hddDark,
+      imageAlt: "Opened hard disk showing its platter and read arm",
+      list: [
+        { icon: "magnet", title: "Field beats the disk", body: "A strong magnetic pulse scrambles the recorded patterns for good." },
+        { icon: "tools", title: "Dead drives covered", body: "No power or spin-up is needed, so failed disks go in too." },
+        { icon: "search", title: "Serials reconciled", body: "We check each serial against your asset list before anything moves." },
+        { icon: "document", title: "Proof for auditors", body: "Every batch gets a written destruction record for your files." },
+        { icon: "shred", title: "SSDs not left out", body: "Flash drives get certified erasure or are shredded." },
+        { icon: "certified", title: "Licensed and certified", body: "TNPCB-authorised, with R2v3 and ISO certifications." },
+      ],
+    },
+    faq: {
+      title: "Degaussing questions from Tamil Nadu companies",
+      list: [
+        {
+          q: "Do you degauss drives outside Chennai?",
+          a: "Yes. Drives are picked up from offices in Madurai, Coimbatore, Hosur, Trichy, Salem and elsewhere in the state. Include your city in the quote request.",
+        },
+        {
+          q: "Is degaussed data recoverable?",
+          a: "No. The magnetic field erases the patterns your files were stored in, so recovery software finds nothing to rebuild.",
+        },
+        {
+          q: "Can a degaussed drive be reused?",
+          a: "Generally no, because the factory servo tracks are erased too. If you want drives back in use, ask for certified software erasure.",
+        },
+        {
+          q: "Do the drives need to be working?",
+          a: "No. A disk that won’t start can be degaussed just the same, so dead and damaged drives join the batch.",
+        },
+        {
+          q: "What about SSDs and pen drives?",
+          a: "Their data sits on chips that magnets can’t affect, so we use certified erasure or a shredder for those.",
+        },
+        {
+          q: "What record do we get for compliance?",
+          a: "Each batch is documented to show its drives were destroyed. If your auditors want a particular format, tell us when you book.",
+        },
+        {
+          q: "Can one booking cover branches in several cities?",
+          a: "Yes. List every location and drive count, and the collections are planned as one job with one contact.",
+        },
+        {
+          q: "What happens to the drives after degaussing?",
+          a: "They’re dismantled, and the metals and parts go to recycling through our authorised process.",
+        },
+      ],
+    },
+    closing: {
+      title: "Old drives sitting in a store room?",
+      body: "Tell us the count and the city, and we’ll arrange documented degaussing.",
+      cta: "Get my quote",
+    },
+    whatsappText: "Hello SKV, I saw your ad. We have hard drives to degauss in Tamil Nadu. Please share a quote.",
+  },
+  {
+    region: "tamilnadu",
+    slug: "office-demolition",
+    service: "Office Demolition",
+    metaTitle: "Office Demolition & Clearance in Tamil Nadu | Interiors + IT | SKV",
+    metaDescription:
+      "Office demolition and clearance across Tamil Nadu: workstations, partitions, false ceilings, raised floors, cabling and IT removed by one crew, with drive data destroyed first.",
+    hero: {
+      title: "Vacating an Office?",
+      accent: "We Clear It Across Tamil Nadu.",
+      intro: "Interiors, furniture, cabling and IT taken out by one crew, with every drive’s data destroyed.",
+      art: "demolition",
+      imageAlt: "A desk workstation, glass cabin partitions, an office chair, a hammer, moving boxes and a copier floating around the headline",
+      pillars: [
+        { icon: "tools", title: "One Crew", sub: "Floor to Ceiling" },
+        { icon: "lock", title: "Data Destroyed", sub: "Before Removal" },
+        { icon: "calendar", title: "Handover", sub: "On Schedule" },
+      ],
+      cta: "Get a Quote →",
+      ctaShort: "Get a Quote →",
+      headerCta: "Get a Quote",
+      call: "Call Our Team",
+      callShort: "Call Us",
+    },
+    form: {
+      title: "Ask for a clearance quote",
+      intro: "Leave your name and number. We’ll call about the city, the floor area and when you hand over.",
+      submit: "Get my quote",
+      note: "Scoping is free, and work starts only after you agree the plan.",
+    },
+    items: {
+      title: "Office demolition that takes out everything",
+      intro: "One floor or a whole building, removed in one planned job.",
+      cta: "Quote my office",
+      list: [
+        { icon: "desktop", label: "Desks & workstations" },
+        { icon: "office", label: "Cabins & glass walls" },
+        { icon: "layers", label: "False ceilings" },
+        { icon: "tools", label: "Raised flooring" },
+        { icon: "plug", label: "Network & power cables" },
+        { icon: "rack", label: "Racks & cabinets" },
+        { icon: "battery", label: "UPS units & batteries" },
+        { icon: "router", label: "Network equipment" },
+        { icon: "printer", label: "Copiers & printers" },
+        { icon: "tv", label: "Screens & displays" },
+        { icon: "laptop", label: "Computers & laptops" },
+        { icon: "chip", label: "Hard disks & media" },
+      ],
+    },
+    audiences: {
+      title: "Offices we strip out statewide",
+      intro: "Anything from one small branch to multi-floor tech park tenancies.",
+      list: [
+        {
+          icon: "office",
+          title: "Relocating companies",
+          body: "Premises returned to the landlord as a bare shell after a move or consolidation.",
+        },
+        {
+          icon: "bank",
+          title: "Branches shutting down",
+          body: "Counters, cabins and branch IT cleared out, with customer data destroyed before anything leaves.",
+        },
+        {
+          icon: "factory",
+          title: "Plant & admin blocks",
+          body: "Office floors inside factories emptied of furniture, wiring and computers.",
+        },
+      ],
+    },
+    cities: {
+      title: "Office demolition in these Tamil Nadu cities",
+      intro: "Clearance crews are planned from Chennai and sent to sites across the state.",
+      list: [
+        { name: "Chennai", note: "Home base: TIDEL Park in Taramani, plus Ambattur and Arumbakkam" },
+        { name: "Coimbatore", note: "Tech parks and commercial towers" },
+        { name: "Madurai", note: "Branch and regional offices" },
+        { name: "Trichy", note: "Offices and industrial premises" },
+        { name: "Hosur", note: "Factory admin blocks" },
+        { name: "Salem", note: "Commercial and branch offices" },
+        { name: "Tirunelveli", note: "Offices and IT park units" },
+        { name: "Vellore", note: "Campus and corporate offices" },
+        { name: "Erode", note: "Mill offices and showrooms" },
+      ],
+      cta: "Plan my city’s clearance",
+    },
+    steps: {
+      title: "From quote to an empty floor",
+      intro: "Planned backwards from the day you hand the keys back.",
+      cta: "Plan my clearance",
+      list: [
+        {
+          title: "Share the site",
+          body: "Send the city, the address, a rough floor size and a list of what should be removed, by form, phone or WhatsApp.",
+        },
+        {
+          title: "Agree scope and phases",
+          body: "We confirm what is removed, how each drive is handled and a schedule that matches your move.",
+        },
+        {
+          title: "Dismantle and recycle",
+          body: "The crew takes down the fit-out, hauls away the debris and sends the electronics to recycling or buyback.",
+        },
+      ],
+    },
+    reasons: {
+      title: "Why offices across Tamil Nadu hire SKV",
+      intro: "A single contractor for the interiors and the technology, with data handled properly.",
+      image: officeClearance,
+      imageAlt: "Cluttered office with old desks, swivel chairs, copiers and monitors left behind",
+      list: [
+        { icon: "tools", title: "Fit-out and IT together", body: "Partitions, ceilings and floors leave with the computers and servers." },
+        { icon: "lock", title: "Drives handled first", body: "Each disk we find is erased or destroyed before any computer leaves." },
+        { icon: "calendar", title: "Phased clearing", body: "Teams keep working while finished areas are emptied one by one." },
+        { icon: "recycle", title: "Responsible disposal", body: "Debris goes for green disposal; electronics go to authorised recycling." },
+        { icon: "rupee", title: "Buyback for working IT", body: "Machines with resale value earn money back after a full wipe." },
+        { icon: "certified", title: "Authorised in the state", body: "Holds TNPCB authorisation plus R2v3 and ISO certification." },
+      ],
+    },
+    faq: {
+      title: "Office demolition questions from across Tamil Nadu",
+      list: [
+        {
+          q: "Do you take office clearance jobs outside Chennai?",
+          a: "Yes. Crews travel to Hosur, Coimbatore, Salem, Madurai, Trichy and other cities in the state. Say which city it is when requesting a quote.",
+        },
+        {
+          q: "Can staff keep working during the clearance?",
+          a: "Yes. We work in phases, emptying each area after its team has moved.",
+        },
+        {
+          q: "Do you take out false ceilings and raised floors?",
+          a: "Yes. Ceiling grids, raised-floor panels, carpet tiles, trays and the cables under them all come out.",
+        },
+        {
+          q: "What happens to the company’s computers?",
+          a: "We erase or destroy their drives first. Machines still in good shape qualify for buyback; the others go to authorised recycling.",
+        },
+        {
+          q: "Can you clear a server room as part of the job?",
+          a: "Yes. We disconnect the racks, UPS units, switches and wiring and carry them out in that same job.",
+        },
+        {
+          q: "Is one quote enough for sites in two or more cities?",
+          a: "Yes. Share each site and handover date, and we plan them together with a single point of contact.",
+        },
+        {
+          q: "Do you work inside tech parks and shared buildings?",
+          a: "Yes, as well as standalone premises. One of our branches is itself inside TIDEL Park, Taramani.",
+        },
+        {
+          q: "How early should we book?",
+          a: "As soon as the handover date is confirmed, so the clearance can be scheduled backwards from it.",
+        },
+      ],
+    },
+    closing: {
+      title: "Keys going back soon?",
+      body: "Share the city and the space; we’ll build the clearance schedule around your handover.",
+      cta: "Get my quote",
+    },
+    whatsappText: "Hello SKV, I saw your ad. Our office in Tamil Nadu has to be cleared out. Please share a quote.",
   },
 ];
 
