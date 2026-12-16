@@ -15,6 +15,7 @@ import {
   BatteryIcon,
   BuildingIcon,
   CalendarCheckIcon,
+  CheckCircleIcon,
   ClipboardCheckIcon,
   ChevronIcon,
   ChipIcon,
@@ -183,17 +184,33 @@ export async function LandingPageView({ page }: { page: Content }) {
           {/* Phones: headline, image, tiles, buttons (the design's order), kept tight so the certifications show on the first screen. Desktop: words, tiles and buttons left, image right (or all centred between the floating devices). */}
           <div
             className={`${frame} relative grid items-center gap-x-12 pt-3 pb-4 sm:pt-10 sm:pb-12 ${
-              centred ? "lg:max-w-[48rem] lg:pt-20 lg:pb-24" : "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-20"
+              centred ? "lg:max-w-[48rem] lg:pt-14 lg:pb-20" : "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-20"
             }`}
           >
             {/* Phones and tablets: centred, in line with the image, tiles and buttons below; desktop: left beside the image. */}
             <div className={centred ? "relative text-center" : "text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left"}>
+              {/* Drawn-art pages: a trust pill with a live dot above the headline. */}
+              {centred && page.hero.badge && (
+                <p className="mb-4 inline-flex items-center gap-2 max-lg:hidden rounded-full bg-white/85 px-3 py-1 text-[0.7rem] font-bold tracking-[0.04em] text-[#0a5c1f] uppercase shadow-[0_8px_20px_-12px_rgba(1,52,28,0.5)] ring-1 ring-[#cfe8c2] sm:mb-4 sm:px-4 sm:py-1.5 sm:text-[0.78rem]">
+                  <span aria-hidden="true" className="relative flex size-2">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#3d9f25] opacity-60 motion-reduce:animate-none" />
+                    <span className="relative inline-flex size-2 rounded-full bg-[#3d9f25]" />
+                  </span>
+                  {page.hero.badge}
+                </p>
+              )}
               <h1
                 id="lp-title"
-                className={`${heroFont} text-[1.7rem] leading-[1.07] min-[400px]:text-[1.85rem] sm:text-[clamp(2.1rem,1.2rem+4vw,3.9rem)] font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
+                className={`${heroFont} text-[1.7rem] leading-[1.07] min-[400px]:text-[1.85rem] ${
+                  centred ? "sm:text-[clamp(2rem,0.9rem+3.6vw,3.6rem)] lg:text-[clamp(2.6rem,1.2rem+2.6vw,3.4rem)]" : "sm:text-[clamp(2.1rem,1.2rem+4vw,3.9rem)]"
+                } font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
               >
                 {page.hero.title}{" "}
-                <span className="relative inline-block text-[#0a5c1f]">
+                <span
+                  className={`relative inline-block ${
+                    centred ? "bg-[linear-gradient(100deg,#0a5c1f_10%,#3d9f25_55%,#0a5c1f_95%)] bg-clip-text text-transparent" : "text-[#0a5c1f]"
+                  }`}
+                >
                   {page.hero.accent}
                   <svg aria-hidden="true" viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2 left-[8%] h-[0.28em] w-[88%] text-[#7cc35d]">
                     <path d="M3 10C55 3 130 2 197 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
@@ -249,7 +266,9 @@ export async function LandingPageView({ page }: { page: Content }) {
               <div id="lp-hero-cta" className={`mt-3 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 ${centred ? "sm:justify-center" : ""}`}>
                 <a
                   href="#quote"
-                  className={`${heroFont} flex h-11 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 sm:h-12 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
+                  className={`${heroFont} flex h-11 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 sm:h-12 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem] ${
+                    centred ? "lpd-cta relative isolate overflow-hidden transition-transform hover:scale-[1.03] lg:h-[3.4rem] lg:min-w-[15rem] lg:text-[1rem]" : ""
+                  }`}
                 >
                   <span className="sm:hidden">{page.hero.ctaShort}</span>
                   <span className="max-sm:hidden">{page.hero.cta}</span>
@@ -263,6 +282,17 @@ export async function LandingPageView({ page }: { page: Content }) {
                   <span className="max-sm:hidden">{page.hero.call}</span>
                 </a>
               </div>
+              {/* Drawn-art pages: three short promises under the buttons. */}
+              {centred && page.hero.assurance && (
+                <ul className="mt-2.5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[0.72rem] font-semibold text-[#2b4a35] sm:mt-4 sm:gap-x-5 sm:text-[0.86rem]">
+                  {page.hero.assurance.map((a) => (
+                    <li key={a} className="inline-flex items-center gap-1">
+                      <CheckCircleIcon className="size-[0.95rem] text-[#3d9f25] sm:size-[1.1rem]" strokeWidth={2.2} />
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </section>

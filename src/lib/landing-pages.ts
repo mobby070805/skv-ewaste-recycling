@@ -106,6 +106,10 @@ export type LandingPage = {
     callShort: string;
     /** Header button label, when the short hero label is too long for it (defaults to ctaShort). */
     headerCta?: string;
+    /** Drawn-art pages: a short trust line in a pill above the headline. */
+    badge?: string;
+    /** Drawn-art pages: three short promises shown with ticks under the buttons. */
+    assurance?: string[];
   };
   form: { title: string; intro: string; submit: string; note: string };
   items: { title: string; intro: string; cta: string; list: { icon: LandingIcon; label: string }[] };
@@ -685,6 +689,8 @@ export const landingPages: LandingPage[] = [
     hero: {
       title: "Clear Your IT Assets. Get Paid for Their Worth.",
       accent: "Anywhere in Tamil Nadu.",
+      badge: "TNPCB-authorised recycler",
+      assurance: ["Free quote", "Data wiped", "TN-wide pickup"],
       intro: "We collect old computers, laptops, servers and electronic equipment across Tamil Nadu and pay you for their recoverable value.",
       art: "devices",
       imageAlt: "A laptop, monitor, server, phone, hard drive and UPS battery floating around a green recycling badge with a rupee coin",
@@ -846,9 +852,11 @@ export const landingPages: LandingPage[] = [
     metaDescription:
       "Hard disk degaussing for companies in Chennai, Coimbatore, Madurai, Trichy and across Tamil Nadu: drives collected, serials checked, data destroyed and every batch recorded.",
     hero: {
-      title: "Retired Hard Drives?",
-      accent: "Degaussed Anywhere in Tamil Nadu.",
-      intro: "We collect drives from offices across the state, erase them in a degausser and record every one.",
+      title: "Erase Every Drive. Leave No Trace.",
+      accent: "Anywhere in Tamil Nadu.",
+      intro: "We pick up retired drives, wipe them in a degausser and record every batch.",
+      badge: "Certified data destruction",
+      assurance: ["Free quote", "Serials checked", "Batch record"],
       art: "degaussing",
       imageAlt: "A degaussing machine with a hard drive going in, beside an open hard drive, an SSD, a backup tape, a magnet and a screen showing a data-erased shield",
       pillars: [
@@ -1003,9 +1011,11 @@ export const landingPages: LandingPage[] = [
     metaDescription:
       "Office demolition and clearance across Tamil Nadu: workstations, partitions, false ceilings, raised floors, cabling and IT removed by one crew, with drive data destroyed first.",
     hero: {
-      title: "Vacating an Office?",
-      accent: "We Clear It Across Tamil Nadu.",
-      intro: "Interiors, furniture, cabling and IT taken out by one crew, with every drive’s data destroyed.",
+      title: "Clear Your Office. Hand Back the Keys.",
+      accent: "Anywhere in Tamil Nadu.",
+      intro: "One crew removes interiors, furniture, cabling and IT, and destroys every drive’s data first.",
+      badge: "Interiors + IT, one crew",
+      assurance: ["Free quote", "Phased work", "Data destroyed"],
       art: "demolition",
       imageAlt: "A desk workstation, glass cabin partitions, an office chair, a hammer, moving boxes and a copier floating around the headline",
       pillars: [
