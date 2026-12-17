@@ -84,9 +84,10 @@ function notifyWebsiteOnChange(strapi: Core.Strapi) {
  * admin to those pages are lost. Pages that exist only in the CMS are untouched.
  * 1 = first import (30 Nov 2026), 2 = new SEO titles and descriptions,
  * 3 = H2s naming the service and Chennai, two page-only sections each, FAQ swaps (1 Dec 2026),
- * 4 = per-page review heading (findUsTitle), point icons, linkOtherPages off on the scrap buyer pages.
+ * 4 = per-page review heading (findUsTitle), point icons, linkOtherPages off on the scrap buyer pages,
+ * 5 = corporate offer cards, degaussing and office demolition service cards, renamed card links (17 Dec 2026).
  */
-const STARTING_PAGES_VERSION = 4;
+const STARTING_PAGES_VERSION = 5;
 
 /**
  * Brings the CMS up to date with the site's starting service pages
@@ -162,7 +163,8 @@ async function importStartingSingles(strapi: Core.Strapi) {
  * files on the next start, overwriting edits made in the admin, so only raise
  * it on purpose.
  */
-const STARTING_MAIN_PAGES_VERSION = 1;
+// 2 = privacy policy covering Google Analytics (17 Dec 2026).
+const STARTING_MAIN_PAGES_VERSION = 2;
 
 async function importStartingMainPages(strapi: Core.Strapi) {
   const store = strapi.store({ type: 'core', name: 'skv' });
