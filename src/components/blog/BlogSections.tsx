@@ -1,13 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArticleBody } from "@/components/blog/ArticleBody";
 import { Reveal } from "@/components/ui/Reveal";
 import { bg, container } from "@/components/ui/Section";
-import { cmsBaseUrl, cmsImagesUnoptimized, getArticle, mediaUrl } from "@/lib/cms";
+import { cmsImagesUnoptimized, mediaUrl } from "@/lib/cms";
 import { getAllArticles, type ListedArticle } from "@/lib/guides";
 import { getSettings } from "@/lib/settings";
-import { site } from "@/lib/site";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 export const formatDate = (iso: string) => dateFmt.format(new Date(iso));
@@ -152,105 +149,7 @@ export function ArticleListSkeleton() {
   );
 }
 
-/* ---------- Single article ---------- */
-
-export async function ArticleView({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const a = await getArticle(slug);
-  if (!a) notFound();
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        headline: a.title,
-        description: a.seo?.metaDescription || a.excerpt,
-        datePublished: a.publishedAt,
-        dateModified: a.updatedAt,
-        url: `${site.url}/blog/${a.slug}`,
-        mainEntityOfPage: `${site.url}/blog/${a.slug}`,
-        image: a.cover ? mediaUrl(a.cover.url) : `${site.url}/og-image.jpg`,
-        author: a.authorName ? { "@type": "Person", name: a.authorName } : { "@id": `${site.url}/#organization` },
-        publisher: { "@id": `${site.url}/#organization` },
-        inLanguage: "en-IN",
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${site.url}/blog` },
-          { "@type": "ListItem", position: 3, name: a.title, item: `${site.url}/blog/${a.slug}` },
-        ],
-      },
-    ],
-  };
-
-  return (
-    <article>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
-      <header className={`${bg.ivory} pt-8 pb-10 sm:pt-10 lg:pt-12`}>
-        <div className={container}>
-          <Breadcrumbs current={a.title} />
-          <div className="mx-auto mt-10 max-w-[48rem]">
-            <h1 className="font-display text-[clamp(2rem,1.3rem+2.6vw,3.4rem)] leading-[1.08] font-[760] tracking-[-0.02em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]">
-              {a.title}
-            </h1>
-            <p className="mt-5 text-[1.1rem] leading-[1.65] text-[#474747]">{a.excerpt}</p>
-            <p className="mt-6 flex flex-wrap gap-x-3 font-display text-[0.85rem] font-semibold text-[#5e5e5e]">
-              {a.authorName && <span>By {a.authorName}</span>}
-              {a.authorName && <span aria-hidden="true">·</span>}
-              <time dateTime={a.publishedAt}>{formatDate(a.publishedAt)}</time>
-            </p>
-          </div>
-        </div>
-      </header>
-
-      {a.cover && (
-        <div className={`${container} -mt-2`}>
-          <div className="relative mx-auto aspect-[16/9] max-w-[60rem] overflow-hidden rounded-[1.1rem]">
-            <Image
-              src={mediaUrl(a.cover.url)}
-              alt={a.cover.alternativeText ?? ""}
-              fill
-              priority
-              unoptimized={cmsImagesUnoptimized}
-              sizes="(min-width: 1024px) 960px, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      )}
-
-      <div className={`${container} py-12 sm:py-14`}>
-        <div className="mx-auto max-w-[44rem]">
-          <ArticleBody content={a.body} unoptimizedImages={cmsImagesUnoptimized} mediaBase={cmsBaseUrl} />
-
-          <aside className="mt-14 rounded-[1rem] border border-[#e6e3da] bg-[#faf8f3] p-6 sm:p-8">
-            <p className="font-display text-[1.25rem] font-extrabold text-[#141414]">Have e-waste to clear?</p>
-            <p className="mt-2 text-[0.98rem] leading-[1.6] text-[#474747]">
-              Tell us what you have and where, and our team will plan a pickup.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href="/contact#enquiry"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#3d9f25] px-5 font-display text-[0.8rem] font-bold tracking-[0.03em] text-white uppercase hover:bg-[#2f8a1b]"
-              >
-                Book a pickup <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/services" className="inline-flex h-11 items-center px-2 font-display text-[0.9rem] font-semibold text-[#2f8a1b] underline underline-offset-4">
-                See our services
-              </Link>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </article>
-  );
-}
+/* ---------- Single article (CmsArticleView.tsx) ---------- */
 
 export function ArticleSkeleton() {
   return (

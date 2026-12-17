@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ArticleSkeleton, ArticleView } from "@/components/blog/BlogSections";
+import { ArticleSkeleton } from "@/components/blog/BlogSections";
+import { CmsArticleView } from "@/components/blog/CmsArticleView";
 import { GuideView } from "@/components/blog/GuideView";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -67,7 +68,7 @@ function guideMetadata(g: Guide, siteName: string): Metadata {
 /** The article for this address: a built-in guide, or else the CMS article. */
 async function ArticleOrGuide({ params }: { params: Promise<{ slug: string }> }) {
   const guide = await getGuide((await params).slug);
-  return guide ? <GuideView g={guide} /> : <ArticleView params={params} />;
+  return guide ? <GuideView g={guide} /> : <CmsArticleView params={params} />;
 }
 
 /** Articles live in the CMS; each is rendered on first visit and then cached until it changes. */

@@ -38,9 +38,9 @@ const icons: Record<GuideIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
   battery: BatteryIcon,
 };
 
-const hero = "font-[family-name:var(--font-hero)]";
+export const hero = "font-[family-name:var(--font-hero)]";
 /** Article and sidebar share one width with the hero, so their edges line up. */
-const frame = "mx-auto w-full max-w-[74rem]";
+export const frame = "mx-auto w-full max-w-[74rem]";
 const linkCls =
   "font-semibold text-[#2f8a1b] underline decoration-[#3d9f25]/40 underline-offset-4 hover:text-[#141414] hover:decoration-[#141414]";
 
@@ -82,7 +82,7 @@ function Rich({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-function Callout({ label, children }: { label: string; children: ReactNode }) {
+export function Callout({ label, children }: { label: string; children: ReactNode }) {
   return (
     <aside className="mt-7 rounded-[1rem] border-l-4 border-[#3d9f25] bg-[#f4f8f1] px-6 py-5 text-[1.02rem] leading-[1.75] text-[#2b2b2b]">
       <strong className="font-bold text-[#141414]">{label}</strong> {children}
@@ -145,38 +145,18 @@ function StepsCard({ s }: { s: Guide["steps"] }) {
   );
 }
 
-function Block({ b, g }: { b: GuideBlock; g: Guide }) {
-  switch (b.type) {
-    case "p":
-      return (
-        <p className="mt-5">
-          <Rich text={b.text} />
-        </p>
-      );
-    case "h3":
-      return (
-        <h3 className="mt-9 font-display text-[1.3rem] leading-snug font-extrabold tracking-[-0.01em] text-[#141414]">
-          {b.text}
-        </h3>
-      );
-    case "ul":
-      return (
-        <ul className="mt-5 list-disc space-y-2.5 pl-6 marker:text-[#3d9f25]">
-          {b.items.map((t) => (
-            <li key={t} className="pl-1">
-              <Rich text={t} />
-            </li>
-          ))}
-        </ul>
-      );
-    case "callout":
-      return (
-        <Callout label={b.label}>
-          <Rich text={b.text} />
-        </Callout>
-      );
-    case "table":
-      return (
+/** A comparison table, scrolling sideways on small screens. */
+export function GuideTable({
+  head,
+  rows,
+  caption,
+}: {
+  head: string[];
+  rows: string[][];
+  caption?: string;
+}) {
+  const b = { head, rows, caption };
+  return (
         <figure className="mt-7">
           <div className="overflow-x-auto rounded-[0.9rem] border border-[#e6e3da]">
             <table className="w-full min-w-[34rem] border-collapse text-left text-[0.92rem] leading-[1.5]">
@@ -225,13 +205,47 @@ function Block({ b, g }: { b: GuideBlock; g: Guide }) {
             </figcaption>
           )}
         </figure>
+  );
+}
+
+function Block({ b, g }: { b: GuideBlock; g: Guide }) {
+  switch (b.type) {
+    case "p":
+      return (
+        <p className="mt-5">
+          <Rich text={b.text} />
+        </p>
       );
+    case "h3":
+      return (
+        <h3 className="mt-9 font-display text-[1.3rem] leading-snug font-extrabold tracking-[-0.01em] text-[#141414]">
+          {b.text}
+        </h3>
+      );
+    case "ul":
+      return (
+        <ul className="mt-5 list-disc space-y-2.5 pl-6 marker:text-[#3d9f25]">
+          {b.items.map((t) => (
+            <li key={t} className="pl-1">
+              <Rich text={t} />
+            </li>
+          ))}
+        </ul>
+      );
+    case "callout":
+      return (
+        <Callout label={b.label}>
+          <Rich text={b.text} />
+        </Callout>
+      );
+    case "table":
+      return <GuideTable head={b.head} rows={b.rows} caption={b.caption} />;
     case "steps":
       return <StepsCard s={g.steps} />;
   }
 }
 
-function PromoCard({ p }: { p: Guide["promo"] }) {
+export function PromoCard({ p }: { p: Guide["promo"] }) {
   return (
     <div className="relative overflow-hidden rounded-[1.1rem] bg-[#01341c] p-6 text-white">
       <div
@@ -274,7 +288,7 @@ function PromoCard({ p }: { p: Guide["promo"] }) {
 }
 
 /** "Summarize with" links (the reader's own AI assistant) and share buttons. */
-function ShareLinks({
+export function ShareLinks({
   url,
   title,
   brand,
@@ -392,7 +406,7 @@ function ShareLinks({
   );
 }
 
-function AuthorMark({ size }: { size: string }) {
+export function AuthorMark({ size }: { size: string }) {
   return (
     <span
       aria-hidden="true"
@@ -400,6 +414,213 @@ function AuthorMark({ size }: { size: string }) {
     >
       SKV
     </span>
+  );
+}
+
+/** The hero: back link, title and byline beside the cover, on a faint grid. */
+export function ArticleHero({
+  title,
+  author,
+  updatedAt,
+  readMinutes,
+  children,
+}: {
+  title: string;
+  author: string;
+  updatedAt: string;
+  readMinutes: number;
+  /** The cover picture or card. */
+  children: ReactNode;
+}) {
+  return (
+    <header className="relative overflow-hidden bg-[#faf8f3] pt-8 pb-12 sm:pt-10 lg:pt-14 lg:pb-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(#01341c0a_1px,transparent_1px),linear-gradient(90deg,#01341c0a_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,#e5f3d7,transparent_68%)]"
+      />
+      <div className={`${container} relative`}>
+        <div
+          className={`${frame} grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14`}
+        >
+          <div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 font-display text-[0.95rem] font-bold text-[#2f8a1b] hover:text-[#141414]"
+            >
+              <span aria-hidden="true">‹</span> Blog
+            </Link>
+            <h1
+              className={`${hero} mt-6 text-[clamp(2.1rem,1.4rem+2.4vw,3.4rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.14]`}
+            >
+              {title}
+            </h1>
+            <div className="mt-7 flex items-center gap-3 text-[0.9rem] leading-snug text-[#5e5e5e]">
+              <AuthorMark size="size-11 text-[0.7rem]" />
+              <div>
+                <p>
+                  by{" "}
+                  <a
+                    href="#author"
+                    className="font-semibold text-[#2f8a1b] hover:text-[#141414]"
+                  >
+                    {author}
+                  </a>
+                </p>
+                <p className="mt-0.5">
+                  Updated on:{" "}
+                  <time dateTime={updatedAt}>
+                    {formatDate(updatedAt)}
+                  </time>
+                  <span aria-hidden="true" className="mx-2 text-[#b5b2a8]">
+                    ·
+                  </span>
+                  <span className="whitespace-nowrap">{readMinutes} min read</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="overflow-hidden rounded-[1.25rem] shadow-[0_30px_60px_-32px_rgba(1,52,28,0.6)]">
+            {children}
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/** Questions as an accordion; each question is an H3, matching the FAQPage data. */
+export function FaqSection({ faq }: { faq: { question: string; answer: string }[] }) {
+  return (
+    <section aria-labelledby="faq">
+      <h2
+        id="faq"
+        className="mt-14 scroll-mt-28 font-display text-[clamp(1.65rem,1.25rem+1.3vw,2.3rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-[#141414]"
+      >
+        FAQs
+      </h2>
+      <div className="mt-4 border-t border-[#ecebe6]">
+        {faq.map((f) => (
+          <details
+            key={f.question}
+            className="group border-b border-[#ecebe6]"
+          >
+            <summary className="flex cursor-pointer list-none items-center gap-4 py-4.5 font-display text-[1rem] font-bold text-[#141414] [&::-webkit-details-marker]:hidden">
+              <h3 className="flex-1">{f.question}</h3>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="size-5 shrink-0 transition-transform duration-300 group-open:rotate-180"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p className="pr-9 pb-5 text-[0.98rem] leading-[1.7] text-[#474747]">
+              {f.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function AuthorBox({ author, linkedin }: { author: Guide["author"]; linkedin?: string }) {
+  return (
+    <section
+      id="author"
+      aria-labelledby="author-heading"
+      className="mt-14 scroll-mt-28 rounded-[1.1rem] bg-[#faf8f3] p-6 sm:p-8"
+    >
+      <Eyebrow>
+        <span id="author-heading">About the author</span>
+      </Eyebrow>
+      <div className="mt-5 flex gap-5 border-t border-[#e6e3da] pt-6">
+        <AuthorMark size="size-14 text-[0.85rem] sm:size-16" />
+        <div className="min-w-0">
+          <p className="font-display text-[1.1rem] font-extrabold text-[#141414]">
+            {author.name}
+          </p>
+          <p className="text-[0.85rem] text-[#6b6b6b]">
+            {author.role}
+          </p>
+          <p className="mt-3 text-[0.92rem] leading-[1.65] text-[#474747]">
+            {author.bio}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href={author.moreHref}
+              className="font-display text-[0.85rem] font-bold text-[#2f8a1b] hover:text-[#141414]"
+            >
+              {author.moreLabel} <span aria-hidden="true">→</span>
+            </Link>
+            {linkedin && (
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 font-display text-[0.85rem] font-bold text-[#141414] hover:text-[#2f8a1b]"
+              >
+                <LinkedInBrandLogo className="size-5" /> LinkedIn
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** "Explore more from SKV": linked cards to related pages. */
+export function ExploreMore({ items }: { items: Guide["related"] }) {
+  if (items.length === 0) return null;
+  return (
+    <section
+      aria-labelledby="explore-heading"
+      className="border-t border-[#ecebe6] bg-[#faf8f3] py-16 sm:py-20"
+    >
+      <div className={container}>
+        <div className={frame}>
+          <h2
+            id="explore-heading"
+            className="font-display text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] font-extrabold tracking-[-0.02em] text-[#141414]"
+          >
+            Explore more from SKV
+          </h2>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((r) => (
+              <li key={r.href}>
+                <Link
+                  href={r.href}
+                  className="group flex h-full flex-col rounded-[1rem] border border-[#e6e3da] bg-white p-6 transition-shadow duration-300 hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)]"
+                >
+                  <span className="w-fit rounded-full bg-[#f4f8f1] px-3 py-1 text-[0.72rem] font-semibold text-[#2f8a1b]">
+                    {r.tag}
+                  </span>
+                  <span className="mt-4 font-display text-[1.2rem] leading-snug font-extrabold text-[#141414] group-hover:text-[#2f8a1b]">
+                    {r.title}
+                  </span>
+                  <span className="mt-2 text-[0.92rem] leading-[1.6] text-[#474747]">
+                    {r.body}
+                  </span>
+                  <span className="mt-auto pt-5 font-display text-[0.85rem] font-bold text-[#2f8a1b]">
+                    Learn more <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -487,70 +708,21 @@ export async function GuideView({ g }: { g: Guide }) {
         }}
       />
 
-      {/* Hero: title and byline beside the cover card, on a faint grid. */}
-      <header className="relative overflow-hidden bg-[#faf8f3] pt-8 pb-12 sm:pt-10 lg:pt-14 lg:pb-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(#01341c0a_1px,transparent_1px),linear-gradient(90deg,#01341c0a_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+      <ArticleHero
+        title={g.title}
+        author={g.author.name}
+        updatedAt={g.updatedAt}
+        readMinutes={g.readMinutes}
+      >
+        <Image
+          src={g.hero}
+          alt={g.heroAlt}
+          unoptimized={g.uploaded && cmsImagesUnoptimized}
+          priority
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="h-auto w-full"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 right-[-10rem] size-[34rem] rounded-full bg-[radial-gradient(circle,#e5f3d7,transparent_68%)]"
-        />
-        <div className={`${container} relative`}>
-          <div
-            className={`${frame} grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14`}
-          >
-            <div>
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-1.5 font-display text-[0.95rem] font-bold text-[#2f8a1b] hover:text-[#141414]"
-              >
-                <span aria-hidden="true">‹</span> Blog
-              </Link>
-              <h1
-                className={`${hero} mt-6 text-[clamp(2.1rem,1.4rem+2.4vw,3.4rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.14]`}
-              >
-                {g.title}
-              </h1>
-              <div className="mt-7 flex items-center gap-3 text-[0.9rem] leading-snug text-[#5e5e5e]">
-                <AuthorMark size="size-11 text-[0.7rem]" />
-                <div>
-                  <p>
-                    by{" "}
-                    <a
-                      href="#author"
-                      className="font-semibold text-[#2f8a1b] hover:text-[#141414]"
-                    >
-                      {g.author.name}
-                    </a>
-                  </p>
-                  <p className="mt-0.5">
-                    Updated on:{" "}
-                    <time dateTime={g.updatedAt}>
-                      {formatDate(g.updatedAt)}
-                    </time>
-                    <span aria-hidden="true" className="mx-2 text-[#b5b2a8]">
-                      ·
-                    </span>
-                    <span className="whitespace-nowrap">{g.readMinutes} min read</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="overflow-hidden rounded-[1.25rem] shadow-[0_30px_60px_-32px_rgba(1,52,28,0.6)]">
-              <Image
-                src={g.hero}
-                alt={g.heroAlt}
-                unoptimized={g.uploaded && cmsImagesUnoptimized}
-                priority
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
-        </div>
-      </header>
+      </ArticleHero>
 
       <div className="bg-white">
         <div className={`${container} pt-10 pb-16 sm:pt-12 lg:pt-14 lg:pb-24`}>
@@ -586,83 +758,9 @@ export async function GuideView({ g }: { g: Guide }) {
                   </section>
                 ))}
 
-                <section aria-labelledby="faq">
-                  <h2
-                    id="faq"
-                    className="mt-14 scroll-mt-28 font-display text-[clamp(1.65rem,1.25rem+1.3vw,2.3rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-[#141414]"
-                  >
-                    FAQs
-                  </h2>
-                  <div className="mt-4 border-t border-[#ecebe6]">
-                    {g.faq.map((f) => (
-                      <details
-                        key={f.question}
-                        className="group border-b border-[#ecebe6]"
-                      >
-                        <summary className="flex cursor-pointer list-none items-center gap-4 py-4.5 font-display text-[1rem] font-bold text-[#141414] [&::-webkit-details-marker]:hidden">
-                          <h3 className="flex-1">{f.question}</h3>
-                          <svg
-                            aria-hidden="true"
-                            viewBox="0 0 24 24"
-                            className="size-5 shrink-0 transition-transform duration-300 group-open:rotate-180"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="m6 9 6 6 6-6" />
-                          </svg>
-                        </summary>
-                        <p className="pr-9 pb-5 text-[0.98rem] leading-[1.7] text-[#474747]">
-                          {f.answer}
-                        </p>
-                      </details>
-                    ))}
-                  </div>
-                </section>
+                <FaqSection faq={g.faq} />
 
-                <section
-                  id="author"
-                  aria-labelledby="author-heading"
-                  className="mt-14 scroll-mt-28 rounded-[1.1rem] bg-[#faf8f3] p-6 sm:p-8"
-                >
-                  <Eyebrow>
-                    <span id="author-heading">About the author</span>
-                  </Eyebrow>
-                  <div className="mt-5 flex gap-5 border-t border-[#e6e3da] pt-6">
-                    <AuthorMark size="size-14 text-[0.85rem] sm:size-16" />
-                    <div className="min-w-0">
-                      <p className="font-display text-[1.1rem] font-extrabold text-[#141414]">
-                        {g.author.name}
-                      </p>
-                      <p className="text-[0.85rem] text-[#6b6b6b]">
-                        {g.author.role}
-                      </p>
-                      <p className="mt-3 text-[0.92rem] leading-[1.65] text-[#474747]">
-                        {g.author.bio}
-                      </p>
-                      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-                        <Link
-                          href={g.author.moreHref}
-                          className="font-display text-[0.85rem] font-bold text-[#2f8a1b] hover:text-[#141414]"
-                        >
-                          {g.author.moreLabel} <span aria-hidden="true">→</span>
-                        </Link>
-                        {linkedin && (
-                          <a
-                            href={linkedin}
-                            target="_blank"
-                            rel="noopener"
-                            className="inline-flex items-center gap-2 font-display text-[0.85rem] font-bold text-[#141414] hover:text-[#2f8a1b]"
-                          >
-                            <LinkedInBrandLogo className="size-5" /> LinkedIn
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </section>
+                <AuthorBox author={g.author} linkedin={linkedin} />
 
                 <p className="mt-8 text-[0.8rem] leading-[1.6] text-[#8a8a8a]">
                   {g.disclaimer}
@@ -686,44 +784,7 @@ export async function GuideView({ g }: { g: Guide }) {
         </div>
       </div>
 
-      <section
-        aria-labelledby="explore-heading"
-        className="border-t border-[#ecebe6] bg-[#faf8f3] py-16 sm:py-20"
-      >
-        <div className={container}>
-          <div className={frame}>
-            <h2
-              id="explore-heading"
-              className="font-display text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] font-extrabold tracking-[-0.02em] text-[#141414]"
-            >
-              Explore more from SKV
-            </h2>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {g.related.map((r) => (
-                <li key={r.href}>
-                  <Link
-                    href={r.href}
-                    className="group flex h-full flex-col rounded-[1rem] border border-[#e6e3da] bg-white p-6 transition-shadow duration-300 hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)]"
-                  >
-                    <span className="w-fit rounded-full bg-[#f4f8f1] px-3 py-1 text-[0.72rem] font-semibold text-[#2f8a1b]">
-                      {r.tag}
-                    </span>
-                    <span className="mt-4 font-display text-[1.2rem] leading-snug font-extrabold text-[#141414] group-hover:text-[#2f8a1b]">
-                      {r.title}
-                    </span>
-                    <span className="mt-2 text-[0.92rem] leading-[1.6] text-[#474747]">
-                      {r.body}
-                    </span>
-                    <span className="mt-auto pt-5 font-display text-[0.85rem] font-bold text-[#2f8a1b]">
-                      Learn more <span aria-hidden="true">→</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <ExploreMore items={g.related} />
     </>
   );
 }
