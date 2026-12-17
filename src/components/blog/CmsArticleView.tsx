@@ -12,6 +12,7 @@ import {
   GuideTable,
   PromoCard,
   ShareLinks,
+  authorLd,
   frame,
 } from "@/components/blog/GuideView";
 import {
@@ -295,7 +296,7 @@ export async function CmsArticleView({ params }: { params: Promise<{ slug: strin
         image: a.cover ? mediaUrl(a.cover.url) : `${site.url}/og-image.jpg`,
         datePublished: a.publishedAt,
         dateModified: a.updatedAt,
-        author: named ? { "@type": "Person", name: author.name, url: `${url}#author` } : org,
+        author: named ? (authorLd(author.name) ?? { "@type": "Person", name: author.name, url: `${url}#author` }) : org,
         publisher: org,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         ...(a.category ? { articleSection: a.category.name } : {}),

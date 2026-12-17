@@ -21,6 +21,15 @@ import { cmsImagesUnoptimized } from "@/lib/cms";
 import type { Guide, GuideBlock, GuideIcon } from "@/lib/guides";
 import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
+import { authorProfile } from "@/lib/authors";
+
+/** Person data for a named author with a profile; undefined for the SKV team byline. */
+export function authorLd(name: string) {
+  const p = authorProfile(name);
+  if (!p) return undefined;
+  const image = p.photo.src.startsWith("http") ? p.photo.src : `${site.url}${p.photo.src}`;
+  return { "@type": "Person", name, url: p.linkedin, sameAs: [p.linkedin], image };
+}
 
 /**
  * A long-form guide at /blog/<slug> (lib/guides.ts): hero with the title and
@@ -421,7 +430,18 @@ export function ShareLinks({
   );
 }
 
-export function AuthorMark({ size }: { size: string }) {
+/** The author's photo when we have one (lib/authors.ts), otherwise the SKV mark. */
+export function AuthorMark({ size, name }: { size: string; name?: string }) {
+  const profile = authorProfile(name);
+  if (profile)
+    return (
+      <Image
+        src={profile.photo}
+        alt=""
+        sizes="64px"
+        className={`${size} shrink-0 rounded-full object-cover`}
+      />
+    );
   return (
     <span
       aria-hidden="true"
@@ -474,7 +494,7 @@ export function ArticleHero({
               {title}
             </h1>
             <div className="mt-7 flex items-center gap-3 text-[0.9rem] leading-snug text-[#5e5e5e]">
-              <AuthorMark size="size-11 text-[0.7rem]" />
+              <AuthorMark size="size-11 text-[0.7rem]" name={author} />
               <div>
                 <p>
                   by{" "}
@@ -548,7 +568,8 @@ export function FaqSection({ faq }: { faq: { question: string; answer: string }[
   );
 }
 
-export function AuthorBox({ author, linkedin }: { author: Guide["author"]; linkedin?: string }) {
+export function AuthorBox({ author, linkedin: companyLinkedin }: { author: Guide["author"]; linkedin?: string }) {
+  const linkedin = authorProfile(author.name)?.linkedin ?? companyLinkedin;
   return (
     <section
       id="author"
@@ -559,7 +580,7 @@ export function AuthorBox({ author, linkedin }: { author: Guide["author"]; linke
         <span id="author-heading">About the author</span>
       </Eyebrow>
       <div className="mt-5 flex gap-5 border-t border-[#e6e3da] pt-6">
-        <AuthorMark size="size-14 text-[0.85rem] sm:size-16" />
+        <AuthorMark size="size-14 text-[0.85rem] sm:size-16" name={author.name} />
         <div className="min-w-0">
           <p className="font-display text-[1.1rem] font-extrabold text-[#141414]">
             {author.name}
@@ -677,7 +698,7 @@ export async function GuideView({ g }: { g: Guide }) {
         image: g.hero.src.startsWith("http") ? g.hero.src : `${site.url}${g.hero.src}`,
         datePublished: g.publishedAt,
         dateModified: g.updatedAt,
-        author: org,
+        author: authorLd(g.author.name) ?? org,
         publisher: org,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         articleSection: g.category,
