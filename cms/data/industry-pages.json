@@ -219,5 +219,452 @@
       "title": "Book an office e-waste collection anywhere in Chennai",
       "intro": "Share a device count and your office address, and we’ll confirm a slot and any buyback value."
     }
+  },
+  {
+    "title": "Telecom E-Waste Recycling in Chennai",
+    "slug": "telecom",
+    "metaTitle": "Telecom E-Waste Recycling in Chennai | Network Gear & Batteries",
+    "metaDescription": "Telecom e-waste recycling in Chennai: network equipment, tower batteries and cabling collected from exchanges, sites and stores, scrap with value bought, and every lot handled by a TNPCB-authorised recycler.",
+    "breadcrumb": "Telecom E-Waste Recycling",
+    "eyebrow": "Telecom Equipment Scrap Buyers · Chennai",
+    "heroPoints": [
+      { "text": "Network equipment collected from sites, exchanges and stores" },
+      { "text": "Tower batteries passed on to licensed battery recyclers" },
+      { "text": "Scrap with resale value bought at a rate agreed up front" },
+      { "text": "Stored device settings wiped before reuse or recycling" }
+    ],
+    "primaryCta": "Request a Telecom Pickup",
+    "whatsappText": "Hello SKV, we have retired telecom equipment and batteries in Chennai to dispose of. Please get in touch.",
+    "trustNotes": [
+      { "text": "Multi-site pickups" },
+      { "text": "Batteries handled safely" },
+      { "text": "Authorised by TNPCB" }
+    ],
+    "hero": {
+      "photo": "telecom-site",
+      "imageAlt": "Illustration of a mobile tower with antenna panels, stacked network equipment and a large backup battery",
+      "pill": "Exchange & site clear-outs",
+      "badge": { "icon": "telecom", "title": "Network gear", "subtitle": "Bought & recycled" },
+      "note": { "icon": "battery", "title": "Tower batteries", "subtitle": "To licensed recyclers" }
+    },
+    "why": {
+      "title": "Why telecom teams in Chennai hand their retired network kit to SKV",
+      "intro": "A network upgrade leaves switches, radios, battery banks and cable drums spread across many locations. We plan the collection around that spread and keep the paperwork in one place.",
+      "reasons": [
+        {
+          "icon": "pickup",
+          "title": "Every Location Covered",
+          "body": "Exchanges, tower sites, stores and offices cleared on dates that follow your rollout."
+        },
+        {
+          "icon": "battery",
+          "title": "Batteries Moved With Care",
+          "body": "Heavy tower and UPS battery banks are loaded safely and sent to authorised battery recyclers."
+        },
+        {
+          "icon": "pricing",
+          "title": "Value for Working Gear",
+          "body": "Equipment with resale life is valued and bought; the remainder is recycled for its metals and boards."
+        },
+        {
+          "icon": "records",
+          "title": "One File Per Project",
+          "body": "A handover list and recycling certificate for each lot, ready for your asset write-off."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How a Chennai telecom clearance runs, in three steps",
+      "intro": "Most projects start with a spreadsheet and end with a certificate.",
+      "items": [
+        {
+          "title": "Share Sites and Kit",
+          "body": "Send the locations and a rough list: cabinets, radio units, batteries, cable drums.",
+          "linkLabel": "Request a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Get Rates and a Schedule",
+          "body": "We price each category and agree a collection order that follows your decommissioning plan.",
+          "linkLabel": "What We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Collection and Certificate",
+          "body": "Crews load at each location, batteries go to licensed recyclers, and the handover list and certificate reach you.",
+          "linkLabel": "Telecom FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Telecom equipment scrap we buy and recycle across Chennai",
+      "intro": "From one exchange room to a region-wide network swap.",
+      "items": [
+        {
+          "icon": "rack",
+          "title": "Switches & Routers",
+          "body": "Core, edge and access hardware, with stored configurations erased.",
+          "pagePath": null
+        },
+        {
+          "icon": "telecom",
+          "title": "Radio & Transmission Units",
+          "body": "Retired radio units, microwave links and baseband equipment from tower sites.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "Tower & Backup Batteries",
+          "body": "Battery banks from sites and exchanges, sent on to authorised battery recyclers.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Cables & Copper",
+          "body": "Copper and fibre cable drums, patch leads and site wiring.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Network Operations Servers",
+          "body": "Servers and storage from monitoring and billing rooms, drives erased or shredded.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "Line Cards & Circuit Boards",
+          "body": "Spare cards, modules and boards, sorted for metal recovery.",
+          "pagePath": null
+        }
+      ]
+    },
+    "services": null,
+    "industries": null,
+    "certifications": null,
+    "branches": {
+      "title": "Nearest SKV branch for telecom e-waste collection in Chennai",
+      "intro": "Visit or call the branch closest to your exchange or warehouse."
+    },
+    "findUsTitle": "Before you hand over telecom kit in Chennai, read SKV’s ratings on Google and Justdial",
+    "linkOtherPages": false,
+    "features": [
+      {
+        "layout": "factors",
+        "title": "Three things that set telecom e-waste in Chennai apart from office IT",
+        "intro": "Network hardware brings problems a laptop refresh never does.",
+        "points": [
+          {
+            "title": "Weight and hazard",
+            "icon": "battery",
+            "body": "Tower battery banks are heavy and hold acid or lithium, so they need careful loading and a licensed recycler."
+          },
+          {
+            "title": "Scattered locations",
+            "icon": "pin",
+            "body": "Kit sits at tower sites, in exchanges and in stores rather than on one office floor."
+          },
+          {
+            "title": "Settings on board",
+            "icon": "lock",
+            "body": "Routers and switches keep network settings and passwords that should be wiped before the box leaves."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Before the crew arrives: readying a Chennai telecom site for e-waste pickup",
+        "intro": "A little groundwork beforehand keeps loading quick.",
+        "points": [
+          {
+            "title": "List what is coming out",
+            "icon": "clipboard",
+            "body": "Equipment types, counts and the location of each lot."
+          },
+          {
+            "title": "Reset network devices",
+            "icon": "lock",
+            "body": "Factory-reset routers and switches, or flag them for us to wipe."
+          },
+          {
+            "title": "Isolate the batteries",
+            "icon": "battery",
+            "body": "Have your engineers disconnect battery banks before collection day."
+          },
+          {
+            "title": "Confirm site access",
+            "icon": "truck",
+            "body": "Gate passes, keys and permissions for each site arranged in advance."
+          },
+          {
+            "title": "Mark kit to keep",
+            "icon": "tools",
+            "body": "Label anything staying behind so it is not loaded by mistake."
+          }
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Telecom e-waste recycling in Chennai: questions network teams ask",
+      "items": [
+        {
+          "question": "Why choose SKV for telecom e-waste recycling in Chennai?",
+          "answer": "We collect from every kind of telecom location, pay for equipment that still has value, send batteries to licensed recyclers and document each lot. TNPCB authorisation and R2v3 certification sit behind all of it."
+        },
+        {
+          "question": "Does SKV buy telecom equipment scrap?",
+          "answer": "Yes. Network equipment that works or can be repaired is valued and bought, with the price agreed before loading. Hardware with no resale life is recycled instead."
+        },
+        {
+          "question": "Can SKV clear equipment from several tower sites in one project?",
+          "answer": "Yes. Give us the site list and we plan pickups in an order that fits your decommissioning schedule, with one set of records covering the whole project."
+        },
+        {
+          "question": "How does SKV deal with configurations stored on routers and switches?",
+          "answer": "Saved settings are erased before any device is resold. Units that won’t be reused are recycled with their storage destroyed."
+        },
+        {
+          "question": "What is telecom e-waste?",
+          "answer": "Electronics retired from telecom networks: switches, routers, radio units, transmission gear, servers, line cards, cables and the batteries that back up sites and exchanges."
+        },
+        {
+          "question": "How are tower batteries disposed of safely?",
+          "answer": "Trained staff disconnect them, they travel upright, and they go to a recycler authorised to recover the lead or lithium. They should never be dumped or sold to unlicensed scrap dealers."
+        },
+        {
+          "question": "Is network equipment recycling different from computer recycling?",
+          "answer": "The aim is the same, but network gear brings heavy metal chassis, many circuit boards and stored settings, and often large battery banks. It needs crews ready for bulk weight and a recycler that handles batteries separately."
+        },
+        {
+          "question": "Can old telecom cables be recycled?",
+          "answer": "Yes. Copper cable is stripped so the metal can be recovered and the sheathing processed separately. Old cable should go to an authorised recycler, never be burned to get at the copper."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book a telecom equipment pickup anywhere in Chennai",
+      "intro": "Tell us the sites and what’s being retired. We’ll come back with rates, a schedule and how the batteries will be handled."
+    }
+  },
+  {
+    "title": "Government E-Waste Disposal in Chennai",
+    "slug": "government",
+    "metaTitle": "Government E-Waste Disposal in Chennai | PSUs & Public Offices",
+    "metaDescription": "Government e-waste disposal in Chennai for departments and PSUs: condemned computers, printers and UPS units collected, official data destroyed and every handover documented for audit.",
+    "breadcrumb": "Government E-Waste Disposal",
+    "eyebrow": "Government Office E-Waste Recycling · Chennai",
+    "heroPoints": [
+      { "text": "Condemned IT collected from departments and PSUs" },
+      { "text": "Official data destroyed before recycling" },
+      { "text": "Items tallied against your disposal list" },
+      { "text": "Paperwork ready for audit and inspection" }
+    ],
+    "primaryCta": "Request a Government Pickup",
+    "whatsappText": "Hello SKV, our government office in Chennai has condemned IT equipment for disposal. Please get in touch.",
+    "trustNotes": [
+      { "text": "Documented handover" },
+      { "text": "Official data destroyed" },
+      { "text": "Government-authorised" }
+    ],
+    "hero": {
+      "photo": "government-office",
+      "imageAlt": "Illustration of a government office building with a flag, a desktop computer and a folder of records under an approval seal",
+      "pill": "Audit-ready paperwork",
+      "badge": { "icon": "government", "title": "Public offices", "subtitle": "Departments & PSUs" },
+      "note": { "icon": "records", "title": "Every item listed", "subtitle": "Matched to your register" }
+    },
+    "why": {
+      "title": "What Chennai government departments and PSUs get from SKV’s e-waste disposal",
+      "intro": "Public offices answer for every asset they write off. We make the disposal as traceable as the purchase was.",
+      "reasons": [
+        {
+          "icon": "records",
+          "title": "A Paper Trail That Holds",
+          "body": "Item-wise handover lists and a recycling certificate close the file on each condemned lot."
+        },
+        {
+          "icon": "lock",
+          "title": "Official Data Destroyed",
+          "body": "Drives from office computers and servers are wiped, degaussed or shredded before anything is recycled."
+        },
+        {
+          "icon": "certified",
+          "title": "Authorised and Certified",
+          "body": "Holds R2v3 plus ISO 9001:2015 and ISO 14001 certificates, with TNPCB recognition."
+        },
+        {
+          "icon": "inspection",
+          "title": "Counts You Can Check",
+          "body": "Items are tallied against your disposal list at pickup, so the numbers match your stock register."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Three stages of a government e-waste disposal in Chennai",
+      "intro": "Each one fits around your office’s own approval process.",
+      "items": [
+        {
+          "title": "Share the Condemned List",
+          "body": "Once items are approved for disposal, send us the list with quantities and the office address.",
+          "linkLabel": "Request a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Receive Our Offer",
+          "body": "We quote by category and confirm how data-bearing items will be destroyed.",
+          "linkLabel": "What We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Handover and Documents",
+          "body": "Items are collected and counted, data destroyed, and your office receives the item list along with the certificate.",
+          "linkLabel": "Government FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Condemned office equipment we collect from Chennai government departments",
+      "intro": "Whatever your office has written off, from a few desktops to a full store room.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Desktops & Monitors",
+          "body": "Office PCs and screens from every section, storage dealt with first.",
+          "pagePath": null
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptops & Tablets",
+          "body": "Devices issued to officers, wiped or destroyed before recycling.",
+          "pagePath": null
+        },
+        {
+          "icon": "printer",
+          "title": "Printers & Photocopiers",
+          "body": "Including the copier hard disks that keep scanned files.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "UPS Units & Batteries",
+          "body": "Office UPS systems and their batteries, sent to licensed recyclers.",
+          "pagePath": null
+        },
+        {
+          "icon": "server",
+          "title": "Servers & Network Gear",
+          "body": "Equipment from the server room and network cabinets.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Phones, Fax & Electricals",
+          "body": "Old handsets, fax machines and assorted office electronics.",
+          "pagePath": null
+        }
+      ]
+    },
+    "services": null,
+    "industries": null,
+    "certifications": {
+      "title": "Government e-waste vendor checks in Chennai: SKV’s licences and certificates",
+      "intro": "Departments and PSUs usually ask for proof of authorisation before releasing scrap. These are the documents we hold.",
+      "tnpcbNote": "Carries TNPCB authorisation for collecting and handling e-waste",
+      "iso14001Note": "Holds ISO 14001 environmental management certification",
+      "iso9001Note": "Holds ISO 9001:2015 quality management certification",
+      "r2Note": "R2v3 responsible recycling certification, including data security controls"
+    },
+    "branches": null,
+    "findUsTitle": "Before a Chennai government office signs off: SKV’s Google and Justdial ratings",
+    "linkOtherPages": false,
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Scrap dealer or authorised recycler: the choice for government e-waste in Chennai",
+        "intro": "Selling condemned IT to any bidder can leave an office answerable for what happens next.",
+        "points": [
+          {
+            "title": "Unlicensed scrap buyer",
+            "icon": "truck",
+            "body": "Pays for the metal and asks no questions.\n- No check on stored data\n- No record of where items end up\n- Recycling done outside the rules"
+          },
+          {
+            "title": "Authorised recycler",
+            "icon": "shield",
+            "body": "Takes responsibility for the data and the processing.\n- Drives wiped or destroyed\n- Item-wise handover list\n- Certificate for your file"
+          }
+        ]
+      },
+      {
+        "layout": "explainer",
+        "title": "The paperwork a Chennai government office gets with every e-waste disposal",
+        "intro": "Each document answers a question an auditor is likely to ask.",
+        "body": "Keep them with the condemnation order and the file is complete.",
+        "points": [
+          {
+            "title": "Handover list",
+            "icon": "clipboard",
+            "body": "Every item collected, with quantities and serial numbers where available."
+          },
+          {
+            "title": "Data destruction record",
+            "icon": "erase",
+            "body": "Which drives were wiped, degaussed or shredded, batch by batch."
+          },
+          {
+            "title": "Recycling certificate",
+            "icon": "document",
+            "body": "Confirms the lot was processed by an authorised recycler."
+          },
+          {
+            "title": "Collection details",
+            "icon": "calendar",
+            "body": "The date and location of each pickup."
+          }
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Government e-waste disposal in Chennai: what departments ask us",
+      "items": [
+        {
+          "question": "What makes SKV a safe choice for government e-waste disposal in Chennai?",
+          "answer": "SKV is government-authorised and approved by TNPCB, destroys official data before recycling, and documents every lot so the disposal can be shown to auditors."
+        },
+        {
+          "question": "Does SKV handle e-waste for PSUs?",
+          "answer": "Yes. Public sector units retire IT in larger volumes, often from several sites. We collect from each location and keep one set of records for the whole disposal."
+        },
+        {
+          "question": "Will SKV take condemned items that no longer work?",
+          "answer": "Yes. Condemned equipment is often broken or incomplete, and we collect it as it is, along with anything still working."
+        },
+        {
+          "question": "Can SKV clear a department’s store room in one visit?",
+          "answer": "Usually, yes. Tell us roughly what is there and we send a crew and vehicle sized for it; very large lots are split over planned visits."
+        },
+        {
+          "question": "How should a government office dispose of e-waste?",
+          "answer": "Once items are condemned under the office’s own procedure, they should go to an authorised e-waste recycler, with the data on them destroyed and the handover documented, rather than be sold as general scrap."
+        },
+        {
+          "question": "What is PSU e-waste disposal?",
+          "answer": "The disposal of retired electronics by public sector undertakings: usually large, multi-site lots that need item-wise records, data destruction and an authorised recycler so the write-off holds up to audit."
+        },
+        {
+          "question": "Does equipment bought on GeM need special e-waste disposal?",
+          "answer": "No special route, but the same rules apply: when IT bought through the Government e-Marketplace is condemned, it should go to an authorised e-waste handler with its data destroyed and the handover recorded."
+        },
+        {
+          "question": "Which rules cover government e-waste in India?",
+          "answer": "The E-Waste (Management) Rules, 2022. They count central and state government departments and PSUs as bulk consumers, who must hand their e-waste only to registered producers, refurbishers or recyclers."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Arrange government e-waste disposal for your Chennai office",
+      "intro": "Send the condemned list or a rough count. We’ll reply with an offer, a pickup date and how official data will be destroyed."
+    }
   }
 ]

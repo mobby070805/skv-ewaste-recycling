@@ -154,12 +154,14 @@ export async function LandingPageView({ page }: { page: Content }) {
   // Drawn-art pages centre the hero words between floating devices.
   const art = page.hero.art;
   const centred = art !== undefined;
-  // Tamil Nadu pages: split the accent around "Tamil Nadu" (before, name, after).
+  // Tamil Nadu pages: split the accent around "Tamil Nadu" (before, name, after); an accent without the place name is all green.
   const tnAt = page.region === "tamilnadu" ? page.hero.accent.indexOf("Tamil Nadu") : -1;
   const tnAccent =
-    tnAt >= 0
-      ? [page.hero.accent.slice(0, tnAt), "Tamil Nadu", page.hero.accent.slice(tnAt + "Tamil Nadu".length)]
-      : null;
+    page.region !== "tamilnadu"
+      ? null
+      : tnAt >= 0
+        ? [page.hero.accent.slice(0, tnAt), "Tamil Nadu", page.hero.accent.slice(tnAt + "Tamil Nadu".length)]
+        : ["", page.hero.accent, ""];
 
   return (
     <>
@@ -209,16 +211,16 @@ export async function LandingPageView({ page }: { page: Content }) {
                 id="lp-title"
                 className={`${heroFont} text-[1.7rem] leading-[1.07] min-[400px]:text-[1.85rem] ${
                   centred ? "sm:text-[clamp(2rem,0.9rem+3.6vw,3.6rem)] lg:text-[clamp(2.6rem,1.2rem+2.6vw,3.4rem)]" : "sm:text-[clamp(2.1rem,1.2rem+4vw,3.9rem)]"
-                } font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
+                } ${tnAccent ? "lg:text-[clamp(2.4rem,1rem+2vw,3rem)]" : ""} font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
               >
                 {page.hero.title}{" "}
                 {tnAccent ? (
-                  // Tamil Nadu pages: no swoosh, and only the place name in green.
-                  <>
+                  // Tamil Nadu pages: a short two-line headline, the place line below; no swoosh, only the place name in green.
+                  <span className="block">
                     {tnAccent[0]}
                     <span className="text-[#0a5c1f]">{tnAccent[1]}</span>
                     {tnAccent[2]}
-                  </>
+                  </span>
                 ) : (
                 <span
                   className={`relative inline-block ${

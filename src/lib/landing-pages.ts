@@ -690,8 +690,8 @@ export const landingPages: LandingPage[] = [
     metaDescription:
       "Corporate e-waste management across Tamil Nadu: bulk e-waste disposal, IT asset disposal, server scrap and data centre decommissioning, with an e-waste disposal certificate for your company.",
     hero: {
-      title: "Clear Your IT Assets. Get Paid for Their Worth.",
-      accent: "Anywhere in Tamil Nadu.",
+      title: "Old IT? Get Paid.",
+      accent: "Across Tamil Nadu.",
       intro: "We collect old computers, laptops, servers and electronic equipment across Tamil Nadu and pay you for their recoverable value.",
       image: tnCorporateBanner,
       photo: "full",
@@ -854,8 +854,8 @@ export const landingPages: LandingPage[] = [
     metaDescription:
       "Hard disk degaussing for companies in Chennai, Coimbatore, Madurai, Trichy and across Tamil Nadu: drives collected, serials checked, data destroyed and every batch recorded.",
     hero: {
-      title: "Erase Every Drive. Leave No Trace.",
-      accent: "Anywhere in Tamil Nadu.",
+      title: "Data Gone for Good.",
+      accent: "Across Tamil Nadu.",
       intro: "We pick up retired drives, wipe them in a degausser and record every batch.",
       image: tnDegaussBanner,
       photo: "full",
@@ -1012,8 +1012,8 @@ export const landingPages: LandingPage[] = [
     metaDescription:
       "Office demolition and clearance across Tamil Nadu: workstations, partitions, false ceilings, raised floors, cabling and IT removed by one crew, with drive data destroyed first.",
     hero: {
-      title: "Clear Your Office. Hand Back the Keys.",
-      accent: "Anywhere in Tamil Nadu.",
+      title: "From Office Interiors to IT Assets,",
+      accent: "We Clear It All.",
       intro: "One crew removes interiors, furniture, cabling and IT, and destroys every drive’s data first.",
       image: tnDemolitionBanner,
       photo: "full",

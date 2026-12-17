@@ -128,6 +128,8 @@ const industryCardLinks: Record<string, Record<string, string>> = {
   "corporate-e-waste-recycling-service": {
     "Banks & Financial Services": "/industries/banks",
     "Corporate Offices": "/industries/corporates",
+    Telecom: "/industries/telecom",
+    "Government & Public Sector": "/industries/government",
   },
 };
 

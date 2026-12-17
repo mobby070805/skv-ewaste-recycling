@@ -95,7 +95,9 @@ export type HeroPhoto =
   | "office-move"
   // Industry pages (/industries/)
   | "bank-branch"
-  | "corporate-it";
+  | "corporate-it"
+  | "telecom-site"
+  | "government-office";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */

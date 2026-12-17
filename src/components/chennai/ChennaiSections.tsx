@@ -38,6 +38,8 @@ import serverRoom from "@/assets/images/art-server-room.webp";
 import officeMove from "@/assets/images/art-office-move.webp";
 import bankBranch from "@/assets/images/art-bank-branch.webp";
 import corporateIt from "@/assets/images/art-corporate-it.webp";
+import telecomSite from "@/assets/images/art-telecom-site.webp";
+import governmentOffice from "@/assets/images/art-government-office.webp";
 import {
   AcIcon,
   BankIcon,
@@ -221,6 +223,8 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "office-move": officeMove,
   "bank-branch": bankBranch,
   "corporate-it": corporateIt,
+  "telecom-site": telecomSite,
+  "government-office": governmentOffice,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -256,6 +260,8 @@ const heroFocus: Record<HeroPhoto, string> = {
   "office-move": "object-center",
   "bank-branch": "object-center",
   "corporate-it": "object-center",
+  "telecom-site": "object-center",
+  "government-office": "object-center",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
