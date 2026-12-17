@@ -209,3 +209,6 @@ export async function getAllArticles(): Promise<ListedArticle[]> {
   const taken = new Set(own.map((a) => a.slug));
   return [...own, ...fromCms.filter((a) => !taken.has(a.slug))].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
+
+/** The SKV team byline and bio, shared by guides and CMS articles that carry no named author. */
+export const teamAuthor: Guide["author"] = { ...(laptopGuide as CmsGuide).author };
