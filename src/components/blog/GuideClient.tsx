@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 
 /**
  * "In this page" list for a guide. Highlights the section being read and can
- * be folded away. Two copies run on a page (phones above the article, desktop
+ * be folded away; it starts closed. Two copies run on a page (phones above the article, desktop
  * in the sidebar); each watches the headings on its own.
  */
 export function GuideToc({ items }: { items: { id: string; title: string }[] }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [active, setActive] = useState(items[0]?.id);
 
   useEffect(() => {
