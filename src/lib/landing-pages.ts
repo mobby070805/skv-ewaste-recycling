@@ -684,6 +684,160 @@ export const landingPages: LandingPage[] = [
     whatsappText: "Hello SKV, I saw your ad. Please share a quote to clear our office in Chennai.",
   },  {
     region: "tamilnadu",
+    slug: "e-waste-recycling",
+    service: "E-Waste Recycling",
+    metaTitle: "E-Waste Recycling in Tamil Nadu | Doorstep Pickup, Fair Rates | SKV",
+    metaDescription:
+      "Old computers, TVs, ACs, fridges or batteries to clear anywhere in Tamil Nadu? SKV prices them before pickup, pays for what has value and recycles through a TNPCB-authorised facility.",
+    hero: {
+      title: "Sell Your E-Waste.",
+      accent: "Across Tamil Nadu.",
+      intro: "We collect, recycle and pay for old electronics from every kind of home, shop and office in the state.",
+      image: ewasteToCash,
+      imageAlt: "Old monitors, a laptop, a printer and network equipment, with arrows to a green rupee wallet and gold coins",
+      pillars: [
+        { icon: "recycle", title: "We Collect", sub: "Across the State" },
+        { icon: "shield", title: "Safe Recycling", sub: "Licensed Facility" },
+        { icon: "rupee", title: "We Pay", sub: "For Old Electronics" },
+      ],
+      cta: "Book Now",
+      ctaShort: "Book Now",
+      call: "Talk to Our Team",
+      callShort: "Call Us",
+    },
+    form: {
+      title: "Get a free quote for your town",
+      intro: "Share your name and phone number; we’ll call to note your town, your items and a pickup date.",
+      submit: "Get my free quote",
+      note: "Hearing the price costs nothing, and you’re free to say no.",
+    },
+    items: {
+      title: "Household and office e-waste we take, anywhere in the state",
+      intro: "From one broken appliance to a godown of old stock. Unsure about an item? Send a photo on WhatsApp.",
+      cta: "Price my e-waste",
+      list: [
+        { icon: "desktop", label: "Desktops & monitors" },
+        { icon: "laptop", label: "Laptops & notebooks" },
+        { icon: "tv", label: "TVs of every type" },
+        { icon: "mobile", label: "Mobiles & tablets" },
+        { icon: "battery", label: "Batteries & inverters" },
+        { icon: "ac", label: "Air conditioners" },
+        { icon: "fridge", label: "Fridges & deep freezers" },
+        { icon: "washer", label: "Washing machines" },
+        { icon: "printer", label: "Printers & copiers" },
+        { icon: "plug", label: "Wires & cables" },
+        { icon: "chip", label: "Circuit boards & chips" },
+        { icon: "solar", label: "Solar panels" },
+      ],
+    },
+    audiences: {
+      title: "For households, shops and offices across Tamil Nadu",
+      intro: "The same doorstep service in every city, scaled to the size of the clear-out.",
+      list: [
+        {
+          icon: "home",
+          title: "Homes",
+          body: "Shifting house, a loft of old gadgets or one dead washing machine: all worth a call.",
+        },
+        {
+          icon: "shop",
+          title: "Shops & service centres",
+          body: "Repair counters and showrooms can clear faulty stock, returns and spare parts together.",
+        },
+        {
+          icon: "office",
+          title: "Offices & institutions",
+          body: "Computers, printers and UPS units taken away on your date, with a recycling certificate to file.",
+        },
+      ],
+    },
+    cities: {
+      title: "Towns and cities we collect from in Tamil Nadu",
+      intro: "Run from our Chennai branches, with collections planned around each city’s lots.",
+      list: [
+        { name: "Chennai", note: "Home of our Ambattur, Arumbakkam and Taramani branches" },
+        { name: "Coimbatore", note: "Homes, shops and industry" },
+        { name: "Madurai", note: "Households, shops and offices" },
+        { name: "Trichy", note: "Offices and businesses" },
+        { name: "Hosur", note: "Factories and offices" },
+        { name: "Salem", note: "Shops and industrial units" },
+        { name: "Tirunelveli", note: "Offices and institutions" },
+        { name: "Vellore", note: "Colleges and offices" },
+        { name: "Erode", note: "Businesses and mills" },
+      ],
+      cta: "Check pickup for my area",
+    },
+    steps: {
+      title: "Sold and cleared in three steps",
+      intro: "The price comes first; the loading only after you say yes.",
+      cta: "Get my free price",
+      list: [
+        {
+          title: "Send us the details",
+          body: "Fill in the form, call, or WhatsApp photos of your items along with your town.",
+        },
+        {
+          title: "Agree the price",
+          body: "We assess from the photos or on site and quote per item or per kilo. You decide before anything moves.",
+        },
+        {
+          title: "Collected and recycled",
+          body: "Our team does the loading, the items are recycled at our licensed facility, and a recycling certificate reaches you.",
+        },
+      ],
+    },
+    reasons: {
+      title: "Why Tamil Nadu chooses SKV for e-waste recycling",
+      intro: "A TNPCB-authorised recycler with its own warehouses and crews, not a roadside scrap buyer.",
+      image: warehouse,
+      imageAlt: "Warehouse staff checking boxed appliances stacked on pallets",
+      list: [
+        { icon: "search", title: "No-cost assessment", body: "We look over your items from photos or in person without charging." },
+        { icon: "tag", title: "Price before pickup", body: "You hear a per-piece or per-kilo rate and agree it before loading." },
+        { icon: "lock", title: "Data wiped or destroyed", body: "Phones, laptops and drives are cleared or destroyed before recycling." },
+        { icon: "shield", title: "Safe handling", body: "Batteries packed with care; refrigerant from ACs and fridges recovered, not released." },
+        { icon: "certified", title: "Licensed recycler", body: "TNPCB authorisation, plus ISO 9001:2015, R2v3 and ISO 14001 certificates." },
+        { icon: "warehouse", title: "Space for big lots", body: "More than 15 warehouses to hold and sort large clear-outs." },
+      ],
+    },
+    faq: {
+      title: "What people in Tamil Nadu ask before booking",
+      list: [
+        {
+          q: "Which towns in Tamil Nadu do you cover?",
+          a: "Chennai and its suburbs, plus cities such as Coimbatore, Madurai, Trichy, Hosur and Salem by arrangement. Mention your town in your enquiry.",
+        },
+        {
+          q: "Is it worth booking for just a few items?",
+          a: "In Chennai, yes, even for a single appliance. Elsewhere in the state, share your list and we’ll say how and when it can be picked up.",
+        },
+        {
+          q: "What rate will I get for my old electronics?",
+          a: "It depends on the item, its condition and its weight. You get a per-piece or per-kilo price, and the amount is fixed before collection.",
+        },
+        {
+          q: "Is the quote free?",
+          a: "Yes. Pricing your items costs nothing, and there’s no obligation to go ahead.",
+        },
+        {
+          q: "Is my data safe when I hand over old phones and laptops?",
+          a: "Yes. The data on phones, laptops and drives is wiped, or the storage destroyed, before anything is recycled.",
+        },
+        {
+          q: "Do I get a recycling certificate?",
+          a: "Yes. Each collection is followed by a certificate confirming the items went through an authorised facility.",
+        },
+      ],
+    },
+    closing: {
+      title: "Old electronics anywhere in Tamil Nadu?",
+      body: "Tell us your town and what you’re clearing, and we’ll send a price back.",
+      cta: "Get my free quote",
+    },
+    whatsappText: "Hello SKV, I saw your ad. Please share a quote for collecting my e-waste in Tamil Nadu.",
+  },
+  {
+    region: "tamilnadu",
     slug: "corporate-e-waste",
     service: "Corporate E-Waste Recycling",
     metaTitle: "Corporate E-Waste Recycling in Tamil Nadu | Authorised Recycler | SKV",
