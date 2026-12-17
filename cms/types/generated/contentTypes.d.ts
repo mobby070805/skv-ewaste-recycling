@@ -600,6 +600,51 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiBotVisitBotVisit extends Struct.CollectionTypeSchema {
+  collectionName: 'bot_visits';
+  info: {
+    description: 'One page request from an AI assistant, search engine or other bot, written by the website. No IP addresses or personal data.';
+    displayName: 'Bot visit';
+    pluralName: 'bot-visits';
+    singularName: 'bot-visit';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    agent: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    group: Schema.Attribute.Enumeration<
+      ['ai-asked', 'ai-training', 'search-engine', 'bot-scanner']
+    > &
+      Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::bot-visit.bot-visit'
+    > &
+      Schema.Attribute.Private;
+    outcome: Schema.Attribute.Enumeration<['page', 'redirect']> &
+      Schema.Attribute.Required;
+    path: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    visitedAt: Schema.Attribute.DateTime & Schema.Attribute.Required;
+  };
+}
+
 export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
@@ -1575,6 +1620,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::ad-page.ad-page': ApiAdPageAdPage;
       'api::article.article': ApiArticleArticle;
+      'api::bot-visit.bot-visit': ApiBotVisitBotVisit;
       'api::category.category': ApiCategoryCategory;
       'api::guide.guide': ApiGuideGuide;
       'api::industry-page.industry-page': ApiIndustryPageIndustryPage;

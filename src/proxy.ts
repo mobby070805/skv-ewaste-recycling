@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import type { NextFetchEvent, NextRequest } from "next/server";
+import { classifyBot, reportBotVisit } from "@/lib/bot-visits";
 import { isLive } from "@/lib/pages";
 
 /**
@@ -26,7 +27,27 @@ const oldPages: Record<string, string> = {
   "/ewaste-recycling": "/chennai/e-waste-recycling-service",
 };
 
-export function proxy(request: NextRequest) {
+export function proxy(request: NextRequest, event: NextFetchEvent) {
+  const response = route(request);
+  countBot(request, response, event);
+  return response;
+}
+
+/**
+ * Counts page requests from AI assistants, search engines and other bots
+ * (lib/bot-visits.ts). Only full page loads (GET, not Next.js prefetches) are
+ * counted, and the report is sent after the response, so pages aren't slowed.
+ */
+function countBot(request: NextRequest, response: Response, event: NextFetchEvent) {
+  if (request.method !== "GET" || request.headers.has("rsc") || request.headers.has("next-router-prefetch")) return;
+  const path = request.nextUrl.pathname;
+  const bot = classifyBot(request.headers.get("user-agent") ?? "", path);
+  if (!bot) return;
+  const outcome = response.status >= 300 && response.status < 400 ? "redirect" : "page";
+  event.waitUntil(reportBotVisit({ ...bot, path, outcome }));
+}
+
+function route(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const path =
     pathname.length > 1 && pathname.endsWith("/")

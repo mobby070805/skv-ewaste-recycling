@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bot_visits",
+  "info": {
+    "singularName": "bot-visit",
+    "pluralName": "bot-visits",
+    "displayName": "Bot visit",
+    "description": "One page request from an AI assistant, search engine or other bot, written by the website. No IP addresses or personal data."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "group": {
+      "type": "enumeration",
+      "enum": ["ai-asked", "ai-training", "search-engine", "bot-scanner"],
+      "required": true
+    },
+    "agent": {
+      "type": "string",
+      "maxLength": 60,
+      "required": true
+    },
+    "path": {
+      "type": "string",
+      "maxLength": 300,
+      "required": true
+    },
+    "outcome": {
+      "type": "enumeration",
+      "enum": ["page", "redirect"],
+      "required": true
+    },
+    "visitedAt": {
+      "type": "datetime",
+      "required": true
+    }
+  }
+}
