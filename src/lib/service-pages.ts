@@ -81,44 +81,10 @@ type CmsServicePage = {
 
 const fallback = startingPages as CmsServicePage[];
 
-/**
- * New pages published with the website before the CMS was redeployed: served
- * from the starting-content file until the CMS has them. Empty this list once
- * the CMS is deployed, or unpublishing one of them there won't take it down.
- */
-const notInCmsYet = [
-  "mobile-scrap-buyers",
-  "ac-recycling",
-  "refrigerator-recycling",
-  "home-appliance-scrap-buyers",
-  "printer-scrap-buyers",
-  "electrical-waste-recycling",
-  "pcb-scrap-buyers",
-  "solar-panel-recycling",
-  "it-asset-disposition",
-  "server-networking-recycling",
-  "ups-battery-disposal",
-  "e-waste-recycling-certificate",
-  "blancco-data-erasure",
-  "hard-disk-shredding",
-  "ssd-media-destruction",
-  "workstation-dismantling",
-  "it-infrastructure-removal",
-  "office-relocation-clearance",
-];
 const builtIn = (slug: string) => fallback.find((p) => p.slug === slug);
 
 const toKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-/**
- * Planned page addresses that were renamed in the client's page plan (29 Nov
- * 2026). A card in the CMS that still points at the old address links to the
- * new page instead.
- */
-/**
- * Parts of pages that changed after the pages were added to the CMS. Until the CMS copy is
- * updated, those parts come from the built-in copy.
- */
 /**
  * Industry cards that link to an industry page (/industries/…), by service
  * page slug and card title. Kept here because the CMS's industry cards have
@@ -133,12 +99,11 @@ const industryCardLinks: Record<string, Record<string, string>> = {
   },
 };
 
-const fromBuiltIn: Record<string, readonly ("offer" | "services")[]> = {
-  "corporate-e-waste-recycling-service": ["offer"],
-  "hard-disk-degaussing-service": ["services"],
-  "office-demolition-service": ["services"],
-};
-
+/**
+ * Planned page addresses that were renamed in the client's page plan (29 Nov
+ * 2026). A card in the CMS that still points at the old address links to the
+ * new page instead.
+ */
 const renamedPaths: Record<string, string> = {
   "/chennai/computer-scrap": "/chennai/computer-scrap-buyers",
   "/chennai/laptop-scrap": "/chennai/laptop-scrap-buyers",
@@ -271,16 +236,7 @@ export async function getServicePage(slug: string): Promise<PillarContent | null
     const local = builtIn(slug);
     return local ? toPillar(local) : null;
   }
-  const cms = res.data[0];
-  const parts = fromBuiltIn[slug];
-  const local = parts ? builtIn(slug) : undefined;
-  const page = cms
-    ? local && parts
-      ? { ...cms, ...Object.fromEntries(parts.map((k) => [k, local[k]])) }
-      : cms
-    : notInCmsYet.includes(slug)
-      ? builtIn(slug)
-      : undefined;
+  const page = res.data[0];
   if (page) cacheLife("hours");
   // Missing pages are rechecked often, in case one is published under this address.
   else cacheLife("minutes");
@@ -301,11 +257,7 @@ export async function getServicePageList(): Promise<{ slug: string; updatedAt: s
     return fallback.map((p) => ({ slug: p.slug, updatedAt: null }));
   }
   cacheLife("hours");
-  const inCms = new Set(res.data.map((p) => p.slug));
-  return [
-    ...res.data.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt })),
-    ...notInCmsYet.filter((slug) => !inCms.has(slug)).map((slug) => ({ slug, updatedAt: null })),
-  ];
+  return res.data.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
 }
 
 const industryPages = industryData as CmsServicePage[];
