@@ -1,0 +1,61 @@
+{
+  "collectionName": "components_ad_items",
+  "info": {
+    "displayName": "Item",
+    "icon": "layer",
+    "description": "One thing collected."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "desktop",
+        "laptop",
+        "tv",
+        "mobile",
+        "battery",
+        "ac",
+        "fridge",
+        "washer",
+        "printer",
+        "plug",
+        "chip",
+        "solar",
+        "home",
+        "shop",
+        "office",
+        "search",
+        "tag",
+        "lock",
+        "shield",
+        "certified",
+        "warehouse",
+        "recycle",
+        "rupee",
+        "truck",
+        "server",
+        "router",
+        "rack",
+        "tower",
+        "magnet",
+        "erase",
+        "shred",
+        "document",
+        "calendar",
+        "layers",
+        "tools",
+        "bank",
+        "factory",
+        "government",
+        "users"
+      ],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    }
+  }
+}

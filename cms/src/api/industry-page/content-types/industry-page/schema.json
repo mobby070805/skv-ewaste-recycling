@@ -1,0 +1,146 @@
+{
+  "kind": "collectionType",
+  "collectionName": "industry_pages",
+  "info": {
+    "singularName": "industry-page",
+    "pluralName": "industry-pages",
+    "displayName": "Industry page",
+    "description": "E-waste pages written for one sector (banks, telecom, government…). Each one is published at /industries/<slug> and uses the service page layout."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "metaTitle": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "metaDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300
+    },
+    "shareImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "breadcrumb": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "heroPoints": {
+      "type": "component",
+      "component": "pillar.point",
+      "repeatable": true,
+      "min": 1
+    },
+    "primaryCta": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "whatsappText": {
+      "type": "text",
+      "required": true
+    },
+    "trustNotes": {
+      "type": "component",
+      "component": "pillar.point",
+      "repeatable": true
+    },
+    "hero": {
+      "type": "component",
+      "component": "pillar.hero",
+      "repeatable": false,
+      "required": true
+    },
+    "why": {
+      "type": "component",
+      "component": "pillar.why",
+      "repeatable": false,
+      "required": true
+    },
+    "steps": {
+      "type": "component",
+      "component": "pillar.steps",
+      "repeatable": false,
+      "required": true
+    },
+    "features": {
+      "type": "component",
+      "component": "pillar.feature",
+      "repeatable": true,
+      "max": 4
+    },
+    "offer": {
+      "type": "component",
+      "component": "pillar.offer",
+      "repeatable": false,
+      "required": true
+    },
+    "services": {
+      "type": "component",
+      "component": "pillar.offer",
+      "repeatable": false,
+      "required": false
+    },
+    "industries": {
+      "type": "component",
+      "component": "pillar.industries",
+      "repeatable": false,
+      "required": false
+    },
+    "certifications": {
+      "type": "component",
+      "component": "pillar.certifications",
+      "repeatable": false,
+      "required": false
+    },
+    "branches": {
+      "type": "component",
+      "component": "pillar.heading",
+      "repeatable": false,
+      "required": false
+    },
+    "findUsTitle": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "linkOtherPages": {
+      "type": "boolean",
+      "default": true
+    },
+    "faq": {
+      "type": "component",
+      "component": "pillar.faq",
+      "repeatable": false,
+      "required": true
+    },
+    "quote": {
+      "type": "component",
+      "component": "pillar.heading",
+      "repeatable": false,
+      "required": true
+    }
+  }
+}

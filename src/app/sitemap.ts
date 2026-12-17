@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 /** Lists every live page (lib/pages.ts), every published service page, the industry pages and every published article and built-in guide. Ad landing pages (/lp/) are left out on purpose. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [servicePages, articles] = await Promise.all([getServicePageList(), getAllArticles()]);
+  const [servicePages, industryPages, articles] = await Promise.all([getServicePageList(), getIndustryPageList(), getAllArticles()]);
   const edited = new Map(servicePages.map((p) => [servicePagePath(p.slug), p.updatedAt]));
 
   const pages: MetadataRoute.Sitemap = livePages.map((p) => ({
@@ -25,8 +25,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     }));
-  const industries: MetadataRoute.Sitemap = getIndustryPageList().map((p) => ({
+  const industries: MetadataRoute.Sitemap = industryPages.map((p) => ({
     url: `${site.url}${industryPagePath(p.slug)}`,
+    lastModified: p.updatedAt ?? undefined,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

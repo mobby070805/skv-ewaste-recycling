@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_guide_tiles",
+  "info": {
+    "displayName": "Tile",
+    "icon": "apps",
+    "description": "A small icon tile in the offer box."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "laptop",
+        "pricing",
+        "erase",
+        "recycle",
+        "battery"
+      ],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 30
+    }
+  }
+}

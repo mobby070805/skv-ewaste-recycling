@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_ad_audiencess",
+  "info": {
+    "displayName": "Who it is for",
+    "icon": "user",
+    "description": "The customer group cards."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "list": {
+      "type": "component",
+      "component": "ad.audience",
+      "repeatable": true,
+      "min": 1
+    }
+  }
+}

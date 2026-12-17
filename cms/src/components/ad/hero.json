@@ -1,0 +1,111 @@
+{
+  "collectionName": "components_ad_heros",
+  "info": {
+    "displayName": "Hero",
+    "icon": "picture",
+    "description": "The top of the page. Picture: pick a built-in one, or upload your own to use instead. Photo: \"cover\" crops it in a rounded frame, \"full\" shows a banner whole; leave empty for a cut-out illustration. Art: drawn, moving objects instead of a picture. On Tamil Nadu pages \"Tamil Nadu\" in the accent line turns green. Badge and assurance are for drawn-art pages."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "accent": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "picture": {
+      "type": "enumeration",
+      "enum": [
+        "lp-ewaste-to-cash",
+        "lp-corporate-ewaste",
+        "lp-hdd-degaussing",
+        "lp-office-demolition",
+        "lp-tn-corporate-ewaste",
+        "lp-tn-hdd-degaussing",
+        "lp-tn-office-demolition",
+        "gallery-collection",
+        "handle-servers",
+        "data-hdd-open",
+        "service-office",
+        "ind-itpark",
+        "data-hdd-dark",
+        "card-office-clearance"
+      ],
+      "required": false
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageAlt": {
+      "type": "string",
+      "required": true,
+      "maxLength": 220
+    },
+    "photo": {
+      "type": "enumeration",
+      "enum": [
+        "cover",
+        "full"
+      ]
+    },
+    "art": {
+      "type": "enumeration",
+      "enum": [
+        "devices",
+        "degaussing",
+        "demolition"
+      ]
+    },
+    "pillars": {
+      "type": "component",
+      "component": "ad.pillar",
+      "repeatable": true,
+      "min": 1
+    },
+    "cta": {
+      "type": "string",
+      "required": true,
+      "maxLength": 30
+    },
+    "ctaShort": {
+      "type": "string",
+      "required": true,
+      "maxLength": 24
+    },
+    "call": {
+      "type": "string",
+      "required": true,
+      "maxLength": 30
+    },
+    "callShort": {
+      "type": "string",
+      "required": true,
+      "maxLength": 24
+    },
+    "headerCta": {
+      "type": "string",
+      "maxLength": 24
+    },
+    "badge": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "assurance": {
+      "type": "component",
+      "component": "pillar.point",
+      "repeatable": true
+    }
+  }
+}

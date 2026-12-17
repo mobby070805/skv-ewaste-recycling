@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_ad_citiess",
+  "info": {
+    "displayName": "Cities",
+    "icon": "pinMap",
+    "description": "Optional: the cities the ads target."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "list": {
+      "type": "component",
+      "component": "ad.city",
+      "repeatable": true,
+      "min": 1
+    },
+    "cta": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    }
+  }
+}

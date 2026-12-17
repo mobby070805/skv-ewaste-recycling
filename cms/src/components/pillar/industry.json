@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Industry",
     "icon": "briefcase",
-    "description": "A sector card."
+    "description": "A sector card. With a page address, the card links to that page (only once the page is published)."
   },
   "options": {},
   "attributes": {
@@ -54,6 +54,11 @@
     "body": {
       "type": "text",
       "required": true
+    },
+    "pagePath": {
+      "type": "string",
+      "maxLength": 200,
+      "regex": "^/\\S*$"
     }
   }
 }

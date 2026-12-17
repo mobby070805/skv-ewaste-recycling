@@ -21,9 +21,10 @@ export const servicePagePath = (slug: string) => `${servicePageBase}${slug}`;
 
 /**
  * Industry pages (e.g. e-waste disposal for banks), at /industries/<slug>.
- * Built like a service page but kept out of the CMS's service pages, so they
- * never appear under /chennai/. Their copy is cms/data/industry-pages.json
- * until industry pages are added to the CMS.
+ * Built like a service page but written in the CMS as separate "Industry page"
+ * entries, so they never appear under /chennai/. cms/data/industry-pages.json
+ * is the content they started with, and the site falls back to it if the CMS
+ * can't be reached.
  */
 export const industryPageBase = "/industries/";
 export const industryPagePath = (slug: string) => `${industryPageBase}${slug}`;
@@ -58,7 +59,7 @@ type CmsServicePage = {
   industries?: {
     title: string;
     intro: string;
-    items: Card[];
+    items: (Card & { pagePath?: string | null })[];
     crossLinkLead?: string | null;
     crossLinkLabel?: string | null;
     crossLinkHref?: string | null;
@@ -84,20 +85,6 @@ const fallback = startingPages as CmsServicePage[];
 const builtIn = (slug: string) => fallback.find((p) => p.slug === slug);
 
 const toKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-
-/**
- * Industry cards that link to an industry page (/industries/…), by service
- * page slug and card title. Kept here because the CMS's industry cards have
- * no link field yet; move these into the CMS when it is next updated.
- */
-const industryCardLinks: Record<string, Record<string, string>> = {
-  "corporate-e-waste-recycling-service": {
-    "Banks & Financial Services": "/industries/banks",
-    "Corporate Offices": "/industries/corporates",
-    Telecom: "/industries/telecom",
-    "Government & Public Sector": "/industries/government",
-  },
-};
 
 /**
  * Planned page addresses that were renamed in the client's page plan (29 Nov
@@ -162,7 +149,7 @@ function toPillar(p: CmsServicePage, base = servicePageBase): PillarContent {
     industries: i ? {
       title: i.title,
       intro: i.intro,
-      items: i.items.map((x) => ({ key: x.icon, title: x.title, body: x.body, path: industryCardLinks[p.slug]?.[x.title] ?? null })),
+      items: i.items.map((x) => ({ key: x.icon, title: x.title, body: x.body, path: currentPath(x.pagePath) })),
       crossLink:
         i.crossLinkLead && i.crossLinkLabel && i.crossLinkHref
           ? { lead: i.crossLinkLead, label: i.crossLinkLabel, href: currentPath(i.crossLinkHref) ?? i.crossLinkHref }
@@ -260,16 +247,41 @@ export async function getServicePageList(): Promise<{ slug: string; updatedAt: s
   return res.data.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
 }
 
-const industryPages = industryData as CmsServicePage[];
+const industryFallback = industryData as CmsServicePage[];
 
-/** One industry page by its slug, or null if there is none. */
+/** One published industry page by its slug, or null if there is none. */
 export async function getIndustryPage(slug: string): Promise<PillarContent | null> {
-  const page = industryPages.find((p) => p.slug === slug);
+  "use cache";
+  cacheTag(CMS_TAG);
+  const res = await get<{ data: CmsServicePage[] }>("/industry-pages", { ...fullPage, "filters[slug][$eq]": slug });
+  if (!res) {
+    // CMS unreachable: serve the built-in copy and look again soon.
+    cacheLife("minutes");
+    const local = industryFallback.find((p) => p.slug === slug);
+    return local ? toPillar(local, industryPageBase) : null;
+  }
+  const page = res.data[0];
+  if (page) cacheLife("hours");
+  else cacheLife("minutes");
   return page ? toPillar(page, industryPageBase) : null;
 }
 
-/** Slugs of all industry pages. */
-export const getIndustryPageList = () => industryPages.map((p) => ({ slug: p.slug }));
+/** Slugs and last-edit times of all published industry pages. */
+export async function getIndustryPageList(): Promise<{ slug: string; updatedAt: string | null }[]> {
+  "use cache";
+  cacheTag(CMS_TAG);
+  const res = await get<{ data: { slug: string; updatedAt: string }[] }>("/industry-pages", {
+    "fields[0]": "slug",
+    "fields[1]": "updatedAt",
+    "pagination[pageSize]": "200",
+  });
+  if (!res) {
+    cacheLife("minutes");
+    return industryFallback.map((p) => ({ slug: p.slug, updatedAt: null }));
+  }
+  cacheLife("hours");
+  return res.data.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
+}
 
 /**
  * Every live path: the site's fixed pages (lib/pages.ts) plus the published
@@ -277,10 +289,10 @@ export const getIndustryPageList = () => industryPages.map((p) => ({ slug: p.slu
  * "View details" on a card, check this.
  */
 export async function getLivePaths(): Promise<ReadonlySet<string>> {
-  const pages = await getServicePageList();
+  const [pages, industries] = await Promise.all([getServicePageList(), getIndustryPageList()]);
   return new Set([
     ...livePages.map((p) => p.path),
     ...pages.map((p) => servicePagePath(p.slug)),
-    ...getIndustryPageList().map((p) => industryPagePath(p.slug)),
+    ...industries.map((p) => industryPagePath(p.slug)),
   ]);
 }

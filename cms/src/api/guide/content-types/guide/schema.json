@@ -1,0 +1,121 @@
+{
+  "kind": "collectionType",
+  "collectionName": "guides",
+  "info": {
+    "singularName": "guide",
+    "pluralName": "guides",
+    "displayName": "Blog guide",
+    "description": "Long-form guides at /blog/<slug>, with a contents list, TL;DR, tables, a how-it-works card, FAQs and an author box. They appear in the blog list beside articles."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "metaTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 90
+    },
+    "metaDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300
+    },
+    "excerpt": {
+      "type": "text",
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "readMinutes": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "publishDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "updateDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "cover": {
+      "type": "enumeration",
+      "enum": [
+        "blog-laptop-disposal"
+      ]
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "coverAlt": {
+      "type": "string",
+      "required": true,
+      "maxLength": 220
+    },
+    "tldr": {
+      "type": "text",
+      "required": true
+    },
+    "intro": {
+      "type": "richtext",
+      "required": true
+    },
+    "sections": {
+      "type": "component",
+      "component": "guide.section",
+      "repeatable": true,
+      "min": 1
+    },
+    "steps": {
+      "type": "component",
+      "component": "guide.steps",
+      "repeatable": false,
+      "required": true
+    },
+    "promo": {
+      "type": "component",
+      "component": "guide.promo",
+      "repeatable": false,
+      "required": true
+    },
+    "faq": {
+      "type": "component",
+      "component": "pillar.faq-item",
+      "repeatable": true
+    },
+    "author": {
+      "type": "component",
+      "component": "guide.author",
+      "repeatable": false,
+      "required": true
+    },
+    "disclaimer": {
+      "type": "text"
+    },
+    "related": {
+      "type": "component",
+      "component": "guide.related",
+      "repeatable": true
+    }
+  }
+}

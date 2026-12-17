@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_guide_authors",
+  "info": {
+    "displayName": "Author",
+    "icon": "user",
+    "description": "The author box at the end."
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "role": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "bio": {
+      "type": "text",
+      "required": true
+    },
+    "moreLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "moreHref": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "collectionName": "components_guide_stepss",
+  "info": {
+    "displayName": "How it works",
+    "icon": "arrowRight",
+    "description": "The \"how it works\" card, placed where a section says {{steps}}."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "items": {
+      "type": "component",
+      "component": "guide.icon-item",
+      "repeatable": true,
+      "min": 1
+    },
+    "note": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "ctaHref": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "linkLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "linkHref": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    }
+  }
+}

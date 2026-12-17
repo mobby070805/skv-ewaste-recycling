@@ -7,11 +7,11 @@ import { getSettings } from "@/lib/settings";
 
 /**
  * Industry pages (e.g. /industries/banks): e-waste disposal written for one
- * sector, laid out like the Chennai service pages. Copy comes from
- * cms/data/industry-pages.json (lib/service-pages.ts).
+ * sector, laid out like the Chennai service pages. Copy comes from the CMS
+ * ("Industry page" entries; lib/service-pages.ts).
  */
-export function generateStaticParams() {
-  return getIndustryPageList();
+export async function generateStaticParams() {
+  return (await getIndustryPageList()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/industries/[slug]">): Promise<Metadata> {

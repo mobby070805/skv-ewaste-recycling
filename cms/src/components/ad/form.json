@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_ad_forms",
+  "info": {
+    "displayName": "Quote form",
+    "icon": "envelop",
+    "description": "The quote pop-up."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "submit": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "note": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_guide_icon_items",
+  "info": {
+    "displayName": "Step",
+    "icon": "arrowRight",
+    "description": "An icon with a title and a sentence."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "laptop",
+        "pricing",
+        "erase",
+        "recycle",
+        "battery"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

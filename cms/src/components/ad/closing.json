@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_ad_closings",
+  "info": {
+    "displayName": "Closing",
+    "icon": "bullhorn",
+    "description": "The last call to action."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "cta": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    }
+  }
+}

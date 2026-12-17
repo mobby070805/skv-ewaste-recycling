@@ -53,6 +53,7 @@ import {
 } from "@/components/ui/Icons";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { MobileLabel } from "@/components/ui/MobileLabel";
+import { cmsImagesUnoptimized } from "@/lib/cms";
 import type { LandingIcon, LandingPage as Content } from "@/lib/landing-pages";
 import { getSettings, whatsappLink } from "@/lib/settings";
 
@@ -244,6 +245,7 @@ export async function LandingPageView({ page }: { page: Content }) {
               <Image
                 src={page.hero.image}
                 alt={page.hero.imageAlt}
+                unoptimized={page.hero.uploaded && cmsImagesUnoptimized}
                 priority
                 quality={85}
                 sizes="(min-width: 1024px) 38rem, 100vw"
@@ -255,6 +257,7 @@ export async function LandingPageView({ page }: { page: Content }) {
               <Image
                 src={page.hero.image}
                 alt={page.hero.imageAlt}
+                unoptimized={page.hero.uploaded && cmsImagesUnoptimized}
                 priority
                 quality={85}
                 sizes="(min-width: 1024px) 54rem, 100vw"
@@ -511,6 +514,7 @@ export async function LandingPageView({ page }: { page: Content }) {
               <Image
                 src={page.reasons.image}
                 alt={page.reasons.imageAlt}
+                unoptimized={page.reasons.uploaded && cmsImagesUnoptimized}
                 quality={85}
                 sizes="(min-width: 1024px) 32rem, 100vw"
                 className="aspect-[4/3] w-full rounded-[1.5rem] object-cover shadow-[0_30px_60px_-40px_rgba(1,52,28,0.7)] lg:aspect-[4/4.4]"

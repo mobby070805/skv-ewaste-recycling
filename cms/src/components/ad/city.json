@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_ad_citys",
+  "info": {
+    "displayName": "City",
+    "icon": "pinMap",
+    "description": "A place tile. The first city spans the whole row."
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "note": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    }
+  }
+}

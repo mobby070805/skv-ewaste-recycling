@@ -39,7 +39,11 @@
         "storage-media",
         "cubicles",
         "server-room",
-        "office-move"
+        "office-move",
+        "bank-branch",
+        "corporate-it",
+        "telecom-site",
+        "government-office"
       ],
       "default": "boards",
       "required": true

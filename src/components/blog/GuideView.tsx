@@ -17,6 +17,7 @@ import {
   TagIcon,
 } from "@/components/ui/Icons";
 import { Eyebrow, container } from "@/components/ui/Section";
+import { cmsImagesUnoptimized } from "@/lib/cms";
 import type { Guide, GuideBlock, GuideIcon } from "@/lib/guides";
 import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
@@ -437,7 +438,7 @@ export async function GuideView({ g }: { g: Guide }) {
         "@id": `${url}#article`,
         headline: g.title,
         description: g.metaDescription,
-        image: `${site.url}${g.hero.src}`,
+        image: g.hero.src.startsWith("http") ? g.hero.src : `${site.url}${g.hero.src}`,
         datePublished: g.publishedAt,
         dateModified: g.updatedAt,
         author: org,
@@ -541,6 +542,7 @@ export async function GuideView({ g }: { g: Guide }) {
               <Image
                 src={g.hero}
                 alt={g.heroAlt}
+                unoptimized={g.uploaded && cmsImagesUnoptimized}
                 priority
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="h-auto w-full"

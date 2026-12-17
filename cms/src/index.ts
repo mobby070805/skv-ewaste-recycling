@@ -3,7 +3,15 @@ import path from 'path';
 import type { Core } from '@strapi/strapi';
 
 /** Content the website reads without a token: published entries only, read-only. */
-const COLLECTIONS = ['api::article.article', 'api::category.category', 'api::service-page.service-page', 'api::page.page'];
+const COLLECTIONS = [
+  'api::article.article',
+  'api::category.category',
+  'api::service-page.service-page',
+  'api::page.page',
+  'api::industry-page.industry-page',
+  'api::ad-page.ad-page',
+  'api::guide.guide',
+];
 /** Single types: one entry each, so only `find` exists. */
 const SINGLES = ['api::site-setting.site-setting'];
 const PUBLIC_READ = [...COLLECTIONS, ...SINGLES];
@@ -85,9 +93,10 @@ function notifyWebsiteOnChange(strapi: Core.Strapi) {
  * 1 = first import (30 Nov 2026), 2 = new SEO titles and descriptions,
  * 3 = H2s naming the service and Chennai, two page-only sections each, FAQ swaps (1 Dec 2026),
  * 4 = per-page review heading (findUsTitle), point icons, linkOtherPages off on the scrap buyer pages,
- * 5 = corporate offer cards, degaussing and office demolition service cards, renamed card links (17 Dec 2026).
+ * 5 = corporate offer cards, degaussing and office demolition service cards, renamed card links (17 Dec 2026),
+ * 6 = links on the corporate page's bank, corporate, telecom and government industry cards (17 Dec 2026).
  */
-const STARTING_PAGES_VERSION = 5;
+const STARTING_PAGES_VERSION = 6;
 
 /**
  * Brings the CMS up to date with the site's starting service pages
@@ -192,6 +201,62 @@ async function importStartingMainPages(strapi: Core.Strapi) {
   if (current !== STARTING_MAIN_PAGES_VERSION) await store.set({ key, value: STARTING_MAIN_PAGES_VERSION });
 }
 
+/**
+ * Starting content of the collection types added on 17 Dec 2026: industry
+ * pages, ad pages and blog guides. An entry missing from the CMS is created
+ * (and published) from its file on every start; existing entries are only
+ * rewritten when that type's `version` goes up, which overwrites edits made in
+ * the admin, so only raise it on purpose.
+ */
+const STARTING_COLLECTIONS: {
+  uid: string;
+  /** Entries, read from data/<path> (a JSON array, or a folder of one JSON file per entry). */
+  path: string;
+  version: number;
+  /** Fields that identify an entry. */
+  match: string[];
+}[] = [
+  { uid: 'api::industry-page.industry-page', path: 'industry-pages.json', version: 1, match: ['slug'] },
+  { uid: 'api::ad-page.ad-page', path: 'ad-pages.json', version: 1, match: ['region', 'slug'] },
+  { uid: 'api::guide.guide', path: 'guides', version: 1, match: ['slug'] },
+];
+
+function readEntries(root: string, rel: string): Record<string, unknown>[] {
+  const full = path.join(root, 'data', rel);
+  if (!fs.existsSync(full)) return [];
+  if (fs.statSync(full).isDirectory()) {
+    return fs
+      .readdirSync(full)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(full, f), 'utf8')));
+  }
+  return JSON.parse(fs.readFileSync(full, 'utf8'));
+}
+
+async function importStartingCollections(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'skv' });
+  for (const { uid, path: rel, version, match } of STARTING_COLLECTIONS) {
+    const key = `importVersion:${uid}`;
+    const current = Number(await store.get({ key })) || 0;
+    const overwrite = current > 0 && current < version;
+    // The uid comes from the list above, so the document service is used untyped here.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const docs = strapi.documents(uid as any) as any;
+    for (const entry of readEntries(strapi.dirs.app.root, rel)) {
+      const filters = Object.fromEntries(match.map((f) => [f, entry[f]]));
+      const existing = await docs.findFirst({ filters });
+      if (!existing) {
+        await docs.create({ data: entry, status: 'published' });
+        strapi.log.info(`${uid} ${match.map((f) => entry[f]).join('/')} created from data/${rel}.`);
+      } else if (overwrite) {
+        await docs.update({ documentId: existing.documentId, data: entry });
+        await docs.publish({ documentId: existing.documentId });
+      }
+    }
+    if (current !== version) await store.set({ key, value: version });
+  }
+}
+
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
     notifyWebsiteOnChange(strapi);
@@ -202,5 +267,6 @@ export default {
     await importStartingPages(strapi);
     await importStartingSingles(strapi);
     await importStartingMainPages(strapi);
+    await importStartingCollections(strapi);
   },
 };

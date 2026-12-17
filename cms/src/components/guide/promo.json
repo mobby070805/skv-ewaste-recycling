@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_guide_promos",
+  "info": {
+    "displayName": "Offer box",
+    "icon": "bullhorn",
+    "description": "The offer box beside the guide."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "highlight": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "tiles": {
+      "type": "component",
+      "component": "guide.tile",
+      "repeatable": true,
+      "min": 1
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "ctaHref": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "note": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    }
+  }
+}

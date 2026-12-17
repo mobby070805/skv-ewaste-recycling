@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_guide_sections",
+  "info": {
+    "displayName": "Section",
+    "icon": "layer",
+    "description": "One section of the guide, listed in its contents. Anchor: the #address used by the contents list (letters, numbers and dashes). Body is Markdown: blank lines between paragraphs; \"### \" for a subheading; \"- \" lines for a list; \"> **Label** text\" for a highlighted note; a | table | with a header row, optionally followed by a \"Table: caption\" line; and a line {{steps}} where the \"how it works\" card goes. Use **bold** and [link text](/address) inside text."
+  },
+  "options": {},
+  "attributes": {
+    "anchor": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60,
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 140
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

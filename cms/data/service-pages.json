@@ -488,22 +488,26 @@
         {
           "icon": "banks",
           "title": "Banks & Financial Services",
-          "body": "Drives holding customer data destroyed, with a documented record"
+          "body": "Drives holding customer data destroyed, with a documented record",
+          "pagePath": "/industries/banks"
         },
         {
           "icon": "corporates",
           "title": "Corporate Offices",
-          "body": "Laptop refreshes, desk clear-outs and floor moves"
+          "body": "Laptop refreshes, desk clear-outs and floor moves",
+          "pagePath": "/industries/corporates"
         },
         {
           "icon": "telecom",
           "title": "Telecom",
-          "body": "Retired network gear, backup batteries and site cabling"
+          "body": "Retired network gear, backup batteries and site cabling",
+          "pagePath": "/industries/telecom"
         },
         {
           "icon": "government",
           "title": "Government & Public Sector",
-          "body": "Documented disposal that stands up to inspection"
+          "body": "Documented disposal that stands up to inspection",
+          "pagePath": "/industries/government"
         },
         {
           "icon": "datacentres",

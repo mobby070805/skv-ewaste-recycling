@@ -480,6 +480,79 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAdPageAdPage extends Struct.CollectionTypeSchema {
+  collectionName: 'ad_pages';
+  info: {
+    description: 'Landing pages for paid ads, at /lp/<region>/<slug>. No menu, kept out of search.';
+    displayName: 'Ad page';
+    pluralName: 'ad-pages';
+    singularName: 'ad-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    audiences: Schema.Attribute.Component<'ad.audiences', false> &
+      Schema.Attribute.Required;
+    cities: Schema.Attribute.Component<'ad.cities', false>;
+    closing: Schema.Attribute.Component<'ad.closing', false> &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    faq: Schema.Attribute.Component<'pillar.faq', false> &
+      Schema.Attribute.Required;
+    form: Schema.Attribute.Component<'ad.form', false> &
+      Schema.Attribute.Required;
+    hero: Schema.Attribute.Component<'ad.hero', false> &
+      Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'ad.items', false> &
+      Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::ad-page.ad-page'
+    > &
+      Schema.Attribute.Private;
+    metaDescription: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    metaTitle: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 90;
+      }>;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    reasons: Schema.Attribute.Component<'ad.reasons', false> &
+      Schema.Attribute.Required;
+    region: Schema.Attribute.Enumeration<['chennai', 'tamilnadu']> &
+      Schema.Attribute.Required;
+    service: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    slug: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    steps: Schema.Attribute.Component<'ad.steps', false> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    whatsappText: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
 export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   collectionName: 'articles';
   info: {
@@ -560,6 +633,185 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiGuideGuide extends Struct.CollectionTypeSchema {
+  collectionName: 'guides';
+  info: {
+    description: 'Long-form guides at /blog/<slug>, with a contents list, TL;DR, tables, a how-it-works card, FAQs and an author box. They appear in the blog list beside articles.';
+    displayName: 'Blog guide';
+    pluralName: 'guides';
+    singularName: 'guide';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    author: Schema.Attribute.Component<'guide.author', false> &
+      Schema.Attribute.Required;
+    category: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40;
+      }>;
+    cover: Schema.Attribute.Enumeration<['blog-laptop-disposal']>;
+    coverAlt: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 220;
+      }>;
+    coverImage: Schema.Attribute.Media<'images'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    disclaimer: Schema.Attribute.Text;
+    excerpt: Schema.Attribute.Text & Schema.Attribute.Required;
+    faq: Schema.Attribute.Component<'pillar.faq-item', true>;
+    intro: Schema.Attribute.RichText & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::guide.guide'> &
+      Schema.Attribute.Private;
+    metaDescription: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    metaTitle: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 90;
+      }>;
+    promo: Schema.Attribute.Component<'guide.promo', false> &
+      Schema.Attribute.Required;
+    publishDate: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    readMinutes: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    related: Schema.Attribute.Component<'guide.related', true>;
+    sections: Schema.Attribute.Component<'guide.section', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    steps: Schema.Attribute.Component<'guide.steps', false> &
+      Schema.Attribute.Required;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    tldr: Schema.Attribute.Text & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updateDate: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiIndustryPageIndustryPage
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'industry_pages';
+  info: {
+    description: 'E-waste pages written for one sector (banks, telecom, government\u2026). Each one is published at /industries/<slug> and uses the service page layout.';
+    displayName: 'Industry page';
+    pluralName: 'industry-pages';
+    singularName: 'industry-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    branches: Schema.Attribute.Component<'pillar.heading', false>;
+    breadcrumb: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    certifications: Schema.Attribute.Component<'pillar.certifications', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    eyebrow: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    faq: Schema.Attribute.Component<'pillar.faq', false> &
+      Schema.Attribute.Required;
+    features: Schema.Attribute.Component<'pillar.feature', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 4;
+        },
+        number
+      >;
+    findUsTitle: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    hero: Schema.Attribute.Component<'pillar.hero', false> &
+      Schema.Attribute.Required;
+    heroPoints: Schema.Attribute.Component<'pillar.point', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    industries: Schema.Attribute.Component<'pillar.industries', false>;
+    linkOtherPages: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::industry-page.industry-page'
+    > &
+      Schema.Attribute.Private;
+    metaDescription: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+    metaTitle: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 70;
+      }>;
+    offer: Schema.Attribute.Component<'pillar.offer', false> &
+      Schema.Attribute.Required;
+    primaryCta: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    quote: Schema.Attribute.Component<'pillar.heading', false> &
+      Schema.Attribute.Required;
+    services: Schema.Attribute.Component<'pillar.offer', false>;
+    shareImage: Schema.Attribute.Media<'images'>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    steps: Schema.Attribute.Component<'pillar.steps', false> &
+      Schema.Attribute.Required;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    trustNotes: Schema.Attribute.Component<'pillar.point', true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    whatsappText: Schema.Attribute.Text & Schema.Attribute.Required;
+    why: Schema.Attribute.Component<'pillar.why', false> &
+      Schema.Attribute.Required;
   };
 }
 
@@ -1321,8 +1573,11 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::ad-page.ad-page': ApiAdPageAdPage;
       'api::article.article': ApiArticleArticle;
       'api::category.category': ApiCategoryCategory;
+      'api::guide.guide': ApiGuideGuide;
+      'api::industry-page.industry-page': ApiIndustryPageIndustryPage;
       'api::page.page': ApiPagePage;
       'api::service-page.service-page': ApiServicePageServicePage;
       'api::site-setting.site-setting': ApiSiteSettingSiteSetting;

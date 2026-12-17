@@ -1,0 +1,58 @@
+{
+  "collectionName": "components_ad_reasonss",
+  "info": {
+    "displayName": "Why SKV",
+    "icon": "star",
+    "description": "Reasons to choose SKV, beside a picture. Pick a built-in picture, or upload your own."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "picture": {
+      "type": "enumeration",
+      "enum": [
+        "lp-ewaste-to-cash",
+        "lp-corporate-ewaste",
+        "lp-hdd-degaussing",
+        "lp-office-demolition",
+        "lp-tn-corporate-ewaste",
+        "lp-tn-hdd-degaussing",
+        "lp-tn-office-demolition",
+        "gallery-collection",
+        "handle-servers",
+        "data-hdd-open",
+        "service-office",
+        "ind-itpark",
+        "data-hdd-dark",
+        "card-office-clearance"
+      ],
+      "required": false
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageAlt": {
+      "type": "string",
+      "required": true,
+      "maxLength": 220
+    },
+    "list": {
+      "type": "component",
+      "component": "ad.reason",
+      "repeatable": true,
+      "min": 1
+    }
+  }
+}

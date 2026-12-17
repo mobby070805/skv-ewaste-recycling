@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_guide_relateds",
+  "info": {
+    "displayName": "Related page",
+    "icon": "link",
+    "description": "A card linking to a related page."
+  },
+  "options": {},
+  "attributes": {
+    "tag": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    }
+  }
+}

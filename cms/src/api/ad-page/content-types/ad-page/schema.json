@@ -1,0 +1,108 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ad_pages",
+  "info": {
+    "singularName": "ad-page",
+    "pluralName": "ad-pages",
+    "displayName": "Ad page",
+    "description": "Landing pages for paid ads, at /lp/<region>/<slug>. No menu, kept out of search."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "region": {
+      "type": "enumeration",
+      "enum": [
+        "chennai",
+        "tamilnadu"
+      ],
+      "required": true
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80,
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "service": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "metaTitle": {
+      "type": "string",
+      "required": true,
+      "maxLength": 90
+    },
+    "metaDescription": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300
+    },
+    "hero": {
+      "type": "component",
+      "component": "ad.hero",
+      "repeatable": false,
+      "required": true
+    },
+    "form": {
+      "type": "component",
+      "component": "ad.form",
+      "repeatable": false,
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "ad.items",
+      "repeatable": false,
+      "required": true
+    },
+    "audiences": {
+      "type": "component",
+      "component": "ad.audiences",
+      "repeatable": false,
+      "required": true
+    },
+    "cities": {
+      "type": "component",
+      "component": "ad.cities",
+      "repeatable": false,
+      "required": false
+    },
+    "steps": {
+      "type": "component",
+      "component": "ad.steps",
+      "repeatable": false,
+      "required": true
+    },
+    "reasons": {
+      "type": "component",
+      "component": "ad.reasons",
+      "repeatable": false,
+      "required": true
+    },
+    "faq": {
+      "type": "component",
+      "component": "pillar.faq",
+      "repeatable": false,
+      "required": true
+    },
+    "closing": {
+      "type": "component",
+      "component": "ad.closing",
+      "repeatable": false,
+      "required": true
+    },
+    "whatsappText": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "collectionName": "components_ad_reasons",
+  "info": {
+    "displayName": "Reason",
+    "icon": "star",
+    "description": "A reason to choose SKV."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "desktop",
+        "laptop",
+        "tv",
+        "mobile",
+        "battery",
+        "ac",
+        "fridge",
+        "washer",
+        "printer",
+        "plug",
+        "chip",
+        "solar",
+        "home",
+        "shop",
+        "office",
+        "search",
+        "tag",
+        "lock",
+        "shield",
+        "certified",
+        "warehouse",
+        "recycle",
+        "rupee",
+        "truck",
+        "server",
+        "router",
+        "rack",
+        "tower",
+        "magnet",
+        "erase",
+        "shred",
+        "document",
+        "calendar",
+        "layers",
+        "tools",
+        "bank",
+        "factory",
+        "government",
+        "users"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

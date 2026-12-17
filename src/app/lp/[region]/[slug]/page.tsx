@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LandingPageView } from "@/components/landing/LandingPage";
-import { getLandingPage, landingPagePath, landingPages } from "@/lib/landing-pages";
+import { getLandingPage, getLandingPageList, landingPagePath } from "@/lib/landing-pages";
 import { getSettings } from "@/lib/settings";
 
 /**
  * Ad landing pages at /lp/<region>/<slug>, e.g. /lp/chennai/… and
- * /lp/tamilnadu/… (lib/landing-pages.ts). They carry no menu or footer
+ * /lp/tamilnadu/…, written in the CMS as "Ad page" entries (lib/landing-pages.ts). They carry no menu or footer
  * links, stay out of the sitemap and are marked noindex.
  */
-export function generateStaticParams() {
-  return landingPages.map((p) => ({ region: p.region, slug: p.slug }));
+export async function generateStaticParams() {
+  return getLandingPageList();
 }
 
 export async function generateMetadata({ params }: PageProps<"/lp/[region]/[slug]">): Promise<Metadata> {
   const { region, slug } = await params;
-  const page = getLandingPage(region, slug);
+  const page = await getLandingPage(region, slug);
   if (!page) return { title: "Page not found", robots: { index: false, follow: false } };
   const { name } = await getSettings();
   const path = landingPagePath(page);
@@ -48,7 +48,7 @@ export default function LandingRoute({ params }: PageProps<"/lp/[region]/[slug]"
 
 async function Content({ params }: { params: PageProps<"/lp/[region]/[slug]">["params"] }) {
   const { region, slug } = await params;
-  const page = getLandingPage(region, slug);
+  const page = await getLandingPage(region, slug);
   if (!page) notFound();
   return <LandingPageView page={page} />;
 }
