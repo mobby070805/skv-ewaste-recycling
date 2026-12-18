@@ -29,7 +29,13 @@ export const livePages: { path: string; changeFrequency: ChangeFrequency; priori
   { path: "/terms-of-use", changeFrequency: "yearly", priority: 0.2 },
 ];
 
-const livePaths = new Set(livePages.map((p) => p.path));
+/**
+ * Pages that are live but kept out of the sitemap (and marked noindex): the
+ * thank-you pages a sent lead form goes to.
+ */
+const unlistedPages = ["/thank-you", "/lp/thank-you"];
+
+const livePaths = new Set([...livePages.map((p) => p.path), ...unlistedPages]);
 
 /**
  * Landing pages for paid ads (/lp/<region>/<service>, lib/landing-pages.ts).

@@ -1,10 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { SELECT_SERVICE_EVENT } from "@/components/ui/EnquiryLink";
-import { CheckCircleIcon, PhoneIcon } from "@/components/ui/Icons";
+import { PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { primaryBtn } from "@/components/ui/Section";
+import { THANKS_NAME_KEY } from "@/components/thank-you/ThankYouName";
 import { whatsappLink, type Contact } from "@/lib/contact";
 import { mainServices } from "@/lib/site";
 
@@ -19,10 +21,12 @@ type Status = "idle" | "sending" | "sent" | "error";
  * four main services and location (both optional), and a single Book Now
  * button. Submitting posts to /api/leads, which adds a row to SKV's Leads
  * sheet; the sheet's script then emails the lead to SKV
- * (google-apps-script/leads.gs). Nothing opens on the visitor's side.
+ * (google-apps-script/leads.gs). Once it is sent, the visitor goes to a
+ * thank-you page: /thank-you, or /lp/thank-you from an ad page, so Google
+ * Ads can count ad leads on their own.
  *
- * `defaultService` preselects a main service (a service page passes its
- * own). A homepage service card's link selects its service through
+ * `defaultService` preselects a main service (a service or ad page passes
+ * its own). A homepage service card's link selects its service through
  * SELECT_SERVICE_EVENT.
  */
 export function LeadFormClient({
@@ -34,14 +38,17 @@ export function LeadFormClient({
   defaultService?: string;
   /** Text on the submit button; the ad landing pages use their own. */
   submitLabel?: string;
-  /** Ad landing pages: tighter spacing and no service dropdown (the page's service is sent), so the button fits on a phone's first screen. */
+  /** Ad landing pages: tighter spacing, and a sent form goes to the ads thank-you page. */
   compact?: boolean;
   contact: Contact;
 }) {
   const input = compact ? field.replace("mt-2 ", "mt-1.5 ").replace("py-3 ", "py-2.5 ") : field;
+  const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
-  const [service, setService] = useState<string>(defaultService);
-  const [name, setName] = useState("");
+  // A page may pass a service's form name ("IT Asset Recovery"); the dropdown uses the main service names.
+  const startService =
+    mainServices.find((m) => m.name === defaultService || m.service === defaultService)?.name ?? "";
+  const [service, setService] = useState<string>(startService);
 
   useEffect(() => {
     const onSelect = (e: Event) => {
@@ -54,9 +61,12 @@ export function LeadFormClient({
     return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect);
   }, []);
 
+  // "sent": the thank-you page is loading.
+  const busy = status === "sending" || status === "sent";
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "sending") return;
+    if (busy) return;
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setStatus("sending");
@@ -72,39 +82,21 @@ export function LeadFormClient({
         const w = window as Window & { dataLayer?: Record<string, unknown>[] };
         w.dataLayer = w.dataLayer ?? [];
         w.dataLayer.push({ event: "generate_lead", lead_service: service || "Not specified", lead_page: window.location.pathname });
-        setName(String(data.name ?? "").trim().split(/\s+/)[0] ?? "");
+        // The thank-you page greets the visitor by first name; it stays in this tab only, never in the address.
+        try {
+          sessionStorage.setItem(THANKS_NAME_KEY, String(data.name ?? "").trim().split(/\s+/)[0] ?? "");
+        } catch {
+          // Storage blocked: the page thanks them without a name.
+        }
         setStatus("sent");
         form.reset();
-        setService(defaultService);
+        router.push(compact ? "/lp/thank-you" : "/thank-you");
       } else {
         setStatus("error");
       }
     } catch {
       setStatus("error");
     }
-  }
-
-  if (status === "sent") {
-    return (
-      <div role="status" className="flex flex-col items-center py-6 text-center">
-        <span className="grid size-14 place-items-center rounded-full bg-[#e5f3d7] text-[#2f8a1b]">
-          <CheckCircleIcon className="size-8" strokeWidth={1.8} />
-        </span>
-        <p className="mt-5 font-display text-[1.3rem] font-extrabold text-[#141414]">
-          Thank you{name ? `, ${name}` : ""}!
-        </p>
-        <p className="mt-2 max-w-[22rem] text-[0.98rem] leading-[1.6] text-[#474747]">
-          We&rsquo;ve received your booking. Our team will call you on the number you shared.
-        </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="mt-5 font-display text-[0.85rem] font-semibold text-[#2f8a1b] underline underline-offset-4 hover:text-[#141414]"
-        >
-          Book another pickup
-        </button>
-      </div>
-    );
   }
 
   return (
@@ -136,7 +128,7 @@ export function LeadFormClient({
           className={input}
         />
       </div>
-      <div className={compact ? "hidden" : undefined}>
+      <div>
         <label htmlFor="lead-service" className={labelCls}>
           Service
         </label>
@@ -167,9 +159,9 @@ export function LeadFormClient({
         />
       </div>
 
-      <button type="submit" disabled={status === "sending"} className={`${primaryBtn} w-full disabled:cursor-wait disabled:opacity-70`}>
-        {status === "sending" ? "Sending…" : submitLabel}
-        {status !== "sending" && <span aria-hidden="true">→</span>}
+      <button type="submit" disabled={busy} className={`${primaryBtn} w-full disabled:cursor-wait disabled:opacity-70`}>
+        {busy ? "Sending…" : submitLabel}
+        {!busy && <span aria-hidden="true">→</span>}
       </button>
 
       <div aria-live="polite">
