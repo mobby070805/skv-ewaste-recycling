@@ -1094,6 +1094,7 @@ export interface PillarHero extends Struct.ComponentSchema {
         'corporate-it',
         'telecom-site',
         'government-office',
+        'factory-floor',
       ]
     > &
       Schema.Attribute.Required &

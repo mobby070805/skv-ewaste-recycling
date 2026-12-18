@@ -24,10 +24,10 @@ export const navLinks = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-/** Footer "Company" column: the header links plus Industries, which was taken out of the header. */
+/** Footer "Company" column: the header links plus the Industries hub, which was taken out of the header. */
 export const footerCompanyLinks = [
   ...navLinks.slice(0, 3),
-  { label: "Industries", href: "/#industries" },
+  { label: "Industries", href: "/industries" },
   ...navLinks.slice(3),
 ] as const;
 

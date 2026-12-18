@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import about from "../../cms/data/pages/about.json";
 import contact from "../../cms/data/pages/contact.json";
 import home from "../../cms/data/pages/home.json";
+import industries from "../../cms/data/pages/industries.json";
 import privacy from "../../cms/data/pages/privacy-policy.json";
 import services from "../../cms/data/pages/services.json";
 import terms from "../../cms/data/pages/terms-of-use.json";
@@ -10,7 +11,7 @@ import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import { CMS_TAG, get } from "@/lib/cms";
 
 /**
- * The words on the main pages (home, about, contact, services, legal pages),
+ * The words on the main pages (home, about, contact, services, industries, legal pages),
  * written in the CMS as "Page" entries, section by section. Each section has a
  * fixed key that says where it appears (e.g. "home.hero"); its layout stays in
  * code. cms/data/pages/<slug>.json is each page's starting copy: the CMS
@@ -76,6 +77,7 @@ const starting: Record<string, CmsPage> = {
   about,
   contact,
   services,
+  industries,
   "privacy-policy": privacy,
   "terms-of-use": terms,
 } as Record<string, CmsPage>;

@@ -97,7 +97,8 @@ export type HeroPhoto =
   | "bank-branch"
   | "corporate-it"
   | "telecom-site"
-  | "government-office";
+  | "government-office"
+  | "factory-floor";
 
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */

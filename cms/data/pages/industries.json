@@ -1,0 +1,64 @@
+{
+  "title": "Industries",
+  "slug": "industries",
+  "sections": [
+    {
+      "key": "industries.hero",
+      "eyebrow": "Industries we serve",
+      "heading": "E-waste recycling for businesses,",
+      "headingHighlight": "industry by industry.",
+      "intro": "A bank branch, a factory floor and a tower site each retire electronics in their own way. Pick your sector to see how SKV collects, prices and documents e-waste for organisations like yours across Chennai."
+    },
+    {
+      "key": "industries.grid",
+      "buttonLabel": "See how we work",
+      "items": [
+        {
+          "title": "Banks & Financial Services",
+          "label": "Branches, ATMs and back offices",
+          "body": "Customer data comes first, so every drive is erased or destroyed and the record kept for your compliance team.",
+          "link": "/industries/banks"
+        },
+        {
+          "title": "Corporate Offices",
+          "label": "IT companies and head offices",
+          "body": "Staff laptop upgrades, office reshuffles and moves between floors collected in planned batches, with working machines bought back.",
+          "link": "/industries/corporates"
+        },
+        {
+          "title": "Telecom",
+          "label": "Exchanges, towers and stores",
+          "body": "Network hardware, tower batteries and cable drums picked up site by site as your rollout moves on.",
+          "link": "/industries/telecom"
+        },
+        {
+          "title": "Government & PSUs",
+          "label": "Departments and public undertakings",
+          "body": "Condemned items tallied against your list, official data destroyed and the file left ready for audit.",
+          "link": "/industries/government"
+        },
+        {
+          "title": "Manufacturing",
+          "label": "Factories and industrial plants",
+          "body": "Control panels, drives, cabling and plant IT lifted from the shop floor, with scrap value paid by category.",
+          "link": "/industries/manufacturing"
+        }
+      ]
+    },
+    {
+      "key": "industries.corporate",
+      "eyebrow": "One plan for every sector",
+      "heading": "Running sites in more than one sector?",
+      "intro": "Our corporate e-waste recycling service brings bulk IT disposal for any organisation under one plan: collection across several locations, data destruction to suit each device and a recycling certificate for every load.",
+      "buttonLabel": "Corporate e-waste recycling",
+      "buttonLink": "/chennai/corporate-e-waste-recycling-service"
+    },
+    {
+      "key": "industries.help",
+      "heading": "Don’t see your industry here?",
+      "intro": "Hospitals, schools, data centres and retailers retire electronics too. Share what you have and where it sits, and we’ll shape the pickup around it."
+    }
+  ],
+  "metaTitle": "E-Waste Recycling for Businesses by Industry",
+  "metaDescription": "Industries SKV serves with e-waste recycling across Chennai: banks, corporate offices, telecom, government and manufacturing. See how SKV handles corporate e-waste management by sector, with data destruction and certified recycling."
+}

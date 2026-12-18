@@ -666,5 +666,226 @@
       "title": "Arrange government e-waste disposal for your Chennai office",
       "intro": "Send the condemned list or a rough count. We’ll reply with an offer, a pickup date and how official data will be destroyed."
     }
+  },
+  {
+    "title": "Industrial E-Waste Recycling in Chennai",
+    "slug": "manufacturing",
+    "metaTitle": "Industrial E-Waste Recycling in Chennai | Factories & Plants",
+    "metaDescription": "Industrial e-waste recycling in Chennai for factories and plants: control panels, drives, cabling and factory IT collected from Sriperumbudur, Oragadam, Ambattur and beyond, with scrap of value bought and every load processed by a TNPCB-authorised recycler.",
+    "breadcrumb": "Industrial E-Waste Recycling",
+    "eyebrow": "Industrial Electronic Scrap Buyers · Chennai",
+    "heroPoints": [
+      { "text": "Plant electronics and factory IT cleared from the shop floor" },
+      { "text": "Control panels and cabling stripped so the metal is recovered" },
+      { "text": "Pickups from Sriperumbudur, Oragadam, Ambattur and nearby estates" },
+      { "text": "Factory scrap with value paid for at a rate fixed before loading" }
+    ],
+    "primaryCta": "Request a Factory Pickup",
+    "whatsappText": "Hello SKV, our factory in Chennai has industrial electronic scrap to dispose of. Please get in touch.",
+    "trustNotes": [
+      { "text": "Shop-floor removal" },
+      { "text": "Bulk loads welcome" },
+      { "text": "TNPCB-authorised recycler" }
+    ],
+    "hero": {
+      "photo": "factory-floor",
+      "imageAlt": "Illustration of a factory with a sawtooth roof and chimney, an electrical control panel and a pallet of crated electronic scrap with a cable coil",
+      "pill": "Line upgrades & plant closures",
+      "badge": { "icon": "manufacturing", "title": "Factory scrap", "subtitle": "Valued & collected" },
+      "note": { "icon": "electrical", "title": "Control panels", "subtitle": "Stripped for metals" }
+    },
+    "why": {
+      "title": "Why plants around Chennai give their industrial e-waste to SKV",
+      "intro": "When a line is upgraded or a unit reorganises, retired electronics pile up in panel rooms, maintenance stores and the admin block alike. We gather all of it in one planned collection.",
+      "reasons": [
+        {
+          "icon": "pickup",
+          "title": "From Shop Floor to Truck",
+          "body": "Our crew follows your plant’s safety rules and lifts panels and equipment out from where they stand."
+        },
+        {
+          "icon": "pricing",
+          "title": "Paid by Category",
+          "body": "Cabling, boards, drives and computers are valued separately, so copper-rich scrap earns what it is worth."
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Built for Heavy Loads",
+          "body": "Steel cabinets, cable drums and battery racks are moved with the right manpower and vehicles."
+        },
+        {
+          "icon": "records",
+          "title": "Paperwork for Bulk Consumers",
+          "body": "Every load leaves with an item list and a certificate of recycling, so your e-waste register stays complete."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Clearing a Chennai factory of its e-waste, stage by stage",
+      "intro": "A single site visit usually answers every question.",
+      "items": [
+        {
+          "title": "Tell Us What’s Retiring",
+          "body": "Send a maintenance list or a few photos: panels, drives, machine electronics, cable and old computers.",
+          "linkLabel": "Request a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Survey and Offer",
+          "body": "We check access, weights and any dismantling, then quote a rate per category and fix a date.",
+          "linkLabel": "What We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Removal and Records",
+          "body": "The crew removes and loads everything, an authorised recycler processes the lot and your certificate follows.",
+          "linkLabel": "Factory FAQs",
+          "linkHref": "#faq"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Industrial electronic scrap we buy and recycle from Chennai plants",
+      "intro": "Whether one production line is retiring or a whole unit is shutting down.",
+      "items": [
+        {
+          "icon": "manufacturing",
+          "title": "Control Panels & Switchgear",
+          "body": "Panel boards, contactors, relays and wiring looms taken from retired machines.",
+          "pagePath": null
+        },
+        {
+          "icon": "pcb",
+          "title": "Drives, PLCs & Automation Boards",
+          "body": "Variable frequency drives, PLC racks and controllers, with the boards they carry.",
+          "pagePath": null
+        },
+        {
+          "icon": "electrical",
+          "title": "Cable Drums & Copper Wiring",
+          "body": "Power and control cable from rewiring jobs, stripped so the copper is recovered.",
+          "pagePath": null
+        },
+        {
+          "icon": "battery",
+          "title": "Plant UPS & Battery Banks",
+          "body": "UPS units and their batteries, routed to licensed battery recyclers.",
+          "pagePath": null
+        },
+        {
+          "icon": "computer",
+          "title": "Plant Office & Control Room IT",
+          "body": "Desktops, servers, printers and HMI screens, with their drives wiped or destroyed.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "Test & Measurement Instruments",
+          "body": "Retired meters, scanners and inspection equipment from quality labs.",
+          "pagePath": null
+        }
+      ]
+    },
+    "services": null,
+    "industries": null,
+    "certifications": null,
+    "branches": {
+      "title": "SKV branches serving factories across Chennai’s industrial belts",
+      "intro": "Call or drop by whichever branch is nearest your plant."
+    },
+    "findUsTitle": "What factories and other customers in Chennai say about SKV on Google and Justdial",
+    "linkOtherPages": false,
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Local scrap dealer or authorised recycler: where a Chennai factory’s e-waste belongs",
+        "intro": "Either will haul it away. Only one leaves records that stand up under the E‑Waste Rules.",
+        "points": [
+          {
+            "title": "Informal scrap dealer",
+            "icon": "warehouse",
+            "body": "Quick to quote, but the trail ends at your gate.\n- No recycling certificate\n- Boards and cable may be burned for metal\n- Nothing to show an inspector"
+          },
+          {
+            "title": "Authorised recycler such as SKV",
+            "icon": "recycle",
+            "body": "Each load is accounted for from your plant to the recycling line.\n- Handover list and certificate\n- Metals recovered without open burning\n- Meets your duties as a bulk consumer"
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "title": "Getting a Chennai plant ready for its industrial e-waste collection",
+        "intro": "Settle these with maintenance and safety before the truck is booked.",
+        "points": [
+          {
+            "title": "Isolate power to panels",
+            "icon": "plug",
+            "body": "Your electricians disconnect and tag out everything we’ll remove."
+          },
+          {
+            "title": "Set hazardous items apart",
+            "icon": "battery",
+            "body": "Batteries and any leaking or damaged units are kept aside to be handled on their own."
+          },
+          {
+            "title": "Deal with stored data",
+            "icon": "lock",
+            "body": "Plant PCs, HMIs and servers can hold recipes and production records: wipe them or mark them for us to erase."
+          },
+          {
+            "title": "Plan forklift access",
+            "icon": "truck",
+            "body": "Heavy cabinets may need lifting gear; let us know what is available on site."
+          },
+          {
+            "title": "Arrange entry",
+            "icon": "clipboard",
+            "body": "Gate passes, safety induction and an escort for the crew sorted in advance."
+          }
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Industrial e-waste recycling in Chennai: what plant teams ask us",
+      "items": [
+        {
+          "question": "Why choose SKV for industrial e-waste recycling in Chennai?",
+          "answer": "We clear electronics from the shop floor as well as the office, pay for scrap that has value and document every load. SKV holds TNPCB authorisation and R2v3 certification."
+        },
+        {
+          "question": "Does SKV collect from factories in Sriperumbudur and Oragadam?",
+          "answer": "Yes. We plan pickups from plants along the Sriperumbudur–Oragadam corridor, in Ambattur and in the other industrial areas around Chennai, with vehicles sized to the load."
+        },
+        {
+          "question": "Will SKV remove control panels from retired machines?",
+          "answer": "Yes, once your team has isolated the power. Our crew takes out the panels and electronics agreed at the survey; anything larger is discussed during that visit."
+        },
+        {
+          "question": "How does SKV price factory electronic scrap?",
+          "answer": "Each category, such as cable, boards, drives or computers, is valued on its own, and the rate is agreed before anything is loaded. Mixed loads are sorted instead of being priced as one lump."
+        },
+        {
+          "question": "What counts as industrial e-waste?",
+          "answer": "Electrical and electronic equipment retired from factories: control panels, drives and controllers, sensors, wiring, UPS systems and batteries, plus the computers and servers that run the plant."
+        },
+        {
+          "question": "How can a factory dispose of e-waste legally in India?",
+          "answer": "Under the 2022 E-Waste (Management) Rules, a factory counts as a bulk consumer. It may pass e-waste on only to a recycler, refurbisher or producer registered under the rules, and should keep a record of every handover."
+        },
+        {
+          "question": "Is scrap from a decommissioned production line e-waste?",
+          "answer": "Its electronics are. Control cabinets, drives, sensors and wiring count as e-waste, while the machine’s steel frame is ordinary metal scrap. Separating the two sends each to the right recycler."
+        },
+        {
+          "question": "How is industrial e-waste different from household e-waste?",
+          "answer": "Household e-waste is mostly single gadgets and appliances. Industrial e-waste arrives in bulk and in heavier forms, such as panels, drives, cable runs and battery banks, so it needs planned removal, bigger vehicles and records for the business."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book an industrial e-waste pickup for your Chennai plant",
+      "intro": "Send a list or a few photos of what is being retired. We’ll reply with rates, a survey date and how the load will be handled."
+    }
   }
 ]

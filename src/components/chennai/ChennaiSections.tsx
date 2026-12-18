@@ -39,6 +39,7 @@ import officeMove from "@/assets/images/art-office-move.webp";
 import bankBranch from "@/assets/images/art-bank-branch.webp";
 import corporateIt from "@/assets/images/art-corporate-it.webp";
 import telecomSite from "@/assets/images/art-telecom-site.webp";
+import factoryFloor from "@/assets/images/art-factory-floor.webp";
 import governmentOffice from "@/assets/images/art-government-office.webp";
 import {
   AcIcon,
@@ -190,7 +191,7 @@ const marks = [
 
 /* ---------- 1. Hero ---------- */
 
-const heroPhotos: Record<HeroPhoto, StaticImageData> = {
+export const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   boards,
   server,
   drive,
@@ -225,6 +226,7 @@ const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "corporate-it": corporateIt,
   "telecom-site": telecomSite,
   "government-office": governmentOffice,
+  "factory-floor": factoryFloor,
 };
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
@@ -262,6 +264,7 @@ const heroFocus: Record<HeroPhoto, string> = {
   "corporate-it": "object-center",
   "telecom-site": "object-center",
   "government-office": "object-center",
+  "factory-floor": "object-center",
 };
 
 function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["badge"]; className?: string }) {
@@ -330,11 +333,14 @@ function HeroVisual({ visual }: { visual: PillarContent["visual"] }) {
   );
 }
 
-/** Breadcrumb trail shown on every pillar page; same steps as its BreadcrumbList data (PillarPage.tsx). */
-export const breadcrumbTrail = [
+/**
+ * Breadcrumb trail above a pillar page's own name; same steps as its BreadcrumbList
+ * data (PillarPage.tsx). Industry pages sit under the Industries hub, the rest under Services.
+ */
+export const breadcrumbTrail = (path: string) => [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-] as const;
+  path.startsWith("/industries/") ? { label: "Industries", href: "/industries" } : { label: "Services", href: "/services" },
+];
 
 /** Keeps hyphenated words such as "E-Waste" on one line, so a heading never breaks as "E- / Waste". */
 function KeepHyphenated({ text }: { text: string }) {
@@ -357,12 +363,12 @@ function Crumb() {
   );
 }
 
-function Breadcrumbs({ current }: { current: string }) {
+function Breadcrumbs({ current, path }: { current: string; path: string }) {
   return (
     <nav aria-label="Breadcrumb" className="text-[0.82rem]">
       {/* One line always: on phones the current page's name shortens with "…" instead of wrapping. */}
       <ol className="flex items-center gap-2 whitespace-nowrap">
-        {breadcrumbTrail.map((b, i) => (
+        {breadcrumbTrail(path).map((b, i) => (
           <li key={b.href} className="flex shrink-0 items-center gap-2">
             {i > 0 && <Crumb />}
             <Link href={b.href} className="inline-flex items-center gap-1.5 font-medium text-[#5e5e5e] transition-colors hover:text-[#2f8a1b]">
@@ -391,7 +397,7 @@ export async function ChennaiHero({ content: c }: Props) {
   return (
     <section aria-labelledby="pillar-heading" className="overflow-hidden bg-white">
       <div className={`${container} pt-6 pb-14 sm:pt-8 lg:pb-20`}>
-        <Breadcrumbs current={c.breadcrumb} />
+        <Breadcrumbs current={c.breadcrumb} path={c.path} />
 
         <div className="mt-8 grid items-center gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
           <div className="min-w-0">
@@ -1009,7 +1015,7 @@ export function ChennaiIndustries({ content: c, live }: LiveProps) {
         </ul>
         {live.size > 0 && (
           <div className="mt-10 text-center">
-            <Link href="/#industries" className={lineBtn}>
+            <Link href="/industries" className={lineBtn}>
               View All Industries <Arrow />
             </Link>
             {cross && live.has(cross.href) && (

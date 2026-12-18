@@ -131,6 +131,49 @@ async function importStartingPages(strapi: Core.Strapi) {
 }
 
 /**
+ * One-off fixes to service pages already in the CMS, each applied once (by its
+ * key) instead of re-importing every page, so admin edits elsewhere are kept.
+ * A fix only fills in what is still empty.
+ */
+const SERVICE_PAGE_FIXES: { key: string; slug: string; industryLinks: Record<string, string> }[] = [
+  // 18 Dec 2026: the Manufacturing card links to its new industry page.
+  {
+    key: 'fix:corporate-manufacturing-link',
+    slug: 'corporate-e-waste-recycling-service',
+    industryLinks: { manufacturing: '/industries/manufacturing' },
+  },
+];
+
+async function applyServicePageFixes(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'skv' });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const docs = strapi.documents('api::service-page.service-page') as any;
+  for (const fix of SERVICE_PAGE_FIXES) {
+    if (await store.get({ key: fix.key })) continue;
+    const page = await docs.findFirst({ filters: { slug: fix.slug }, populate: { industries: { populate: ['items'] } } });
+    const ind = page?.industries;
+    if (ind?.items?.length) {
+      let changed = false;
+      const items = ind.items.map(({ icon, title, body, pagePath }: Record<string, string | null>) => {
+        const link = !pagePath && icon ? fix.industryLinks[icon] : undefined;
+        if (link) changed = true;
+        return { icon, title, body, pagePath: link ?? pagePath };
+      });
+      if (changed) {
+        const { title, intro, crossLinkLead, crossLinkLabel, crossLinkHref } = ind;
+        await docs.update({
+          documentId: page.documentId,
+          data: { industries: { title, intro, crossLinkLead, crossLinkLabel, crossLinkHref, items } },
+        });
+        await docs.publish({ documentId: page.documentId });
+        strapi.log.info(`Service page "${fix.slug}": ${fix.key} applied.`);
+      }
+    }
+    await store.set({ key: fix.key, value: true });
+  }
+}
+
+/**
  * Starting content for single types (one entry each), from data/<file>. On a
  * new database the entry is created from the file. Raising `version` rewrites
  * the entry from the file on the next start, overwriting edits made in the
@@ -268,5 +311,6 @@ export default {
     await importStartingSingles(strapi);
     await importStartingMainPages(strapi);
     await importStartingCollections(strapi);
+    await applyServicePageFixes(strapi);
   },
 };

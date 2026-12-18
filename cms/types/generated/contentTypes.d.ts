@@ -863,7 +863,7 @@ export interface ApiIndustryPageIndustryPage
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
-    description: "The words on the website's main pages (homepage, about, contact, services, legal pages), section by section.";
+    description: "The words on the website's main pages (homepage, about, contact, services, industries, legal pages), section by section.";
     displayName: 'Page';
     pluralName: 'pages';
     singularName: 'page';

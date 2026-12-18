@@ -19,6 +19,7 @@ export const livePages: { path: string; changeFrequency: ChangeFrequency; priori
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.7 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/industries", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/chennai/e-waste-recycling-service", changeFrequency: "monthly", priority: 0.9 },
   { path: "/chennai/corporate-e-waste-recycling-service", changeFrequency: "monthly", priority: 0.9 },

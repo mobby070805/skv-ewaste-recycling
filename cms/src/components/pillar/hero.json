@@ -43,7 +43,8 @@
         "bank-branch",
         "corporate-it",
         "telecom-site",
-        "government-office"
+        "government-office",
+        "factory-floor"
       ],
       "default": "boards",
       "required": true

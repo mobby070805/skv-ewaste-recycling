@@ -517,7 +517,8 @@
         {
           "icon": "manufacturing",
           "title": "Manufacturing",
-          "body": "Plant electronics, control panels and factory IT"
+          "body": "Plant electronics, control panels and factory IT",
+          "pagePath": "/industries/manufacturing"
         }
       ],
       "crossLinkLead": "Recycling a few items from home or a shop? See our",

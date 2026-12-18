@@ -5,7 +5,7 @@
     "singularName": "page",
     "pluralName": "pages",
     "displayName": "Page",
-    "description": "The words on the website's main pages (homepage, about, contact, services, legal pages), section by section."
+    "description": "The words on the website's main pages (homepage, about, contact, services, industries, legal pages), section by section."
   },
   "options": {
     "draftAndPublish": true

@@ -111,13 +111,13 @@ function pillarJsonLd(content: PillarContent, settings: Settings) {
         "@type": "BreadcrumbList",
         // Same steps as the visible breadcrumb (breadcrumbTrail), then this page.
         itemListElement: [
-          ...breadcrumbTrail.map((b, i) => ({
+          ...breadcrumbTrail(content.path).map((b, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: b.label,
             item: `${site.url}${b.href}`,
           })),
-          { "@type": "ListItem", position: breadcrumbTrail.length + 1, name: content.breadcrumb, item: pageUrl },
+          { "@type": "ListItem", position: breadcrumbTrail(content.path).length + 1, name: content.breadcrumb, item: pageUrl },
         ],
       },
       {
