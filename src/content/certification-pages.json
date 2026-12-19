@@ -226,6 +226,82 @@
     },
     "schema": "credential",
     "linkOtherPages": true,
-    "certifications": null
+    "certifications": null,
+    "credentials": {
+      "title": "The four credentials SKV holds",
+      "intro": "One authorisation from the state regulator and three independent standards. Here is what each one is, who checks it and what it covers.",
+      "items": [
+        {
+          "key": "tnpcb",
+          "name": "TNPCB Authorisation",
+          "kind": "Government authorisation",
+          "issuer": "Tamil Nadu Pollution Control Board, the state regulator",
+          "about": "SKV is authorised by the Tamil Nadu Pollution Control Board as an e-waste collector and bulk consumer, and works to TNPCB policies. This is the legal permission to collect and handle e-waste in Tamil Nadu under India's e-waste rules.",
+          "covers": [
+            "Collecting e-waste in Tamil Nadu",
+            "Handling e-waste as a bulk consumer",
+            "Working to TNPCB policies"
+          ],
+          "forYou": "Your auditor can see that your e-waste went to an authorised company, not an informal scrap yard."
+        },
+        {
+          "key": "iso14001",
+          "name": "ISO 14001",
+          "kind": "International standard",
+          "issuer": "Audited by an independent certification body",
+          "about": "ISO 14001 is the international standard for environmental management systems. SKV's system for storing, handling and moving on e-waste is certified to it and checked by outside audit.",
+          "covers": [
+            "Hazardous parts such as batteries, CRT glass and refrigerant gas",
+            "Storage and handling of e-waste",
+            "Passing materials on through authorised channels"
+          ],
+          "forYou": "Environmental handling of your old electronics follows an audited system, not one person's judgement."
+        },
+        {
+          "key": "iso9001",
+          "name": "ISO 9001:2015",
+          "kind": "International standard",
+          "issuer": "Audited by an independent certification body",
+          "about": "ISO 9001:2015 is the international standard for quality management. It means SKV runs each job through one documented process, from quote to certificate, that an auditor checks.",
+          "covers": [
+            "Counting items against your list at collection",
+            "Records kept the same way on every job",
+            "Recycling certificates issued after processing"
+          ],
+          "forYou": "The paperwork you receive is consistent from one pickup to the next, which makes audits easier."
+        },
+        {
+          "key": "r2",
+          "name": "R2v3",
+          "kind": "Industry standard",
+          "issuer": "Audited by an independent certification body",
+          "about": "R2v3 is the Responsible Recycling standard for electronics recyclers. It covers data security on data-bearing devices, tracking of materials after collection and safe handling of electronics.",
+          "covers": [
+            "Sanitising or destroying data-bearing devices",
+            "Tracking materials to the next processor",
+            "Safe handling of electronics"
+          ],
+          "forYou": "Hard drives and other storage are dealt with under a data security standard, alongside Blancco erasure, degaussing and shredding."
+        }
+      ]
+    },
+    "related": [
+      {
+        "label": "E-Waste Recycling Certificate",
+        "href": "/chennai/e-waste-recycling-certificate"
+      },
+      {
+        "label": "Blancco Data Erasure",
+        "href": "/chennai/blancco-data-erasure"
+      },
+      {
+        "label": "Hard Disk Shredding",
+        "href": "/chennai/hard-disk-shredding"
+      },
+      {
+        "label": "E-Waste Recycling Service",
+        "href": "/chennai/e-waste-recycling-service"
+      }
+    ]
   }
 ]

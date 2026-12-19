@@ -59,7 +59,7 @@ export function pillarMetadata(content: PillarContent, settings: Settings): Meta
 }
 
 /** Structured data: the service, its Chennai branches and offer list, the page, breadcrumb and FAQs. */
-function pillarJsonLd(content: PillarContent, settings: Settings) {
+export function pillarJsonLd(content: PillarContent, settings: Settings) {
   const description = content.description;
   const pageUrl = `${site.url}${content.path}`;
   // Credential and hub pages describe the business, not a service.
