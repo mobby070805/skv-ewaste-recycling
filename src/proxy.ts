@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextFetchEvent, NextRequest } from "next/server";
 import { classifyBot, reportBotVisit } from "@/lib/bot-visits";
+import { isMissingCmsPage } from "@/lib/cms-slugs";
 import { isLive } from "@/lib/pages";
 
 /**
@@ -25,10 +26,22 @@ const wwwOrigin = "https://www.skvewasterecycling.com";
  */
 const oldPages: Record<string, string> = {
   "/ewaste-recycling": "/chennai/e-waste-recycling-service",
+  // Added 19 Dec 2026: old URLs that still showed in Search Console.
+  "/e-waste-recyclin": "/chennai/e-waste-recycling-service",
+  "/contact-us": "/contact",
+  "/it-office-demolition-services": "/chennai/office-demolition-service",
+  "/drive-destruction-services": "/chennai/hard-disk-shredding",
+  "/drive-degaussing-services": "/chennai/hard-disk-degaussing-service",
 };
 
-export function proxy(request: NextRequest, event: NextFetchEvent) {
-  const response = route(request);
+/**
+ * A missing CMS page is rewritten here. No route matches this path, so
+ * Next.js renders app/not-found.tsx with a real 404 status.
+ */
+const notFoundPath = "/404";
+
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
+  const response = await route(request);
   countBot(request, response, event);
   return response;
 }
@@ -47,7 +60,7 @@ function countBot(request: NextRequest, response: Response, event: NextFetchEven
   event.waitUntil(reportBotVisit({ ...bot, path, outcome }));
 }
 
-function route(request: NextRequest) {
+async function route(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const path =
     pathname.length > 1 && pathname.endsWith("/")
@@ -76,6 +89,8 @@ function route(request: NextRequest) {
       const url = new URL(path + request.nextUrl.search, request.url);
       return NextResponse.redirect(url, 308);
     }
+    // A blog, Chennai or industry address with no page in the CMS: a real 404 (lib/cms-slugs.ts).
+    if (await isMissingCmsPage(path)) return NextResponse.rewrite(new URL(notFoundPath, request.url));
     return NextResponse.next();
   }
 

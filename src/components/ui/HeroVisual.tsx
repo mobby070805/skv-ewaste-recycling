@@ -42,7 +42,7 @@ export function HeroVisual({ className = "" }: { className?: string }) {
       <div className="absolute inset-0 overflow-hidden" style={{ clipPath: FRAME }}>
         <Image
           src={artwork}
-          alt=""
+          alt="Recycling symbol made of green circuit boards and leaves around the SKV E-Waste logo"
           fill
           preload
           sizes="(min-width: 1024px) 46vw, 100vw"

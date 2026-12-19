@@ -66,7 +66,7 @@ export async function Hero() {
         <div className="relative min-w-0 max-md:overflow-hidden max-md:bg-[radial-gradient(130%_85%_at_25%_35%,#0f6a2c_0%,#06401f_55%,#032b17_100%)] max-md:px-5 max-md:pt-7 max-md:pb-[4.5rem]">
           {/* Phones: SKV recycling artwork in a curved frame on the right of the green panel */}
           <div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-[50%] md:hidden">
-            <Image src={mobileArt} alt="" sizes="50vw" loading="eager" className="h-auto w-full" />
+            <Image src={mobileArt} alt="Recycling symbol made of green circuit boards and leaves around the SKV E-Waste logo" sizes="50vw" loading="eager" className="h-auto w-full" />
           </div>
           {/* Phones: wave into the cream area below */}
           <svg aria-hidden="true" viewBox="0 0 390 64" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-16 w-full md:hidden">

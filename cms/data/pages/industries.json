@@ -42,6 +42,12 @@
           "label": "Factories and industrial plants",
           "body": "Control panels, drives, cabling and plant IT lifted from the shop floor, with scrap value paid by category.",
           "link": "/industries/manufacturing"
+        },
+        {
+          "title": "Data Centers",
+          "label": "Server halls and storage rooms",
+          "body": "Racks, servers and storage arrays removed in planned phases, with every drive erased, degaussed or shredded on record.",
+          "link": "/industries/data-centers"
         }
       ]
     },
@@ -56,9 +62,9 @@
     {
       "key": "industries.help",
       "heading": "Don’t see your industry here?",
-      "intro": "Hospitals, schools, data centres and retailers retire electronics too. Share what you have and where it sits, and we’ll shape the pickup around it."
+      "intro": "Hospitals, schools and retailers retire electronics too. Share what you have and where it sits, and we’ll shape the pickup around it."
     }
   ],
-  "metaTitle": "E-Waste Recycling for Businesses by Industry",
-  "metaDescription": "Industries SKV serves with e-waste recycling across Chennai: banks, corporate offices, telecom, government and manufacturing. See how SKV handles corporate e-waste management by sector, with data destruction and certified recycling."
+  "metaTitle": "E-Waste Recycling by Industry",
+  "metaDescription": "E-waste recycling for banks, corporate offices, telecom, government, data centers and manufacturing in Chennai, with data destruction and certified recycling."
 }

@@ -8,6 +8,7 @@ import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { bg, container } from "@/components/ui/Section";
 
 import { fullTitle } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 const page = "E-Waste Recycling Blog & Guides";
 const title = fullTitle(page);
@@ -34,9 +35,36 @@ export async function generateMetadata(): Promise<Metadata> {
 };
 }
 
+const jsonLdFor = (url: string) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${url}/blog#webpage`,
+      url: `${url}/blog`,
+      name: title,
+      description,
+      isPartOf: { "@id": `${url}/#website` },
+      publisher: { "@id": `${url}/#organization` },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${url}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${url}/blog` },
+      ],
+    },
+  ],
+});
+
 export default function BlogPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFor(site.url)).replace(/</g, "\\u003c") }}
+      />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-[#0a5c1f] focus:px-4 focus:py-3 focus:text-white"
