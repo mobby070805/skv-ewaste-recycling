@@ -27,7 +27,7 @@ import { chennaiBranches } from "@/lib/chennai";
 import { getSettings, type Settings } from "@/lib/settings";
 import { mediaUrl } from "@/lib/cms";
 import type { PillarContent } from "@/lib/pillar";
-import { navLinks, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /** Page metadata for a pillar page: title, description, canonical URL and share card. */
 export function pillarMetadata(content: PillarContent, settings: Settings): Metadata {
@@ -190,7 +190,7 @@ function pageJsonLd(content: PillarContent, pageUrl: string) {
 }
 
 /** The parts of a pillar page that don't depend on its content: header, footer, mobile bar. */
-export function PillarShell({ children }: { children: ReactNode }) {
+export function PillarShell({ children, current = "/services" }: { children: ReactNode; current?: string }) {
   return (
     <>
       <a
@@ -199,8 +199,8 @@ export function PillarShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      {/* Every pillar page is a service page, so "Services" is underlined in the menu. */}
-      <Header current={navLinks.find((l) => l.label === "Services")?.href} />
+      {/* Pillar pages are service pages, so "Services" is underlined in the menu unless the page says otherwise. */}
+      <Header current={current} />
       {/* Phones: every section heading is centred (globals.css .center-headings). */}
       <main id="main" className="center-headings">{children}</main>
       <Footer />

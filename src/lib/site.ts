@@ -16,20 +16,24 @@ export const site = {
  */
 export const certifications = ["ISO 9001", "ISO 14001", "R2"] as const;
 
+/** Header menu. No Home item (the logo links home); Certifications last (Devakar, 19 Dec 2026). */
 export const navLinks = [
-  { label: "Home", href: "/#top" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  { label: "Certifications", href: "/certifications" },
 ] as const;
 
-/** Footer "Company" column: the header links plus the Industries and Certifications hubs, which aren't in the header. */
+/** Footer "Company" column: Home and the header links, with the Industries hub, which isn't in the header. */
 export const footerCompanyLinks = [
-  ...navLinks.slice(0, 3),
+  { label: "Home", href: "/#top" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "Certifications", href: "/certifications" },
-  ...navLinks.slice(3),
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 /** Service names, also used as the enquiry form's options. */

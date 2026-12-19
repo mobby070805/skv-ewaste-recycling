@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function CertificationsPage() {
   return (
-    <PillarShell>
+    <PillarShell current="/certifications">
       <Suspense fallback={<PillarSkeleton />}>
         <Content />
       </Suspense>
