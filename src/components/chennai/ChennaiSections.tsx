@@ -80,6 +80,7 @@ import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, container, outlineBtn, primaryBtn } from "@/components/ui/Section";
 import { areas, chennaiBranches } from "@/lib/chennai";
+import { certificationsPath } from "@/lib/certification-pages";
 import { getSettings, whatsappLink } from "@/lib/settings";
 import { cmsImagesUnoptimized, mediaUrl } from "@/lib/cms";
 import type { HeroPhoto, IconKey, PillarContent } from "@/lib/pillar";
@@ -337,10 +338,12 @@ function HeroVisual({ visual }: { visual: PillarContent["visual"] }) {
  * Breadcrumb trail above a pillar page's own name; same steps as its BreadcrumbList
  * data (PillarPage.tsx). Industry pages sit under the Industries hub, the rest under Services.
  */
-export const breadcrumbTrail = (path: string) => [
-  { label: "Home", href: "/" },
-  path.startsWith("/industries/") ? { label: "Industries", href: "/industries" } : { label: "Services", href: "/services" },
-];
+export const breadcrumbTrail = (path: string) => {
+  const home = { label: "Home", href: "/" };
+  if (path === "/certifications") return [home];
+  if (path.startsWith("/industries/")) return [home, { label: "Industries", href: "/industries" }];
+  return [home, { label: "Services", href: "/services" }];
+};
 
 /** Keeps hyphenated words such as "E-Waste" on one line, so a heading never breaks as "E- / Waste". */
 function KeepHyphenated({ text }: { text: string }) {
@@ -1043,7 +1046,7 @@ const certs = [
   { key: "r2", src: r2, alt: "R2v3 Certified Responsible Recycling", name: "R2v3 Certified" },
 ] as const;
 
-export function ChennaiCertifications({ content: c }: Props) {
+export function ChennaiCertifications({ content: c, live }: LiveProps) {
   const certifications = c.certifications;
   if (!certifications) return null;
   return (
@@ -1061,6 +1064,14 @@ export function ChennaiCertifications({ content: c }: Props) {
             </Reveal>
           ))}
         </ul>
+        {/* The trust link every page carries to the certifications page. */}
+        {live.has(certificationsPath) && (
+          <div className="mt-10 text-center">
+            <Link href={certificationsPath} className={lineBtn}>
+              View All Certifications <Arrow />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

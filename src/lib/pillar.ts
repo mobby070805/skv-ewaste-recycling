@@ -103,6 +103,11 @@ export type HeroPhoto =
 export type PillarContent = {
   /** Route of the page, also its canonical URL path. */
   path: string;
+  /**
+   * What the page's structured data describes: a service (default), one of the
+   * company's credentials (/certifications), or a hub listing other pages.
+   */
+  schema: "service" | "credential" | "collection";
   /** Search and share text. `metaTitle` falls back to the H1. */
   metaTitle: string | null;
   description: string;

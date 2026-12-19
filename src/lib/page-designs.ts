@@ -44,12 +44,16 @@ const designs: Record<string, SectionDesigns> = {
   "workstation-dismantling": { why: "band", steps: "cards", offer: "grid" },
   "it-infrastructure-removal": { why: "band", steps: "split", offer: "split" },
   "office-relocation-clearance": { why: "tiles", steps: "split", offer: "split" },
+  // Location pages
+  "e-waste-recycling-ambattur": { why: "list", steps: "cards", offer: "grid" },
   // Industry pages (/industries/<slug>)
   banks: { why: "list", steps: "split", offer: "split" },
   corporates: { why: "band", steps: "cards", offer: "list" },
   telecom: { why: "tiles", steps: "line", offer: "list" },
   government: { why: "band", steps: "split", offer: "grid" },
   manufacturing: { why: "tiles", steps: "cards", offer: "split" },
+  // The certifications page (/certifications)
+  certifications: { why: "list", steps: "line", offer: "grid" },
 };
 
 export const pageDesigns = (slug: string): SectionDesigns => designs[slug] ?? defaultDesigns;

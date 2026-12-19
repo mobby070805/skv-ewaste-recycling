@@ -25,6 +25,8 @@ export const livePages: { path: string; changeFrequency: ChangeFrequency; priori
   { path: "/chennai/corporate-e-waste-recycling-service", changeFrequency: "monthly", priority: 0.9 },
   { path: "/chennai/hard-disk-degaussing-service", changeFrequency: "monthly", priority: 0.9 },
   { path: "/chennai/office-demolition-service", changeFrequency: "monthly", priority: 0.9 },
+  // SKV's credentials on one page (lib/certification-pages.ts).
+  { path: "/certifications", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms-of-use", changeFrequency: "yearly", priority: 0.2 },
 ];

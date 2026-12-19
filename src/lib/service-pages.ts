@@ -32,7 +32,7 @@ export const industryPagePath = (slug: string) => `${industryPageBase}${slug}`;
 type Card = { icon: IconKey; title: string; body: string };
 
 /** A service page as the CMS sends it (and as the starting-content file stores it). */
-type CmsServicePage = {
+export type CmsServicePage = {
   title: string;
   slug: string;
   metaTitle?: string | null;
@@ -116,10 +116,11 @@ const cards = (b: CmsServicePage["offer"]) => ({
   })),
 });
 
-function toPillar(p: CmsServicePage, base = servicePageBase): PillarContent {
+export function toPillar(p: CmsServicePage, base = servicePageBase, schema: PillarContent["schema"] = "service"): PillarContent {
   const i = p.industries;
   return {
     path: `${base}${p.slug}`,
+    schema,
     metaTitle: p.metaTitle || null,
     description: p.metaDescription,
     shareImage: p.shareImage ?? null,

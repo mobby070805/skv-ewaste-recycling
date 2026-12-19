@@ -1,0 +1,231 @@
+[
+  {
+    "title": "Certified E-Waste Recyclers in Chennai: SKV's Certifications",
+    "slug": "certifications",
+    "metaTitle": "Certified E-Waste Recyclers, Chennai",
+    "metaDescription": "SKV is a TNPCB-authorised e-waste collector certified to ISO 14001, ISO 9001:2015 and R2v3. See what each credential covers for your Chennai pickup.",
+    "breadcrumb": "Certifications",
+    "eyebrow": "Certifications · Chennai",
+    "heroPoints": [
+      {
+        "text": "TNPCB-authorised collector and bulk consumer of e-waste"
+      },
+      {
+        "text": "ISO 14001 environmental management"
+      },
+      {
+        "text": "ISO 9001:2015 quality management"
+      },
+      {
+        "text": "R2v3 Responsible Recycling standard"
+      }
+    ],
+    "primaryCta": "Book a Certified Pickup",
+    "whatsappText": "Hello SKV, I would like to book a certified e-waste pickup in Chennai.",
+    "trustNotes": [
+      {
+        "text": "TNPCB-authorised"
+      },
+      {
+        "text": "ISO 14001 · ISO 9001"
+      },
+      {
+        "text": "R2v3 certified"
+      }
+    ],
+    "hero": {
+      "photo": "certificate",
+      "imageAlt": "Illustration of a recycling certificate with a green seal beside a checklist",
+      "pill": "Four credentials, one recycler",
+      "badge": {
+        "icon": "certified",
+        "title": "TNPCB-authorised",
+        "subtitle": "Collector & bulk consumer"
+      },
+      "note": {
+        "icon": "records",
+        "title": "Paperwork for audits",
+        "subtitle": "Recycling certificate per pickup"
+      }
+    },
+    "why": {
+      "title": "Why certified e-waste recycling matters to Chennai companies",
+      "intro": "Old electronics carry two risks: hazardous parts and stored data. A certified recycler near you is checked on both, so your team isn't the only line of defence.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Recognised by the State Board",
+          "body": "TNPCB authorises SKV to collect e-waste and handle it as a bulk consumer in Tamil Nadu."
+        },
+        {
+          "icon": "shield",
+          "title": "Audited Systems, Not Promises",
+          "body": "ISO 14001 and ISO 9001:2015 mean our environmental and quality processes are checked by an outside auditor."
+        },
+        {
+          "icon": "lock",
+          "title": "Data Security Built In",
+          "body": "R2v3 includes data security requirements, matched by Blancco erasure, degaussing and shredding."
+        },
+        {
+          "icon": "records",
+          "title": "Records You Can File",
+          "body": "Each pickup ends with a recycling certificate, and asset lists with serial numbers when you ask."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How SKV's certifications show up in your pickup",
+      "intro": "The credentials are not a badge on a wall. They decide how your items are counted, handled and recorded.",
+      "items": [
+        {
+          "title": "Items Listed at Collection",
+          "body": "What leaves your site is counted against your list, so nothing goes missing between your door and ours.",
+          "linkLabel": "Recycling Certificates",
+          "linkHref": "/chennai/e-waste-recycling-certificate"
+        },
+        {
+          "title": "Data Destroyed on Record",
+          "body": "Drives are erased, degaussed or shredded, and the method is written down for each one.",
+          "linkLabel": "Data Erasure",
+          "linkHref": "/chennai/blancco-data-erasure"
+        },
+        {
+          "title": "Certificate After Recycling",
+          "body": "Once the load is processed through authorised channels, you receive the recycling certificate for your files.",
+          "linkLabel": "Book a Pickup",
+          "linkHref": "#quote"
+        }
+      ]
+    },
+    "offer": {
+      "title": "SKV's four certifications and what each one covers",
+      "intro": "One regulator's authorisation and three independent standards. Here is what each means for the e-waste you hand over.",
+      "items": [
+        {
+          "icon": "certified",
+          "title": "TNPCB Authorised",
+          "body": "Authorised by the Tamil Nadu Pollution Control Board as an e-waste collector and bulk consumer, working to TNPCB policies.",
+          "pagePath": null
+        },
+        {
+          "icon": "recycle",
+          "title": "ISO 14001",
+          "body": "Certified environmental management: an audited system for how e-waste is stored, handled and moved on.",
+          "pagePath": null
+        },
+        {
+          "icon": "inspection",
+          "title": "ISO 9001:2015",
+          "body": "Certified quality management: one documented process from quote to certificate, checked by audit.",
+          "pagePath": null
+        },
+        {
+          "icon": "lock",
+          "title": "R2v3",
+          "body": "The Responsible Recycling standard: data security, downstream tracking and safe handling of electronics.",
+          "pagePath": null
+        }
+      ]
+    },
+    "features": [
+      {
+        "layout": "comparison",
+        "title": "Authorised e-waste recycler or informal scrap buyer?",
+        "intro": "Both will take your old computers. Only one leaves you with proof of where they went.",
+        "points": [
+          {
+            "title": "Certified recycler such as SKV",
+            "icon": "shield",
+            "body": "Authorised by TNPCB, audited to ISO 14001, ISO 9001:2015 and R2v3, data destroyed on record and a recycling certificate for your files."
+          },
+          {
+            "title": "Informal scrap yard",
+            "icon": "warehouse",
+            "body": "No authorisation to show your auditor, no record of what happened to drives, and parts often broken open without protection."
+          }
+        ]
+      },
+      {
+        "layout": "explainer",
+        "title": "Authorisation and standards: how the four fit together",
+        "intro": "TNPCB authorisation is the legal side, granted by the state regulator under India's e-waste rules. ISO 14001, ISO 9001 and R2v3 are voluntary standards, audited by independent certification bodies.",
+        "body": "Procurement teams usually ask for all four.",
+        "points": [
+          {
+            "title": "TNPCB: who may collect",
+            "icon": "truck",
+            "body": "The board authorises SKV to collect e-waste and handle it as a bulk consumer in Tamil Nadu."
+          },
+          {
+            "title": "ISO 14001: the environment",
+            "icon": "recycle",
+            "body": "Hazards such as batteries, CRT glass and refrigerant gas are handled under an audited system."
+          },
+          {
+            "title": "ISO 9001:2015: the process",
+            "icon": "document",
+            "body": "Counts, records and certificates follow the same documented steps on every job."
+          },
+          {
+            "title": "R2v3: data and downstream",
+            "icon": "lock",
+            "body": "Data-bearing devices are sanitised or destroyed, and materials are tracked to the next processor."
+          }
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Questions about SKV's certifications and authorisation",
+      "items": [
+        {
+          "question": "Which certifications does SKV E-Waste Recycling hold?",
+          "answer": "SKV is authorised by the Tamil Nadu Pollution Control Board (TNPCB) as an e-waste collector and bulk consumer, and is certified to ISO 14001, ISO 9001:2015 and R2v3."
+        },
+        {
+          "question": "Why choose a certified e-waste recycler near me over the cheapest scrap buyer?",
+          "answer": "A certified recycler is checked by outside auditors and the state board, destroys data on record and gives you a certificate. A cheap scrap buyer gives you cash and no proof."
+        },
+        {
+          "question": "Can my procurement team get SKV's certificate details for vendor onboarding?",
+          "answer": "Yes. Ask us when you book or during vendor registration and we will share the certificate details your onboarding form needs."
+        },
+        {
+          "question": "Does SKV serve companies outside Chennai?",
+          "answer": "SKV has three branches in Chennai and an office in Mumbai (Andheri West). Tell us where your equipment sits and we will confirm how we can collect it."
+        },
+        {
+          "question": "What does certified e-waste recycling mean in practice?",
+          "answer": "Your items are collected by an authorised company, handled under audited environmental and quality systems, data-bearing parts are destroyed, and the load is recorded from pickup to recycling."
+        },
+        {
+          "question": "Is TNPCB authorisation the same as ISO certification?",
+          "answer": "No. TNPCB authorisation comes from the state regulator under India's e-waste rules. ISO 14001 and ISO 9001 are international management standards audited by independent certification bodies."
+        },
+        {
+          "question": "Which certification matters most for IT asset disposal?",
+          "answer": "R2v3, because it covers data security and tracking of equipment after collection. It works best alongside TNPCB authorisation and certified data destruction."
+        },
+        {
+          "question": "Do certified recyclers charge more than scrap dealers?",
+          "answer": "Not necessarily. Items with value are priced and paid for. What you gain is the destruction record and certificate an informal buyer can't give."
+        },
+        {
+          "question": "How do I check that an e-waste recycler is government approved?",
+          "answer": "Ask for its state pollution control board authorisation and look for the company's name and the activities it is authorised for. Certified recyclers will share these on request."
+        },
+        {
+          "question": "Will my company receive a certificate after recycling with SKV?",
+          "answer": "Yes. A recycling certificate is issued after the load is processed, and an asset list with serial numbers can be added when your auditors need it."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book a pickup with a certified e-waste recycler",
+      "intro": "Tell us what you need to dispose of. We'll confirm the plan, the data destruction method and the paperwork you'll receive."
+    },
+    "schema": "credential",
+    "linkOtherPages": true,
+    "certifications": null
+  }
+]

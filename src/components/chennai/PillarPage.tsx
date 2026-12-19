@@ -62,6 +62,8 @@ export function pillarMetadata(content: PillarContent, settings: Settings): Meta
 function pillarJsonLd(content: PillarContent, settings: Settings) {
   const description = content.description;
   const pageUrl = `${site.url}${content.path}`;
+  // Credential and hub pages describe the business, not a service.
+  if (content.schema !== "service") return pageJsonLd(content, pageUrl);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -133,6 +135,60 @@ function pillarJsonLd(content: PillarContent, settings: Settings) {
   };
 }
 
+/** The breadcrumb for structured data: the same steps as the visible one, then this page. */
+function breadcrumbLd(content: PillarContent, pageUrl: string) {
+  const trail = breadcrumbTrail(content.path);
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ...trail.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.label, item: `${site.url}${b.href}` })),
+      { "@type": "ListItem", position: trail.length + 1, name: content.breadcrumb, item: pageUrl },
+    ],
+  };
+}
+
+/**
+ * Structured data for a credential page (a WebPage about the business) or a hub
+ * (a CollectionPage listing its pages), with the breadcrumb and FAQs.
+ */
+function pageJsonLd(content: PillarContent, pageUrl: string) {
+  const org = { "@id": `${site.url}/#organization` };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": content.schema === "collection" ? "CollectionPage" : "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: content.h1,
+        description: content.description,
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: org,
+        publisher: org,
+        inLanguage: "en-IN",
+        ...(content.schema === "collection" && {
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: content.offer.items
+              .filter((i) => i.path)
+              .map((i, n) => ({ "@type": "ListItem", position: n + 1, name: i.title, url: `${site.url}${i.path}` })),
+          },
+        }),
+      },
+      breadcrumbLd(content, pageUrl),
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: content.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+}
+
 /** The parts of a pillar page that don't depend on its content: header, footer, mobile bar. */
 export function PillarShell({ children }: { children: ReactNode }) {
   return (
@@ -184,7 +240,7 @@ export async function PillarBody({ content, live: livePaths }: { content: Pillar
         <ChennaiFeature key={f.title} feature={f} index={i + 1} />
       ))}
       <ChennaiIndustries content={content} live={live} />
-      <ChennaiCertifications content={content} />
+      <ChennaiCertifications content={content} live={live} />
       {content.branches && (
         <ChennaiBranches title={content.branches.title} intro={content.branches.intro} branches={chennaiBranches(settings.offices)} />
       )}

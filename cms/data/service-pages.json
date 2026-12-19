@@ -6821,5 +6821,335 @@
     ],
     "findUsTitle": "Before your office move, see SKV’s Google and Justdial reviews",
     "linkOtherPages": false
+  },
+  {
+    "title": "E-Waste Recycling in Ambattur, Chennai",
+    "slug": "e-waste-recycling-ambattur",
+    "metaTitle": "E-Waste Recycling Ambattur",
+    "metaDescription": "E-waste pickup in Ambattur from SKV's head office in the SIDCO Industrial Estate. Free inspection, clear quote and certified recycling for homes and businesses.",
+    "breadcrumb": "E-Waste Recycling in Ambattur",
+    "eyebrow": "E-Waste Recycling · Ambattur",
+    "heroPoints": [
+      {
+        "text": "Head office in the Ambattur SIDCO Industrial Estate"
+      },
+      {
+        "text": "Doorstep pickup for homes, shops and units"
+      },
+      {
+        "text": "Free inspection and a clear quote first"
+      },
+      {
+        "text": "Data wiped or destroyed before recycling"
+      }
+    ],
+    "primaryCta": "Get a Free Quote",
+    "whatsappText": "Hello SKV, I would like a free quote for e-waste pickup in Ambattur.",
+    "trustNotes": [
+      {
+        "text": "Free inspection"
+      },
+      {
+        "text": "Head office in Ambattur"
+      },
+      {
+        "text": "Certified e-waste recycler"
+      }
+    ],
+    "hero": {
+      "photo": "sorting-line",
+      "imageAlt": "Recycling workers in hard hats sorting circuit boards from scrap electronics",
+      "badge": {
+        "icon": "pickup",
+        "title": "Doorstep pickup",
+        "subtitle": "Across Ambattur"
+      },
+      "pill": "Certified e-waste recycler",
+      "note": {
+        "icon": "inspection",
+        "title": "Free inspection",
+        "subtitle": "Clear quote before pickup"
+      }
+    },
+    "why": {
+      "title": "Why Ambattur recycles its e-waste with SKV",
+      "intro": "Our head office is in the Ambattur SIDCO Industrial Estate, so pickups here start from down the road, not across the city.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Authorised & Certified",
+          "body": "TNPCB-authorised, with ISO 9001, ISO 14001 and R2v3 certification."
+        },
+        {
+          "icon": "pickup",
+          "title": "Head Office Nearby",
+          "body": "Our Ambattur head office runs collections across the area and its neighbouring localities."
+        },
+        {
+          "icon": "inspection",
+          "title": "Free Inspection",
+          "body": "We check your items first, on site or from photos, then quote."
+        },
+        {
+          "icon": "lock",
+          "title": "Data Kept Safe",
+          "body": "Drives and phones are wiped or destroyed before recycling."
+        },
+        {
+          "icon": "pricing",
+          "title": "Fair Pricing",
+          "body": "Clear rates per item or per kg, agreed before pickup."
+        },
+        {
+          "icon": "warehouses",
+          "title": "Own Warehouses",
+          "body": "15+ warehouses for safe storage, sorting and processing."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Booking an e-waste pickup in Ambattur",
+      "intro": "Three steps from your first message to certified recycling.",
+      "items": [
+        {
+          "title": "Tell Us What You Have",
+          "body": "Call, WhatsApp or use the form with your items and street. Photos help us quote faster.",
+          "linkLabel": "Book Now",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree the Quote",
+          "body": "We confirm the price per item or per kg before anything leaves your home, shop or unit.",
+          "linkLabel": "See What We Accept",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Pickup and Recycling",
+          "body": "Our team collects from your door and you receive a recycling certificate afterwards.",
+          "linkLabel": "View Our Certifications",
+          "linkHref": "/certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Electronics we collect in and around Ambattur",
+      "intro": "Bring us anything with a plug or a battery. These are the items Ambattur homes, shops and units hand over most.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Computer Scrap",
+          "body": "Desktops, CPUs, monitors and keyboards",
+          "pagePath": "/chennai/computer-scrap-buyers"
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Scrap",
+          "body": "Working, dead or damaged laptops in any quantity",
+          "pagePath": "/chennai/laptop-scrap-buyers"
+        },
+        {
+          "icon": "tv",
+          "title": "TV Recycling",
+          "body": "LED, LCD and old CRT televisions",
+          "pagePath": "/chennai/tv-recycling"
+        },
+        {
+          "icon": "mobile",
+          "title": "Mobile & Tablet Scrap",
+          "body": "Phones, tablets and chargers",
+          "pagePath": "/chennai/mobile-scrap-buyers"
+        },
+        {
+          "icon": "battery",
+          "title": "Battery Recycling",
+          "body": "Lithium, lead-acid and power-bank batteries",
+          "pagePath": "/chennai/battery-recycling"
+        },
+        {
+          "icon": "ac",
+          "title": "AC Recycling",
+          "body": "Split and window ACs with safe gas recovery",
+          "pagePath": "/chennai/ac-recycling"
+        },
+        {
+          "icon": "fridge",
+          "title": "Refrigerator Recycling",
+          "body": "Single and double-door fridges and freezers",
+          "pagePath": "/chennai/refrigerator-recycling"
+        },
+        {
+          "icon": "washer",
+          "title": "Washing Machine & Appliances",
+          "body": "Washing machines, microwaves and mixers",
+          "pagePath": "/chennai/home-appliance-scrap-buyers"
+        },
+        {
+          "icon": "printer",
+          "title": "Printer Recycling",
+          "body": "Laser and inkjet printers, scanners and toner cartridges",
+          "pagePath": "/chennai/printer-scrap-buyers"
+        },
+        {
+          "icon": "electrical",
+          "title": "Electrical Waste & Cables",
+          "body": "Wires, cables, switchgear and tube lights",
+          "pagePath": "/chennai/electrical-waste-recycling"
+        },
+        {
+          "icon": "pcb",
+          "title": "PCB & Components",
+          "body": "Circuit boards, motherboards and RAM",
+          "pagePath": "/chennai/pcb-scrap-buyers"
+        },
+        {
+          "icon": "solar",
+          "title": "Solar Panel Recycling",
+          "body": "Solar panels and inverters",
+          "pagePath": "/chennai/solar-panel-recycling"
+        }
+      ]
+    },
+    "industries": {
+      "title": "Ambattur businesses that recycle e-waste with us",
+      "intro": "Industrial units, offices and shops around the estate retire equipment in bulk. We collect it with the paperwork their audits ask for.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Secure disposal with data destruction records",
+          "pagePath": "/industries/banks"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Bulk pickup of laptops, desktops and office IT",
+          "pagePath": "/industries/corporates"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Network equipment, tower batteries and cables",
+          "pagePath": "/industries/telecom"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Compliant disposal with audit-ready documents",
+          "pagePath": "/industries/government"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Servers, storage, racks and UPS systems",
+          "pagePath": "/industries/data-centers"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Industrial electronics, control panels and cables",
+          "pagePath": "/industries/manufacturing"
+        }
+      ],
+      "crossLinkLead": "Disposing in bulk? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "Ambattur's local e-waste recycler, authorised and certified",
+      "intro": "From the SIDCO Industrial Estate, your e-waste is handled by a TNPCB-authorised company certified to three independent standards.",
+      "tnpcbNote": "Authorised e-waste collector, Tamil Nadu Pollution Control Board",
+      "iso14001Note": "Environmental management system",
+      "iso9001Note": "Quality management system",
+      "r2Note": "Responsible Recycling standard"
+    },
+    "branches": {
+      "title": "Our Ambattur head office and other Chennai branches",
+      "intro": "Visit the head office in Ambattur, or book a pickup from the branch nearest to you."
+    },
+    "features": [
+      {
+        "layout": "checklist",
+        "title": "Clearing e-waste from a unit in the Ambattur Industrial Estate",
+        "intro": "Industrial units hold different e-waste from homes. A little preparation keeps a bulk pickup quick.",
+        "points": [
+          {
+            "title": "List the machines and panels",
+            "icon": "document",
+            "body": "Control panels, UPS units and old PCs change how we plan the vehicle and crew."
+          },
+          {
+            "title": "Separate batteries",
+            "icon": "plug",
+            "body": "Keep lead-acid and lithium batteries apart from other scrap so they can be handled safely."
+          },
+          {
+            "title": "Pull the storage",
+            "icon": "erase",
+            "body": "Mark drives and machines that hold data. We wipe or destroy them and record it."
+          },
+          {
+            "title": "Ask for the paperwork you need",
+            "icon": "clipboard",
+            "body": "Tell us if your auditor needs a recycling certificate or an asset list with serial numbers."
+          },
+          {
+            "title": "Clear a loading path",
+            "icon": "truck",
+            "body": "Large items move faster when the route from the shop floor to the gate is open."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Read reviews of our Ambattur head office",
+    "faq": {
+      "title": "Your questions about e-waste recycling in Ambattur",
+      "items": [
+        {
+          "question": "Where is SKV's head office in Ambattur?",
+          "answer": "At No. 154 A&B, 1st Floor, 8th Mahatma Gandhi Road, Tass Industrial Area, SIDCO Industrial Estate, Ambattur, Chennai 600098."
+        },
+        {
+          "question": "Is SKV an authorised e-waste recycler for Ambattur industrial units?",
+          "answer": "SKV is authorised by TNPCB as an e-waste collector and bulk consumer, and certified to ISO 9001:2015, ISO 14001 and R2v3. Each credential has its own page under Certifications."
+        },
+        {
+          "question": "Does the Ambattur team also cover the rest of Chennai?",
+          "answer": "Ambattur is our head office. Our Arumbakkam and Taramani branches cover the rest of the city, so one call books a pickup anywhere in Chennai."
+        },
+        {
+          "question": "Will an Ambattur company get a recycling certificate from SKV?",
+          "answer": "Yes. A recycling certificate is issued after the load is processed, and an asset list with serial numbers can be added when your auditor needs one."
+        },
+        {
+          "question": "Is e-waste collection in Ambattur available for homes as well as industrial units?",
+          "answer": "Yes. We collect a single old TV from a flat just as we clear a storeroom of old PCs from a factory office."
+        },
+        {
+          "question": "What e-waste does SKV take from units in the Ambattur Industrial Estate?",
+          "answer": "Control panels, UPS units and batteries, cabling, old PCs and printers, plus anything else with a plug or a battery. Tell us the list and we'll plan the vehicle and crew."
+        },
+        {
+          "question": "Are there computer scrap buyers in Ambattur who pay for old PCs?",
+          "answer": "SKV buys old desktops, CPUs, monitors and laptops that still have value. The price is agreed after checking them, before anything is loaded."
+        },
+        {
+          "question": "How is e-waste priced for a pickup in Ambattur?",
+          "answer": "We check each item's type, condition and quantity, on site or from photos, and agree a price per item or per kg before pickup."
+        },
+        {
+          "question": "What happens to hard drives collected in Ambattur?",
+          "answer": "They are wiped, degaussed or shredded before the rest of the device is recycled, so no data leaves with it."
+        },
+        {
+          "question": "Is there a minimum quantity for an Ambattur e-waste pickup?",
+          "answer": "No fixed minimum: single items from homes and bulk loads from units are both collected. Tell us what you have and we'll suggest the best time."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book a free e-waste inspection in Ambattur",
+      "intro": "List the items you want to recycle. We'll confirm the price and collect them from your door."
+    },
+    "linkOtherPages": true
   }
 ]
