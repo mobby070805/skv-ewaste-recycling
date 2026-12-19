@@ -62,6 +62,6 @@ export const areas = [
   { name: "Poonamallee", path: "/chennai/e-waste-recycling-poonamallee" },
   { name: "Perungudi", path: "/chennai/e-waste-recycling-perungudi" },
   { name: "Adyar", path: "/chennai/e-waste-recycling-adyar" },
-  { name: "Ambattur", path: "/chennai/e-waste-recycling-ambattur" },
+  { name: "Ambattur", path: "/chennai/e-waste-recycling-in-ambattur" },
   { name: "Sriperumbudur", path: "/chennai/e-waste-recycling-sriperumbudur" },
 ] as const;

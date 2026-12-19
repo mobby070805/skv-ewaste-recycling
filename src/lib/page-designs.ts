@@ -45,7 +45,7 @@ const designs: Record<string, SectionDesigns> = {
   "it-infrastructure-removal": { why: "band", steps: "split", offer: "split" },
   "office-relocation-clearance": { why: "tiles", steps: "split", offer: "split" },
   // Location pages
-  "e-waste-recycling-ambattur": { why: "list", steps: "cards", offer: "grid" },
+  "e-waste-recycling-in-ambattur": { why: "list", steps: "cards", offer: "grid" },
   // Industry pages (/industries/<slug>)
   banks: { why: "list", steps: "split", offer: "split" },
   corporates: { why: "band", steps: "cards", offer: "list" },
