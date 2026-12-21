@@ -7151,5 +7151,331 @@
       "intro": "List the items you want to recycle. We'll confirm the price and collect them from your door."
     },
     "linkOtherPages": true
+  },
+  {
+    "title": "E-Waste Recycling in Tambaram, Chennai",
+    "slug": "e-waste-recycling-in-tambaram",
+    "metaTitle": "E-Waste Recycling in Tambaram",
+    "metaDescription": "E-waste collection in Tambaram, Chromepet, Pallavaram and Selaiyur. Free inspection, a price agreed before pickup and certified recycling with data destroyed.",
+    "breadcrumb": "E-Waste Recycling in Tambaram",
+    "eyebrow": "E-Waste Recycling · Tambaram",
+    "heroPoints": [
+      {
+        "text": "Doorstep e-waste collection across East and West Tambaram"
+      },
+      {
+        "text": "Homes, colleges, shops and units along GST Road"
+      },
+      {
+        "text": "Price agreed after a free inspection"
+      },
+      {
+        "text": "Drives wiped or destroyed, with a recycling certificate"
+      }
+    ],
+    "primaryCta": "Book a Tambaram Pickup",
+    "whatsappText": "Hello SKV, I would like to book an e-waste pickup in Tambaram.",
+    "trustNotes": [
+      {
+        "text": "Free inspection"
+      },
+      {
+        "text": "TNPCB-authorised"
+      },
+      {
+        "text": "Recycling certificate"
+      }
+    ],
+    "hero": {
+      "photo": "crate-sorting",
+      "imageAlt": "Recycling team in safety vests sorting laptops and phones into crates in a warehouse",
+      "badge": {
+        "icon": "pickup",
+        "title": "Doorstep collection",
+        "subtitle": "Tambaram and nearby areas"
+      },
+      "pill": "Authorised e-waste recycler",
+      "note": {
+        "icon": "records",
+        "title": "Recycling certificate",
+        "subtitle": "After every processed load"
+      }
+    },
+    "why": {
+      "title": "Why Tambaram homes and businesses choose SKV for e-waste",
+      "intro": "Tambaram mixes busy homes, colleges, shops and export units. We collect from all of them, with the same checks on price, data and paperwork.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Authorised Recycler",
+          "body": "TNPCB-authorised, and certified to ISO 14001, ISO 9001:2015 and R2v3."
+        },
+        {
+          "icon": "inspection",
+          "title": "Inspection Before Price",
+          "body": "We look at your items on site or from photos before quoting anything."
+        },
+        {
+          "icon": "pricing",
+          "title": "Rates Agreed Upfront",
+          "body": "A price per item or per kg is fixed before anything is loaded."
+        },
+        {
+          "icon": "lock",
+          "title": "Data Never Leaves Intact",
+          "body": "Hard drives and phones are erased, degaussed or shredded before recycling."
+        },
+        {
+          "icon": "records",
+          "title": "Paperwork That Holds Up",
+          "body": "A recycling certificate after processing, and asset lists on request."
+        },
+        {
+          "icon": "warehouses",
+          "title": "Space for Bulk Loads",
+          "body": "15+ warehouses mean a large clearance from a college or unit is never turned away."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How e-waste collection in Tambaram works",
+      "intro": "From your first call to the certificate, in three steps.",
+      "items": [
+        {
+          "title": "Send Your List",
+          "body": "Call, WhatsApp or fill in the form with your items and locality, such as Selaiyur or Chromepet. Photos speed up the quote.",
+          "linkLabel": "Book a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Fix the Price and Slot",
+          "body": "We confirm the rate and a pickup time that suits your home, campus or unit.",
+          "linkLabel": "Items We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Collection and Certificate",
+          "body": "Our team loads the items at your door. Once they are processed, you receive the recycling certificate.",
+          "linkLabel": "Our Certifications",
+          "linkHref": "/certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Old electronics we pick up across Tambaram",
+      "intro": "If it runs on power or a battery, we take it. These are the items Tambaram households, colleges and units hand over most.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Computer Scrap",
+          "body": "Desktops, CPUs, monitors and lab PCs",
+          "pagePath": "/chennai/computer-scrap-buyers"
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Scrap",
+          "body": "Old, broken or surplus laptops",
+          "pagePath": "/chennai/laptop-scrap-buyers"
+        },
+        {
+          "icon": "tv",
+          "title": "TV Recycling",
+          "body": "LED, LCD and CRT TVs",
+          "pagePath": "/chennai/tv-recycling"
+        },
+        {
+          "icon": "mobile",
+          "title": "Mobile & Tablet Scrap",
+          "body": "Phones, tablets and chargers",
+          "pagePath": "/chennai/mobile-scrap-buyers"
+        },
+        {
+          "icon": "battery",
+          "title": "Battery Recycling",
+          "body": "Inverter, lithium and power-bank batteries",
+          "pagePath": "/chennai/battery-recycling"
+        },
+        {
+          "icon": "ac",
+          "title": "AC Recycling",
+          "body": "Split and window ACs, gas recovered safely",
+          "pagePath": "/chennai/ac-recycling"
+        },
+        {
+          "icon": "fridge",
+          "title": "Refrigerator Recycling",
+          "body": "Fridges and freezers of any size",
+          "pagePath": "/chennai/refrigerator-recycling"
+        },
+        {
+          "icon": "washer",
+          "title": "Washing Machine & Appliances",
+          "body": "Washing machines, ovens and mixers",
+          "pagePath": "/chennai/home-appliance-scrap-buyers"
+        },
+        {
+          "icon": "printer",
+          "title": "Printer Recycling",
+          "body": "Printers, copiers and cartridges",
+          "pagePath": "/chennai/printer-scrap-buyers"
+        },
+        {
+          "icon": "electrical",
+          "title": "Electrical Waste & Cables",
+          "body": "Cables, switchgear and tube lights",
+          "pagePath": "/chennai/electrical-waste-recycling"
+        },
+        {
+          "icon": "pcb",
+          "title": "PCB & Components",
+          "body": "Boards, motherboards and RAM",
+          "pagePath": "/chennai/pcb-scrap-buyers"
+        },
+        {
+          "icon": "solar",
+          "title": "Solar Panel Recycling",
+          "body": "Rooftop panels and inverters",
+          "pagePath": "/chennai/solar-panel-recycling"
+        }
+      ]
+    },
+    "industries": {
+      "title": "Tambaram organisations we clear e-waste for",
+      "intro": "Colleges, offices and the export units around MEPZ retire equipment in batches. We collect it with the records an audit asks for.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Branch PCs and drives, destroyed on record",
+          "pagePath": "/industries/banks"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Bulk laptops, desktops and office IT",
+          "pagePath": "/industries/corporates"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Network gear, tower batteries and cable",
+          "pagePath": "/industries/telecom"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Compliant disposal with audit documents",
+          "pagePath": "/industries/government"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Servers, storage, racks and UPS",
+          "pagePath": "/industries/data-centers"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Control panels, machines and cabling",
+          "pagePath": "/industries/manufacturing"
+        }
+      ],
+      "crossLinkLead": "Clearing a campus or unit in bulk? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "A certified e-waste recycler for Tambaram",
+      "intro": "Whatever we collect in Tambaram is handled by a TNPCB-authorised company, audited to three independent standards.",
+      "tnpcbNote": "Authorised e-waste collector, Tamil Nadu Pollution Control Board",
+      "iso14001Note": "Environmental management system",
+      "iso9001Note": "Quality management system",
+      "r2Note": "Responsible Recycling standard"
+    },
+    "branches": {
+      "title": "SKV branches serving Tambaram",
+      "intro": "Tambaram pickups are booked through our Chennai branches. Call any of them, or visit the head office in Ambattur."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "E-waste collection in Tambaram and its neighbourhoods",
+        "intro": "Tambaram is more than one locality. We collect across the town and the suburbs along GST Road and the Velachery road.",
+        "body": "Not sure if your street is covered? Send us your locality and we'll confirm.",
+        "points": [
+          {
+            "title": "East and West Tambaram",
+            "icon": "building",
+            "body": "Homes, flats, shops and the college campuses on both sides of the railway line."
+          },
+          {
+            "title": "Chromepet and Pallavaram",
+            "icon": "pin",
+            "body": "Households and small offices north along GST Road."
+          },
+          {
+            "title": "Selaiyur, Camp Road and Madambakkam",
+            "icon": "users",
+            "body": "Residential areas east of the station, where most pickups are single TVs, fridges and PCs."
+          },
+          {
+            "title": "MEPZ and Perungalathur",
+            "icon": "warehouse",
+            "body": "Export units and businesses to the south, with bulk loads and certificate needs."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Reviews from SKV customers across Chennai",
+    "faq": {
+      "title": "Questions about e-waste recycling in Tambaram",
+      "items": [
+        {
+          "question": "Does SKV have an office in Tambaram?",
+          "answer": "No. Tambaram pickups are run from our Chennai branches in Ambattur (head office), Arumbakkam and TIDEL Park, Taramani. Our team comes to your address."
+        },
+        {
+          "question": "Can a Tambaram college or school get an e-waste certificate from SKV?",
+          "answer": "Yes. After the load is processed we issue a recycling certificate, and an asset list with serial numbers if your management or auditor needs it."
+        },
+        {
+          "question": "Which SKV credentials matter for an export unit in MEPZ?",
+          "answer": "TNPCB authorisation shows we may collect e-waste in Tamil Nadu, and ISO 14001, ISO 9001:2015 and R2v3 cover how it is handled. The certifications page explains each."
+        },
+        {
+          "question": "Who do I contact to book a pickup in Tambaram?",
+          "answer": "Call or WhatsApp the number on this page, or use the form. Tell us your locality and items and we'll confirm the price and a time."
+        },
+        {
+          "question": "Is e-waste collection available in Tambaram for a single item?",
+          "answer": "Yes. One old TV, fridge or PC is collected just like a storeroom of equipment. Tell us what it is and we'll plan the visit."
+        },
+        {
+          "question": "Which areas around Tambaram does SKV collect from?",
+          "answer": "East and West Tambaram, Chromepet, Pallavaram, Selaiyur, Camp Road, Madambakkam, Perungalathur and the MEPZ area. Send your locality if it isn't listed."
+        },
+        {
+          "question": "Are there old electronics buyers in Tambaram who pay for items?",
+          "answer": "SKV pays for items that still have value, such as working laptops, PCs and some appliances. We check them first and agree the price before pickup."
+        },
+        {
+          "question": "Can I get computer scrap buyers in Tambaram to clear a lab or office?",
+          "answer": "Yes. We collect desktops, monitors, CPUs and networking gear in bulk, and wipe or destroy every drive before recycling."
+        },
+        {
+          "question": "What happens to the data on phones and laptops collected in Tambaram?",
+          "answer": "Storage is erased with software, degaussed or shredded, depending on the device and what you ask for. The method is recorded for business pickups."
+        },
+        {
+          "question": "How do I prepare items before an e-waste pickup in Tambaram?",
+          "answer": "Back up what you need, sign out of accounts, and keep batteries and drives together with their devices. Clear a path to the gate for large appliances."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book e-waste collection in Tambaram",
+      "intro": "Tell us what you'd like to recycle and your locality. We'll confirm the price and pick it up from your door."
+    },
+    "linkOtherPages": true
   }
 ]

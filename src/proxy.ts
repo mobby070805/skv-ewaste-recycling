@@ -34,6 +34,7 @@ const oldPages: Record<string, string> = {
   "/drive-degaussing-services": "/chennai/hard-disk-degaussing-service",
   // The Ambattur page's first address (live a few minutes on 19 Dec 2026).
   "/chennai/e-waste-recycling-ambattur": "/chennai/e-waste-recycling-in-ambattur",
+  "/chennai/e-waste-recycling-tambaram": "/chennai/e-waste-recycling-in-tambaram",
 };
 
 /**

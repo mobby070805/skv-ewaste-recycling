@@ -58,7 +58,7 @@ export const industries: { key: IconKey; title: string; body: string }[] = [
  * hidden.
  */
 export const areas = [
-  { name: "Tambaram", path: "/chennai/e-waste-recycling-tambaram" },
+  { name: "Tambaram", path: "/chennai/e-waste-recycling-in-tambaram" },
   { name: "Poonamallee", path: "/chennai/e-waste-recycling-poonamallee" },
   { name: "Perungudi", path: "/chennai/e-waste-recycling-perungudi" },
   { name: "Adyar", path: "/chennai/e-waste-recycling-adyar" },
