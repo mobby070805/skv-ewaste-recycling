@@ -60,8 +60,8 @@ export const industries: { key: IconKey; title: string; body: string }[] = [
 export const areas = [
   { name: "Tambaram", path: "/chennai/e-waste-recycling-in-tambaram" },
   { name: "Poonamallee", path: "/chennai/e-waste-recycling-poonamallee" },
-  { name: "Perungudi", path: "/chennai/e-waste-recycling-perungudi" },
-  { name: "Adyar", path: "/chennai/e-waste-recycling-adyar" },
+  { name: "Perungudi", path: "/chennai/e-waste-recycling-in-perungudi" },
+  { name: "Adyar", path: "/chennai/e-waste-recycling-in-adyar" },
   { name: "Ambattur", path: "/chennai/e-waste-recycling-in-ambattur" },
   { name: "Sriperumbudur", path: "/chennai/e-waste-recycling-sriperumbudur" },
 ] as const;

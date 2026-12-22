@@ -35,6 +35,8 @@ const oldPages: Record<string, string> = {
   // The Ambattur page's first address (live a few minutes on 19 Dec 2026).
   "/chennai/e-waste-recycling-ambattur": "/chennai/e-waste-recycling-in-ambattur",
   "/chennai/e-waste-recycling-tambaram": "/chennai/e-waste-recycling-in-tambaram",
+  "/chennai/e-waste-recycling-adyar": "/chennai/e-waste-recycling-in-adyar",
+  "/chennai/e-waste-recycling-perungudi": "/chennai/e-waste-recycling-in-perungudi",
 };
 
 /**
