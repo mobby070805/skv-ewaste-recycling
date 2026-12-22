@@ -21,7 +21,8 @@ const LIMITS = {
   message: 2000,
 } as const;
 type Field = keyof typeof LIMITS;
-// The form asks only for name and phone (required) and location (optional).
+// The form asks for name and phone (required), and service, equipment & quantity (`message`)
+// and location (all optional).
 // The other fields stay so the sheet keeps its columns and older rows line up.
 const REQUIRED: Field[] = ["name", "phone"];
 

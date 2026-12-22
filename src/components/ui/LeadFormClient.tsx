@@ -18,8 +18,9 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 /**
  * The site's one lead form: name and phone (required), a dropdown of the
- * four main services and location (both optional), and a single Book Now
- * button. Submitting posts to /api/leads, which adds a row to SKV's Leads
+ * four main services, equipment & quantity (e.g. "10 laptops") and location
+ * (all optional), and a single Book Now button. Equipment goes as `message`,
+ * the sheet's "Requirements" column. Submitting posts to /api/leads, which adds a row to SKV's Leads
  * sheet; the sheet's script then emails the lead to SKV
  * (google-apps-script/leads.gs). Once it is sent, the visitor goes to a
  * thank-you page: /thank-you, or /lp/thank-you from an ad page, so Google
@@ -145,6 +146,19 @@ export function LeadFormClient({
             </option>
           ))}
         </select>
+      </div>
+      <div>
+        <label htmlFor="lead-items" className={labelCls}>
+          Equipment &amp; quantity <span className="font-medium tracking-normal text-[#8f8f8f] normal-case">(optional)</span>
+        </label>
+        <input
+          id="lead-items"
+          name="message"
+          maxLength={2000}
+          autoComplete="off"
+          placeholder="e.g. 10 laptops, 2 printers"
+          className={input}
+        />
       </div>
       <div>
         <label htmlFor="lead-location" className={labelCls}>

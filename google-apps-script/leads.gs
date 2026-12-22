@@ -55,9 +55,10 @@ const ADS_HEADERS = [
   "Campaign",
   "Keyword",
   "Google click ID",
+  "Equipment & quantity",
   "Status",
 ];
-const ADS_FIELDS = ["name", "phone", "service", "location", "landingPage", "utmSource", "utmCampaign", "utmTerm", "gclid"];
+const ADS_FIELDS = ["name", "phone", "service", "location", "landingPage", "utmSource", "utmCampaign", "utmTerm", "gclid", "message"];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -94,7 +95,15 @@ function leadsSheet() {
 }
 
 function adsSheet() {
-  return tab(ADS_SHEET_NAME, ADS_HEADERS);
+  const sheet = tab(ADS_SHEET_NAME, ADS_HEADERS);
+  // A tab made before "Equipment & quantity" was added: insert that column before Status, so rows line up.
+  const top = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  if (top.indexOf("Equipment & quantity") === -1 && top.indexOf("Status") !== -1) {
+    const status = top.indexOf("Status") + 1;
+    sheet.insertColumnBefore(status);
+    sheet.getRange(1, status).setValue("Equipment & quantity").setFontWeight("bold").setBackground("#e5f3d7");
+  }
+  return sheet;
 }
 
 /** Run once from the editor (select it, then Run) to add the "Ads Leads" tab before the first ad lead. */
@@ -129,6 +138,7 @@ function notify(lead, received, sheet, fromAd) {
     "Phone: " + phone,
     "Location: " + (String(lead.location || "").trim() || "Not given"),
     "Service: " + (String(lead.service || "").trim() || "General enquiry"),
+    "Equipment & quantity: " + (String(lead.message || "").trim() || "Not given"),
     "Page: " + (String(lead.page || "").trim() || "Unknown"),
     "Received: " + received + " IST",
   ];
