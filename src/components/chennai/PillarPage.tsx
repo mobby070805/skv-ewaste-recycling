@@ -246,7 +246,7 @@ export async function PillarBody({ content, live: livePaths }: { content: Pillar
       )}
       <FindUsOnline title={content.findUsTitle} />
       <ChennaiFaq content={content} />
-      <ChennaiAreas live={live} />
+      <ChennaiAreas live={live} current={content.path} />
       <ChennaiQuote content={content} />
       {/* Phones: card rows slide on their own, like the homepage. */}
       <SwipeAutoplay />

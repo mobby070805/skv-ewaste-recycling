@@ -1115,9 +1115,9 @@ export function ChennaiFaq({ content: c }: Props) {
 
 /* ---------- 10. Other locations ---------- */
 
-/** Shows only the areas whose own page is live; hidden when there are none. */
-export function ChennaiAreas({ live: livePaths }: { live: ReadonlySet<string> }) {
-  const live = areas.filter((a) => livePaths.has(a.path));
+/** Shows only the areas whose own page is live, leaving out the page being shown; hidden when there are none. */
+export function ChennaiAreas({ live: livePaths, current }: { live: ReadonlySet<string>; current?: string }) {
+  const live = areas.filter((a) => livePaths.has(a.path) && a.path !== current);
   if (live.length === 0) return null;
   return (
     <section aria-labelledby="areas-heading" className="border-t border-[#ebe8e0] bg-[#f8f7f2] py-14 sm:py-16">
