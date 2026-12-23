@@ -37,6 +37,8 @@ const oldPages: Record<string, string> = {
   "/chennai/e-waste-recycling-tambaram": "/chennai/e-waste-recycling-in-tambaram",
   "/chennai/e-waste-recycling-adyar": "/chennai/e-waste-recycling-in-adyar",
   "/chennai/e-waste-recycling-perungudi": "/chennai/e-waste-recycling-in-perungudi",
+  "/chennai/e-waste-recycling-poonamallee": "/chennai/e-waste-recycling-in-poonamallee",
+  "/chennai/e-waste-recycling-sriperumbudur": "/chennai/e-waste-recycling-in-sriperumbudur",
 };
 
 /**

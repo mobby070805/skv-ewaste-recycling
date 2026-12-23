@@ -7477,5 +7477,1309 @@
       "intro": "Tell us what you'd like to recycle and your locality. We'll confirm the price and pick it up from your door."
     },
     "linkOtherPages": true
+  },
+  {
+    "title": "E-Waste Recycling in Adyar, Chennai",
+    "slug": "e-waste-recycling-in-adyar",
+    "metaTitle": "E-Waste Recycling in Adyar",
+    "metaDescription": "E-waste pickup in Adyar, Besant Nagar, Thiruvanmiyur and Kotturpuram. Free inspection, a price agreed before pickup and certified recycling with data wiped.",
+    "breadcrumb": "E-Waste Recycling in Adyar",
+    "eyebrow": "E-Waste Recycling · Adyar",
+    "heroPoints": [
+      {
+        "text": "Doorstep e-waste pickup across Adyar and Besant Nagar"
+      },
+      {
+        "text": "Flats, bungalows, clinics and offices"
+      },
+      {
+        "text": "Price agreed after a free inspection"
+      },
+      {
+        "text": "Phones and laptops wiped before recycling"
+      }
+    ],
+    "primaryCta": "Book an Adyar Pickup",
+    "whatsappText": "Hello SKV, I would like to book an e-waste pickup in Adyar.",
+    "trustNotes": [
+      {
+        "text": "Free inspection"
+      },
+      {
+        "text": "TNPCB-authorised"
+      },
+      {
+        "text": "Data wiped"
+      }
+    ],
+    "hero": {
+      "photo": "old-appliances",
+      "imageAlt": "Illustration of an old washing machine, a mixer grinder and a microwave ready for e-waste pickup",
+      "badge": {
+        "icon": "pickup",
+        "title": "Doorstep pickup",
+        "subtitle": "Adyar and nearby areas"
+      },
+      "pill": "Authorised e-waste recycler",
+      "note": {
+        "icon": "lock",
+        "title": "Data wiped",
+        "subtitle": "Phones, laptops and drives"
+      }
+    },
+    "why": {
+      "title": "Why Adyar households and offices recycle e-waste with SKV",
+      "intro": "Adyar homes clear out old TVs, fridges and phones, and its clinics and offices retire computers. We collect both, with the same checks on price, data and paperwork.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Authorised and Audited",
+          "body": "TNPCB-authorised, and certified to ISO 14001, ISO 9001:2015 and R2v3."
+        },
+        {
+          "icon": "inspection",
+          "title": "We Look Before We Quote",
+          "body": "Share photos or let us see the items, and the rate follows from what we find."
+        },
+        {
+          "icon": "pricing",
+          "title": "No Surprises at the Door",
+          "body": "The rate per item or per kg is agreed before our team lifts anything."
+        },
+        {
+          "icon": "lock",
+          "title": "Personal Data Removed",
+          "body": "Phones, laptops and drives are erased, degaussed or shredded before recycling."
+        },
+        {
+          "icon": "pickup",
+          "title": "Lifting Handled for You",
+          "body": "Our team carries heavy appliances down from flats and out of bungalows."
+        },
+        {
+          "icon": "records",
+          "title": "A Certificate on Request",
+          "body": "Offices and clinics get a recycling certificate after processing."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How e-waste pickup in Adyar works",
+      "intro": "Three steps from your message to a cleared room.",
+      "items": [
+        {
+          "title": "Tell Us What You Have",
+          "body": "Call, WhatsApp or use the form with your items and street, such as Gandhi Nagar or Besant Nagar. Photos help.",
+          "linkLabel": "Book a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Agree the Rate and Time",
+          "body": "We confirm the price and a pickup slot that suits your home, clinic or office.",
+          "linkLabel": "Items We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "We Collect and Recycle",
+          "body": "The team loads everything at your door. Devices with data are wiped or destroyed before recycling.",
+          "linkLabel": "Our Certifications",
+          "linkHref": "/certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Old electronics we collect in Adyar",
+      "intro": "Anything with a plug or a battery. These are the items Adyar homes and offices most often hand over.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Computer Scrap",
+          "body": "Desktops, CPUs, monitors and lab PCs",
+          "pagePath": "/chennai/computer-scrap-buyers"
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Scrap",
+          "body": "Old, broken or surplus laptops",
+          "pagePath": "/chennai/laptop-scrap-buyers"
+        },
+        {
+          "icon": "tv",
+          "title": "TV Recycling",
+          "body": "LED, LCD and CRT TVs",
+          "pagePath": "/chennai/tv-recycling"
+        },
+        {
+          "icon": "mobile",
+          "title": "Mobile & Tablet Scrap",
+          "body": "Phones, tablets and chargers",
+          "pagePath": "/chennai/mobile-scrap-buyers"
+        },
+        {
+          "icon": "battery",
+          "title": "Battery Recycling",
+          "body": "Inverter, lithium and power-bank batteries",
+          "pagePath": "/chennai/battery-recycling"
+        },
+        {
+          "icon": "ac",
+          "title": "AC Recycling",
+          "body": "Split and window ACs, gas recovered safely",
+          "pagePath": "/chennai/ac-recycling"
+        },
+        {
+          "icon": "fridge",
+          "title": "Refrigerator Recycling",
+          "body": "Fridges and freezers of any size",
+          "pagePath": "/chennai/refrigerator-recycling"
+        },
+        {
+          "icon": "washer",
+          "title": "Washing Machine & Appliances",
+          "body": "Washing machines, ovens and mixers",
+          "pagePath": "/chennai/home-appliance-scrap-buyers"
+        },
+        {
+          "icon": "printer",
+          "title": "Printer Recycling",
+          "body": "Printers, copiers and cartridges",
+          "pagePath": "/chennai/printer-scrap-buyers"
+        },
+        {
+          "icon": "electrical",
+          "title": "Electrical Waste & Cables",
+          "body": "Cables, switchgear and tube lights",
+          "pagePath": "/chennai/electrical-waste-recycling"
+        },
+        {
+          "icon": "pcb",
+          "title": "PCB & Components",
+          "body": "Boards, motherboards and RAM",
+          "pagePath": "/chennai/pcb-scrap-buyers"
+        },
+        {
+          "icon": "solar",
+          "title": "Solar Panel Recycling",
+          "body": "Rooftop panels and inverters",
+          "pagePath": "/chennai/solar-panel-recycling"
+        }
+      ]
+    },
+    "industries": {
+      "title": "Adyar organisations we collect e-waste from",
+      "intro": "Banks, offices and institutions around Adyar retire equipment in batches. We collect it with the records an audit asks for.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Branch PCs and drives, destroyed on record",
+          "pagePath": "/industries/banks"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Bulk laptops, desktops and office IT",
+          "pagePath": "/industries/corporates"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Network gear, tower batteries and cable",
+          "pagePath": "/industries/telecom"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Compliant disposal with audit documents",
+          "pagePath": "/industries/government"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Servers, storage, racks and UPS",
+          "pagePath": "/industries/data-centers"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Control panels, machines and cabling",
+          "pagePath": "/industries/manufacturing"
+        }
+      ],
+      "crossLinkLead": "Clearing an office or institution in bulk? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "A certified e-waste recycler for Adyar",
+      "intro": "What we collect in Adyar is handled by a TNPCB-authorised company, audited to three independent standards.",
+      "tnpcbNote": "Authorised e-waste collector, Tamil Nadu Pollution Control Board",
+      "iso14001Note": "Environmental management system",
+      "iso9001Note": "Quality management system",
+      "r2Note": "Responsible Recycling standard"
+    },
+    "branches": {
+      "title": "SKV branches serving Adyar",
+      "intro": "Adyar pickups are booked through our Chennai branches. Our TIDEL Park, Taramani branch is the nearest; the head office is in Ambattur."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "E-waste pickup in Adyar and its neighbourhoods",
+        "intro": "Adyar runs from the river to the coast. We collect across it and from the localities around it.",
+        "body": "Not sure if your street is covered? Send us your locality and we'll confirm.",
+        "points": [
+          {
+            "title": "Adyar, Gandhi Nagar and Kasturba Nagar",
+            "icon": "building",
+            "body": "Flats and independent houses on both sides of LB Road, where most pickups are TVs, fridges and PCs."
+          },
+          {
+            "title": "Besant Nagar and Thiruvanmiyur",
+            "icon": "pin",
+            "body": "Homes and small offices towards the beach and along ECR."
+          },
+          {
+            "title": "Kotturpuram and Indira Nagar",
+            "icon": "users",
+            "body": "Residential streets where old phones, laptops and kitchen appliances build up."
+          },
+          {
+            "title": "Clinics, schools and offices",
+            "icon": "desktop",
+            "body": "Computers, printers and UPS units cleared in one visit, with a certificate on request."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "What SKV customers say across Chennai",
+    "faq": {
+      "title": "Questions about e-waste recycling in Adyar",
+      "items": [
+        {
+          "question": "Is there an SKV office in Adyar?",
+          "answer": "No. Adyar pickups are run from our Chennai branches; the nearest is TIDEL Park, Taramani, and the head office is in Ambattur. Our team comes to your address."
+        },
+        {
+          "question": "Can an Adyar clinic or school get a recycling certificate from SKV?",
+          "answer": "Yes. After processing we issue a recycling certificate, and an asset list with serial numbers if your management or auditor asks for one."
+        },
+        {
+          "question": "Why does TNPCB authorisation matter when choosing a recycler in Adyar?",
+          "answer": "It means the recycler is allowed to handle e-waste in Tamil Nadu. SKV also holds ISO 14001, ISO 9001:2015 and R2v3; the certifications page explains each."
+        },
+        {
+          "question": "How quickly can I get an e-waste pickup slot in Adyar?",
+          "answer": "Send your items and locality and we'll offer the earliest slot our team has, then confirm the rate before the visit."
+        },
+        {
+          "question": "Do you collect e-waste from flats in Besant Nagar and Thiruvanmiyur?",
+          "answer": "Yes. We collect from flats and houses across Besant Nagar, Thiruvanmiyur, Kotturpuram, Indira Nagar and Gandhi Nagar, and carry items down for you."
+        },
+        {
+          "question": "Will SKV pay for my old electronics in Adyar?",
+          "answer": "For items that still have value, such as working laptops, PCs and some appliances, yes. We check them first and agree the price before pickup."
+        },
+        {
+          "question": "Can I give just one old fridge or TV for recycling in Adyar?",
+          "answer": "Yes. A single appliance is collected the same way as a full room of equipment. Tell us what it is and where, and we'll plan the visit."
+        },
+        {
+          "question": "How is personal data handled on phones collected in Adyar?",
+          "answer": "Phone and laptop storage is erased with software, degaussed or shredded, depending on the device and what you choose."
+        },
+        {
+          "question": "Which e-waste items do Adyar households give most often?",
+          "answer": "Old TVs, fridges, washing machines, phones, laptops, inverter batteries and printers. Anything electrical or battery-powered can go."
+        },
+        {
+          "question": "What should I do before an e-waste pickup in Adyar?",
+          "answer": "Back up and sign out of your devices, remove SIM and memory cards, and keep chargers and batteries with their devices."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book e-waste pickup in Adyar",
+      "intro": "Tell us what you'd like to recycle and your locality. We'll confirm the price and collect it from your door."
+    },
+    "linkOtherPages": true
+  },
+  {
+    "title": "E-Waste Recycling in Perungudi, Chennai",
+    "slug": "e-waste-recycling-in-perungudi",
+    "metaTitle": "E-Waste Recycling in Perungudi",
+    "metaDescription": "E-waste and IT scrap pickup in Perungudi, Thoraipakkam and along OMR. Inspection first, a price agreed upfront and certified recycling with data destroyed.",
+    "breadcrumb": "E-Waste Recycling in Perungudi",
+    "eyebrow": "E-Waste Recycling · Perungudi",
+    "heroPoints": [
+      {
+        "text": "E-waste and IT scrap pickup along OMR"
+      },
+      {
+        "text": "Offices, IT parks, homes and the industrial estate"
+      },
+      {
+        "text": "Price agreed after inspection"
+      },
+      {
+        "text": "Drives wiped or destroyed, with a certificate"
+      }
+    ],
+    "primaryCta": "Book a Perungudi Pickup",
+    "whatsappText": "Hello SKV, I would like to book an e-waste pickup in Perungudi.",
+    "trustNotes": [
+      {
+        "text": "Free inspection"
+      },
+      {
+        "text": "TNPCB-authorised"
+      },
+      {
+        "text": "Recycling certificate"
+      }
+    ],
+    "hero": {
+      "photo": "itad-laptop",
+      "imageAlt": "Illustration of a laptop with a completed data wipe beside asset-tagged laptops and a server",
+      "badge": {
+        "icon": "pickup",
+        "title": "OMR pickups",
+        "subtitle": "Perungudi and nearby areas"
+      },
+      "pill": "Authorised e-waste recycler",
+      "note": {
+        "icon": "records",
+        "title": "Asset records",
+        "subtitle": "For office clearances"
+      }
+    },
+    "why": {
+      "title": "Why Perungudi offices and IT teams choose SKV for e-waste",
+      "intro": "Perungudi sits on the OMR IT corridor, where offices refresh laptops, servers and network gear in batches. We clear them with the records IT and compliance teams ask for.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Certified for IT Disposal",
+          "body": "TNPCB-authorised, and certified to ISO 14001, ISO 9001:2015 and R2v3."
+        },
+        {
+          "icon": "warehouses",
+          "title": "Close to the OMR Corridor",
+          "body": "Our TIDEL Park, Taramani branch is on the same corridor as Perungudi."
+        },
+        {
+          "icon": "lock",
+          "title": "Data Destroyed on Record",
+          "body": "Drives are wiped, degaussed or shredded, and the method is recorded per asset."
+        },
+        {
+          "icon": "records",
+          "title": "Asset Lists and Certificates",
+          "body": "Serial-number asset lists and a recycling certificate for your audit file."
+        },
+        {
+          "icon": "inspection",
+          "title": "Inspection Before Pricing",
+          "body": "We check the equipment on site or from a list before quoting."
+        },
+        {
+          "icon": "pricing",
+          "title": "Rates Fixed in Advance",
+          "body": "Per-item or per-kg rates are agreed before anything is loaded."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How IT and e-waste collection in Perungudi works",
+      "intro": "From your asset list to the certificate, in three steps.",
+      "items": [
+        {
+          "title": "Share Your List",
+          "body": "Send the items and quantities, or an asset list, with your building or street in Perungudi or Thoraipakkam.",
+          "linkLabel": "Book a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Fix the Rate and Slot",
+          "body": "We agree the price and a collection time that fits your office hours or building rules.",
+          "linkLabel": "Items We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Collection, Data Destruction, Certificate",
+          "body": "We load the equipment, destroy the data, recycle it and send the certificate and asset records.",
+          "linkLabel": "Our Certifications",
+          "linkHref": "/certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "IT scrap and electronics we collect in Perungudi",
+      "intro": "From office laptops and servers to home appliances. These are the items Perungudi offices and households hand over most.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Computer Scrap",
+          "body": "Desktops, CPUs, monitors and lab PCs",
+          "pagePath": "/chennai/computer-scrap-buyers"
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Scrap",
+          "body": "Old, broken or surplus laptops",
+          "pagePath": "/chennai/laptop-scrap-buyers"
+        },
+        {
+          "icon": "tv",
+          "title": "TV Recycling",
+          "body": "LED, LCD and CRT TVs",
+          "pagePath": "/chennai/tv-recycling"
+        },
+        {
+          "icon": "mobile",
+          "title": "Mobile & Tablet Scrap",
+          "body": "Phones, tablets and chargers",
+          "pagePath": "/chennai/mobile-scrap-buyers"
+        },
+        {
+          "icon": "battery",
+          "title": "Battery Recycling",
+          "body": "Inverter, lithium and power-bank batteries",
+          "pagePath": "/chennai/battery-recycling"
+        },
+        {
+          "icon": "ac",
+          "title": "AC Recycling",
+          "body": "Split and window ACs, gas recovered safely",
+          "pagePath": "/chennai/ac-recycling"
+        },
+        {
+          "icon": "fridge",
+          "title": "Refrigerator Recycling",
+          "body": "Fridges and freezers of any size",
+          "pagePath": "/chennai/refrigerator-recycling"
+        },
+        {
+          "icon": "washer",
+          "title": "Washing Machine & Appliances",
+          "body": "Washing machines, ovens and mixers",
+          "pagePath": "/chennai/home-appliance-scrap-buyers"
+        },
+        {
+          "icon": "printer",
+          "title": "Printer Recycling",
+          "body": "Printers, copiers and cartridges",
+          "pagePath": "/chennai/printer-scrap-buyers"
+        },
+        {
+          "icon": "electrical",
+          "title": "Electrical Waste & Cables",
+          "body": "Cables, switchgear and tube lights",
+          "pagePath": "/chennai/electrical-waste-recycling"
+        },
+        {
+          "icon": "pcb",
+          "title": "PCB & Components",
+          "body": "Boards, motherboards and RAM",
+          "pagePath": "/chennai/pcb-scrap-buyers"
+        },
+        {
+          "icon": "solar",
+          "title": "Solar Panel Recycling",
+          "body": "Rooftop panels and inverters",
+          "pagePath": "/chennai/solar-panel-recycling"
+        }
+      ]
+    },
+    "industries": {
+      "title": "Perungudi businesses we clear e-waste for",
+      "intro": "IT companies, banks and data centres along OMR retire equipment in volume. We collect it with the paperwork an audit needs.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Branch PCs and drives, destroyed on record",
+          "pagePath": "/industries/banks"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Bulk laptops, desktops and office IT",
+          "pagePath": "/industries/corporates"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Network gear, tower batteries and cable",
+          "pagePath": "/industries/telecom"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Compliant disposal with audit documents",
+          "pagePath": "/industries/government"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Servers, storage, racks and UPS",
+          "pagePath": "/industries/data-centers"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Control panels, machines and cabling",
+          "pagePath": "/industries/manufacturing"
+        }
+      ],
+      "crossLinkLead": "Running an IT refresh or office exit? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "A certified e-waste recycler for Perungudi",
+      "intro": "Equipment we collect in Perungudi is handled by a TNPCB-authorised company, audited to three independent standards.",
+      "tnpcbNote": "Authorised e-waste collector, Tamil Nadu Pollution Control Board",
+      "iso14001Note": "Environmental management system",
+      "iso9001Note": "Quality management system",
+      "r2Note": "Responsible Recycling standard"
+    },
+    "branches": {
+      "title": "SKV branches serving Perungudi",
+      "intro": "Perungudi pickups are run from our Chennai branches, with TIDEL Park, Taramani the closest. The head office is in Ambattur."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "E-waste collection in Perungudi and along OMR",
+        "intro": "Perungudi covers IT parks, an industrial estate and busy residential streets. We collect from all of them and from the areas around.",
+        "body": "Not sure if your building is covered? Send us your locality and we'll confirm.",
+        "points": [
+          {
+            "title": "OMR IT parks and offices",
+            "icon": "server",
+            "body": "Laptops, desktops, servers and network gear from offices along Rajiv Gandhi Salai."
+          },
+          {
+            "title": "Perungudi industrial estate",
+            "icon": "warehouse",
+            "body": "Control panels, cables, UPS batteries and machines from units in the estate."
+          },
+          {
+            "title": "Thoraipakkam and Kandanchavadi",
+            "icon": "pin",
+            "body": "Offices and apartment complexes on both sides of OMR."
+          },
+          {
+            "title": "Perungudi and Velachery side homes",
+            "icon": "users",
+            "body": "Household pickups of TVs, fridges, phones and laptops."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Reviews from SKV customers in Chennai",
+    "faq": {
+      "title": "Questions about e-waste recycling in Perungudi",
+      "items": [
+        {
+          "question": "Which SKV branch is closest to Perungudi?",
+          "answer": "Our TIDEL Park, Taramani branch, on the OMR side. Pickups can also be booked through the Ambattur head office or Arumbakkam; our team comes to your address."
+        },
+        {
+          "question": "Can a Perungudi IT company get asset-level records from SKV?",
+          "answer": "Yes. We provide an asset list with serial numbers and the data destruction method used, plus a recycling certificate after processing."
+        },
+        {
+          "question": "Which SKV certifications help with an IT audit in Perungudi?",
+          "answer": "TNPCB authorisation, ISO 14001, ISO 9001:2015 and R2v3. The certifications page explains what each one covers."
+        },
+        {
+          "question": "How do I start an e-waste pickup request for a Perungudi office?",
+          "answer": "Call or WhatsApp the number on this page, or use the form, with the items, quantities and building. We'll confirm the rate and a slot."
+        },
+        {
+          "question": "Do you collect IT scrap from offices along OMR in Perungudi?",
+          "answer": "Yes. We clear laptops, desktops, monitors, servers, switches and UPS units from offices and IT parks along OMR in Perungudi and Thoraipakkam."
+        },
+        {
+          "question": "Can SKV collect e-waste from the Perungudi industrial estate?",
+          "answer": "Yes. We collect electrical and electronic scrap from units in the estate, including control panels, cables and batteries."
+        },
+        {
+          "question": "What happens to hard drives collected in Perungudi?",
+          "answer": "They are wiped with software, degaussed or shredded before recycling, and the method is recorded against each drive for business pickups."
+        },
+        {
+          "question": "Can you collect e-waste outside office hours in Perungudi?",
+          "answer": "Tell us your building's loading rules when you book and we'll work out a slot with you; the time is confirmed before the visit."
+        },
+        {
+          "question": "Do Perungudi homes get e-waste pickup too, or only offices?",
+          "answer": "Homes too. We collect single TVs, fridges, phones and laptops from flats and houses in Perungudi and nearby areas."
+        },
+        {
+          "question": "Does SKV pay for old laptops and IT equipment in Perungudi?",
+          "answer": "Equipment with resale or material value is priced after inspection, and the rate is agreed before pickup."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book e-waste collection in Perungudi",
+      "intro": "Tell us what you'd like to recycle and your building or locality. We'll confirm the price and arrange the pickup."
+    },
+    "linkOtherPages": true
+  },
+  {
+    "title": "E-Waste Recycling in Poonamallee, Chennai",
+    "slug": "e-waste-recycling-in-poonamallee",
+    "metaTitle": "E-Waste Recycling in Poonamallee",
+    "metaDescription": "E-waste pickup in Poonamallee, Thirumazhisai, Kattupakkam and along the Bangalore highway. Free inspection, rates agreed upfront and certified recycling.",
+    "breadcrumb": "E-Waste Recycling in Poonamallee",
+    "eyebrow": "E-Waste Recycling · Poonamallee",
+    "heroPoints": [
+      {
+        "text": "Doorstep e-waste pickup across Poonamallee"
+      },
+      {
+        "text": "Homes, warehouses and units along the Bangalore highway"
+      },
+      {
+        "text": "Rate agreed after a free inspection"
+      },
+      {
+        "text": "Data wiped or destroyed before recycling"
+      }
+    ],
+    "primaryCta": "Book a Poonamallee Pickup",
+    "whatsappText": "Hello SKV, I would like to book an e-waste pickup in Poonamallee.",
+    "trustNotes": [
+      {
+        "text": "Free inspection"
+      },
+      {
+        "text": "TNPCB-authorised"
+      },
+      {
+        "text": "Recycling certificate"
+      }
+    ],
+    "hero": {
+      "photo": "old-computers",
+      "imageAlt": "Rows of old desktop computers, monitors and keyboards ready for e-waste collection",
+      "badge": {
+        "icon": "pickup",
+        "title": "Doorstep pickup",
+        "subtitle": "Poonamallee and nearby areas"
+      },
+      "pill": "Authorised e-waste recycler",
+      "note": {
+        "icon": "warehouses",
+        "title": "Bulk loads welcome",
+        "subtitle": "Warehouses and units"
+      }
+    },
+    "why": {
+      "title": "Why Poonamallee homes and warehouses recycle e-waste with SKV",
+      "intro": "Poonamallee mixes growing residential areas with warehouses and small units along the Bangalore highway. We collect from both, with clear rates and proper paperwork.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Licensed to Handle E-Waste",
+          "body": "TNPCB-authorised, and certified to ISO 14001, ISO 9001:2015 and R2v3."
+        },
+        {
+          "icon": "warehouses",
+          "title": "Room for Warehouse Loads",
+          "body": "15+ warehouses let us take a full godown clearance in one go."
+        },
+        {
+          "icon": "inspection",
+          "title": "Checked Before We Quote",
+          "body": "We see the items on site or in photos before giving a rate."
+        },
+        {
+          "icon": "pricing",
+          "title": "One Agreed Rate",
+          "body": "Per item or per kg, fixed before loading starts."
+        },
+        {
+          "icon": "lock",
+          "title": "Drives Never Left Readable",
+          "body": "Storage is erased, degaussed or shredded before recycling."
+        },
+        {
+          "icon": "records",
+          "title": "Paperwork for Businesses",
+          "body": "A recycling certificate after processing, and asset lists on request."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How e-waste collection in Poonamallee works",
+      "intro": "Three steps from your first message to the certificate.",
+      "items": [
+        {
+          "title": "Send Items and Location",
+          "body": "Call, WhatsApp or use the form with what you have and your area, such as Karayanchavadi or Thirumazhisai. Photos help us quote.",
+          "linkLabel": "Book a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Confirm Rate and Pickup Time",
+          "body": "We agree the price and a slot that suits your home, warehouse or unit.",
+          "linkLabel": "Items We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Loading and Recycling",
+          "body": "Our team loads the items at your gate and processes them; businesses receive a recycling certificate.",
+          "linkLabel": "Our Certifications",
+          "linkHref": "/certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Electronics we collect across Poonamallee",
+      "intro": "If it runs on power or a battery, we take it. These are the items Poonamallee homes, warehouses and units hand over most.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Computer Scrap",
+          "body": "Desktops, CPUs, monitors and lab PCs",
+          "pagePath": "/chennai/computer-scrap-buyers"
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Scrap",
+          "body": "Old, broken or surplus laptops",
+          "pagePath": "/chennai/laptop-scrap-buyers"
+        },
+        {
+          "icon": "tv",
+          "title": "TV Recycling",
+          "body": "LED, LCD and CRT TVs",
+          "pagePath": "/chennai/tv-recycling"
+        },
+        {
+          "icon": "mobile",
+          "title": "Mobile & Tablet Scrap",
+          "body": "Phones, tablets and chargers",
+          "pagePath": "/chennai/mobile-scrap-buyers"
+        },
+        {
+          "icon": "battery",
+          "title": "Battery Recycling",
+          "body": "Inverter, lithium and power-bank batteries",
+          "pagePath": "/chennai/battery-recycling"
+        },
+        {
+          "icon": "ac",
+          "title": "AC Recycling",
+          "body": "Split and window ACs, gas recovered safely",
+          "pagePath": "/chennai/ac-recycling"
+        },
+        {
+          "icon": "fridge",
+          "title": "Refrigerator Recycling",
+          "body": "Fridges and freezers of any size",
+          "pagePath": "/chennai/refrigerator-recycling"
+        },
+        {
+          "icon": "washer",
+          "title": "Washing Machine & Appliances",
+          "body": "Washing machines, ovens and mixers",
+          "pagePath": "/chennai/home-appliance-scrap-buyers"
+        },
+        {
+          "icon": "printer",
+          "title": "Printer Recycling",
+          "body": "Printers, copiers and cartridges",
+          "pagePath": "/chennai/printer-scrap-buyers"
+        },
+        {
+          "icon": "electrical",
+          "title": "Electrical Waste & Cables",
+          "body": "Cables, switchgear and tube lights",
+          "pagePath": "/chennai/electrical-waste-recycling"
+        },
+        {
+          "icon": "pcb",
+          "title": "PCB & Components",
+          "body": "Boards, motherboards and RAM",
+          "pagePath": "/chennai/pcb-scrap-buyers"
+        },
+        {
+          "icon": "solar",
+          "title": "Solar Panel Recycling",
+          "body": "Rooftop panels and inverters",
+          "pagePath": "/chennai/solar-panel-recycling"
+        }
+      ]
+    },
+    "industries": {
+      "title": "Poonamallee businesses we collect e-waste from",
+      "intro": "Warehouses, offices and units along the Bangalore highway retire equipment in batches. We collect it with the records an audit asks for.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Branch PCs and drives, destroyed on record",
+          "pagePath": "/industries/banks"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Bulk laptops, desktops and office IT",
+          "pagePath": "/industries/corporates"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Network gear, tower batteries and cable",
+          "pagePath": "/industries/telecom"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Compliant disposal with audit documents",
+          "pagePath": "/industries/government"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Servers, storage, racks and UPS",
+          "pagePath": "/industries/data-centers"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Control panels, machines and cabling",
+          "pagePath": "/industries/manufacturing"
+        }
+      ],
+      "crossLinkLead": "Clearing a warehouse or unit in bulk? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "A certified e-waste recycler for Poonamallee",
+      "intro": "What we collect in Poonamallee is handled by a TNPCB-authorised company, audited to three independent standards.",
+      "tnpcbNote": "Authorised e-waste collector, Tamil Nadu Pollution Control Board",
+      "iso14001Note": "Environmental management system",
+      "iso9001Note": "Quality management system",
+      "r2Note": "Responsible Recycling standard"
+    },
+    "branches": {
+      "title": "SKV branches serving Poonamallee",
+      "intro": "Poonamallee pickups are booked through our Chennai branches; Ambattur (head office) and Arumbakkam are on the western side of the city."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "E-waste pickup in Poonamallee and the western suburbs",
+        "intro": "Poonamallee sits on the Bangalore highway at the city's western edge. We collect across the town and the localities around it.",
+        "body": "Not sure if your locality is covered? Send it to us and we'll confirm.",
+        "points": [
+          {
+            "title": "Poonamallee town and Karayanchavadi",
+            "icon": "building",
+            "body": "Homes, flats and shops, where most pickups are TVs, fridges, phones and PCs."
+          },
+          {
+            "title": "Thirumazhisai and Kuthambakkam",
+            "icon": "warehouse",
+            "body": "Units and warehouses to the west, with bulk loads and certificate needs."
+          },
+          {
+            "title": "Kattupakkam and Iyyappanthangal",
+            "icon": "pin",
+            "body": "Residential areas towards Porur along the Mount-Poonamallee Road."
+          },
+          {
+            "title": "Nazarethpettai and Senneerkuppam",
+            "icon": "truck",
+            "body": "Godowns and businesses along the highway, cleared in one visit."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "What customers say about SKV in Chennai",
+    "faq": {
+      "title": "Questions about e-waste recycling in Poonamallee",
+      "items": [
+        {
+          "question": "Which SKV branch handles pickups in Poonamallee?",
+          "answer": "Poonamallee pickups are run from our Chennai branches, including the Ambattur head office and Arumbakkam. There is no Poonamallee office; our team comes to your address."
+        },
+        {
+          "question": "Can a Poonamallee warehouse get a recycling certificate from SKV?",
+          "answer": "Yes. After the load is processed we issue a recycling certificate, with an asset list and serial numbers if your auditor needs one."
+        },
+        {
+          "question": "What does SKV's TNPCB authorisation mean for a Poonamallee business?",
+          "answer": "It shows SKV may collect e-waste in Tamil Nadu. Our ISO 14001, ISO 9001:2015 and R2v3 certifications cover how it is handled; the certifications page explains each."
+        },
+        {
+          "question": "How do I get a price for e-waste collection in Poonamallee?",
+          "answer": "Send a list or photos of the items and your locality by phone, WhatsApp or the form. We inspect and agree the rate before pickup."
+        },
+        {
+          "question": "Do you clear e-waste from godowns in Thirumazhisai and along the Bangalore highway?",
+          "answer": "Yes. We collect bulk loads from warehouses and units in Thirumazhisai, Kuthambakkam, Nazarethpettai and along the highway."
+        },
+        {
+          "question": "Can a Poonamallee household give a single old appliance?",
+          "answer": "Yes. One TV, fridge or washing machine is collected just like a larger load. Tell us what it is and we'll arrange the visit."
+        },
+        {
+          "question": "Which localities near Poonamallee does SKV cover?",
+          "answer": "Poonamallee town, Karayanchavadi, Kattupakkam, Iyyappanthangal, Thirumazhisai, Kuthambakkam, Nazarethpettai and Senneerkuppam. Send your locality if it isn't listed."
+        },
+        {
+          "question": "Does SKV buy old computers and laptops in Poonamallee?",
+          "answer": "Items that still have value, such as working laptops and PCs, are priced after inspection, and the rate is agreed before pickup."
+        },
+        {
+          "question": "How is data handled on devices collected in Poonamallee?",
+          "answer": "Hard drives, phones and laptops are erased with software, degaussed or shredded before recycling, and the method is recorded for business pickups."
+        },
+        {
+          "question": "What should I keep ready for an e-waste pickup in Poonamallee?",
+          "answer": "Back up and sign out of your devices, keep batteries and chargers with them, and make sure the vehicle can reach your gate or loading bay."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Book e-waste pickup in Poonamallee",
+      "intro": "Tell us what you'd like to recycle and your locality. We'll confirm the rate and collect it from your door."
+    },
+    "linkOtherPages": true
+  },
+  {
+    "title": "E-Waste Recycling in Sriperumbudur",
+    "slug": "e-waste-recycling-in-sriperumbudur",
+    "metaTitle": "E-Waste Recycling in Sriperumbudur",
+    "metaDescription": "Industrial e-waste collection in Sriperumbudur, Oragadam and Irungattukottai: factory scrap, IT and batteries recycled with certificates and data destroyed.",
+    "breadcrumb": "E-Waste Recycling in Sriperumbudur",
+    "eyebrow": "Industrial E-Waste · Sriperumbudur",
+    "heroPoints": [
+      {
+        "text": "Industrial e-waste collection across the Sriperumbudur belt"
+      },
+      {
+        "text": "Factories, SIPCOT units and offices"
+      },
+      {
+        "text": "Rates agreed after inspection"
+      },
+      {
+        "text": "Recycling certificates and asset records"
+      }
+    ],
+    "primaryCta": "Book a Sriperumbudur Pickup",
+    "whatsappText": "Hello SKV, I would like to arrange e-waste collection in Sriperumbudur.",
+    "trustNotes": [
+      {
+        "text": "Site inspection"
+      },
+      {
+        "text": "TNPCB-authorised"
+      },
+      {
+        "text": "Recycling certificate"
+      }
+    ],
+    "hero": {
+      "photo": "factory-floor",
+      "imageAlt": "Illustration of a factory, an electrical control panel and a pallet of crated electronic scrap",
+      "badge": {
+        "icon": "pickup",
+        "title": "Factory collections",
+        "subtitle": "Sriperumbudur and Oragadam"
+      },
+      "pill": "Authorised e-waste recycler",
+      "note": {
+        "icon": "records",
+        "title": "Audit-ready records",
+        "subtitle": "Certificate after processing"
+      }
+    },
+    "why": {
+      "title": "Why Sriperumbudur factories choose SKV for industrial e-waste",
+      "intro": "The Sriperumbudur and Oragadam belt is one of Tamil Nadu's manufacturing hubs. Factories here retire machines, panels, IT and batteries, and need certified disposal with records.",
+      "reasons": [
+        {
+          "icon": "certified",
+          "title": "Certified Recycler",
+          "body": "TNPCB-authorised, and certified to ISO 14001, ISO 9001:2015 and R2v3."
+        },
+        {
+          "icon": "warehouses",
+          "title": "Capacity for Plant Volumes",
+          "body": "15+ warehouses mean large factory clearances are not turned away."
+        },
+        {
+          "icon": "inspection",
+          "title": "Site Survey First",
+          "body": "We assess the scrap at your plant before quoting."
+        },
+        {
+          "icon": "records",
+          "title": "Records for Compliance",
+          "body": "Recycling certificates, and asset lists with serial numbers on request."
+        },
+        {
+          "icon": "lock",
+          "title": "Controller and Drive Data Destroyed",
+          "body": "Storage from PCs and machine controllers is erased, degaussed or shredded."
+        },
+        {
+          "icon": "pricing",
+          "title": "Per-kg or Per-item Pricing",
+          "body": "Per-item or per-kg rates are fixed before loading."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How industrial e-waste collection in Sriperumbudur works",
+      "intro": "From the site survey to the certificate, in three steps.",
+      "items": [
+        {
+          "title": "Share the Scrap List",
+          "body": "Send the items, quantities and plant location in SIPCOT Sriperumbudur, Oragadam or Irungattukottai.",
+          "linkLabel": "Book a Pickup",
+          "linkHref": "#quote"
+        },
+        {
+          "title": "Survey and Agree the Rate",
+          "body": "We inspect the material, agree the rate and plan a collection that fits your gate pass and shift rules.",
+          "linkLabel": "Items We Collect",
+          "linkHref": "#what-we-do"
+        },
+        {
+          "title": "Collect, Process, Certify",
+          "body": "We load and transport the scrap, destroy data on storage devices and send the recycling certificate.",
+          "linkLabel": "Our Certifications",
+          "linkHref": "/certifications"
+        }
+      ]
+    },
+    "offer": {
+      "title": "Factory and office e-waste we collect in Sriperumbudur",
+      "intro": "From control panels and cables to office PCs and UPS batteries. These are the items Sriperumbudur plants hand over most.",
+      "items": [
+        {
+          "icon": "computer",
+          "title": "Computer Scrap",
+          "body": "Desktops, CPUs, monitors and lab PCs",
+          "pagePath": "/chennai/computer-scrap-buyers"
+        },
+        {
+          "icon": "laptop",
+          "title": "Laptop Scrap",
+          "body": "Old, broken or surplus laptops",
+          "pagePath": "/chennai/laptop-scrap-buyers"
+        },
+        {
+          "icon": "tv",
+          "title": "TV Recycling",
+          "body": "LED, LCD and CRT TVs",
+          "pagePath": "/chennai/tv-recycling"
+        },
+        {
+          "icon": "mobile",
+          "title": "Mobile & Tablet Scrap",
+          "body": "Phones, tablets and chargers",
+          "pagePath": "/chennai/mobile-scrap-buyers"
+        },
+        {
+          "icon": "battery",
+          "title": "Battery Recycling",
+          "body": "Inverter, lithium and power-bank batteries",
+          "pagePath": "/chennai/battery-recycling"
+        },
+        {
+          "icon": "ac",
+          "title": "AC Recycling",
+          "body": "Split and window ACs, gas recovered safely",
+          "pagePath": "/chennai/ac-recycling"
+        },
+        {
+          "icon": "fridge",
+          "title": "Refrigerator Recycling",
+          "body": "Fridges and freezers of any size",
+          "pagePath": "/chennai/refrigerator-recycling"
+        },
+        {
+          "icon": "washer",
+          "title": "Washing Machine & Appliances",
+          "body": "Washing machines, ovens and mixers",
+          "pagePath": "/chennai/home-appliance-scrap-buyers"
+        },
+        {
+          "icon": "printer",
+          "title": "Printer Recycling",
+          "body": "Printers, copiers and cartridges",
+          "pagePath": "/chennai/printer-scrap-buyers"
+        },
+        {
+          "icon": "electrical",
+          "title": "Electrical Waste & Cables",
+          "body": "Cables, switchgear and tube lights",
+          "pagePath": "/chennai/electrical-waste-recycling"
+        },
+        {
+          "icon": "pcb",
+          "title": "PCB & Components",
+          "body": "Boards, motherboards and RAM",
+          "pagePath": "/chennai/pcb-scrap-buyers"
+        },
+        {
+          "icon": "solar",
+          "title": "Solar Panel Recycling",
+          "body": "Rooftop panels and inverters",
+          "pagePath": "/chennai/solar-panel-recycling"
+        }
+      ]
+    },
+    "industries": {
+      "title": "Sriperumbudur industries we clear e-waste for",
+      "intro": "Manufacturing plants, warehouses and the offices that support them retire equipment in volume. We collect it with the records an audit needs.",
+      "items": [
+        {
+          "icon": "banks",
+          "title": "Banks",
+          "body": "Branch PCs and drives, destroyed on record",
+          "pagePath": "/industries/banks"
+        },
+        {
+          "icon": "corporates",
+          "title": "Corporates",
+          "body": "Bulk laptops, desktops and office IT",
+          "pagePath": "/industries/corporates"
+        },
+        {
+          "icon": "telecom",
+          "title": "Telecom Industries",
+          "body": "Network gear, tower batteries and cable",
+          "pagePath": "/industries/telecom"
+        },
+        {
+          "icon": "government",
+          "title": "Government Offices",
+          "body": "Compliant disposal with audit documents",
+          "pagePath": "/industries/government"
+        },
+        {
+          "icon": "datacentres",
+          "title": "Data Centres",
+          "body": "Servers, storage, racks and UPS",
+          "pagePath": "/industries/data-centers"
+        },
+        {
+          "icon": "manufacturing",
+          "title": "Manufacturing",
+          "body": "Control panels, machines and cabling",
+          "pagePath": "/industries/manufacturing"
+        }
+      ],
+      "crossLinkLead": "Clearing a plant or office in bulk? See our",
+      "crossLinkLabel": "corporate e-waste recycling service",
+      "crossLinkHref": "/chennai/corporate-e-waste-recycling-service"
+    },
+    "certifications": {
+      "title": "A certified e-waste recycler for Sriperumbudur",
+      "intro": "Everything we collect in Sriperumbudur is handled by a TNPCB-authorised company, audited to three independent standards.",
+      "tnpcbNote": "Authorised e-waste collector, Tamil Nadu Pollution Control Board",
+      "iso14001Note": "Environmental management system",
+      "iso9001Note": "Quality management system",
+      "r2Note": "Responsible Recycling standard"
+    },
+    "branches": {
+      "title": "SKV branches serving Sriperumbudur",
+      "intro": "Sriperumbudur collections are planned from our Chennai branches, with the head office in Ambattur."
+    },
+    "features": [
+      {
+        "layout": "explainer",
+        "title": "E-waste collection across the Sriperumbudur industrial belt",
+        "intro": "The belt stretches from Sriperumbudur town to Oragadam and Irungattukottai. We collect from plants and offices across it.",
+        "body": "Not sure if your plant is covered? Send us the location and we'll confirm.",
+        "points": [
+          {
+            "title": "SIPCOT Sriperumbudur",
+            "icon": "warehouse",
+            "body": "Manufacturing units with machines, panels, cabling and IT to clear."
+          },
+          {
+            "title": "Oragadam",
+            "icon": "tools",
+            "body": "Industrial parks along the Oragadam corridor, including large plant clearances."
+          },
+          {
+            "title": "Irungattukottai",
+            "icon": "plug",
+            "body": "Factories and suppliers with electrical scrap, batteries and control gear."
+          },
+          {
+            "title": "Sriperumbudur town",
+            "icon": "building",
+            "body": "Offices, shops and homes with PCs, phones and appliances."
+          }
+        ]
+      }
+    ],
+    "findUsTitle": "Reviews from SKV customers",
+    "faq": {
+      "title": "Questions about e-waste recycling in Sriperumbudur",
+      "items": [
+        {
+          "question": "Does SKV have an office near Sriperumbudur?",
+          "answer": "No. Sriperumbudur collections are planned from our Chennai branches, with the head office in Ambattur. Our team and vehicles come to your plant."
+        },
+        {
+          "question": "Can a Sriperumbudur factory get certified e-waste disposal records from SKV?",
+          "answer": "Yes. After processing we issue a recycling certificate, and an asset list with serial numbers if your EHS or audit team needs it."
+        },
+        {
+          "question": "Which SKV certifications matter for a manufacturing plant in Sriperumbudur?",
+          "answer": "TNPCB authorisation, plus ISO 14001, ISO 9001:2015 and R2v3 certification. The certifications page explains what each covers."
+        },
+        {
+          "question": "How do I arrange a factory e-waste collection in Sriperumbudur?",
+          "answer": "Send the scrap list, quantities and plant location by phone, WhatsApp or the form. We plan a site survey, agree the rate and schedule the pickup."
+        },
+        {
+          "question": "Do you collect industrial e-waste from SIPCOT Sriperumbudur and Oragadam?",
+          "answer": "Yes. We collect from units in SIPCOT Sriperumbudur, the Oragadam corridor and Irungattukottai."
+        },
+        {
+          "question": "What industrial e-waste can SKV take from a Sriperumbudur plant?",
+          "answer": "Control panels, PCBs, cables, motor drives, UPS and inverter batteries, office PCs, servers and printers. Ask us about anything not listed."
+        },
+        {
+          "question": "Can you work with our gate pass and safety rules in Sriperumbudur?",
+          "answer": "Yes. Tell us your plant's entry, PPE and loading requirements when you book and we'll plan the visit around them."
+        },
+        {
+          "question": "Is factory e-waste scrap priced per kg in Sriperumbudur?",
+          "answer": "Usually per kg for mixed scrap and per item for equipment with resale value. The rate is agreed after inspection and before loading."
+        },
+        {
+          "question": "What happens to data in machine controllers and PCs collected in Sriperumbudur?",
+          "answer": "Storage is erased with software, degaussed or shredded before recycling, and the method is recorded for business collections."
+        },
+        {
+          "question": "Do homes in Sriperumbudur town get e-waste pickup too?",
+          "answer": "Yes. We also collect TVs, fridges, phones and laptops from homes and shops in Sriperumbudur town."
+        }
+      ]
+    },
+    "quote": {
+      "title": "Arrange e-waste collection in Sriperumbudur",
+      "intro": "Tell us what you'd like to recycle and your plant or locality. We'll confirm the rate and plan the collection."
+    },
+    "linkOtherPages": true
   }
 ]

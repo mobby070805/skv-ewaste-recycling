@@ -715,9 +715,6 @@ function WhyBand({ content: c }: Props) {
           </div>
           <div className="max-md:text-center">
             <p className="text-[clamp(1rem,0.93rem+0.3vw,1.1rem)] leading-[1.7] text-white/75">{c.why.intro}</p>
-            <a href="#quote" className={`${solidBtn} mt-6 max-lg:hidden`}>
-              {c.primaryCta} <Arrow />
-            </a>
           </div>
         </div>
         <ul className={`mt-12 grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:mt-16 ${n % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"} lg:gap-x-10`}>
@@ -739,7 +736,7 @@ function WhyBand({ content: c }: Props) {
             );
           })}
         </ul>
-        <div className="mt-10 text-center lg:hidden">
+        <div className="mt-12 flex justify-center lg:mt-14">
           <a href="#quote" className={solidBtn}>
             {c.primaryCta} <Arrow />
           </a>

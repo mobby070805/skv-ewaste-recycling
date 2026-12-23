@@ -49,6 +49,8 @@ const designs: Record<string, SectionDesigns> = {
   "e-waste-recycling-in-tambaram": { why: "band", steps: "line", offer: "split" },
   "e-waste-recycling-in-adyar": { why: "tiles", steps: "split", offer: "list" },
   "e-waste-recycling-in-perungudi": { why: "list", steps: "line", offer: "split" },
+  "e-waste-recycling-in-poonamallee": { why: "tiles", steps: "cards", offer: "split" },
+  "e-waste-recycling-in-sriperumbudur": { why: "band", steps: "split", offer: "grid" },
   // Industry pages (/industries/<slug>)
   banks: { why: "list", steps: "split", offer: "split" },
   corporates: { why: "band", steps: "cards", offer: "list" },
