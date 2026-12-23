@@ -395,7 +395,7 @@ function Breadcrumbs({ current, path }: { current: string; path: string }) {
   );
 }
 
-export async function ChennaiHero({ content: c }: Props) {
+export async function ChennaiHero({ content: c, flip = false }: Props & { flip?: boolean }) {
   const settings = await getSettings();
   return (
     <section aria-labelledby="pillar-heading" className="overflow-hidden bg-white">
@@ -403,7 +403,7 @@ export async function ChennaiHero({ content: c }: Props) {
         <Breadcrumbs current={c.breadcrumb} path={c.path} />
 
         <div className="mt-8 grid items-center gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-          <div className="min-w-0">
+          <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
             <h1
               id="pillar-heading"
               className={`${hero} text-[clamp(2.2rem,1.3rem+3.2vw,3.6rem)] leading-[1.06] font-bold tracking-[-0.03em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]`}

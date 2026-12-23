@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { AreaMap } from "@/components/chennai/AreaMap";
+import { locationDesign, type LocationDesign, type LocationSection } from "@/lib/location-designs";
 import { ChennaiBranches } from "@/components/chennai/ChennaiBranches";
 import { ChennaiFeature } from "@/components/chennai/ChennaiFeature";
 import { ChennaiQuote } from "@/components/chennai/ChennaiQuote";
@@ -220,6 +222,7 @@ export async function PillarBody({ content, live: livePaths }: { content: Pillar
   const settings = await getSettings();
   // A page set to link to no other pages (CMS: linkOtherPages off) gets no card, industry or area links.
   const live = content.linkOtherPages ? livePaths : noLinks;
+  const loc = locationDesign(content.path.split("/").pop() ?? "");
   return (
     <>
       <script
@@ -228,23 +231,29 @@ export async function PillarBody({ content, live: livePaths }: { content: Pillar
           __html: JSON.stringify(pillarJsonLd(content, settings)).replace(/</g, "\\u003c"),
         }}
       />
-      <ChennaiHero content={content} />
-      <ChennaiFigures />
-      <ChennaiWhy content={content} />
-      {/* Page sections written for this page only: the first after Why, the rest after the cards. */}
-      {content.features[0] && <ChennaiFeature feature={content.features[0]} index={0} />}
-      <ChennaiSteps content={content} />
-      <ChennaiCategories content={content} live={live} />
-      <ChennaiServices content={content} live={live} />
-      {content.features.slice(1).map((f, i) => (
-        <ChennaiFeature key={f.title} feature={f} index={i + 1} />
-      ))}
-      <ChennaiIndustries content={content} live={live} />
-      <ChennaiCertifications content={content} live={live} />
-      {content.branches && (
-        <ChennaiBranches title={content.branches.title} intro={content.branches.intro} branches={chennaiBranches(settings.offices)} />
+      {loc ? (
+        <LocationSections content={content} live={live} design={loc} offices={settings.offices} />
+      ) : (
+        <>
+        <ChennaiHero content={content} />
+        <ChennaiFigures />
+        <ChennaiWhy content={content} />
+        {/* Page sections written for this page only: the first after Why, the rest after the cards. */}
+        {content.features[0] && <ChennaiFeature feature={content.features[0]} index={0} />}
+        <ChennaiSteps content={content} />
+        <ChennaiCategories content={content} live={live} />
+        <ChennaiServices content={content} live={live} />
+        {content.features.slice(1).map((f, i) => (
+          <ChennaiFeature key={f.title} feature={f} index={i + 1} />
+        ))}
+        <ChennaiIndustries content={content} live={live} />
+        <ChennaiCertifications content={content} live={live} />
+        {content.branches && (
+          <ChennaiBranches title={content.branches.title} intro={content.branches.intro} branches={chennaiBranches(settings.offices)} />
+        )}
+        <FindUsOnline title={content.findUsTitle} />
+        </>
       )}
-      <FindUsOnline title={content.findUsTitle} />
       <ChennaiFaq content={content} />
       <ChennaiAreas live={live} current={content.path} />
       <ChennaiQuote content={content} />
@@ -268,5 +277,54 @@ export function PillarSkeleton() {
         <div className="aspect-[5/4] animate-pulse rounded-[1.5rem] bg-[#eef0ea]" />
       </div>
     </div>
+  );
+}
+
+/**
+ * Location pages: the same parts as a pillar page, in this page's own order,
+ * with the area map as its signature section in place of the first feature.
+ */
+function LocationSections({
+  content,
+  live,
+  design,
+  offices,
+}: {
+  content: PillarContent;
+  live: ReadonlySet<string>;
+  design: LocationDesign;
+  offices: Parameters<typeof chennaiBranches>[0];
+}) {
+  const [first, ...more] = content.features;
+  const parts: Record<LocationSection, ReactNode> = {
+    figures: <ChennaiFigures />,
+    why: <ChennaiWhy content={content} />,
+    map: first ? (
+      <AreaMap f={first} scene={design.scene} cta={content.primaryCta} dark={design.mapDark} mapRight={design.mapRight} />
+    ) : null,
+    steps: <ChennaiSteps content={content} />,
+    offer: (
+      <>
+        <ChennaiCategories content={content} live={live} />
+        <ChennaiServices content={content} live={live} />
+        {more.map((f, i) => (
+          <ChennaiFeature key={f.title} feature={f} index={i + 1} />
+        ))}
+      </>
+    ),
+    industries: <ChennaiIndustries content={content} live={live} />,
+    certifications: <ChennaiCertifications content={content} live={live} />,
+    branches: content.branches ? (
+      <ChennaiBranches title={content.branches.title} intro={content.branches.intro} branches={chennaiBranches(offices)} />
+    ) : null,
+    reviews: <FindUsOnline title={content.findUsTitle} />,
+  };
+  return (
+    <>
+      <ChennaiHero content={content} flip={design.heroFlip} />
+      {design.order.map((k) => (
+        <Fragment key={k}>{parts[k]}</Fragment>
+      ))}
+    </>
   );
 }
