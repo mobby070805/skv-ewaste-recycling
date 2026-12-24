@@ -254,7 +254,38 @@ function Block({ b, g }: { b: GuideBlock; g: Guide }) {
   }
 }
 
-export function PromoCard({ p }: { p: Guide["promo"] }) {
+/** The sidebar call to action. With `image`, it shows only the post's banner and the button. */
+export function PromoCard({
+  p,
+  image,
+}: {
+  p: Guide["promo"];
+  image?: { src: Guide["hero"]; unoptimized?: boolean };
+}) {
+  // With the post's banner: the banner and the button only (Devakar, 2026-12-24).
+  if (image) {
+    return (
+      <div className="overflow-hidden rounded-[1.1rem] border border-[#e6e3da] bg-white">
+        <Link href={p.cta.href} tabIndex={-1} aria-hidden="true" className="block">
+          <Image
+            src={image.src}
+            alt=""
+            unoptimized={image.unoptimized}
+            sizes="(min-width: 1024px) 312px, 100vw"
+            className="h-auto w-full"
+          />
+        </Link>
+        <div className="p-4">
+          <Link
+            href={p.cta.href}
+            className="flex h-12 items-center justify-center rounded-full bg-[#3d9f25] font-display text-[0.9rem] font-bold text-white transition-colors hover:bg-[#2f8a1b]"
+          >
+            {p.cta.label}
+          </Link>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="relative overflow-hidden rounded-[1.1rem] bg-[#01341c] p-6 text-white">
       <div
@@ -804,7 +835,7 @@ export async function GuideView({ g }: { g: Guide }) {
               </article>
 
               <div className="mt-12 space-y-8 lg:hidden">
-                <PromoCard p={g.promo} />
+                <PromoCard p={g.promo} image={{ src: g.hero, unoptimized: g.uploaded && cmsImagesUnoptimized }} />
                 <ShareLinks url={url} title={g.title} brand={settings.name} />
               </div>
             </div>
@@ -812,7 +843,7 @@ export async function GuideView({ g }: { g: Guide }) {
             <aside className="hidden lg:block">
               <div className="sticky top-28 space-y-5">
                 <GuideToc items={toc} />
-                <PromoCard p={g.promo} />
+                <PromoCard p={g.promo} image={{ src: g.hero, unoptimized: g.uploaded && cmsImagesUnoptimized }} />
                 <ShareLinks url={url} title={g.title} brand={settings.name} />
               </div>
             </aside>

@@ -389,7 +389,7 @@ export async function CmsArticleView({ params }: { params: Promise<{ slug: strin
               </article>
 
               <div className="mt-12 space-y-8 lg:hidden">
-                <PromoCard p={promo} />
+                <PromoCard p={promo} image={a.cover ? { src: { src: mediaUrl(a.cover.url), width: a.cover.width, height: a.cover.height }, unoptimized: cmsImagesUnoptimized } : undefined} />
                 <ShareLinks url={url} title={a.title} brand={settings.name} />
               </div>
             </div>
@@ -397,7 +397,7 @@ export async function CmsArticleView({ params }: { params: Promise<{ slug: strin
             <aside className="hidden lg:block">
               <div className="sticky top-28 space-y-5">
                 {toc.length > 0 && <GuideToc items={toc} />}
-                <PromoCard p={promo} />
+                <PromoCard p={promo} image={a.cover ? { src: { src: mediaUrl(a.cover.url), width: a.cover.width, height: a.cover.height }, unoptimized: cmsImagesUnoptimized } : undefined} />
                 <ShareLinks url={url} title={a.title} brand={settings.name} />
               </div>
             </aside>
