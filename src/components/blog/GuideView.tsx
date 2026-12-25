@@ -693,6 +693,8 @@ export function ExploreMore({ items }: { items: Guide["related"] }) {
 
 export async function GuideView({ g }: { g: Guide }) {
   const settings = await getSettings();
+  // A guide written in Tamil is marked as Tamil for browsers, screen readers and search engines.
+  const tamil = /[\u0b80-\u0bff]/.test(g.title);
   const url = `${site.url}/blog/${g.slug}`;
   const toc = [
     ...g.sections.map((s) => ({ id: s.id, title: s.title })),
@@ -734,7 +736,7 @@ export async function GuideView({ g }: { g: Guide }) {
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         articleSection: g.category,
         wordCount: words,
-        inLanguage: "en-IN",
+        inLanguage: tamil ? "ta-IN" : "en-IN",
       },
       {
         "@type": "BreadcrumbList",
@@ -767,7 +769,7 @@ export async function GuideView({ g }: { g: Guide }) {
   };
 
   return (
-    <>
+    <div lang={tamil ? "ta" : undefined}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -852,6 +854,6 @@ export async function GuideView({ g }: { g: Guide }) {
       </div>
 
       <ExploreMore items={g.related} />
-    </>
+    </div>
   );
 }
