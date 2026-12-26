@@ -1,0 +1,253 @@
+{
+ "corporate-e-waste-management-guide": {
+  "documentId": "dnbp41rk57fmqk2zz6yzt4g6",
+  "fields": {
+   "sections": [
+    {
+     "anchor": "why-is-e-waste-a-business-risk-for-companies",
+     "title": "Why is e-waste a business risk for companies?",
+     "body": "- **1,000 units is the line that matters:** A company that has used at least 1,000 listed items at any point in a financial year is a bulk consumer under the 2022 Rules.\n- **Bulk consumers can't use just any buyer:** Their e-waste may go only to a registered producer, refurbisher or recycler.\n- **Data is the bigger money risk:** Weak security safeguards for personal data can cost up to ₹250 crore under the Digital Personal Data Protection Act, 2023.\n- **2027 is the deadline year:** The data protection rules were notified on 14 November 2025 with 18 months for phased compliance, which runs to May 2027.\n- **One wiping method won't cover everything:** NIST says degaussing shouldn't be used on SSDs, so your policy needs a method for each type of media.\n\nE-waste is a business risk because a retired laptop is still three things at once: a regulated item, a store of company data and an asset on your books. Lose track of it and you can fail on all three.\n\nThe volume is growing too. India generated about 13.98 lakh tonnes of e-waste in 2024-25, up 11.5% from 12.54 lakh tonnes a year earlier, according to Central Pollution Control Board (CPCB) figures. Our guide to [what counts as e-waste](/blog/what-is-e-waste) covers the types.\n\n- **Legal risk:** The Rules let the CPCB set environmental compensation for any entity that breaks them, including one that aids or abets a violation.\n- **Data risk:** A drive sold with personal data on it can become a reportable breach. Failing to notify a breach carries a penalty of up to ₹200 crore.\n- **Audit risk:** Assets with no disposal record stay on the register, and nobody can say where they went."
+    },
+    {
+     "anchor": "is-your-company-a-bulk-consumer-under-the-e-waste-rules-2022",
+     "title": "Is your company a bulk consumer under the E-Waste Rules 2022?",
+     "body": "Your company is a bulk consumer if it used at least 1,000 units of equipment listed in Schedule I at any point in the financial year. The [E-Waste (Management) Rules, 2022](https://andamannicobar.gov.in/admin-pannel/pressupload/1780374771_The%20E-Waste%28Management%29%20Rules-2022.pdf) have applied since 1 April 2023 and also count e-retailers.\n\n**Units in use = people × listed items per person + shared equipment.** The count is of items, not tonnes, so offices reach it sooner than they expect. At four listed items per person, 250 people is already 1,000 units.\n\nRule 8 then sets one clear duty. E-waste must be handed over only to a registered producer, refurbisher or recycler.\n\n> **What this can't tell you:** The count alone doesn't settle every case, such as leased equipment or group companies. Ask your compliance adviser about those. Under 1,000 units, the same practice is still the safest one."
+    },
+    {
+     "anchor": "who-should-own-e-waste-inside-a-company",
+     "title": "Who should own e-waste inside a company?",
+     "body": "One person should own e-waste, usually the IT asset manager, with four teams each holding a defined task. Shared ownership without a name is how old laptops end up in a cupboard for years.\n\n| Team | What they do | Record they keep |\n| --- | --- | --- |\n| IT | Decides what to retire, removes devices from management, picks the wipe method | Asset register, wipe reports |\n| Admin or facilities | Stores items securely, books and supervises the pickup | Storage log, gate pass |\n| Finance | Approves the write-off and any sale value | Write-off entry, invoice |\n| Compliance or legal | Checks the partner's registration and the 1,000-unit count each year | Vendor file, annual count |\n\n> **Decision rule:** If a device holds data, it doesn't leave the building until IT has signed for it. Everything else can move on admin's approval."
+    },
+    {
+     "anchor": "what-should-a-corporate-e-waste-policy-include",
+     "title": "What should a corporate e-waste policy include?",
+     "body": "A corporate e-waste policy should say what it covers, who approves disposal, how data is destroyed, who may collect and which records are kept. One page is enough if people follow it.\n\nCopy this template and fill in the brackets:\n\n- **Scope:** This policy covers all electrical and electronic equipment owned by [company], at every site, including batteries, cables and storage media.\n- **Owner:** [Name, role] is responsible for this policy and reviews it every [12] months.\n- **Approval:** No device is sold, donated, scrapped or given to staff without written approval from [role].\n- **Data:** Every device with storage is wiped or destroyed by the method in our media table, and the result is recorded by serial number.\n- **Storage:** Retired items are kept in [locked location] and cleared at least every [quarter].\n- **Partner:** E-waste goes only to a registered producer, refurbisher or recycler. We check the registration before each contract.\n- **Records:** We keep the asset list, wipe reports, handover note and recycling certificate for [number] years."
+    },
+    {
+     "anchor": "how-do-you-set-up-corporate-e-waste-management-step-by-step",
+     "title": "How do you set up corporate e-waste management, step by step?",
+     "body": "Set it up in six steps, starting with a count of what you have. A single office can run the first cycle as one project, then repeat it on a schedule.\n\n1. **Count your equipment.** List every item by type and site. The total tells you whether you cross 1,000 units.\n\n2. **Name the owner and approve the policy.** Use the template above. You now have one person who can say yes or no to a disposal.\n\n3. **Tag what's retiring.** Record asset tag, serial number, storage type and condition. Each line is marked reuse, resale or recycle.\n\n4. **Destroy the data.** Match the method to the media, then file the report. Nothing without a report goes on the pickup list.\n\n5. **Book the collection.** Send the list to your partner and agree dates, sites and price. The handover note must match your list line by line.\n\n6. **Close the file.** Collect the certificates and remove the assets from your books. The job is finished when every serial number has an ending.\n\n**How often should you clear it?** Quarterly suits most offices, with an extra pickup after a laptop refresh or a move. The Rules cap storage at 180 days for manufacturers, producers, refurbishers and recyclers. That cap doesn't name bulk consumers, but it's a sensible outer limit to borrow."
+    },
+    {
+     "anchor": "which-data-destruction-method-does-each-device-need",
+     "title": "Which data destruction method does each device need?",
+     "body": "The method depends on the storage inside and on whether the device will be reused. [NIST SP 800-88 Rev. 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf), published in September 2025, sorts methods into three levels: Clear, Purge and Destroy.\n\n**Clear** guards against simple recovery. **Purge** defeats laboratory recovery and may leave the media usable. **Destroy** leaves it unusable.\n\n| Media | If it will be reused | If it's being retired |\n| --- | --- | --- |\n| Hard disk (HDD) | Certified erasure | Degaussing or shredding |\n| SSD or flash | Certified erasure that supports SSDs | Physical destruction, never degaussing |\n| Backup tape | Rarely worth reusing | Degaussing or shredding |\n| Phone or tablet | Sign out, then factory reset | Physical destruction |\n\nIn Chennai we offer [Blancco erasure](/chennai/blancco-data-erasure), [hard disk degaussing](/chennai/hard-disk-degaussing-service), [drive shredding](/chennai/hard-disk-shredding) and [SSD destruction](/chennai/ssd-media-destruction).\n\nNIST warns that overwriting is unreliable on flash, because the drive holds spare cells the computer can't reach. It also doesn't class degaussing as an approved Destroy technique, so shred drives when your policy says \"destroy\".\n\nThe cost of getting this wrong is set out in the [government's note on the data protection rules](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf): up to ₹250 crore for failing to keep reasonable security safeguards."
+    },
+    {
+     "anchor": "how-do-you-choose-a-certified-e-waste-partner",
+     "title": "How do you choose a certified e-waste partner?",
+     "body": "Choose a partner by checking documents before price. Ask for these before you sign, and walk away if the first one is missing:\n\n- **Registration and authorisation:** State pollution control board authorisation, plus the CPCB registration of the recycler or refurbisher where your equipment ends up.\n- **Data proof:** A sample erasure report showing serial number, method, tool and date.\n- **Standards:** Current certificates such as R2v3 and ISO 14001. Check the name, scope and expiry date.\n- **Handover trail:** A named contact, a signed collection note and a certificate that lists your items.\n- **Clear pricing:** A written rate agreed before loading, not after the truck has left.\n\nA high scrap price with no paperwork isn't a better deal. It moves the risk to you."
+    },
+    {
+     "anchor": "which-records-do-e-waste-auditors-ask-for",
+     "title": "Which records do e-waste auditors ask for?",
+     "body": "Auditors ask for a trail that links each asset from purchase to final disposal. Keep five documents together for every pickup:\n\n1. **Asset list** with tags and serial numbers.\n\n2. **Data destruction reports.** NIST's sample certificate records the make, model, serial number, method, tool and who verified it.\n\n3. **Signed handover note** with date, site and quantities.\n\n4. **Recycling certificate** from the partner.\n\n5. **Partner's registration copies**, valid on the date of pickup.\n\nA simple asset register needs one row per device:\n\n| Asset tag | Type | Storage | Decision | Data method | Certificate no. |\n| --- | --- | --- | --- | --- | --- |\n| [LT-001] | Laptop | SSD | Resale | Certified erasure | [number] |\n| [SV-014] | Server | HDD | Recycle | Shredding | [number] |"
+    },
+    {
+     "anchor": "example-a-300-person-office-planning-its-first-clear-out",
+     "title": "Example: a 300-person office planning its first clear-out",
+     "body": "This is an illustrative example, not an SKV client. A Chennai company has 300 staff, each with a laptop, a monitor, a desk phone and a printer share that averages 0.1 per person.\n\n- **Unit count:** 300 × 3 = 900, plus 30 printers = 930 units. With 80 servers and network devices, the total is 1,010.\n- **Result:** It crosses 1,000, so it treats itself as a bulk consumer and uses only registered handlers.\n- **First pickup:** It retires 120 laptops. The 70 that still work are erased for resale, and the 50 dead ones have their SSDs removed and destroyed.\n- **Paperwork:** 120 serial numbers in, 120 data records out. If the two don't match, the file stays open."
+    },
+    {
+     "anchor": "how-can-skv-help-with-corporate-e-waste-in-chennai",
+     "title": "How can SKV help with corporate e-waste in Chennai?",
+     "body": "SKV E-Waste Recycling collects from offices across Chennai and handles data, removal and paperwork as one job. Our [corporate e-waste recycling service](/chennai/corporate-e-waste-recycling-service) starts with your asset list and gives you one coordinator for every site.\n\n- **Data:** Blancco erasure with a report per device, or degaussing and shredding for retired drives.\n- **Reuse value:** Working machines can go through buyback in our [IT asset disposition service](/chennai/it-asset-disposition).\n- **Records:** A [recycling certificate](/chennai/e-waste-recycling-certificate) with every pickup, listed by asset tag or serial number if you ask first.\n- **Credentials:** TNPCB authorisation, R2v3, ISO 14001 and ISO 9001:2015, all on our [certifications page](/certifications).\n\n{{steps}}"
+    },
+    {
+     "anchor": "conclusion",
+     "title": "Conclusion",
+     "body": "Corporate e-waste management comes down to a name, a list and a trail. Count your units, adopt the one-page policy and match every serial number to a data record before May 2027 arrives.\n\nIf you have equipment waiting now, start with the asset list. You can then request a pickup or read [where to recycle old electronics](/blog/where-to-recycle-old-electronics)."
+    }
+   ]
+  }
+ },
+ "what-is-e-waste": {
+  "documentId": "u5zc9u11pdqj4hf2149jefss",
+  "fields": {
+   "related": [
+    {
+     "tag": "Chennai service",
+     "title": "E-Waste Recycling in Chennai",
+     "body": "Doorstep collection of every type of e-waste, with a recycling certificate.",
+     "href": "/chennai/e-waste-recycling-service"
+    },
+    {
+     "tag": "Guides",
+     "title": "Where to Recycle Old Electronics",
+     "body": "Every safe route, compared, and how to prepare devices first.",
+     "href": "/blog/where-to-recycle-old-electronics"
+    },
+    {
+     "tag": "Company",
+     "title": "SKV's Certifications",
+     "body": "TNPCB authorisation, ISO 14001, ISO 9001:2015 and R2v3 explained.",
+     "href": "/certifications"
+    }
+   ]
+  }
+ },
+ "gold-recovery-from-e-waste": {
+  "documentId": "wwxfcudzq7us0l93prhh9w3j",
+  "fields": {
+   "related": [
+    {
+     "tag": "Chennai service",
+     "title": "PCB Scrap Buyers in Chennai",
+     "body": "Circuit boards sorted by grade and sent on for metal recovery.",
+     "href": "/chennai/pcb-scrap-buyers"
+    },
+    {
+     "tag": "Guides",
+     "title": "Where to Recycle Old Electronics",
+     "body": "Every safe route, compared, and how to prepare devices first.",
+     "href": "/blog/where-to-recycle-old-electronics"
+    },
+    {
+     "tag": "Company",
+     "title": "SKV's Certifications",
+     "body": "TNPCB authorisation, ISO 14001, ISO 9001:2015 and R2v3 explained.",
+     "href": "/certifications"
+    }
+   ]
+  }
+ },
+ "e-waste-in-tamil": {
+  "documentId": "hniu4syz09l853ypbgjerp7n",
+  "fields": {
+   "sections": [
+    {
+     "anchor": "minnanu-kazhivu-meaning",
+     "title": "மின்னணு கழிவு என்பதன் எளிய பொருள் என்ன?",
+     "body": "- **உலக அளவு:** 2022-ல் உலகம் முழுவதும் 6.2 கோடி டன் மின்னணு கழிவு உருவானது.\n- **முறையான மறுசுழற்சி குறைவு:** அதில் 22.3% மட்டுமே முறையாகச் சேகரித்து மறுசுழற்சி செய்யப்பட்டதாகப் பதிவாகியுள்ளது.\n- **இந்திய அளவு:** 2024-25-ல் இந்தியாவில் சுமார் 13.98 லட்சம் டன் உருவானது. இது முந்தைய ஆண்டைவிட 11.5% அதிகம்.\n- **உடல்நல ஆபத்து:** தவறான முறையில் பிரித்தால் 1,000 வகை வரை வேதிப்பொருட்கள் வெளியாகலாம் என்கிறது WHO.\n- **நீங்கள் செய்ய வேண்டியது:** குப்பைத் தொட்டியில் போடாமல், அங்கீகாரம் பெற்ற நிறுவனத்திடம் கொடுங்கள்.\n\nமின்சாரத்தில் அல்லது பேட்டரியில் இயங்கிய ஒரு பொருள் இனி வேண்டாம் என்று நீங்கள் முடிவு செய்தால், அது மின்னணு கழிவு. அது உடைந்திருக்க வேண்டும் என்ற அவசியம் இல்லை. வேலை செய்யும் பழைய போனும் தூக்கி எறியப்பட்டால் கழிவுதான்.\n\nஆங்கிலத்தில் இதை E-Waste அல்லது Electronic Waste என்பார்கள். தமிழில் மின்னணுக் கழிவு, மின் கழிவு, மின்னணுக் குப்பை என்ற சொற்களும் வழக்கத்தில் உள்ளன.\n\n> **எளிய சோதனை:** பிளக் இருக்கிறதா? பேட்டரி இருக்கிறதா? சர்க்யூட் போர்டு இருக்கிறதா? ஒன்றுக்கு \"ஆம்\" என்றாலும் அதைச் சாதாரண குப்பையில் போடாதீர்கள்."
+    },
+    {
+     "anchor": "types-of-e-waste",
+     "title": "மின்னணு கழிவின் வகைகள் யாவை?",
+     "body": "வீடுகளிலும் அலுவலகங்களிலும் சேரும் மின்னணு கழிவை ஆறு வகைகளாகப் பிரிக்கலாம். இந்தியாவின் மின்னணு கழிவு மேலாண்மை விதிகள் 2022, மொத்தம் 106 வகை சாதனங்களைப் பட்டியலிடுகிறது.\n\n| வகை | உதாரணங்கள் | கவனிக்க வேண்டியது |\n| --- | --- | --- |\n| கணினி, அலுவலக சாதனங்கள் | லேப்டாப், கணினி, பிரிண்டர் | உள்ளே இருக்கும் தகவல்களை அழிக்க வேண்டும் |\n| மொபைல், சிறு சாதனங்கள் | போன், டேப்லெட், சார்ஜர் | கணக்குகளிலிருந்து வெளியேற வேண்டும் |\n| திரைகள் | LED, LCD, பழைய CRT டிவி | கண்ணாடி உடையக்கூடாது; CRT-ல் ஈயம் உள்ளது |\n| குளிரூட்டும் சாதனங்கள் | ஃப்ரிட்ஜ், ஏசி | உள்ளே உள்ள வாயுவைப் பாதுகாப்பாக எடுக்க வேண்டும் |\n| வீட்டு உபயோகப் பொருட்கள் | வாஷிங் மெஷின், மிக்ஸி | எடை அதிகம்; தூக்க உதவி தேவை |\n| பேட்டரி, ஒயர், சோலார் | யுபிஎஸ் பேட்டரி, கேபிள், சோலார் பேனல் | பேட்டரிகளைத் தனியாக வைக்க வேண்டும் |\n\nஒவ்வொரு வகையையும் ஆங்கிலத்தில் விரிவாகப் படிக்க, எங்கள் [What Is E-Waste வழிகாட்டியை](/blog/what-is-e-waste) பாருங்கள்."
+    },
+    {
+     "anchor": "why-e-waste-is-harmful",
+     "title": "மின்னணு கழிவு ஏன் ஆபத்தானது?",
+     "body": "மின்னணு சாதனங்களுக்குள் ஈயம், பாதரசம் போன்ற நச்சுப் பொருட்கள் இருப்பதால் அவை ஆபத்தானவை. சாதனம் முழுதாக இருக்கும்போது பெரிய சிக்கல் இல்லை. அதை உடைக்கும்போதும் எரிக்கும்போதும்தான் அவை வெளியே வருகின்றன.\n\n**உடல்நல பாதிப்புகள்:** [உலக சுகாதார நிறுவனத்தின்](https://www.who.int/news-room/fact-sheets/detail/electronic-waste-%28e-waste%29) தகவல்படி, குழந்தைகளும் கர்ப்பிணிகளும் அதிகம் பாதிக்கப்படக் கூடியவர்கள்.\n\n- ஈயமும் பாதரசமும் குழந்தைகளின் நரம்பு மண்டல வளர்ச்சியைப் பாதிக்கலாம்.\n- நுரையீரல் செயல்பாடு குறையலாம்; ஆஸ்துமா அதிகரிக்கலாம்.\n- குறைப்பிரசவம், குழந்தை இறந்து பிறத்தல் போன்றவற்றுடனும் தொடர்பு இருக்கலாம்.\n\n**சுற்றுச்சூழல் பாதிப்புகள்:** ஒயர்களைத் திறந்தவெளியில் எரித்தால் நச்சுப் புகை காற்றில் கலக்கிறது. உடைந்த பாகங்களைக் குப்பை மேட்டில் கொட்டினால், நச்சு உலோகங்கள் மண்ணிலும் நிலத்தடி நீரிலும் கலக்கலாம்.\n\n> **ஒரு தெளிவு:** உங்கள் வீட்டு அலமாரியில் இருக்கும் பழைய போன் உடனே நோயை உண்டாக்காது. மேலே சொன்ன ஆபத்துகள், முறையற்ற விதத்தில் உடைப்பது, எரிப்பது, அமிலம் பயன்படுத்துவது ஆகியவற்றால் வருபவை."
+    },
+    {
+     "anchor": "e-waste-in-india",
+     "title": "இந்தியாவில் எவ்வளவு மின்னணு கழிவு உருவாகிறது?",
+     "body": "2024-25 நிதியாண்டில் இந்தியாவில் 13,97,955 டன் மின்னணு கழிவு உருவானதாக [மத்திய அரசு நாடாளுமன்றத்தில்](https://pib.gov.in/PressReleasePage.aspx?PRID=2155124) தெரிவித்துள்ளது. 2023-24-ல் இது 12,54,286 டன். ஒரே ஆண்டில் சுமார் 11.5% உயர்வு.\n\nஉலக அளவில் நிலைமை இன்னும் கவலை தருகிறது. [Global E-waste Monitor 2024](https://www.itu.int/en/mediacentre/Pages/PR-2024-03-20-e-waste-recycling.aspx) அறிக்கையின்படி, 2030-ல் மொத்த அளவு 8.2 கோடி டன்னாக உயரும். முறையான மறுசுழற்சி 22.3%-லிருந்து 20%-ஆகக் குறையலாம்.\n\nஇதில் பணமும் வீணாகிறது. 2022-ன் மின்னணு கழிவில் இருந்த உலோகங்களின் மதிப்பு 9,100 கோடி அமெரிக்க டாலர். இதில் தங்கம், செம்பு, இரும்பு ஆகியவையும் அடங்கும்.\n\n> **இந்த எண்களின் வரம்பு:** இவை அரசு மற்றும் ஐ.நா. கணக்கீடுகள். வீடுகளில் சும்மா கிடக்கும் பழைய சாதனங்கள் இவற்றில் முழுமையாகச் சேராமல் இருக்கலாம். தமிழ்நாட்டுக்கான தனி எண்ணிக்கை இந்தத் தகவல்களில் இல்லை."
+    },
+    {
+     "anchor": "how-to-dispose-e-waste",
+     "title": "வீட்டில் உள்ள பழைய மின்னணு பொருட்களை எப்படி அகற்றுவது?",
+     "body": "ஐந்து எளிய படிகளில் பாதுகாப்பாக அகற்றலாம். இதற்குச் சிறப்புக் கருவி எதுவும் தேவையில்லை.\n\n1. **ஒரே இடத்தில் சேருங்கள்.** அலமாரி, பரண், மேசை டிராயர் எல்லாவற்றையும் பாருங்கள். என்னென்ன இருக்கிறது என்ற பட்டியல் கிடைக்கும்.\n\n2. **பயன்படுமா என்று முடிவு செய்யுங்கள்.** வேலை செய்யும் பொருளை விற்கலாம் அல்லது கொடுக்கலாம். மற்றவை மறுசுழற்சிக்குப் போகும்.\n\n3. **தகவல்களை அழியுங்கள்.** படங்களை நகலெடுத்து, கணக்குகளிலிருந்து வெளியேறி, போனை factory reset செய்யுங்கள். உங்கள் தகவல் வேறு கைக்குப் போகாது.\n\n4. **பேட்டரிகளைத் தனியாக வையுங்கள்.** வீங்கிய பேட்டரியை அழுத்தவோ துளைக்கவோ கூடாது. தீ விபத்து அபாயம் குறையும்.\n\n5. **அங்கீகாரம் பெற்றவரிடம் கொடுங்கள்.** விலையை முன்கூட்டியே பேசி, சான்றிதழ் கேட்டு வாங்குங்கள். உங்கள் பொருள் எங்கே போனது என்பதற்கு அது ஆதாரம்.\n\n> **செய்யக்கூடாதவை:** ஒயர்களை எரிக்காதீர்கள். பழைய டிவியைத் திறக்காதீர்கள். தங்கம் எடுக்க அமிலம் பயன்படுத்தாதீர்கள்."
+    },
+    {
+     "anchor": "example",
+     "title": "உதாரணம்: ஒரு வீட்டில் சேர்ந்த மின்னணு கழிவு",
+     "body": "இது விளக்கத்துக்கான கற்பனை உதாரணம். தாம்பரத்தில் ஒரு குடும்பம் வீடு மாறுகிறது. பரணில் 12 பழைய பொருட்கள் இருக்கின்றன.\n\n| பொருள் | எண்ணிக்கை | முடிவு |\n| --- | --- | --- |\n| வேலை செய்யும் லேப்டாப் | 1 | தகவலை அழித்து விற்பனை |\n| பழைய போன்கள் | 3 | reset செய்து மறுசுழற்சி |\n| CRT டிவி | 1 | திறக்காமல் அப்படியே pickup |\n| சார்ஜர், ஒயர்கள் | 6 | ஒரே பையில் மறுசுழற்சி |\n| இன்வெர்ட்டர் பேட்டரி | 1 | தனியாக, நிமிர்த்தி வைத்து pickup |\n\n12 பொருட்களில் 1 மட்டுமே மீண்டும் பயன்படும். மீதி 11 பொருட்களும் ஒரே pickup-ல் போய்விடும்."
+    },
+    {
+     "anchor": "where-to-give-e-waste-in-chennai",
+     "title": "சென்னையில் மின்னணு கழிவை எங்கே கொடுக்கலாம்?",
+     "body": "சென்னையில் SKV E-Waste Recycling உங்கள் வீட்டுக்கே வந்து மின்னணு கழிவை எடுத்துச் செல்கிறது. தமிழ்நாடு மாசு கட்டுப்பாட்டு வாரியத்தின் (TNPCB) [அங்கீகாரம்](/certifications) எங்களிடம் உள்ளது.\n\n- **இலவச ஆய்வு:** நேரிலோ புகைப்படம் மூலமோ பார்த்து, எடுக்கும் முன்பே விலையைச் சொல்கிறோம்.\n- **எல்லா வகையும்:** [லேப்டாப்](/chennai/laptop-scrap-buyers), [மொபைல்](/chennai/mobile-scrap-buyers), [டிவி](/chennai/tv-recycling), [பேட்டரி](/chennai/battery-recycling), [ஏசி](/chennai/ac-recycling) என அனைத்தையும் எடுக்கிறோம்.\n- **சான்றிதழ்:** ஒவ்வொரு pickup-க்கும் மறுசுழற்சி சான்றிதழ் தருகிறோம்.\n\nதாம்பரம், அடையாறு, பெருங்குடி, பூந்தமல்லி, அம்பத்தூர், ஸ்ரீபெரும்புதூர் உட்பட சென்னை முழுவதும் வருகிறோம். முழு விவரங்களுக்கு [சென்னையில் மின்னணு கழிவு மறுசுழற்சி](/chennai/e-waste-recycling-service) பக்கத்தைப் பாருங்கள்.\n\n{{steps}}"
+    },
+    {
+     "anchor": "conclusion",
+     "title": "முடிவுரை",
+     "body": "மின்னணு கழிவு என்பது வெறும் குப்பை அல்ல. அதில் நச்சும் இருக்கிறது, மதிப்புள்ள உலோகமும் இருக்கிறது. உலகில் 22.3% மட்டுமே முறையாக மறுசுழற்சி ஆகிறது. உங்கள் வீட்டுப் பங்கை இன்றே சரியாகச் செய்யலாம்.\n\nபட்டியல் போடுங்கள், தகவலை அழியுங்கள், [pickup பதிவு செய்யுங்கள்](/chennai/e-waste-recycling-service#quote). மற்ற வழிகளை ஒப்பிட, [எங்கே கொடுக்கலாம்](/blog/where-to-recycle-old-electronics) என்ற ஆங்கில வழிகாட்டியைப் படியுங்கள்."
+    }
+   ],
+   "related": [
+    {
+     "tag": "சென்னை சேவை",
+     "title": "சென்னையில் மின்னணு கழிவு மறுசுழற்சி",
+     "body": "வீட்டுக்கே வந்து எடுத்து, மறுசுழற்சி சான்றிதழ் தருகிறோம்.",
+     "href": "/chennai/e-waste-recycling-service"
+    },
+    {
+     "tag": "Guides",
+     "title": "What Is E-Waste?",
+     "body": "வகைகள், உதாரணங்கள் மற்றும் புள்ளிவிவரங்கள் ஆங்கிலத்தில்.",
+     "href": "/blog/what-is-e-waste"
+    },
+    {
+     "tag": "Guides",
+     "title": "Where to Recycle Old Electronics",
+     "body": "சென்னையில் உள்ள எல்லா வழிகளும் ஒப்பீட்டுடன், ஆங்கிலத்தில்.",
+     "href": "/blog/where-to-recycle-old-electronics"
+    }
+   ]
+  }
+ },
+ "crt-tv-disposal": {
+  "documentId": "zio2dofs80so52xn6f400ck9",
+  "fields": {
+   "sections": [
+    {
+     "anchor": "what-is-a-crt-and-how-do-you-know-you-have-one",
+     "title": "What is a CRT, and how do you know you have one?",
+     "body": "- **Glass is most of the weight:** About 60% of a CRT display is glass, according to the WEEE Forum.\n- **The lead is in kilograms, not traces:** Published estimates run from 1-1.5 kg per display up to 4 kg.\n- **The voltage is extreme:** A 27-inch colour set works at around 27,000 volts, and some of that can stay after you unplug it.\n- **Chennai still has plenty:** The Corporation's October 2026 e-waste drive took in 361 televisions, about 28% of everything collected.\n- **Whole is safe, broken isn't:** An intact tube keeps its lead locked in the glass. The aim is to keep it that way.\n\nA CRT is the deep glass tube that makes the picture in older TVs and computer monitors. If your set is almost as deep as it is wide, bulges at the back and takes two people to lift, it's a CRT.\n\nLED and LCD sets are flat and light. They're e-waste too, but they don't have the leaded tube. Our guide on [how to dispose of old TV sets](/blog/how-to-dispose-old-tv) covers those and compares selling, exchange and recycling.\n\n| Check | CRT TV or monitor | LED or LCD |\n| --- | --- | --- |\n| Depth | Deep, with a bulge at the back | A few centimetres |\n| Screen | Thick glass, often curved | Thin, slightly soft panel |\n| Weight | Heavy, most of it at the front | One person can usually lift it |\n| Main hazard | Leaded glass, vacuum, stored charge | Cracked panel, circuit boards |\n| Route | Authorised recycler, kept whole | Sell, exchange or recycle |"
+    },
+    {
+     "anchor": "why-does-crt-glass-contain-lead",
+     "title": "Why does CRT glass contain lead?",
+     "body": "CRT glass contains lead because it blocks the X-rays the tube makes while it's running. It protected viewers for decades. It becomes a problem only when the set is thrown away.\n\nThe lead isn't spread evenly. The [WEEE Forum's paper on CRT glass](https://weee-forum.org/wp-content/uploads/2019/06/CRT-glass_Issue-paper_Final.pdf) splits the tube into two main parts:\n\n- **Panel glass:** The front you look at, about 65% of the glass. Most European countries treat it as non-hazardous.\n- **Funnel glass:** The cone behind it, about 35% of the glass. This is the leaded part, and it's treated as hazardous.\n\n**How much lead is that?** The same paper cites an estimate of 1 to 1.5 kg per display from Empa, the Swiss materials institute. The Indian group Toxics Link puts it at up to 4 kg.\n\n**What these numbers can't tell you:** They're estimates for different sizes and ages of set, so nobody can read the exact figure off your TV. Treat every CRT as leaded.\n\nThe [US EPA](https://epa.gov/hw/cathode-ray-tubes-crts-0) takes the same line. It classes CRTs marked for disposal as hazardous waste because of the lead in the funnel glass."
+    },
+    {
+     "anchor": "what-happens-if-you-break-a-crt-tv-at-home",
+     "title": "What happens if you break a CRT TV at home?",
+     "body": "Breaking a CRT can throw glass, release dust that contains lead and phosphor, and expose parts that still hold a charge. That's three separate risks, and only one of them is visible.\n\n- **Implosion:** The tube is under vacuum. Air presses on the front of a 27-inch tube with a force of about 800 pounds (roughly 360 kg), says the repair site iFixit. If the glass fails, it collapses inwards and pieces fly.\n- **Shock:** The working voltage is roughly 1,000 volts for each inch of screen. Unplugging doesn't clear it at once, so the back cover should stay on.\n- **Dust:** The inside of the screen has a phosphor coating, and India's e-waste guidelines list lead and phosphors among a CRT's hazardous contents. Children are most at risk from lead dust.\n\nStreet scrap dealers often want only the copper and the boards. The glass has little value to them, so it's the part most likely to be left behind on a roadside or an empty plot.\n\n**If one has already broken:** Keep children and pets out and open a window.\n\nWear thick gloves and shoes. Pick up the large pieces, then wipe up the dust with damp paper. Don't sweep it dry or use a vacuum cleaner. Seal everything in a strong box, label it and tell the recycler."
+    },
+    {
+     "anchor": "how-do-you-dispose-of-a-crt-tv-safely-step-by-step",
+     "title": "How do you dispose of a CRT TV safely, step by step?",
+     "body": "Dispose of a CRT TV in five steps, and leave the back cover on through all of them. The job is mostly about moving it without a drop.\n\n1. **Unplug it and let it stand.** Leave it for at least a day. That lowers the charge inside, but it doesn't make the set safe to open.\n\n2. **Decide the route.** A dead CRT goes to an authorised recycler. A working one can be offered to someone who wants it, though few people do.\n\n3. **Take a photo and measure the screen.** Send both to the collector with your floor number and whether there's a lift. They now know how many people to bring.\n\n4. **Clear the path.** Move rugs, toys and cables. Let the crew carry the set, with the screen facing the body and nobody holding the narrow neck at the back.\n\n5. **Get the paperwork.** Ask for a recycling certificate or receipt that names the item. The job is finished when you have it.\n\n**Decision rule:** If you'd need a second person to lift it, don't lift it. Book a pickup and leave the set where it is."
+    },
+    {
+     "anchor": "how-should-you-store-a-crt-until-its-collected",
+     "title": "How should you store a CRT until it's collected?",
+     "body": "Store a CRT indoors, upright and on the floor, with the screen facing a wall. A set on a high shelf or an open balcony is one knock or one monsoon away from breaking.\n\nUse this checklist while you wait:\n\n- **Low:** On the floor, not on a cupboard or a stack of boxes.\n- **Dry:** Away from rain, leaks and washing areas.\n- **Covered:** A blanket or cardboard over the screen.\n- **Closed:** Back cover on, all screws in, cable tied up.\n- **Clear:** Nothing on top, and out of children's reach."
+    },
+    {
+     "anchor": "how-is-crt-glass-recycled",
+     "title": "How is CRT glass recycled?",
+     "body": "CRT glass is recycled by separating the leaded funnel from the front panel, cleaning each part and sending them to different outlets. It has to be done in a proper plant, not a yard.\n\nThe Central Pollution Control Board's 2008 e-waste guidelines describe the main stages. The tube is taken out of its casing, the two kinds of glass are split where they join, and the phosphor coating is removed under strong suction with a filter to catch the dust.\n\nThe metals, boards, copper and plastic casing go to their own recyclers. Our guide to [gold recovery from e-waste](/blog/gold-recovery-from-e-waste) explains what happens to the boards.\n\nGlass is the hard part. New tubes used to be made from old ones, and that demand has gone. The WEEE Forum says few specialist plants are left even in Europe. That's one reason a CRT earns less than its weight suggests."
+    },
+    {
+     "anchor": "example-clearing-two-old-sets-from-a-chennai-home",
+     "title": "Example: clearing two old sets from a Chennai home",
+     "body": "This is an illustrative example, not a real customer. A family in Tambaram has a 21-inch CRT TV in a first-floor storeroom and a 17-inch CRT monitor under a desk.\n\n- **Voltage check:** At about 1,000 volts an inch, the TV worked at around 21,000 volts. They leave both covers on.\n- **Lead check:** At 1 to 1.5 kg each, the two sets could hold 2 to 3 kg of lead between them.\n- **Plan:** They unplug both, wait a day, send two photos and mention the stairs.\n- **Result:** One visit, two sets carried out whole and one certificate that lists both.\n\nA scrap dealer had offered to take only the copper. That would have left them with two broken tubes and the glass to deal with."
+    },
+    {
+     "anchor": "how-can-skv-help-with-crt-tv-disposal-in-chennai",
+     "title": "How can SKV help with CRT TV disposal in Chennai?",
+     "body": "SKV collects CRT TVs from homes, shops and offices across Chennai and carries them out whole. Our [old TV pickup service](/chennai/tv-recycling) keeps the leaded tube glass apart and sends it only to authorised recycling.\n\n- **Lifting:** Our team does it, stairs included, so you don't need to find helpers.\n- **Price:** We agree any amount before the set is moved. A CRT usually fetches less than an LED set, and we'll tell you that at the start.\n- **Monitors:** Old CRT monitors can go with your [computer scrap](/chennai/computer-scrap-buyers).\n- **Paperwork:** You get a [recycling certificate](/chennai/e-waste-recycling-certificate) for the pickup.\n\n{{steps}}"
+    },
+    {
+     "anchor": "conclusion",
+     "title": "Conclusion",
+     "body": "CRT TV disposal is simple if the set stays in one piece. Leave the cover on, let it stand unplugged for a day and have an authorised recycler carry it out. The lead stays in the glass, and the glass stays out of the street.\n\nClearing other things as well? Read [where to recycle old electronics](/blog/where-to-recycle-old-electronics) or see [SKV's certifications](/certifications)."
+    }
+   ],
+   "related": [
+    {
+     "tag": "Chennai service",
+     "title": "Old TV Buyers in Chennai",
+     "body": "LED, LCD and CRT sets collected from your door, working or not.",
+     "href": "/chennai/tv-recycling"
+    },
+    {
+     "tag": "Guides",
+     "title": "How to Dispose of Old TV Sets Safely",
+     "body": "Sell, exchange or recycle an LED, LCD or CRT TV in Chennai.",
+     "href": "/blog/how-to-dispose-old-tv"
+    },
+    {
+     "tag": "Guides",
+     "title": "Where to Recycle Old Electronics",
+     "body": "Every safe route, compared, and how to prepare devices first.",
+     "href": "/blog/where-to-recycle-old-electronics"
+    }
+   ]
+  }
+ }
+}
