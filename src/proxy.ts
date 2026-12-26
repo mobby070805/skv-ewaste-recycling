@@ -39,6 +39,9 @@ const oldPages: Record<string, string> = {
   "/chennai/e-waste-recycling-perungudi": "/chennai/e-waste-recycling-in-perungudi",
   "/chennai/e-waste-recycling-poonamallee": "/chennai/e-waste-recycling-in-poonamallee",
   "/chennai/e-waste-recycling-sriperumbudur": "/chennai/e-waste-recycling-in-sriperumbudur",
+  // Blog guides are no longer aimed at one city (26 Dec 2026).
+  "/blog/where-to-recycle-batteries-chennai": "/blog/where-to-recycle-batteries",
+  "/blog/where-to-recycle-old-electronics-chennai": "/blog/where-to-recycle-old-electronics",
 };
 
 /**
