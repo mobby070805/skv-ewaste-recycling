@@ -6,7 +6,8 @@ import r2 from "@/assets/images/cert-r2.webp";
 import tnpcb from "@/assets/images/cert-tnpcb.webp";
 import logo from "@/assets/images/skv-logo.webp";
 import { HeroDevicesEdges, HeroDevicesRow, HeroDevicesScatter } from "@/components/landing/HeroDevicesArt";
-import { LandingFloaters, LandingHeaderShadow } from "@/components/landing/LandingClient";
+import { HeroScene } from "@/components/landing/HeroScene";
+import { LandingContactBar, LandingHeaderShadow, LandingTracking } from "@/components/landing/LandingClient";
 import { QuoteDialog } from "@/components/landing/QuoteDialog";
 import {
   AcIcon,
@@ -50,6 +51,7 @@ import {
   UsersIcon,
   WarehouseIcon,
   WasherIcon,
+  WhatsAppIcon,
 } from "@/components/ui/Icons";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { MobileLabel } from "@/components/ui/MobileLabel";
@@ -139,20 +141,25 @@ const frame = "mx-auto w-full max-w-[76rem] px-5 sm:px-8";
 const heroFont = "font-[family-name:var(--font-hero)]";
 const h2 = "font-display text-[clamp(1.7rem,1.15rem+2vw,2.6rem)] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance";
 const lede = "mt-3 text-[1rem] leading-[1.65] text-[#4a4a4a] sm:text-[1.06rem]";
+/** Amber is kept for the quote buttons alone, so the one action that matters stands out from the green page. */
 const cta =
-  `${heroFont} inline-flex h-[3.4rem] items-center justify-center gap-2.5 rounded-xl bg-[#3d9f25] px-7 text-[0.95rem] font-bold text-white shadow-[0_16px_30px_-16px_rgba(1,52,28,0.95)] transition-colors hover:bg-[#2f8a1b]`;
+  `${heroFont} inline-flex h-[3.4rem] items-center justify-center gap-2.5 rounded-xl bg-[#ffb81c] px-7 text-[1rem] font-extrabold text-[#10231a] shadow-[0_16px_30px_-14px_rgba(160,105,0,0.75)] transition-colors hover:bg-[#ffa800]`;
 
 /**
  * An ad landing page: one service, one goal. A header with no menu, the form
  * beside the opening pitch, short persuasive sections that each end in a
- * button back to the form, and on phones a Call / WhatsApp / Quote bar that
- * never leaves the screen. No links lead away except the legal pages.
+ * button to the form, and on phones a Call / WhatsApp / Quote bar that
+ * never leaves the screen. The four-field form is on the first
+ * screen; buttons further down open the same form in a pop-up. No links lead away except the legal pages.
  */
 export async function LandingPageView({ page }: { page: Content }) {
   const s = await getSettings();
   const wa = whatsappLink(s, page.whatsappText);
   const head = s.offices.find((o) => o.headOffice) ?? s.offices[0];
   const stats = s.stats.slice(0, 4);
+  const customers = stats.find((x) => /customer|client/i.test(x.label));
+  /** Short proof line between the pitch and the form. */
+  const proof = ["TNPCB authorised", "Free quote", ...(customers ? [`${customers.value}${customers.suffix} customers`] : [])];
   // Drawn-art pages centre the hero words between floating devices.
   const art = page.hero.art;
   const centred = art !== undefined;
@@ -168,21 +175,32 @@ export async function LandingPageView({ page }: { page: Content }) {
   return (
     <>
       <LandingHeaderShadow />
+      <LandingTracking />
       <header
         id="lp-header"
         className="sticky top-0 z-40 border-b border-transparent bg-white/92 backdrop-blur transition-shadow data-[scrolled]:border-[#ebe8e0] data-[scrolled]:shadow-[0_10px_30px_-22px_rgba(1,52,28,0.5)]"
       >
         <div className={`${frame} flex h-14 items-center justify-between gap-4 sm:h-16 lg:h-[4.6rem]`}>
           <Image src={logo} alt={s.legalName} priority unoptimized className="h-8 w-auto sm:h-9 lg:h-10" />
-          {/* One button: Book Now opens the quote pop-up; calling is on the floating buttons. */}
-          <JumpLink href="#quote" className={`${heroFont} inline-flex h-9 items-center justify-center rounded-full bg-[#3d9f25] px-5 text-[0.84rem] sm:h-10 font-bold whitespace-nowrap text-white shadow-[0_10px_22px_-12px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] lg:px-6 lg:text-[0.88rem]`}>
-            {page.hero.headerCta ?? page.hero.ctaShort}
-          </JumpLink>
+          {/* The phone number is always in reach; wider screens add the quote button (phones have it in the bottom bar). */}
+          <div className="flex items-center gap-3">
+            <a
+              href={s.phoneHref}
+              data-lp-place="header"
+              className={`${heroFont} inline-flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#0a5c1f] px-3.5 text-[0.82rem] font-bold whitespace-nowrap text-[#0a5c1f] transition-colors hover:bg-[#0a5c1f] hover:text-white sm:px-5 sm:text-[0.9rem]`}
+            >
+              <PhoneIcon className="size-4 shrink-0" strokeWidth={2} />
+              <span className="max-[359px]:sr-only">{s.phoneDisplay}</span>
+            </a>
+            <JumpLink href="#quote" className={`${heroFont} inline-flex h-11 items-center justify-center rounded-full bg-[#ffb81c] px-6 text-[0.88rem] font-extrabold whitespace-nowrap text-[#10231a] transition-colors hover:bg-[#ffa800] max-md:hidden`}>
+              {page.form.submit}
+            </JumpLink>
+          </div>
         </div>
       </header>
 
       <main>
-        {/* Hero, as in the client's design: headline, image, three tiles and two buttons. The form opens in a pop-up (QuoteDialog). */}
+        {/* Hero. Phones: headline, picture, form (the order the client asked for), then the intro and the three points. Desktop: words and picture left, form right. */}
         <section
           aria-labelledby="lp-title"
           className={`relative overflow-hidden ${centred ? "bg-[linear-gradient(180deg,#e8f5e1_0%,#f3faef_70%,#f7fbf4_100%)]" : "bg-white"}`}
@@ -191,14 +209,14 @@ export async function LandingPageView({ page }: { page: Content }) {
           {art && <HeroDevicesScatter art={art} />}
           {art && <HeroDevicesEdges art={art} />}
 
-          {/* Phones: headline, image, tiles, buttons (the design's order), kept tight so the certifications show on the first screen. Desktop: words, tiles and buttons left, image right (or all centred between the floating devices). */}
+          {/* Below lg the two left-hand blocks dissolve ("contents") so their parts can be ordered around the form; the picture stays small there to keep the button high. */}
           <div
-            className={`${frame} relative grid items-center gap-x-12 pt-3 pb-4 sm:pt-10 sm:pb-12 ${
-              centred ? "lg:max-w-[48rem] lg:pt-14 lg:pb-20" : "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-14 lg:pb-20"
+            className={`${frame} relative grid grid-cols-1 items-center gap-x-12 pt-3 pb-4 sm:pt-10 sm:pb-12 ${
+              centred ? "lg:max-w-[48rem] lg:pt-14 lg:pb-20" : "lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-x-24 lg:pt-10 lg:pb-14"
             }`}
           >
             {/* Phones and tablets: centred, in line with the image, tiles and buttons below; desktop: left beside the image. */}
-            <div className={centred ? "relative text-center" : "text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left"}>
+            <div className={centred ? "relative text-center" : "text-center max-lg:contents lg:relative lg:col-start-1 lg:row-start-1 lg:text-left"}>
               {/* Drawn-art pages: a trust pill with a live dot above the headline. */}
               {centred && page.hero.badge && (
                 <p className="mb-4 inline-flex items-center gap-2 max-lg:hidden rounded-full bg-white/85 px-3 py-1 text-[0.7rem] font-bold tracking-[0.04em] text-[#0a5c1f] uppercase shadow-[0_8px_20px_-12px_rgba(1,52,28,0.5)] ring-1 ring-[#cfe8c2] sm:mb-4 sm:px-4 sm:py-1.5 sm:text-[0.78rem]">
@@ -211,22 +229,22 @@ export async function LandingPageView({ page }: { page: Content }) {
               )}
               <h1
                 id="lp-title"
-                className={`${heroFont} text-[1.7rem] leading-[1.07] min-[400px]:text-[1.85rem] ${
-                  centred ? "sm:text-[clamp(2rem,0.9rem+3.6vw,3.6rem)] lg:text-[clamp(2.6rem,1.2rem+2.6vw,3.4rem)]" : "sm:text-[clamp(2.1rem,1.2rem+4vw,3.9rem)]"
-                } ${tnAccent ? "lg:text-[clamp(2.4rem,1rem+2vw,3rem)]" : ""} font-extrabold tracking-[-0.03em] text-balance text-[#1c1c1c]`}
+                className={`${heroFont} leading-[1.07] ${
+                  centred ? "text-[1.7rem] min-[400px]:text-[1.85rem] sm:text-[clamp(2rem,0.9rem+3.6vw,3.6rem)] lg:text-[clamp(2.6rem,1.2rem+2.6vw,3.4rem)]" : "text-[clamp(1.75rem,9vw,2.6rem)] sm:text-[3.2rem] lg:text-[clamp(2.7rem,1rem+2.9vw,3.7rem)]"
+                } relative font-extrabold tracking-[-0.03em] text-balance ${centred ? "text-[#1c1c1c]" : "text-white max-lg:z-10 max-lg:order-1 lg:text-[#1c1c1c]"}`}
               >
                 {page.hero.title}{" "}
                 {tnAccent ? (
                   // Tamil Nadu pages: a short two-line headline, the place line below; no swoosh, only the place name in green.
                   <span className="block">
                     {tnAccent[0]}
-                    <span className="text-[#0a5c1f]">{tnAccent[1]}</span>
+                    <span className={centred ? "text-[#0a5c1f]" : "text-[#a6e588] lg:text-[#0a5c1f]"}>{tnAccent[1]}</span>
                     {tnAccent[2]}
                   </span>
                 ) : (
                 <span
                   className={`relative inline-block ${
-                    centred ? "bg-[linear-gradient(100deg,#0a5c1f_10%,#3d9f25_55%,#0a5c1f_95%)] bg-clip-text text-transparent" : "text-[#0a5c1f]"
+                    centred ? "bg-[linear-gradient(100deg,#0a5c1f_10%,#3d9f25_55%,#0a5c1f_95%)] bg-clip-text text-transparent" : "text-[#a6e588] lg:text-[#0a5c1f]"
                   }`}
                 >
                   {page.hero.accent}
@@ -236,37 +254,68 @@ export async function LandingPageView({ page }: { page: Content }) {
                 </span>
                 )}
               </h1>
-              <p className={`mx-auto mt-3 max-w-[34rem] text-[0.92rem] leading-[1.5] text-[#2b2b2b] sm:mt-6 sm:leading-[1.55] sm:text-[1.15rem] ${centred ? "" : "lg:mx-0"}`}>{page.hero.intro}</p>
+              <p className={`relative mx-auto mt-2.5 max-w-[34rem] text-[0.95rem] leading-[1.45] text-[#2b2b2b] sm:mt-5 sm:leading-[1.55] sm:text-[1.15rem] ${centred ? "" : "max-lg:order-4 max-lg:mt-5 lg:mx-0"}`}>{page.hero.intro}</p>
+              <ul className={`relative mt-2.5 flex flex-wrap justify-center gap-x-2 gap-y-1 text-[0.72rem] min-[400px]:gap-x-3 min-[400px]:text-[0.78rem] font-semibold sm:mt-4 sm:gap-x-5 text-[#1f4a2c] sm:text-[0.95rem] ${centred ? "" : "max-lg:order-5 lg:justify-start"}`}>
+                {proof.map((t) => (
+                  <li key={t} className="inline-flex items-center gap-1 whitespace-nowrap">
+                    <CheckCircleIcon className="size-3.5 shrink-0 text-[#3d9f25] sm:size-[1.15rem]" strokeWidth={2.2} />
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Illustrations blend into the background with soft edges; photos sit in a rounded frame. */}
-            {art || !page.hero.image ? (
-              <HeroDevicesRow art={art ?? "devices"} label={page.hero.imageAlt} />
-            ) : page.hero.photo ? (
+            {/* The form itself, not a button to it. Desktop: it sits on a dark green panel that fills the right of the hero. */}
+            <div
+              id="lp-hero-form"
+              className={`relative mx-auto mt-3 w-full max-w-[27rem] sm:mt-7 ${
+                centred ? "" : "max-lg:order-3 lg:before:absolute lg:before:-top-[20rem] lg:before:-right-[50vw] lg:before:-bottom-[40rem] lg:before:-left-12 lg:before:bg-[linear-gradient(180deg,#01341c_30%,#0a5c1f)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start"
+              }`}
+            >
+              <div className="relative rounded-[1.25rem] bg-white p-4 shadow-[0_26px_50px_-20px_rgba(1,30,16,0.65)] ring-1 ring-[#cfe8c2] sm:p-6">
+              <h2 className={`${heroFont} text-[1.12rem] leading-tight font-extrabold tracking-[-0.01em] text-[#141414] sm:text-[1.4rem]`}>{page.form.title}</h2>
+              <p className="mt-2 text-[0.95rem] leading-[1.5] text-[#4a4a4a] max-sm:hidden">{page.form.intro}</p>
+              <div className="mt-2.5 sm:mt-4">
+                <LeadForm defaultService={page.service} submitLabel={page.form.submit} compact />
+              </div>
+              <p className="mt-2.5 flex items-start gap-1.5 text-[0.8rem] leading-[1.4] text-[#4a4a4a] sm:text-[0.85rem]">
+                <ShieldIcon className="mt-px size-4 shrink-0 text-[#0a5c1f]" strokeWidth={1.8} />
+                {page.form.note}
+              </p>
+              {/* Phones have these in the bottom bar. */}
+              <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-[#ebe8e0] pt-4 max-md:hidden">
+                <a href={s.phoneHref} data-lp-place="form" className={`${heroFont} flex h-11 items-center justify-center gap-2 rounded-lg border-[1.5px] border-[#0a5c1f] text-[0.88rem] font-bold text-[#0a5c1f] transition-colors hover:bg-[#0a5c1f] hover:text-white`}>
+                  <PhoneIcon className="size-4" strokeWidth={2} /> Call us
+                </a>
+                <a href={wa} target="_blank" rel="noopener noreferrer" data-lp-place="form" className={`${heroFont} flex h-11 items-center justify-center gap-2 rounded-lg border-[1.5px] border-[#0a5c1f] text-[0.88rem] font-bold text-[#0a5c1f] transition-colors hover:bg-[#0a5c1f] hover:text-white`}>
+                  <WhatsAppIcon className="size-[1.15rem]" /> WhatsApp
+                </a>
+              </div>
+              </div>
+            </div>
+
+            <div className={centred ? "mx-auto w-full max-w-[40rem]" : "max-lg:contents lg:relative lg:col-start-1 lg:row-start-2 lg:mt-6"}>
+            {/* Phones and tablets: a dark green band runs behind the headline and picture and on under the top of the form card. */}
+            <div className={centred ? undefined : "relative mt-3 max-lg:order-2 max-lg:before:absolute max-lg:before:-inset-x-[50vw] max-lg:before:-top-[30rem] max-lg:before:-bottom-28 max-lg:before:bg-[linear-gradient(180deg,#01341c_60%,#0a5c1f)] sm:mt-6 lg:mt-0"}>
+            {/* A drawn scene for the service (HeroScene), unless a picture was uploaded for this page in the CMS. */}
+            {art ? (
+              <HeroDevicesRow art={art} label={page.hero.imageAlt} />
+            ) : page.hero.uploaded && page.hero.image ? (
               <Image
                 src={page.hero.image}
                 alt={page.hero.imageAlt}
-                unoptimized={page.hero.uploaded && cmsImagesUnoptimized}
+                unoptimized={cmsImagesUnoptimized}
                 priority
                 quality={85}
-                sizes="(min-width: 1024px) 38rem, 100vw"
-                className={`mt-3 w-full rounded-[1.25rem] object-cover sm:rounded-[1.75rem] shadow-[0_30px_60px_-34px_rgba(1,52,28,0.75)] sm:mt-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 ${
-                  page.hero.photo === "full" ? "h-auto lg:w-[112%] lg:max-w-none lg:justify-self-start" : "aspect-[16/10] sm:aspect-[4/3] lg:aspect-[5/4.4]"
-                }`}
+                sizes="(min-width: 640px) 34rem, 18rem"
+                className="relative mx-auto h-[7.5rem] w-auto max-w-full rounded-2xl object-cover sm:h-[14rem] sm:rounded-[1.75rem] lg:mx-0 lg:h-auto lg:w-full lg:max-w-[36rem]"
               />
             ) : (
-              <Image
-                src={page.hero.image}
-                alt={page.hero.imageAlt}
-                unoptimized={page.hero.uploaded && cmsImagesUnoptimized}
-                priority
-                quality={85}
-                sizes="(min-width: 1024px) 54rem, 100vw"
-                className="mt-1 h-auto w-full mix-blend-multiply [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent),linear-gradient(to_bottom,transparent,black_6%,black_94%,transparent)] sm:mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:w-[110%] lg:max-w-none lg:justify-self-start"
-              />
+              <HeroScene region={page.region} slug={page.slug} className="relative mx-auto block w-full max-w-[36rem] lg:mx-0" />
             )}
+            </div>
 
-            <div className={centred ? "mx-auto w-full max-w-[40rem]" : "lg:col-start-1 lg:row-start-2 lg:self-start"}>
+            <div className={centred ? undefined : "max-lg:order-6"}>
               {tnAccent ? (
                 // Tamil Nadu pages: the three points as plain ticks on one line (phones and desktop show the titles only, so they fit beside the picture).
                 <ul className="mt-3 flex flex-nowrap justify-center gap-x-3.5 max-[400px]:gap-x-2.5 sm:mt-5 sm:gap-x-6 lg:mt-7 lg:justify-start">
@@ -283,15 +332,15 @@ export async function LandingPageView({ page }: { page: Content }) {
                   ))}
                 </ul>
               ) : (
-              <ul className="mt-2.5 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-4 lg:mt-8">
+              <ul className="mt-2.5 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-4 lg:max-w-[34rem]">
                 {page.hero.pillars.map(({ icon, title, sub }) => {
                   const I = icons[icon];
                   return (
                     <li
                       key={title}
-                      className="flex flex-col items-center rounded-2xl bg-white px-1 py-1.5 text-center shadow-[0_0_0_1px_#edf0e8,0_18px_34px_-24px_rgba(1,52,28,0.45)] sm:px-3 sm:py-5"
+                      className="flex flex-col items-center rounded-2xl bg-white px-1 py-1.5 text-center shadow-[0_0_0_1px_#edf0e8,0_18px_34px_-24px_rgba(1,52,28,0.45)] sm:px-3 sm:py-3"
                     >
-                      <I className="size-6 text-[#0a5c1f] sm:size-11" strokeWidth={1.7} />
+                      <I className="size-6 text-[#0a5c1f] sm:size-8" strokeWidth={1.7} />
                       <p className={`${heroFont} mt-1.5 text-[0.76rem] leading-tight font-bold text-[#141414] sm:mt-2.5 sm:text-[1rem]`}>{title}</p>
                       <p className="mt-0.5 text-[0.7rem] leading-tight text-[#3a3a3a] sm:text-[0.92rem]">{sub}</p>
                     </li>
@@ -300,26 +349,6 @@ export async function LandingPageView({ page }: { page: Content }) {
               </ul>
               )}
 
-              {/* Both buttons in one row; phones use the shorter labels. The first opens the quote pop-up. */}
-              <div id="lp-hero-cta" className={`${tnAccent ? "mt-4 sm:mt-6" : "mt-3"} grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 ${centred ? "sm:justify-center" : ""}`}>
-                <JumpLink
-                  href="#quote"
-                  className={`${heroFont} flex h-11 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 sm:h-12 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem] ${
-                    centred ? "lpd-cta relative isolate overflow-hidden transition-transform hover:scale-[1.03] lg:h-[3.4rem] lg:min-w-[15rem] lg:text-[1rem]" : ""
-                  }`}
-                >
-                  <span className="sm:hidden">{page.hero.ctaShort}</span>
-                  <span className="max-sm:hidden">{page.hero.cta}</span>
-                </JumpLink>
-                <a
-                  href={s.phoneHref}
-                  className={`${heroFont} group flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] sm:h-12 border-[#0a5c1f] bg-white px-4 text-[0.84rem] font-semibold whitespace-nowrap text-[#141414] transition-colors hover:bg-[#0a5c1f] hover:text-white sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
-                >
-                  <PhoneIcon className="size-[1.1rem] text-[#0a5c1f] group-hover:text-white" strokeWidth={2} />
-                  <span className="sm:hidden">{page.hero.callShort}</span>
-                  <span className="max-sm:hidden">{page.hero.call}</span>
-                </a>
-              </div>
               {/* Drawn-art pages: three short promises under the buttons. */}
               {centred && page.hero.assurance && (
                 <ul className="mt-2.5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[0.72rem] font-semibold text-[#2b4a35] sm:mt-4 sm:gap-x-5 sm:text-[0.86rem]">
@@ -331,6 +360,7 @@ export async function LandingPageView({ page }: { page: Content }) {
                   ))}
                 </ul>
               )}
+            </div>
             </div>
           </div>
         </section>
@@ -382,7 +412,7 @@ export async function LandingPageView({ page }: { page: Content }) {
         </section>
 
         {/* What we collect */}
-        <section aria-labelledby="lp-items" className="bg-white py-14 sm:py-18 lg:py-22">
+        <section aria-labelledby="lp-items" className="bg-white py-10 sm:py-16 lg:py-20">
           <div className={frame}>
             <div className="mx-auto max-w-[40rem] text-center">
               <h2 id="lp-items" className={`${h2} text-[#141414]`}>{page.items.title}</h2>
@@ -412,21 +442,95 @@ export async function LandingPageView({ page }: { page: Content }) {
           </div>
         </section>
 
+        {/* How it works */}
+        <section aria-labelledby="lp-steps" className="bg-[#faf8f3] py-10 sm:py-16 lg:py-20">
+          <div className={frame}>
+            <div className="mx-auto max-w-[40rem] text-center">
+              <h2 id="lp-steps" className={`${h2} text-[#141414]`}>{page.steps.title}</h2>
+              <p className={lede}>{page.steps.intro}</p>
+            </div>
+            <ol className="relative mt-6 grid gap-2.5 sm:mt-10 md:grid-cols-3 md:gap-6">
+              <span aria-hidden="true" className="absolute top-7 right-[16%] left-[16%] hidden border-t-2 border-dashed border-[#bfe0ad] md:block" />
+              {page.steps.list.map((st, i) => (
+                <li key={st.title} className="relative flex gap-4 rounded-2xl border border-[#ebe8e0] bg-white p-4 md:flex-col md:items-center md:border-0 md:bg-transparent md:p-0 md:text-center">
+                  <span className={`${heroFont} relative grid size-11 shrink-0 place-items-center rounded-full bg-[#01341c] text-[1.15rem] md:size-14 md:text-[1.35rem] font-extrabold text-white md:ring-8 md:ring-[#faf8f3]`}>
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[1.2rem] font-extrabold text-[#141414] md:mt-2">{st.title}</h3>
+                    <p className="mt-1.5 text-[0.96rem] leading-[1.6] text-[#4a4a4a] md:mx-auto md:max-w-[19rem]">{st.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 flex justify-center">
+              <JumpLink href="#quote" className={cta}>
+                {page.steps.cta} <span aria-hidden="true">→</span>
+              </JumpLink>
+            </div>
+          </div>
+        </section>
+
+        {/* Why SKV */}
+        <section aria-labelledby="lp-why" className="bg-white py-10 sm:py-16 lg:py-20">
+          <div className={`${frame} grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14`}>
+            <div className="relative">
+              <Image
+                src={page.reasons.image}
+                alt={page.reasons.imageAlt}
+                unoptimized={page.reasons.uploaded && cmsImagesUnoptimized}
+                quality={85}
+                sizes="(min-width: 1024px) 32rem, 100vw"
+                className="aspect-[16/9] w-full rounded-[1.5rem] sm:aspect-[4/3] object-cover shadow-[0_30px_60px_-40px_rgba(1,52,28,0.7)] lg:aspect-[4/4.4]"
+              />
+              <div className="absolute -bottom-5 left-5 rounded-2xl bg-[#01341c] px-5 py-4 text-white shadow-[0_18px_36px_-18px_rgba(1,52,28,0.9)] sm:left-8">
+                <p className={`${heroFont} text-[1.8rem] leading-none font-extrabold`}>
+                  {stats.find((x) => /warehouse/i.test(x.label))?.value ?? 15}+
+                </p>
+                <p className="mt-1 text-[0.8rem] font-medium text-white/90">Warehouses in our network</p>
+              </div>
+            </div>
+            <div>
+              <h2 id="lp-why" className={`${h2} text-[#141414]`}>{page.reasons.title}</h2>
+              <p className={lede}>{page.reasons.intro}</p>
+              {/* Two columns of small cards even on phones, so the six reasons read as a tidy grid rather than a long list. */}
+              <ul className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-4">
+                {page.reasons.list.map(({ icon, title, body }) => {
+                  const I = icons[icon];
+                  return (
+                    <li
+                      key={title}
+                      className="relative overflow-hidden rounded-2xl bg-white p-3.5 shadow-[0_0_0_1px_#e6eee1,0_20px_36px_-30px_rgba(1,52,28,0.6)] transition-transform duration-300 hover:-translate-y-1 sm:p-5"
+                    >
+                      <span aria-hidden="true" className="absolute top-0 right-0 size-16 rounded-bl-[2.5rem] bg-[#f0f8eb]" />
+                      <span className="relative grid size-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#4cb83a,#0a5c1f)] text-white shadow-[0_10px_18px_-10px_rgba(1,52,28,0.9)] sm:size-12">
+                        <I className="size-5 sm:size-6" />
+                      </span>
+                      <h3 className="relative mt-3 font-display text-[0.95rem] leading-snug font-bold text-[#141414] sm:text-[1.05rem]">{title}</h3>
+                      <p className="relative mt-1 text-[0.8rem] leading-[1.5] text-[#4a4a4a] sm:text-[0.92rem]">{body}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* Who it's for */}
-        <section aria-labelledby="lp-who" className="bg-[#faf8f3] py-14 sm:py-18 lg:py-22">
+        <section aria-labelledby="lp-who" className="bg-[#faf8f3] py-10 sm:py-16 lg:py-20">
           <div className={frame}>
             <div className="mx-auto max-w-[40rem] text-center">
               <h2 id="lp-who" className={`${h2} text-[#141414]`}>{page.audiences.title}</h2>
               <p className={lede}>{page.audiences.intro}</p>
             </div>
-            {/* Compact cards: icon beside the words on phones, stacked on wider screens; a faded icon and a green bar add depth. */}
-            <ul className="mt-8 grid gap-3 sm:mt-10 sm:gap-5 md:grid-cols-3">
+            {/* Phones: cards swipe sideways with the next one peeking, icon beside the words; stacked on wider screens; a faded icon and a green bar add depth. */}
+            <ul className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:-mx-8 sm:mt-10 sm:gap-5 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
               {page.audiences.list.map(({ icon, title, body }, i) => {
                 const I = icons[icon];
                 return (
                   <li
                     key={title}
-                    className="group relative flex gap-4 overflow-hidden rounded-[1.35rem] bg-white p-4 pl-5 shadow-[0_0_0_1px_#e8efe3,0_26px_44px_-32px_rgba(1,52,28,0.55)] transition-transform duration-300 hover:-translate-y-1 sm:p-6 md:block md:p-7"
+                    className="group relative flex w-[82%] shrink-0 snap-center gap-4 overflow-hidden rounded-[1.35rem] bg-white p-4 pl-5 md:w-auto shadow-[0_0_0_1px_#e8efe3,0_26px_44px_-32px_rgba(1,52,28,0.55)] transition-transform duration-300 hover:-translate-y-1 sm:p-6 md:block md:p-7"
                   >
                     <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-[linear-gradient(180deg,#7cc35d,#0a5c1f)] md:inset-x-0 md:top-0 md:bottom-auto md:h-1.5 md:w-auto" />
                     <I aria-hidden="true" className="pointer-events-none absolute -right-5 -bottom-6 size-28 text-[#eef6e9] sm:size-36" strokeWidth={1.4} />
@@ -479,82 +583,8 @@ export async function LandingPageView({ page }: { page: Content }) {
           </section>
         )}
 
-        {/* How it works */}
-        <section aria-labelledby="lp-steps" className="bg-white py-14 sm:py-18 lg:py-22">
-          <div className={frame}>
-            <div className="mx-auto max-w-[40rem] text-center">
-              <h2 id="lp-steps" className={`${h2} text-[#141414]`}>{page.steps.title}</h2>
-              <p className={lede}>{page.steps.intro}</p>
-            </div>
-            <ol className="relative mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
-              <span aria-hidden="true" className="absolute top-7 right-[16%] left-[16%] hidden border-t-2 border-dashed border-[#bfe0ad] md:block" />
-              {page.steps.list.map((st, i) => (
-                <li key={st.title} className="relative flex gap-4 rounded-2xl border border-[#ebe8e0] bg-white p-5 md:flex-col md:items-center md:border-0 md:bg-transparent md:p-0 md:text-center">
-                  <span className={`${heroFont} relative grid size-14 shrink-0 place-items-center rounded-full bg-[#01341c] text-[1.35rem] font-extrabold text-white ring-8 ring-white`}>
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-[1.2rem] font-extrabold text-[#141414] md:mt-2">{st.title}</h3>
-                    <p className="mt-1.5 text-[0.96rem] leading-[1.6] text-[#4a4a4a] md:mx-auto md:max-w-[19rem]">{st.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-10 flex justify-center">
-              <JumpLink href="#quote" className={cta}>
-                {page.steps.cta} <span aria-hidden="true">→</span>
-              </JumpLink>
-            </div>
-          </div>
-        </section>
-
-        {/* Why SKV */}
-        <section aria-labelledby="lp-why" className="bg-[#faf8f3] py-14 sm:py-18 lg:py-22">
-          <div className={`${frame} grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14`}>
-            <div className="relative">
-              <Image
-                src={page.reasons.image}
-                alt={page.reasons.imageAlt}
-                unoptimized={page.reasons.uploaded && cmsImagesUnoptimized}
-                quality={85}
-                sizes="(min-width: 1024px) 32rem, 100vw"
-                className="aspect-[4/3] w-full rounded-[1.5rem] object-cover shadow-[0_30px_60px_-40px_rgba(1,52,28,0.7)] lg:aspect-[4/4.4]"
-              />
-              <div className="absolute -bottom-5 left-5 rounded-2xl bg-[#01341c] px-5 py-4 text-white shadow-[0_18px_36px_-18px_rgba(1,52,28,0.9)] sm:left-8">
-                <p className={`${heroFont} text-[1.8rem] leading-none font-extrabold`}>
-                  {stats.find((x) => /warehouse/i.test(x.label))?.value ?? 15}+
-                </p>
-                <p className="mt-1 text-[0.8rem] font-medium text-white/90">Warehouses in our network</p>
-              </div>
-            </div>
-            <div>
-              <h2 id="lp-why" className={`${h2} text-[#141414]`}>{page.reasons.title}</h2>
-              <p className={lede}>{page.reasons.intro}</p>
-              {/* Two columns of small cards even on phones, so the six reasons read as a tidy grid rather than a long list. */}
-              <ul className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-4">
-                {page.reasons.list.map(({ icon, title, body }) => {
-                  const I = icons[icon];
-                  return (
-                    <li
-                      key={title}
-                      className="relative overflow-hidden rounded-2xl bg-white p-3.5 shadow-[0_0_0_1px_#e6eee1,0_20px_36px_-30px_rgba(1,52,28,0.6)] transition-transform duration-300 hover:-translate-y-1 sm:p-5"
-                    >
-                      <span aria-hidden="true" className="absolute top-0 right-0 size-16 rounded-bl-[2.5rem] bg-[#f0f8eb]" />
-                      <span className="relative grid size-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#4cb83a,#0a5c1f)] text-white shadow-[0_10px_18px_-10px_rgba(1,52,28,0.9)] sm:size-12">
-                        <I className="size-5 sm:size-6" />
-                      </span>
-                      <h3 className="relative mt-3 font-display text-[0.95rem] leading-snug font-bold text-[#141414] sm:text-[1.05rem]">{title}</h3>
-                      <p className="relative mt-1 text-[0.8rem] leading-[1.5] text-[#4a4a4a] sm:text-[0.92rem]">{body}</p>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </section>
-
         {/* Questions */}
-        <section aria-labelledby="lp-faq" className="bg-white py-14 sm:py-18 lg:py-22">
+        <section aria-labelledby="lp-faq" className="bg-white py-10 sm:py-16 lg:py-20">
           <div className={`${frame} max-w-[50rem]`}>
             <h2 id="lp-faq" className={`${h2} text-center text-[#141414]`}>{page.faq.title}</h2>
             <div className="mt-8 divide-y divide-[#ebe8e0] rounded-2xl border border-[#ebe8e0]">
@@ -576,14 +606,14 @@ export async function LandingPageView({ page }: { page: Content }) {
         {/* Closing call to action */}
         <section aria-labelledby="lp-close" className="relative overflow-hidden bg-[#01341c] text-white">
           <div aria-hidden="true" className="pointer-events-none absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-[#0a5c1f]/70 blur-3xl" />
-          <div className={`${frame} relative py-16 text-center lg:py-20`}>
+          <div className={`${frame} relative py-12 text-center lg:py-20`}>
             <h2 id="lp-close" className={`${h2} mx-auto max-w-[34rem]`}>{page.closing.title}</h2>
             <p className="mx-auto mt-3 max-w-[32rem] text-[1.05rem] leading-[1.6] text-white/80">{page.closing.body}</p>
             {/* Same pill buttons as the hero, in one row: quote and call (WhatsApp is on the floating buttons). */}
             <div className={`${heroFont} mx-auto mt-7 grid max-w-[24rem] grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:justify-center sm:gap-3`}>
               <JumpLink
                 href="#quote"
-                className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#3d9f25] px-3 text-[0.82rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(0,0,0,0.7)] transition-colors hover:bg-[#2f8a1b] sm:px-6 sm:text-[0.92rem]"
+                className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#ffb81c] px-3 text-[0.88rem] font-extrabold whitespace-nowrap text-[#10231a] shadow-[0_14px_26px_-14px_rgba(0,0,0,0.7)] transition-colors hover:bg-[#ffa800] sm:px-6 sm:text-[0.92rem]"
               >
                 <span className="sm:hidden">Free Quote</span>
                 <span className="max-sm:hidden">{page.closing.cta}</span>
@@ -623,7 +653,7 @@ export async function LandingPageView({ page }: { page: Content }) {
         </p>
       </QuoteDialog>
 
-      <LandingFloaters phoneHref={s.phoneHref} phoneDisplay={s.phoneDisplay} whatsappHref={wa} />
+      <LandingContactBar phoneHref={s.phoneHref} phoneDisplay={s.phoneDisplay} whatsappHref={wa} />
     </>
   );
 }

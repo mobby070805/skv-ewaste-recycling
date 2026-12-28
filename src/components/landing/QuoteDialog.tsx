@@ -18,7 +18,7 @@ export function QuoteDialog({ title, children }: { title: string; children: Reac
       if (!dialog.open) dialog.showModal();
       document.documentElement.style.overflow = "hidden";
       // Desktop only: on phones the keyboard would cover the form at once.
-      if (window.matchMedia("(min-width: 768px)").matches) dialog.querySelector<HTMLInputElement>("#lead-name")?.focus();
+      if (window.matchMedia("(min-width: 768px)").matches) dialog.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
     };
     const onClick = (e: MouseEvent) => {
       const link = (e.target as Element | null)?.closest?.('[data-jump="quote"], a[href="#quote"]');
