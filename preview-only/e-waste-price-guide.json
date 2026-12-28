@@ -1,0 +1,172 @@
+{
+ "title": "E-Waste Price Guide: What Are Your Old Electronics Worth?",
+ "slug": "e-waste-price-guide",
+ "metaTitle": "E-Waste Price Guide: What's Your Scrap Worth? | SKV",
+ "metaDescription": "E-waste price guide: why there's no single rate per kg, how much metal is in a laptop, AC, TV or fridge, and five steps to get a fair price for yours.",
+ "publishDate": "2026-12-29T00:00:00.000Z",
+ "updateDate": "2026-12-29T00:00:00.000Z",
+ "tldr": "This e-waste price guide explains what your old electronics are worth and why no single rate per kg exists. A working device is priced on resale. A dead one is priced on its parts and metal, minus the cost of handling it. Copper content, condition and quantity move the price most.",
+ "intro": "We used the metal percentages in India's recycling framework, world metal prices for November 2026 and the way SKV E-Waste Recycling quotes. We don't list buying rates, because a rate without seeing the item would be a guess.",
+ "sections": [
+  {
+   "anchor": "why-is-there-no-single-e-waste-price-per-kg",
+   "title": "Why is there no single e-waste price per kg?",
+   "body": "- **Working beats weight:** A laptop that starts is almost always worth more than one sold by the kilo.\n- **ACs lead on metal:** Copper makes up 7.5% of an air conditioner's weight, against 0.19% of a laptop's.\n- **Metal prices swing fast:** Copper fell 9.6% in a single month, from October to November 2026.\n- **Dead laptops hold little gold:** About 0.4 grams in 100 kg of them.\n- **Missing parts cost you:** An AC without its copper coil is mostly steel and plastic.\n\nBecause \"e-waste\" isn't one material. A kilo of AC contains nearly 40 times as much copper as a kilo of laptop, so one rate would be wrong for both.\n\nOnline price lists rarely say where their numbers come from. We checked one popular Indian list that quotes rupee prices for phones, batteries and desktops. It gives no source or date for any of them.\n\nThree things change even for the same item:\n\n- **The day:** Metal prices move daily.\n- **The buyer:** A resale dealer, a parts trader and a recycler each value different things.\n- **The load:** One fridge on the fourth floor costs more to collect than twenty from a warehouse."
+  },
+  {
+   "anchor": "what-does-this-e-waste-price-guide-say-each-item-contains",
+   "title": "What does this e-waste price guide say each item contains?",
+   "body": "Air conditioners hold the most copper by far, while desktops and laptops hold the gold. The percentages below come from the [recycling framework published by the Tamil Nadu pollution board](https://tnpcb.gov.in/pdf_2024/Framework_EPR.pdf). They are the figures used to credit recyclers for metal.\n\n| Item | Copper | Iron | Aluminium | Gold in 100 kg |\n| --- | --- | --- | --- | --- |\n| Air conditioner | 7.5% | 45% | 8.4% | Not listed |\n| Desktop computer | 1.2% | 35% | 3% | 0.4 g |\n| Refrigerator | 0.76% | 24.21% | 4% | Not listed |\n| Washing machine | 0.73% | 30% | 1.9% | Not listed |\n| Television | 0.5% | 27.1% | Not listed | 0.12 g |\n| Laptop | 0.19% | 5% | 11% | 0.4 g |\n\n**What this can't tell you:** These are averages for whole categories. A tube TV and a slim LED set share one line, and your model may differ a lot."
+  },
+  {
+   "anchor": "how-much-is-the-metal-inside-worth",
+   "title": "How much is the metal inside worth?",
+   "body": "Less than most people expect. We multiplied the copper in 100 kg of each item by the November 2026 average of [US$13,109 a tonne](https://lepoint.cd/copper-price-november-2026-world-bank/), as reported by the World Bank.\n\n| 100 kg of | Copper inside | Copper at world price |\n| --- | --- | --- |\n| Air conditioners | 7.5 kg | About US$98 |\n| Desktops | 1.2 kg | About US$16 |\n| Refrigerators | 0.76 kg | About US$10 |\n| Washing machines | 0.73 kg | About US$10 |\n| Televisions | 0.5 kg | About US$7 |\n| Laptops | 0.19 kg | About US$2.50 |\n\nGold adds something for computers. At US$3,821 an ounce, 0.4 grams is worth about US$49. It's spread across 100 kg of machines, though, and only specialist refiners can get it out.\n\n**This is not what a buyer will pay you.** It's the value of pure metal before collection, labour, processing losses and safe handling of gas, batteries and glass. The gap between the two is the recycler's cost. See [how gold is recovered from e-waste](/blog/gold-recovery-from-e-waste) for the reasons."
+  },
+  {
+   "anchor": "which-old-electronics-are-worth-the-most",
+   "title": "Which old electronics are worth the most?",
+   "body": "Anything that still works is worth the most. After that, the order depends on copper and usable parts.\n\n- **Working laptops and phones:** Priced on model, age and battery health. US data for 2024 put the average retired office laptop at US$93.50.\n- **Air conditioners:** The best of the dead appliances, if the copper coil and compressor are still inside.\n- **Inverter and UPS batteries:** They have steady scrap value because lead is easy to recycle.\n- **Desktops and servers:** Parts such as memory and processors can be worth more than the metal.\n- **Fridges and washing machines:** Mostly steel, so weight and access decide.\n- **Tube TVs:** Often worth nothing, because the leaded glass costs money to treat. Our [CRT disposal guide](/blog/crt-tv-disposal) explains why."
+  },
+  {
+   "anchor": "how-do-you-get-a-fair-price-for-e-waste-step-by-step",
+   "title": "How do you get a fair price for e-waste, step by step?",
+   "body": "Follow five steps, and don't agree to a figure until the third.\n\n1. **Split working from dead.** Switch everything on. Working items leave the scrap pile and get priced one by one.\n\n2. **List and photograph.** Note the brand, model, age and any missing parts. Good photos are enough for a first estimate.\n\n3. **Get two written quotes.** Ask whether the price is per item or per kg, and what's deducted. If a buyer won't write it down, move on.\n\n4. **Clear the data and locks.** Sign out of accounts and remove passwords. A locked phone or laptop drops to parts value.\n\n5. **Sell whole items together.** Keep chargers, remotes and coils with their devices. The sale is ready when the count matches your list.\n\n**Decision rule:** If an item works, ask for a resale price. If it's dead but metal-heavy, ask for a rate per kg. If it's a tube TV or loose batteries, ask what it costs to dispose of safely."
+  },
+  {
+   "anchor": "what-lowers-an-e-waste-quote",
+   "title": "What lowers an e-waste quote?",
+   "body": "Anything that adds work or takes away metal lowers the quote. These are the usual reasons:\n\n- **Stripped items:** Someone has already removed the copper, compressor or circuit board.\n- **Locks:** Activation locks and BIOS passwords block resale.\n- **Damage:** Cracked screens and swollen batteries need extra care.\n- **Access:** Stairs, long carries and wall-mounted units add labour.\n- **Mixed loads:** Unsorted cables, plastic and boards get the lowest common rate.\n\n**A very high offer deserves questions too.** Ask where the item goes next. A buyer who strips copper and dumps the rest has lower costs, and your data may go with it. Our [IT asset disposition guide](/blog/it-asset-disposition-guide) shows the records to ask for."
+  },
+  {
+   "anchor": "are-the-epr-prices-you-see-online-what-youll-be-paid",
+   "title": "Are the EPR prices you see online what you'll be paid?",
+   "body": "No. EPR prices are what producers pay recyclers for recycling certificates. They aren't scrap rates, and households don't receive them.\n\nYou may see a band of ₹34 to ₹112 per kg for IT equipment, or ₹22 to ₹74 for consumer electronics. Those limits come from [compensation guidelines](https://www.tnpcb.gov.in/PDF/Waste_Mngt/E-waste/EnvironmentalCompensation.pdf) under the 2022 rules.\n\nProducers use the certificates to show they've met recycling targets. If a buyer quotes these numbers as your rate, ask for the offer in writing."
+  },
+  {
+   "anchor": "example-pricing-a-flat-clear-out",
+   "title": "Example: pricing a flat clear-out",
+   "body": "This is an illustrative example, not an SKV quote. A family is moving and has five items to sell.\n\n| Item | Condition | How it should be priced |\n| --- | --- | --- |\n| Laptop, 3 years old | Works | Resale, after a wipe |\n| Split AC | Dead, complete | Per kg or per unit, for copper |\n| Fridge | Dead | Per unit, mostly steel |\n| Tube TV | Dead | Little or no value |\n| Inverter battery | Dead | Scrap battery rate |\n\nIf they accept one flat rate for the lot, the laptop is priced as scrap. Splitting it out is the single change that helps them most."
+  },
+  {
+   "anchor": "how-does-skv-price-old-electronics",
+   "title": "How does SKV price old electronics?",
+   "body": "SKV checks type, condition and quantity, on site or from photos, and confirms the price before anything is moved. Items with resale or material value are paid for.\n\n- **Clear basis:** You're told whether the price is per item or per kg.\n- **Homes and offices:** Our [e-waste recycling service](/chennai/e-waste-recycling-service) collects single items and full storerooms.\n- **Laptops:** Working and dead machines both get a quote from our [laptop scrap team](/chennai/laptop-scrap-buyers).\n- **Air conditioners:** See what we check before we quote for [AC recycling](/chennai/ac-recycling).\n\n{{steps}}"
+  },
+  {
+   "anchor": "conclusion",
+   "title": "Conclusion",
+   "body": "Use this e-waste price guide in two halves: price working items for resale and dead ones for metal, and never mix the two. Copper decides most appliance quotes, and it can move by nearly 10% in a month, so use a quote while it's fresh.\n\nNext, get your device ready with our guide to [recycling old electronics](/blog/where-to-recycle-old-electronics), or read [how to dispose of an old TV](/blog/how-to-dispose-old-tv)."
+  }
+ ],
+ "faq": [
+  {
+   "question": "Is there a fixed e-waste price per kg?",
+   "answer": "No. There's no official buying rate for households or offices in India. The price depends on the item, its condition, the day's metal prices and the cost of collecting it. The per-kg figures in government documents are for recycling certificates, not for people selling scrap."
+  },
+  {
+   "question": "What decides the price of old electronics?",
+   "answer": "Whether it works comes first. After that, buyers look at the model and age, how much copper or other metal it holds, missing parts, quantity and how hard it is to collect. A complete air conditioner is worth more than one with the coil removed, even if both are dead."
+  },
+  {
+   "question": "Are non-working items worth anything?",
+   "answer": "Often, yes. Dead air conditioners, desktops and inverter batteries have metal or parts that buyers want. Dead fridges and washing machines are mostly steel, so they bring less. Tube TVs may be worth nothing. Ask for a quote before you pay anyone to take a dead item away."
+  },
+  {
+   "question": "Can I get a quote from photos?",
+   "answer": "Yes, for a first estimate. Send clear photos of the front, the model label and any damage, and say whether it switches on. The final price should be confirmed after someone checks the item. Mention missing parts at the start, so the figure doesn't change at your door."
+  },
+  {
+   "question": "How much gold is in an old laptop?",
+   "answer": "Very little. India's recycling framework puts gold at 0.0004% of a laptop's weight, which is about 0.4 grams in 100 kg of laptops. A single 2 kg laptop would hold around 8 milligrams. Taking it out at home with acid is dangerous and wastes most of it."
+  },
+  {
+   "question": "When is the best time to sell e-waste?",
+   "answer": "Soon after you stop using it. Working electronics lose resale value with age, and batteries fail in storage. Metal prices do rise and fall, but waiting for copper to go up rarely makes up for a laptop becoming a year older. For offices, plan the sale with the next hardware refresh."
+  }
+ ],
+ "author": {
+  "name": "Madhesh G",
+  "role": "SKV E-Waste Recycling Pvt. Ltd.",
+  "bio": "Madhesh G writes SKV E-Waste Recycling's guides on disposing of electronics safely, from old phones and laptops to TVs and batteries.",
+  "moreLabel": "About SKV",
+  "moreHref": "/about"
+ },
+ "excerpt": "No single rate per kg fits every device. See how much metal is in a laptop, AC, TV or fridge, and how to get a fair price for yours.",
+ "category": "Guides",
+ "coverAlt": "E-waste price guide: an air conditioner and a laptop on a weighing scale with a price tag",
+ "disclaimer": "Metal values are our own calculations from published averages and November 2026 world prices. They are not buying rates or a quote from SKV. Prices change daily.",
+ "steps": {
+  "label": "How a quote works",
+  "title": "From your photos to a clear price",
+  "items": [
+   {
+    "icon": "laptop",
+    "title": "Send photos",
+    "body": "Share the items, brand, model and condition."
+   },
+   {
+    "icon": "erase",
+    "title": "Get a clear quote",
+    "body": "We confirm the price per item or per kg first."
+   },
+   {
+    "icon": "recycle",
+    "title": "Pickup and recycling",
+    "body": "We collect, clear any data and recycle the rest."
+   }
+  ],
+  "note": "Offices and homes across Chennai",
+  "ctaLabel": "Get a free quote",
+  "ctaHref": "/chennai/e-waste-recycling-service#quote",
+  "linkLabel": "See what we collect",
+  "linkHref": "/chennai/e-waste-recycling-service"
+ },
+ "promo": {
+  "title": "Old electronics at home?",
+  "highlight": "Know the price first.",
+  "body": "Free inspection and a clear quote before pickup.",
+  "tiles": [
+   {
+    "icon": "laptop",
+    "label": "Laptops"
+   },
+   {
+    "icon": "erase",
+    "label": "Data cleared"
+   },
+   {
+    "icon": "recycle",
+    "label": "Recycled"
+   },
+   {
+    "icon": "pricing",
+    "label": "Price first"
+   }
+  ],
+  "ctaLabel": "Get a free quote",
+  "ctaHref": "/chennai/e-waste-recycling-service#quote",
+  "note": "Pickup across Chennai"
+ },
+ "related": [
+  {
+   "tag": "Chennai service",
+   "title": "E-Waste Recycling Service",
+   "body": "Free inspection, a clear quote and doorstep pickup.",
+   "href": "/chennai/e-waste-recycling-service"
+  },
+  {
+   "tag": "Chennai service",
+   "title": "Laptop Scrap Buyers",
+   "body": "Working, dead or damaged laptops, priced before pickup.",
+   "href": "/chennai/laptop-scrap-buyers"
+  },
+  {
+   "tag": "Guides",
+   "title": "Gold Recovery From E-Waste",
+   "body": "Where the gold sits and why home extraction is dangerous.",
+   "href": "/blog/gold-recovery-from-e-waste"
+  }
+ ],
+ "readMinutes": 8
+}
