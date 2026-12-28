@@ -119,7 +119,7 @@
   ],
   "note": "Offices and homes across Chennai",
   "ctaLabel": "Book an e-waste pickup",
-  "ctaHref": "/chennai/e-waste-recycling-service#quote",
+  "ctaHref": "/chennai/e-waste-recycling-service",
   "linkLabel": "See the full service",
   "linkHref": "/chennai/e-waste-recycling-service"
  },
@@ -146,7 +146,7 @@
    }
   ],
   "ctaLabel": "Book an e-waste pickup",
-  "ctaHref": "/chennai/e-waste-recycling-service#quote",
+  "ctaHref": "/chennai/e-waste-recycling-service",
   "note": "Pickup across Chennai"
  },
  "related": [

@@ -114,7 +114,7 @@
   ],
   "note": "Companies and institutions across Chennai",
   "ctaLabel": "Book a certified pickup",
-  "ctaHref": "/certifications#quote",
+  "ctaHref": "/certifications",
   "linkLabel": "See our certifications",
   "linkHref": "/certifications"
  },
@@ -141,7 +141,7 @@
    }
   ],
   "ctaLabel": "Book a certified pickup",
-  "ctaHref": "/certifications#quote",
+  "ctaHref": "/certifications",
   "note": "Pickup across Chennai"
  },
  "related": [
