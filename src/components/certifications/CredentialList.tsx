@@ -6,6 +6,7 @@ import r2 from "@/assets/images/cert-r2.webp";
 import tnpcb from "@/assets/images/cert-tnpcb.webp";
 import { container } from "@/components/ui/Section";
 import { getCredentials, getRelatedLinks, type CredentialKey } from "@/lib/certification-pages";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /**
  * The body of /certifications: a plain, document-like section per credential
@@ -50,12 +51,12 @@ export function CredentialList({ live }: { live: ReadonlySet<string> }) {
           <ul className="flex flex-wrap gap-2 max-md:justify-center">
             {items.map((c) => (
               <li key={c.key}>
-                <a
+                <JumpLink contents
                   href={`#${c.key}`}
                   className="inline-flex min-h-11 items-center rounded-full border border-[#d6d3c9] bg-white px-4 text-[0.9rem] font-semibold text-[#141414] transition-colors hover:border-[#2f8a1b] hover:text-[#1f6b2a]"
                 >
                   {c.name}
-                </a>
+                </JumpLink>
               </li>
             ))}
           </ul>
@@ -105,9 +106,9 @@ export function CredentialList({ live }: { live: ReadonlySet<string> }) {
 
         <p className="mt-8 max-w-[46rem] text-[0.95rem] leading-[1.65] text-[#474747]">
           Need certificate details for vendor registration?{" "}
-          <a href="#quote" className="font-semibold text-[#0a5c1f] underline underline-offset-4">
+          <JumpLink href="#quote" className="font-semibold text-[#0a5c1f] underline underline-offset-4">
             Ask our team
-          </a>{" "}
+          </JumpLink>{" "}
           and we will share what your onboarding form needs.
         </p>
 

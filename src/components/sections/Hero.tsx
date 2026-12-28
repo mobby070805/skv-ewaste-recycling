@@ -7,6 +7,7 @@ import mobileArt from "@/assets/images/hero-mobile-art.webp";
 import { HeroVisual } from "@/components/ui/HeroVisual";
 import { MobileLabel } from "@/components/ui/MobileLabel";
 import { getSection } from "@/lib/page-content";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 const ArrowGlyph = () => (
   <svg
@@ -99,20 +100,20 @@ export async function Hero() {
           </p>
 
           <div className="relative mt-8 flex flex-col gap-3 max-md:mt-5 max-md:max-w-[50%] max-[380px]:max-w-[62%]! max-md:items-stretch sm:flex-row sm:gap-[1.15rem] lg:mt-[2.05em] lg:gap-[0.9em]">
-            <a
+            <JumpLink
               href={s.buttonLink}
               className={`${btn} bg-[#3d9f25] text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] hover:bg-[#2f8a1b] max-md:h-11 max-md:rounded-xl max-md:px-3 max-md:text-[0.78rem] max-[380px]:text-[0.74rem] max-md:normal-case max-md:border max-md:border-white/45 max-md:shadow-[0_8px_18px_-10px_rgba(1,52,28,0.7)]`}
             >
               {s.button}
               <ArrowGlyph />
-            </a>
-            <a
+            </JumpLink>
+            <JumpLink
               href={s.secondaryLink}
               className={`${btn} border-2 border-[#0a5c1f] text-[#0a5c1f] max-md:hidden hover:bg-[#0a5c1f]/[0.06] max-md:h-11 max-md:rounded-xl max-md:border-white/90 max-md:px-3 max-md:text-[0.78rem] max-[380px]:text-[0.74rem] max-md:text-white max-md:normal-case`}
             >
               {s.secondary}
               <ArrowGlyph />
-            </a>
+            </JumpLink>
           </div>
 
           <ul

@@ -5,7 +5,7 @@ import { RecycleIcon, ShieldIcon, TruckIcon, LayersIcon } from "@/components/ui/
 import { Reveal } from "@/components/ui/Reveal";
 import { Eyebrow, Heading, Lede, bg, container, sectionY } from "@/components/ui/Section";
 import { getSection } from "@/lib/page-content";
-import { serviceNames, serviceSlug } from "@/lib/site";
+import { serviceNames, servicePath } from "@/lib/site";
 
 /** Icon and colour for each stage, in order; the stage words come from the CMS. */
 const looks: { Icon: ComponentType<SVGProps<SVGSVGElement>>; tone: TileTone }[] = [
@@ -61,7 +61,7 @@ export async function WhatWeDo() {
             {serviceNames.map((name) => (
               <li key={name}>
                 <Link
-                  href={`/#service-${serviceSlug(name)}`}
+                  href={servicePath[name]}
                   className="inline-flex min-h-10 items-center rounded-full border border-[#0a5c1f]/25 bg-white px-4 font-display text-[0.85rem] font-semibold text-[#0a5c1f] transition-colors hover:border-[#0a5c1f] hover:bg-[#0a5c1f] hover:text-white"
                 >
                   {name}

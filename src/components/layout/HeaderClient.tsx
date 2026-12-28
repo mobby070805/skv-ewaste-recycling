@@ -9,6 +9,7 @@ import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { isLive } from "@/lib/pages";
 import { whatsappLink, type Contact } from "@/lib/contact";
 import { certifications, mainServices, navLinks } from "@/lib/site";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /** Service pages listed under "Services": only those already live (lib/pages.ts), in P1–P4 order. */
 const servicePages = mainServices.filter((m) => isLive(m.path));
@@ -16,7 +17,7 @@ const servicePages = mainServices.filter((m) => isLive(m.path));
 /**
  * Utility bar + main navigation, as in the approved homepage design.
  * `current` is the nav href of the page being shown (e.g. "/about"); leave it
- * out on the homepage, where the link for the section in view is highlighted.
+ * out on the homepage, which has no menu item.
  * `enquiry` is where the pickup buttons go: the Contact page, except on the
  * Contact page itself, which passes its form's anchor.
  */
@@ -28,7 +29,7 @@ export function HeaderClient({
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const onHome = !current;
-  const [active, setActive] = useState<string>(current ?? "/#top");
+  const active = current ?? "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -36,23 +37,6 @@ export function HeaderClient({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Highlight the nav item for the section in view (homepage only).
-  useEffect(() => {
-    if (!onHome) return;
-    const targets = navLinks
-      .map((l) => document.getElementById(l.href.replace("/#", "")))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (!targets.length || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(`/#${e.target.id}`);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
-  }, [onHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -114,7 +98,7 @@ export function HeaderClient({
       >
         <div className="mx-auto w-full px-5 sm:px-8 md:px-10 lg:px-[max(4vw,calc((100vw_-_95rem)/2))] 2xl:px-[max(5vw,calc((100vw_-_95rem)/2))] flex h-[4.5rem] items-center justify-between gap-3 sm:gap-5 lg:h-[5.6rem] xl:h-[min(5.4vw,6.5rem)]">
           <Link
-            href="/#top"
+            href="/"
             aria-label={`${site.name} — home`}
             className="relative z-50 block shrink-0"
             onClick={close}
@@ -194,21 +178,21 @@ export function HeaderClient({
               <PhoneIcon className="size-4 fill-[#172823]" />
               {site.phoneDisplay}
             </a>
-            <a
+            <JumpLink
               href={enquiry}
-              onClick={close}
+              onJump={close}
               className="relative z-50 hidden h-10 shrink-0 items-center gap-1.5 rounded-md whitespace-nowrap bg-[#3d9f25] px-[0.9rem] text-[0.72rem] font-bold tracking-[0.03em] text-white uppercase shadow-[0_8px_18px_-10px_rgba(1,52,28,0.7)] transition-colors hover:bg-[#2f8a1b] sm:inline-flex xl:h-[min(2.95vw,3.6rem)] xl:gap-2.5 xl:rounded-lg xl:px-[min(1.75vw,2.1rem)] xl:text-[length:min(0.8vw,0.98rem)]"
             >
               Request a Pickup
               <span aria-hidden="true">→</span>
-            </a>
-            <a
+            </JumpLink>
+            <JumpLink
               href={enquiry}
-              onClick={close}
+              onJump={close}
               className="relative z-50 inline-flex h-11 items-center rounded-xl bg-[#3d9f25] px-3.5 text-[0.76rem] font-bold tracking-[0.02em] text-white uppercase shadow-[0_8px_18px_-10px_rgba(1,52,28,0.7)] transition-colors hover:bg-[#2f8a1b] sm:hidden"
             >
               Book Now
-            </a>
+            </JumpLink>
             <button
               type="button"
               aria-expanded={open}
@@ -258,13 +242,13 @@ export function HeaderClient({
             </ul>
           </nav>
           <div className="mt-auto space-y-3 pt-8">
-            <a
+            <JumpLink
               href={enquiry}
-              onClick={close}
+              onJump={close}
               className="flex h-13 items-center justify-center gap-2 rounded-lg bg-[#3d9f25] text-[0.85rem] font-bold text-white uppercase"
             >
               Request a Pickup <span aria-hidden="true">→</span>
-            </a>
+            </JumpLink>
             <div className="grid grid-cols-2 gap-3">
               <a
                 href={site.phoneHref}

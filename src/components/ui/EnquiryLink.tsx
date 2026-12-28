@@ -1,34 +1,33 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { enquiryHref } from "@/lib/site";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 export const SELECT_SERVICE_EVENT = "skv:select-service";
 
 /**
  * Link to the enquiry form that also pre-selects a service in it.
- * Plain anchor, so it still scrolls to the form without JavaScript.
  */
 export function EnquiryLink({
   service,
   className = "",
   children,
   ariaLabel,
-  href = enquiryHref,
+  href = "#enquiry",
 }: {
   service?: string;
   className?: string;
   children: ReactNode;
   ariaLabel?: string;
-  /** Form to jump to; defaults to the homepage's. Pages with their own form pass its anchor. */
+  /** Form to jump to; defaults to the enquiry form on the page. */
   href?: string;
 }) {
   return (
-    <a
+    <JumpLink
       href={href}
       aria-label={ariaLabel}
       className={className}
-      onClick={() => {
+      onJump={() => {
         if (service) {
           window.dispatchEvent(
             new CustomEvent(SELECT_SERVICE_EVENT, { detail: service }),
@@ -37,6 +36,6 @@ export function EnquiryLink({
       }}
     >
       {children}
-    </a>
+    </JumpLink>
   );
 }

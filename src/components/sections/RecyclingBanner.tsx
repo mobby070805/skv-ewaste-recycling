@@ -6,6 +6,7 @@ import copper from "@/assets/images/sustain-copper.webp";
 import { RecoverySlider, type Slide } from "@/components/ui/RecoverySlider";
 import { outlineLightBtn } from "@/components/ui/Section";
 import { getSection } from "@/lib/page-content";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /** Photos stay in code; their captions come from the CMS, in this order. */
 const photos: Omit<Slide, "caption">[] = [
@@ -73,7 +74,7 @@ export async function RecyclingBanner() {
             </p>
             {/* Desktop: beside the slider. Phones: below it, at the end of the section. */}
             <div className="mt-9 flex max-md:hidden">
-              <a
+              <JumpLink
                 href={s.buttonLink}
                 className={`group ${outlineLightBtn} max-md:h-11 max-md:px-6`}
               >
@@ -81,7 +82,7 @@ export async function RecyclingBanner() {
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
-              </a>
+              </JumpLink>
             </div>
           </div>
         </div>
@@ -89,7 +90,7 @@ export async function RecyclingBanner() {
         {/* Slider */}
         <RecoverySlider slides={slides} className="mx-5 mb-8 aspect-[4/3] rounded-2xl ring-1 ring-white/10 sm:mx-8 sm:aspect-[16/10] md:m-0 md:aspect-auto md:h-full md:rounded-none md:ring-0" />
         <div className="flex justify-center px-5 pb-12 sm:px-8 md:hidden">
-              <a
+              <JumpLink
                 href={s.buttonLink}
                 className={`group ${outlineLightBtn} h-11 px-6`}
               >
@@ -97,7 +98,7 @@ export async function RecyclingBanner() {
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
-              </a>
+              </JumpLink>
         </div>
       </div>
     </section>

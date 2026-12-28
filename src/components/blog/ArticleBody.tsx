@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer";
+import { cleanHref } from "@/lib/href";
 
 /**
  * Renders an article's rich-text body from the CMS in the site's type styles.
@@ -59,7 +60,7 @@ export function ArticleBody({
             </figure>
           ),
           link: ({ children, url }) => (
-            <a href={url} className="font-semibold text-[#2f8a1b] underline underline-offset-4 hover:text-[#141414]">
+            <a href={cleanHref(url)} className="font-semibold text-[#2f8a1b] underline underline-offset-4 hover:text-[#141414]">
               {children}
             </a>
           ),

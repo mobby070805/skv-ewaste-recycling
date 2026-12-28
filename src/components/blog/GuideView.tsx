@@ -22,6 +22,8 @@ import type { Guide, GuideBlock, GuideIcon } from "@/lib/guides";
 import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 import { authorProfile } from "@/lib/authors";
+import { JumpLink } from "@/components/ui/JumpLink";
+import { cleanHref } from "@/lib/href";
 
 /** Person data for a named author with a profile; undefined for the SKV team byline. */
 export function authorLd(name: string) {
@@ -69,7 +71,7 @@ function Rich({ text }: { text: string }) {
       );
     else if (m[3].startsWith("/"))
       out.push(
-        <Link key={key} href={m[3]} className={linkCls}>
+        <Link key={key} href={cleanHref(m[3])} className={linkCls}>
           {m[2]}
         </Link>,
       );
@@ -529,12 +531,12 @@ export function ArticleHero({
               <div>
                 <p>
                   by{" "}
-                  <a
+                  <JumpLink
                     href="#author"
                     className="font-semibold text-[#2f8a1b] hover:text-[#141414]"
                   >
                     {author}
-                  </a>
+                  </JumpLink>
                 </p>
                 <p className="mt-0.5">
                   Updated on:{" "}

@@ -19,7 +19,7 @@ import { WhySkv } from "@/components/sections/WhySkv";
 import { SwipeAutoplay } from "@/components/ui/SwipeAutoplay";
 import { getHomeFaqs } from "@/lib/faq";
 import { getSiteInfo, type SiteInfo } from "@/lib/settings";
-import { serviceNames, serviceSlug, site } from "@/lib/site";
+import { serviceNames, servicePath, site } from "@/lib/site";
 
 const orgId = `${site.url}/#organization`;
 
@@ -79,7 +79,7 @@ const jsonLdFor = (site: SiteInfo, faqs: { q: string; a: string }[]) => ({
           itemOffered: {
             "@type": "Service",
             name,
-            url: `${site.url}/#service-${serviceSlug(name)}`,
+            url: `${site.url}${servicePath[name]}`,
             provider: { "@id": orgId },
             areaServed: ["Chennai", "Mumbai"],
           },

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * The quote form in a pop-up. Every link to "#quote" on the page (hero,
+ * The quote form in a pop-up. Every "#quote" JumpLink on the page (hero,
  * header, section buttons, closing section) opens it instead of
  * scrolling; a visit that arrives with #quote in the address opens it too.
  * Closes with the × button, Escape or a click on the dimmed backdrop.
@@ -21,7 +21,7 @@ export function QuoteDialog({ title, children }: { title: string; children: Reac
       if (window.matchMedia("(min-width: 768px)").matches) dialog.querySelector<HTMLInputElement>("#lead-name")?.focus();
     };
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.('a[href="#quote"]');
+      const link = (e.target as Element | null)?.closest?.('[data-jump="quote"], a[href="#quote"]');
       if (!link) return;
       e.preventDefault();
       open();

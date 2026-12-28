@@ -4,6 +4,7 @@ import laptopHero from "@/assets/images/blog-laptop-disposal.webp";
 import laptopGuide from "../../cms/data/guides/how-to-dispose-old-laptops-safely.json";
 import { CMS_TAG, get, getArticles, mediaUrl, type ArticleSummary, type CmsImage } from "@/lib/cms";
 import { parseGuideBody, parseParagraphs, type GuideBlock } from "@/lib/guide-markdown";
+import { cleanHref } from "@/lib/href";
 
 /**
  * Long-form guides, written in the CMS as "Blog guide" entries and laid out by
@@ -122,15 +123,15 @@ function toGuide(g: CmsGuide): Guide {
       title: g.steps.title,
       items: g.steps.items.map(({ icon, title, body }) => ({ icon, title, body })),
       note: g.steps.note,
-      cta: { label: g.steps.ctaLabel, href: g.steps.ctaHref },
-      link: { label: g.steps.linkLabel, href: g.steps.linkHref },
+      cta: { label: g.steps.ctaLabel, href: cleanHref(g.steps.ctaHref) },
+      link: { label: g.steps.linkLabel, href: cleanHref(g.steps.linkHref) },
     },
     promo: {
       title: g.promo.title,
       highlight: g.promo.highlight,
       body: g.promo.body,
       tiles: g.promo.tiles.map(({ icon, label }) => ({ icon, label })),
-      cta: { label: g.promo.ctaLabel, href: g.promo.ctaHref },
+      cta: { label: g.promo.ctaLabel, href: cleanHref(g.promo.ctaHref) },
       note: g.promo.note,
     },
     faq: g.faq.map(({ question, answer }) => ({ question, answer })),

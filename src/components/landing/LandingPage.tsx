@@ -56,6 +56,7 @@ import { MobileLabel } from "@/components/ui/MobileLabel";
 import { cmsImagesUnoptimized } from "@/lib/cms";
 import type { LandingIcon, LandingPage as Content } from "@/lib/landing-pages";
 import { getSettings, whatsappLink } from "@/lib/settings";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -174,9 +175,9 @@ export async function LandingPageView({ page }: { page: Content }) {
         <div className={`${frame} flex h-14 items-center justify-between gap-4 sm:h-16 lg:h-[4.6rem]`}>
           <Image src={logo} alt={s.legalName} priority unoptimized className="h-8 w-auto sm:h-9 lg:h-10" />
           {/* One button: Book Now opens the quote pop-up; calling is on the floating buttons. */}
-          <a href="#quote" className={`${heroFont} inline-flex h-9 items-center justify-center rounded-full bg-[#3d9f25] px-5 text-[0.84rem] sm:h-10 font-bold whitespace-nowrap text-white shadow-[0_10px_22px_-12px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] lg:px-6 lg:text-[0.88rem]`}>
+          <JumpLink href="#quote" className={`${heroFont} inline-flex h-9 items-center justify-center rounded-full bg-[#3d9f25] px-5 text-[0.84rem] sm:h-10 font-bold whitespace-nowrap text-white shadow-[0_10px_22px_-12px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] lg:px-6 lg:text-[0.88rem]`}>
             {page.hero.headerCta ?? page.hero.ctaShort}
-          </a>
+          </JumpLink>
         </div>
       </header>
 
@@ -301,7 +302,7 @@ export async function LandingPageView({ page }: { page: Content }) {
 
               {/* Both buttons in one row; phones use the shorter labels. The first opens the quote pop-up. */}
               <div id="lp-hero-cta" className={`${tnAccent ? "mt-4 sm:mt-6" : "mt-3"} grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 ${centred ? "sm:justify-center" : ""}`}>
-                <a
+                <JumpLink
                   href="#quote"
                   className={`${heroFont} flex h-11 items-center justify-center gap-2.5 rounded-full bg-[#3d9f25] px-4 sm:h-12 text-[0.84rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem] ${
                     centred ? "lpd-cta relative isolate overflow-hidden transition-transform hover:scale-[1.03] lg:h-[3.4rem] lg:min-w-[15rem] lg:text-[1rem]" : ""
@@ -309,7 +310,7 @@ export async function LandingPageView({ page }: { page: Content }) {
                 >
                   <span className="sm:hidden">{page.hero.ctaShort}</span>
                   <span className="max-sm:hidden">{page.hero.cta}</span>
-                </a>
+                </JumpLink>
                 <a
                   href={s.phoneHref}
                   className={`${heroFont} group flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] sm:h-12 border-[#0a5c1f] bg-white px-4 text-[0.84rem] font-semibold whitespace-nowrap text-[#141414] transition-colors hover:bg-[#0a5c1f] hover:text-white sm:min-w-[13rem] sm:px-6 sm:text-[0.95rem]`}
@@ -404,9 +405,9 @@ export async function LandingPageView({ page }: { page: Content }) {
               })}
             </ul>
             <div className="mt-9 flex justify-center">
-              <a href="#quote" className={cta}>
+              <JumpLink href="#quote" className={cta}>
                 {page.items.cta} <span aria-hidden="true">→</span>
-              </a>
+              </JumpLink>
             </div>
           </div>
         </section>
@@ -470,9 +471,9 @@ export async function LandingPageView({ page }: { page: Content }) {
                 ))}
               </ul>
               <div className="mt-9 flex justify-center">
-                <a href="#quote" className={cta}>
+                <JumpLink href="#quote" className={cta}>
                   {page.cities.cta} <span aria-hidden="true">→</span>
-                </a>
+                </JumpLink>
               </div>
             </div>
           </section>
@@ -500,9 +501,9 @@ export async function LandingPageView({ page }: { page: Content }) {
               ))}
             </ol>
             <div className="mt-10 flex justify-center">
-              <a href="#quote" className={cta}>
+              <JumpLink href="#quote" className={cta}>
                 {page.steps.cta} <span aria-hidden="true">→</span>
-              </a>
+              </JumpLink>
             </div>
           </div>
         </section>
@@ -580,13 +581,13 @@ export async function LandingPageView({ page }: { page: Content }) {
             <p className="mx-auto mt-3 max-w-[32rem] text-[1.05rem] leading-[1.6] text-white/80">{page.closing.body}</p>
             {/* Same pill buttons as the hero, in one row: quote and call (WhatsApp is on the floating buttons). */}
             <div className={`${heroFont} mx-auto mt-7 grid max-w-[24rem] grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:justify-center sm:gap-3`}>
-              <a
+              <JumpLink
                 href="#quote"
                 className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#3d9f25] px-3 text-[0.82rem] font-bold whitespace-nowrap text-white shadow-[0_14px_26px_-14px_rgba(0,0,0,0.7)] transition-colors hover:bg-[#2f8a1b] sm:px-6 sm:text-[0.92rem]"
               >
                 <span className="sm:hidden">Free Quote</span>
                 <span className="max-sm:hidden">{page.closing.cta}</span>
-              </a>
+              </JumpLink>
               <a
                 href={s.phoneHref}
                 className="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-white/80 px-3 text-[0.82rem] font-semibold whitespace-nowrap transition-colors hover:bg-white hover:text-[#01341c] sm:px-6 sm:text-[0.92rem]"

@@ -2,6 +2,7 @@ import { Arrow, Eyebrow, Heading, Lede, bg, container, outlineBtn, sectionY } fr
 import { getHomeFaqs } from "@/lib/faq";
 import { getSection } from "@/lib/page-content";
 import { getSettings } from "@/lib/settings";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 export async function Faq() {
   const [site, sec, faqs] = await Promise.all([getSettings(), getSection("home", "home.faq"), getHomeFaqs()]);
@@ -53,9 +54,9 @@ export async function Faq() {
         {/* The button closes the section, after the questions. On wide screens it sits under them
             in the right column: in the left one, the pinned intro would slide over it. */}
         <div className="lg:col-start-2">
-          <a href="#enquiry" className={`${outlineBtn} w-full sm:w-auto`}>
+          <JumpLink href="#enquiry" className={`${outlineBtn} w-full sm:w-auto`}>
             Ask Our Team <Arrow />
-          </a>
+          </JumpLink>
         </div>
       </div>
     </section>

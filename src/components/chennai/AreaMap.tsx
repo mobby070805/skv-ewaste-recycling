@@ -3,6 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { container, primaryBtn, Arrow } from "@/components/ui/Section";
 import type { AreaScene } from "@/lib/location-designs";
 import type { PageFeature } from "@/lib/pillar";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 const display = "font-display";
 
@@ -67,9 +68,9 @@ export function AreaMap({
             ))}
           </ol>
           {f.body && <p className={`mt-6 text-[0.95rem] leading-[1.6] ${dark ? "text-white/70" : "text-[#474747]"}`}>{f.body}</p>}
-          <a href="#quote" className={`group mt-7 ${primaryBtn}`}>
+          <JumpLink href="#quote" className={`group mt-7 ${primaryBtn}`}>
             {cta} <Arrow />
-          </a>
+          </JumpLink>
         </div>
 
         <figure className={mapRight ? "lg:order-2" : ""}>

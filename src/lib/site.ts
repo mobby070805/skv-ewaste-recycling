@@ -27,7 +27,7 @@ export const navLinks = [
 
 /** Footer "Company" column: Home and the header links, with the Industries hub, which isn't in the header. */
 export const footerCompanyLinks = [
-  { label: "Home", href: "/#top" },
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
@@ -95,4 +95,14 @@ export const serviceSlug = (name: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-export const enquiryHref = "/#enquiry";
+/** The page that explains each service name. */
+export const servicePath: Record<ServiceName, string> = {
+  "E-Waste Recycling": "/chennai/e-waste-recycling-service",
+  "IT Office Demolition": "/chennai/office-demolition-service",
+  "HDD Degaussing": "/chennai/hard-disk-degaussing-service",
+  "Blancco Data Erasing": "/chennai/blancco-data-erasure",
+  "Data Sanitisation": "/chennai/ssd-media-destruction",
+  "IT Asset Recovery": "/chennai/corporate-e-waste-recycling-service",
+  "Desktop & Laptop Buyback": "/chennai/computer-scrap-buyers",
+  "Infrastructure Disposal": "/chennai/it-infrastructure-removal",
+};
