@@ -5,6 +5,7 @@ import { PhoneIcon } from "@/components/ui/Icons";
 import { Arrow, container, outlineBtn, primaryBtn } from "@/components/ui/Section";
 import { getSection, paragraphs } from "@/lib/page-content";
 import { fillDetails, getSettings } from "@/lib/settings";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /**
  * Opening of the About page: breadcrumb, H1 and introduction on the left, the
@@ -52,9 +53,9 @@ export async function AboutHero() {
             ))}
             {/* Phones: only the main button. */}
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={s.buttonLink} className={primaryBtn}>
+              <JumpLink href={s.buttonLink} className={primaryBtn}>
                 {s.button} <Arrow />
-              </a>
+              </JumpLink>
               <a href={site.phoneHref} className={`${outlineBtn} max-sm:hidden`}>
                 <PhoneIcon className="size-4" /> {site.phoneDisplay}
               </a>

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/Section";
 import { getSection, paragraphs } from "@/lib/page-content";
 import { getSettings } from "@/lib/settings";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /**
  * About SKV: the introduction on the left; on the right a cut-out figure
@@ -69,12 +70,12 @@ export async function About() {
             </dl>
 
             <div className="mt-10 flex flex-wrap gap-3 max-md:hidden">
-              <a href={s.buttonLink} className={primaryBtn}>
+              <JumpLink href={s.buttonLink} className={primaryBtn}>
                 {s.button} <Arrow />
-              </a>
-              <a href={s.secondaryLink} className={outlineBtn}>
+              </JumpLink>
+              <JumpLink href={s.secondaryLink} className={outlineBtn}>
                 {s.secondary} <Arrow />
-              </a>
+              </JumpLink>
             </div>
           </div>
         </div>

@@ -84,6 +84,7 @@ import { certificationsPath } from "@/lib/certification-pages";
 import { getSettings, whatsappLink } from "@/lib/settings";
 import { cmsImagesUnoptimized, mediaUrl } from "@/lib/cms";
 import type { HeroPhoto, IconKey, PillarContent } from "@/lib/pillar";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /**
  * Sections of a Chennai pillar page. Each takes the page's content
@@ -420,9 +421,9 @@ export async function ChennaiHero({ content: c, flip = false }: Props & { flip?:
             </ul>
             {/* Main button and, beside it, a smaller WhatsApp button (white, green outline), on one row. */}
             <div className="mt-8 flex items-stretch gap-2.5 sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
-              <a href="#quote" className={heroBtn}>
+              <JumpLink href="#quote" className={heroBtn}>
                 {c.primaryCta} <Arrow />
-              </a>
+              </JumpLink>
               <a
                 href={whatsappLink(settings, c.whatsappText)}
                 target="_blank"
@@ -541,9 +542,9 @@ function WhyTiles({ content: c }: Props) {
             />
           </div>
           {/* Desktop: under the photo, level with the bottom of the cards. */}
-          <a href="#quote" className={`${solidBtn} mt-8 self-start max-lg:hidden`}>
+          <JumpLink href="#quote" className={`${solidBtn} mt-8 self-start max-lg:hidden`}>
             {c.primaryCta} <Arrow />
-          </a>
+          </JumpLink>
         </div>
 
         {/* Two tiles per row on every screen; on phones they are compact, icon above the title.
@@ -577,9 +578,9 @@ function WhyTiles({ content: c }: Props) {
           })}
         </ul>
         {/* Phones and tablets: the button closes the section, centred under the reasons. */}
-        <a href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
+        <JumpLink href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
           {c.primaryCta} <Arrow />
-        </a>
+        </JumpLink>
       </div>
     </section>
   );
@@ -617,18 +618,18 @@ function StepsCards({ content: c }: Props) {
                 </span>
                 <h3 className={`${display} mt-5 text-[1.15rem] font-bold text-[#141414]`}>{s.title}</h3>
                 <p className="mt-2.5 text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
-                <a href={s.link.href} className={`${display} group mt-4 inline-flex items-center gap-2 text-[0.88rem] font-bold text-[#1f6b2a] hover:text-[#141414]`}>
+                <JumpLink href={s.link.href} className={`${display} group mt-4 inline-flex items-center gap-2 text-[0.88rem] font-bold text-[#1f6b2a] hover:text-[#141414]`}>
                   {s.link.label} <Arrow />
-                </a>
+                </JumpLink>
               </Reveal>
             </li>
           ))}
         </ol>
 
         <div className="mt-10 text-center">
-          <a href="#quote" className={solidBtn}>
+          <JumpLink href="#quote" className={solidBtn}>
             {c.primaryCta} <Arrow />
-          </a>
+          </JumpLink>
         </div>
       </div>
     </section>
@@ -737,9 +738,9 @@ function WhyBand({ content: c }: Props) {
           })}
         </ul>
         <div className="mt-12 flex justify-center lg:mt-14">
-          <a href="#quote" className={solidBtn}>
+          <JumpLink href="#quote" className={solidBtn}>
             {c.primaryCta} <Arrow />
-          </a>
+          </JumpLink>
         </div>
       </div>
     </section>
@@ -757,9 +758,9 @@ function WhyList({ content: c }: Props) {
             {c.why.title}
           </h2>
           <p className={intro}>{c.why.intro}</p>
-          <a href="#quote" className={`${solidBtn} mt-8 max-lg:hidden`}>
+          <JumpLink href="#quote" className={`${solidBtn} mt-8 max-lg:hidden`}>
             {c.primaryCta} <Arrow />
-          </a>
+          </JumpLink>
         </div>
         <ol className="border-t border-[#e6e4dc]">
           {c.why.reasons.map((r, i) => {
@@ -785,9 +786,9 @@ function WhyList({ content: c }: Props) {
             );
           })}
         </ol>
-        <a href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
+        <JumpLink href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
           {c.primaryCta} <Arrow />
-        </a>
+        </JumpLink>
       </div>
     </section>
   );
@@ -828,17 +829,17 @@ function StepsLine({ content: c }: Props) {
               <span className="pt-2 lg:block lg:pt-0">
                 <h3 className={`${display} text-[1.1rem] font-bold text-[#141414] lg:mt-6 lg:text-[1.2rem]`}>{s.title}</h3>
                 <p className="mx-auto mt-2 max-w-[22rem] text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
-                <a href={s.link.href} className={stepLink}>
+                <JumpLink href={s.link.href} className={stepLink}>
                   {s.link.label} <Arrow />
-                </a>
+                </JumpLink>
               </span>
             </Reveal>
           ))}
         </ol>
         <div className="mt-12 text-center">
-          <a href="#quote" className={solidBtn}>
+          <JumpLink href="#quote" className={solidBtn}>
             {c.primaryCta} <Arrow />
-          </a>
+          </JumpLink>
         </div>
       </div>
     </section>
@@ -856,9 +857,9 @@ function StepsSplit({ content: c }: Props) {
             {c.steps.title}
           </h2>
           <p className={intro}>{c.steps.intro}</p>
-          <a href="#quote" className={`${solidBtn} mt-8 max-lg:hidden`}>
+          <JumpLink href="#quote" className={`${solidBtn} mt-8 max-lg:hidden`}>
             {c.primaryCta} <Arrow />
-          </a>
+          </JumpLink>
         </div>
         <ol className="space-y-4">
           {c.steps.items.map((s, i) => (
@@ -874,16 +875,16 @@ function StepsSplit({ content: c }: Props) {
               <span className="min-w-0">
                 <h3 className={`${display} text-[1.1rem] font-bold text-[#141414] sm:text-[1.2rem]`}>{s.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
-                <a href={s.link.href} className={stepLink}>
+                <JumpLink href={s.link.href} className={stepLink}>
                   {s.link.label} <Arrow />
-                </a>
+                </JumpLink>
               </span>
             </Reveal>
           ))}
         </ol>
-        <a href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
+        <JumpLink href="#quote" className={`${solidBtn} justify-self-center lg:hidden`}>
           {c.primaryCta} <Arrow />
-        </a>
+        </JumpLink>
       </div>
     </section>
   );
@@ -947,9 +948,9 @@ function OfferSplit({ content: c, live }: LiveProps) {
             {c.offer.title}
           </h2>
           <p className={intro}>{c.offer.intro}</p>
-          <a href="#quote" className={`${lineBtn} mt-8 max-lg:hidden`}>
+          <JumpLink href="#quote" className={`${lineBtn} mt-8 max-lg:hidden`}>
             Ask about an item <Arrow />
-          </a>
+          </JumpLink>
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
           {c.offer.items.map((item, i) => (

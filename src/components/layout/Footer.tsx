@@ -7,7 +7,7 @@ import {
   certifications,
   footerCompanyLinks,
   serviceNames,
-  serviceSlug,
+  servicePath,
 } from "@/lib/site";
 import { getSettings } from "@/lib/settings";
 
@@ -26,14 +26,15 @@ const coreServices = serviceNames.filter((name) =>
   ["E-Waste Recycling", "IT Office Demolition", "HDD Degaussing", "IT Asset Recovery"].includes(name),
 );
 
+/** An item with no page of its own yet has no href and shows as plain text; add one when its page is live. */
 /** Phones show four links per column: "desktopOnly" ones and Home (the logo links home) are hidden there. */
-const usefulLinks = [
-  { label: "What We Recycle", href: "/#what-we-recycle" },
-  { label: "IT Asset Management", href: "/#it-asset-management", desktopOnly: true },
-  { label: "Data Destruction", href: "/#service-data-sanitisation" },
-  { label: "Recycling Process", href: "/#process", desktopOnly: true },
-  { label: "Locations", href: "/#locations" },
-  { label: "FAQs", href: "/#faq" },
+const usefulLinks: { label: string; href?: string; desktopOnly?: boolean }[] = [
+  { label: "What We Recycle", href: "/services" },
+  { label: "IT Asset Management", href: "/chennai/it-asset-disposition", desktopOnly: true },
+  { label: "Data Destruction", href: "/chennai/hard-disk-shredding" },
+  { label: "Recycling Process", desktopOnly: true },
+  { label: "Locations", href: "/contact" },
+  { label: "FAQs" },
 ];
 
 export async function Footer() {
@@ -44,8 +45,8 @@ export async function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="col-span-2 lg:col-span-4">
             <Link
-              href="/#top"
-              aria-label={`${site.name} — back to top`}
+              href="/"
+              aria-label={`${site.name} — home`}
               className="inline-block"
             >
               <Image src={logo} alt={site.legalName} sizes="220px" className="h-10 w-auto" />
@@ -66,7 +67,7 @@ export async function Footer() {
             <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:block sm:space-y-0.5 lg:mt-5 lg:space-y-3">
               {coreServices.map((name) => (
                 <li key={name}>
-                  <Link href={`/#service-${serviceSlug(name)}`} className={linkCls}>
+                  <Link href={servicePath[name]} className={linkCls}>
                     {name}
                   </Link>
                 </li>
@@ -91,10 +92,14 @@ export async function Footer() {
             <h2 className={heading}>Explore</h2>
             <ul className="mt-4 space-y-0.5 lg:mt-5 lg:space-y-3">
               {usefulLinks.map((l) => (
-                <li key={l.href} className={"desktopOnly" in l ? "max-md:hidden" : ""}>
-                  <Link href={l.href} className={linkCls}>
-                    {l.label}
-                  </Link>
+                <li key={l.label} className={l.desktopOnly ? "max-md:hidden" : ""}>
+                  {l.href ? (
+                    <Link href={l.href} className={linkCls}>
+                      {l.label}
+                    </Link>
+                  ) : (
+                    <span className="inline-block py-1.5 text-[0.94rem] text-[#3c4a43] lg:py-0">{l.label}</span>
+                  )}
                 </li>
               ))}
             </ul>

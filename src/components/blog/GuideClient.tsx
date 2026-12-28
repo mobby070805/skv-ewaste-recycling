@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /**
  * "In this page" list for a guide. Highlights the section being read and can
@@ -60,7 +61,7 @@ export function GuideToc({ items }: { items: { id: string; title: string }[] }) 
             const on = i.id === active;
             return (
               <li key={i.id}>
-                <a
+                <JumpLink contents
                   href={`#${i.id}`}
                   aria-current={on ? "true" : undefined}
                   className={`block border-l-2 py-1.5 pl-3 text-[0.9rem] leading-snug transition-colors ${
@@ -68,7 +69,7 @@ export function GuideToc({ items }: { items: { id: string; title: string }[] }) 
                   }`}
                 >
                   {i.title}
-                </a>
+                </JumpLink>
               </li>
             );
           })}

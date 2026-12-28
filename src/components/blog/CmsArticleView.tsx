@@ -248,7 +248,7 @@ const promo: Guide["promo"] = {
     { icon: "battery", label: "Batteries" },
     { icon: "erase", label: "Drives" },
   ],
-  cta: { label: "Book a pickup", href: "/contact#enquiry" },
+  cta: { label: "Book a pickup", href: "/contact" },
   note: "Doorstep pickup across Chennai",
 };
 

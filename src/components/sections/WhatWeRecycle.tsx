@@ -19,6 +19,7 @@ import {
   sectionY,
 } from "@/components/ui/Section";
 import { getSection } from "@/lib/page-content";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /** Icon and colour for each card, in order; the card words come from the CMS. */
 const looks: { Icon: ComponentType<SVGProps<SVGSVGElement>>; tone: TileTone }[] = [
@@ -80,9 +81,9 @@ export async function WhatWeRecycle() {
 
         {/* Phones: centred under the centred heading. */}
         <div className="mt-10 max-md:flex max-md:justify-center lg:mt-12">
-          <a href={s.buttonLink} className={primaryBtn}>
+          <JumpLink href={s.buttonLink} className={primaryBtn}>
             {s.button} <Arrow />
-          </a>
+          </JumpLink>
         </div>
       </div>
     </section>

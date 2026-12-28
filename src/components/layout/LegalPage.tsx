@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 export type LegalSection = { id: string; title: string };
 
@@ -59,9 +60,9 @@ export function LegalPage({
                   {sections.map((s, i) => (
                     <li key={s.id} className="flex gap-2">
                       <span className="w-5 shrink-0 text-[#8a948f] tabular-nums">{i + 1}.</span>
-                      <a href={`#${s.id}`} className="text-[#2f3b35] hover:text-[#2f8a1b]">
+                      <JumpLink contents href={`#${s.id}`} className="text-[#2f3b35] hover:text-[#2f8a1b]">
                         {s.title}
-                      </a>
+                      </JumpLink>
                     </li>
                   ))}
                 </ol>

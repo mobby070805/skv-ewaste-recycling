@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/Section";
 import { getSection } from "@/lib/page-content";
 import { serviceSlug, type ServiceName } from "@/lib/site";
+import { JumpLink } from "@/components/ui/JumpLink";
 
 /**
  * The four specialist services, in order. Their names give each row its page
@@ -100,9 +101,9 @@ export async function AllServices() {
             ))}
           </ol>
           <div className="mt-10 lg:mt-auto lg:pt-10">
-            <a href={sec.buttonLink} className={`w-full sm:w-auto ${lightBtn}`}>
+            <JumpLink href={sec.buttonLink} className={`w-full sm:w-auto ${lightBtn}`}>
               {sec.button} <Arrow />
-            </a>
+            </JumpLink>
           </div>
         </div>
       </div>
