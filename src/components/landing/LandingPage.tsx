@@ -149,7 +149,7 @@ const cta =
  * An ad landing page: one service, one goal. A header with no menu, the form
  * beside the opening pitch, short persuasive sections that each end in a
  * button to the form, and on phones a Call / WhatsApp / Quote bar that
- * never leaves the screen. The four-field form is on the first
+ * never leaves the screen. The form is on the first
  * screen; buttons further down open the same form in a pop-up. No links lead away except the legal pages.
  */
 export async function LandingPageView({ page }: { page: Content }) {
@@ -273,9 +273,9 @@ export async function LandingPageView({ page }: { page: Content }) {
               }`}
             >
               <div className="relative rounded-[1.25rem] bg-white p-4 shadow-[0_26px_50px_-20px_rgba(1,30,16,0.65)] ring-1 ring-[#cfe8c2] sm:p-6">
-              <h2 className={`${heroFont} text-[1.12rem] leading-tight font-extrabold tracking-[-0.01em] text-[#141414] sm:text-[1.4rem]`}>{page.form.title}</h2>
+              <h2 className={`${heroFont} text-[1.12rem] leading-tight font-extrabold tracking-[-0.01em] text-[#141414] max-sm:sr-only sm:text-[1.4rem]`}>{page.form.title}</h2>
               <p className="mt-2 text-[0.95rem] leading-[1.5] text-[#4a4a4a] max-sm:hidden">{page.form.intro}</p>
-              <div className="mt-2.5 sm:mt-4">
+              <div className="sm:mt-4">
                 <LeadForm defaultService={page.service} submitLabel={page.form.submit} compact />
               </div>
               <p className="mt-2.5 flex items-start gap-1.5 text-[0.8rem] leading-[1.4] text-[#4a4a4a] sm:text-[0.85rem]">

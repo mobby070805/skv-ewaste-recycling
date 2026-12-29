@@ -44,8 +44,9 @@ export function LeadFormClient({
   /** Text on the submit button; the ad landing pages use their own. */
   submitLabel?: string;
   /**
-   * Ad landing pages: all four fields must be filled (the client asked for
-   * location to be compulsory; the page's own service is preselected), name
+   * Ad landing pages: name, location, phone and service must be filled (the
+   * client asked for location to be compulsory; the page's own service is
+   * preselected), equipment & quantity is optional, name
    * and location share a row so the button stays on a phone's first screen,
    * and a sent form goes to the ads thank-you page.
    */
@@ -188,22 +189,20 @@ export function LeadFormClient({
           ))}
         </select>
       </div>
-      {/* Not on ad pages: the client asked for four fields there. */}
-      {!compact && (
-        <div>
-          <label htmlFor={`${id}-items`} className={label}>
-            Equipment &amp; quantity <span className="font-medium tracking-normal text-[#8f8f8f] normal-case">(optional)</span>
-          </label>
-          <input
-            id={`${id}-items`}
-            name="message"
-            maxLength={2000}
-            autoComplete="off"
-            placeholder="e.g. 10 laptops, 2 printers"
-            className={input}
-          />
-        </div>
-      )}
+      <div className={compact ? "col-span-2" : undefined}>
+        <label htmlFor={`${id}-items`} className={label}>
+          Equipment &amp; quantity <span className="font-medium tracking-normal text-[#8f8f8f] normal-case">(optional)</span>
+        </label>
+        <input
+          id={`${id}-items`}
+          name="message"
+          maxLength={2000}
+          autoComplete="off"
+          enterKeyHint={compact ? "send" : undefined}
+          placeholder={compact ? "Equipment & quantity, e.g. 10 laptops" : "e.g. 10 laptops, 2 printers"}
+          className={input}
+        />
+      </div>
       {!compact && locationField}
 
       <button type="submit" disabled={busy} className={`${compact ? `${adBtn} col-span-2 mt-1` : primaryBtn} w-full disabled:cursor-wait disabled:opacity-70`}>
