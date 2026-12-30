@@ -138,12 +138,12 @@ function StepsCard({ s }: { s: Guide["steps"] }) {
           {s.note}
         </p>
         <div className="flex flex-wrap items-center gap-4 sm:ml-auto">
-          <Link
+          <JumpLink
             href={s.cta.href}
             className="inline-flex h-11 items-center rounded-full bg-[#3d9f25] px-6 font-display text-[0.85rem] font-bold text-white transition-colors hover:bg-[#2f8a1b]"
           >
             {s.cta.label}
-          </Link>
+          </JumpLink>
           <Link
             href={s.link.href}
             className="font-display text-[0.88rem] font-bold text-[#2f8a1b] hover:text-[#141414]"
@@ -268,7 +268,7 @@ export function PromoCard({
   if (image) {
     return (
       <div className="overflow-hidden rounded-[1.1rem] border border-[#e6e3da] bg-white">
-        <Link href={p.cta.href} tabIndex={-1} aria-hidden="true" className="block">
+        <JumpLink href={p.cta.href} tabIndex={-1} aria-hidden="true" className="block">
           <Image
             src={image.src}
             alt=""
@@ -276,14 +276,14 @@ export function PromoCard({
             sizes="(min-width: 1024px) 312px, 100vw"
             className="h-auto w-full"
           />
-        </Link>
+        </JumpLink>
         <div className="p-4">
-          <Link
+          <JumpLink
             href={p.cta.href}
             className="flex h-12 items-center justify-center rounded-full bg-[#3d9f25] font-display text-[0.9rem] font-bold text-white transition-colors hover:bg-[#2f8a1b]"
           >
             {p.cta.label}
-          </Link>
+          </JumpLink>
         </div>
       </div>
     );
@@ -316,12 +316,12 @@ export function PromoCard({
           );
         })}
       </ul>
-      <Link
+      <JumpLink
         href={p.cta.href}
         className="relative mt-5 flex h-12 items-center justify-center rounded-full bg-[#3d9f25] font-display text-[0.9rem] font-bold transition-colors hover:bg-[#2f8a1b]"
       >
         {p.cta.label}
-      </Link>
+      </JumpLink>
       <p className="relative mt-3 text-center text-[0.75rem] text-white/60">
         {p.note}
       </p>

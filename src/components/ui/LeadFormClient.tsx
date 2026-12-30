@@ -76,6 +76,9 @@ export function LeadFormClient({
     return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect);
   }, []);
 
+  // Next.js keeps a left page in memory: without this, Back from the thank-you page shows "Sending…" for good.
+  useEffect(() => () => setStatus("idle"), []);
+
   // "sent": the thank-you page is loading.
   const busy = status === "sending" || status === "sent";
 

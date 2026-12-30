@@ -1,10 +1,13 @@
 "use client";
 
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
+import { formPopupId, isFormSection } from "@/lib/form-popup";
 import { cleanHref, jumpTarget } from "@/lib/href";
 
 /** Scrolls to a section and moves keyboard focus there, without adding "#…" to the address. */
 function jump(id: string) {
+  // A booking button: the form pop-up opens itself (EnquiryPopup).
+  if (isFormSection(id) && document.getElementById(formPopupId)) return;
   const el = document.getElementById(id);
   // A pop-up form (QuoteDialog) opens itself.
   if (!el || el instanceof HTMLDialogElement) return;
@@ -28,6 +31,9 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick"> &
  * jump to a section of the same page is a button that scrolls; anything else
  * is a normal link with its "#…" part removed. Use it wherever an address may
  * be an in-page one, including addresses typed in the CMS.
+ *
+ * Buttons that point at a page's form, or at the Contact page, open the form
+ * as a pop-up (lib/form-popup.ts).
  */
 export function JumpLink({ href, onJump, contents = false, className = "", children, ...rest }: Props) {
   const id = jumpTarget(href);
@@ -51,6 +57,7 @@ export function JumpLink({ href, onJump, contents = false, className = "", child
     <a
       {...rest}
       href={id ? `#${id}` : cleanHref(href)}
+      data-form-popup={!id && cleanHref(href) === "/contact" ? "" : undefined}
       className={className}
       onClick={(e: MouseEvent) => {
         onJump?.();
