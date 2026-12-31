@@ -473,3 +473,23 @@ body {
   line-height: 1.35;
   letter-spacing: 0;
 }
+
+/* Ad pages: a light sweeps across the quote button three times after load, then rests. */
+.lp-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+  transform: translateX(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lp-cta::before {
+    animation: lp-cta-sweep 1.5s ease-in-out 1.2s 3;
+  }
+}
+@keyframes lp-cta-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}

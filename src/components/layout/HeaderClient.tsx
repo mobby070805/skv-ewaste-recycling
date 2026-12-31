@@ -18,8 +18,9 @@ const servicePages = mainServices.filter((m) => isLive(m.path));
  * Utility bar + main navigation, as in the approved homepage design.
  * `current` is the nav href of the page being shown (e.g. "/about"); leave it
  * out on the homepage, which has no menu item.
- * `enquiry` is where the pickup buttons go: the Contact page, except on the
- * Contact page itself, which passes its form's anchor.
+ * The pickup buttons open the form pop-up (EnquiryPopup). `enquiry` is the
+ * address behind them: the Contact page, except on the Contact page itself,
+ * which passes its form's anchor.
  */
 export function HeaderClient({
   current,

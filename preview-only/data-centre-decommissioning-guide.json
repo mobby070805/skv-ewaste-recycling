@@ -1,0 +1,173 @@
+{
+ "title": "Data Centre Decommissioning: A Step-by-Step Guide",
+ "slug": "data-centre-decommissioning-guide",
+ "metaTitle": "Data Centre Decommissioning: Step-by-Step Guide | SKV",
+ "metaDescription": "Data centre decommissioning in 9 steps: asset list, data destruction, racks, UPS and cooling, with a planning timeline and the records to keep.",
+ "publishDate": "2026-12-31T00:00:00.000Z",
+ "updateDate": "2026-12-31T00:00:00.000Z",
+ "tldr": "Data centre decommissioning is the planned shutdown and removal of servers, storage, networking, power and cooling. You list every asset, move the workloads, destroy the data, clear the racks and match the records to the first list. Most failures come from a missing list or an unchecked vendor.",
+ "intro": "This guide draws on a US bank regulator's case, the 2026 Uptime Institute survey, rack maker load limits and the way SKV E-Waste Recycling clears server rooms.",
+ "sections": [
+  {
+   "anchor": "what-is-data-centre-decommissioning",
+   "title": "What is data centre decommissioning?",
+   "body": "- **Poor oversight is costly:** Two banks were fined US$60 million over the closure of two data centres.\n- **Hardware turns over fast:** The average server is replaced after about 41 months.\n- **Never roll a full rack:** One 24U rack holds 830 kg standing still but only 441 kg while moving.\n- **Reuse can come first:** Microsoft reused or recycled 90.9% of its servers and parts in 2024.\n- **The list decides the result:** Each serial number needs one outcome before you close the project.\n\nIt's everything between \"we don't need this room\" and \"the room is empty and we can prove where it all went\". It can cover one rack, one hall or the whole building.\n\n| Part | What it includes | Main risk |\n| --- | --- | --- |\n| IT equipment | Servers, storage, switches, tapes | Data left on drives |\n| Power | UPS units, batteries, PDUs, cables | Electric shock, acid |\n| Cooling | Precision AC units and pipes | Refrigerant gas released |\n| Structure | Racks, trays, raised floor | Injury from heavy loads |\n| Records | Asset list, contracts, licences | Nobody can prove the result |\n\nA PDU is a power distribution unit: the strip or cabinet that feeds each rack.\n\nCompanies usually do this when they move to the cloud, merge two sites, end a lease or replace old hardware. If you're only retiring office laptops, our [IT asset disposition guide](/blog/it-asset-disposition-guide) fits better."
+  },
+  {
+   "anchor": "why-does-data-centre-decommissioning-go-wrong",
+   "title": "Why does data centre decommissioning go wrong?",
+   "body": "It goes wrong when the work is treated as a removal job instead of a data job. The best-known case shows how.\n\nIn October 2020 a US regulator fined two Morgan Stanley banks [US$60 million](https://www.occ.treas.gov/news-issuances/news-releases/2020/nr-occ-2020-134.html). The case was about how they closed two data centres in 2016. It listed three failures:\n\n- **Risk:** The banks didn't properly assess the risks of retiring the hardware.\n- **Vendor:** They didn't check or monitor the company and its subcontractors well enough.\n- **Inventory:** They had no adequate record of the customer data on the devices.\n\nNone of those is a technical problem. A good list, a checked vendor and one named owner would have covered all three."
+  },
+  {
+   "anchor": "how-long-does-decommissioning-take",
+   "title": "How long does decommissioning take?",
+   "body": "A server room with a few racks can often be cleared in days once the planning is done. A full hall takes months, and most of that time goes on moving workloads and not on lifting equipment.\n\nHere's a planning example for a mid-size room of about 20 racks. The times are our suggestion, not a standard:\n\n| Stage | Suggested time before handover |\n| --- | --- |\n| Name an owner, build the asset list | 12 weeks |\n| Move workloads and test backups | 10 to 5 weeks |\n| Choose vendors and check papers | 8 weeks |\n| Switch off in groups and watch for faults | 4 weeks |\n| Data destruction and removal | 3 to 1 weeks |\n| Final report and room handover | Last week |\n\n**What changes the timeline:** Shared buildings limit lift use and working hours. Leased equipment has return dates. Old applications with no known owner take the longest of all."
+  },
+  {
+   "anchor": "how-do-you-decommission-a-data-centre-step-by-step",
+   "title": "How do you decommission a data centre, step by step?",
+   "body": "Follow these nine steps in order. The first four happen before anyone unplugs a server.\n\n1. **Name one owner.** Pick one person who can approve the budget, dates and vendors. If two teams share the job, write down who decides.\n\n2. **Build the asset list.** Record rack, position, serial number, owner and drive count. Walk the room to check it, because old lists are rarely right.\n\n3. **Map what depends on what.** Find out which services use each server. If nobody claims a machine, disconnect its network first and wait before you wipe it.\n\n4. **Move and back up.** Shift the workloads, then restore a sample from the backup. A backup you haven't tested doesn't count.\n\n5. **Switch off in groups.** Start with the least important systems. Keep a way back for each group until its users confirm that all is well.\n\n6. **Destroy the data.** Erase drives that will be reused and destroy the rest. Each serial number should show a method and a result.\n\n7. **Empty the racks, then move them.** Take equipment out from the top down, so the rack can't tip over. Move racks only when they're empty.\n\n8. **Remove power and cooling.** A licensed electrician isolates the supply. Batteries come out next, and AC gas is recovered before any pipe is cut.\n\n9. **Match the records.** Compare the final report with your first list. The project closes when every line has one outcome.\n\n**Decision rule:** If the count at step 9 doesn't match step 2, hold the final payment and find the gap first."
+  },
+  {
+   "anchor": "should-data-be-destroyed-on-site-or-off-site",
+   "title": "Should data be destroyed on site or off site?",
+   "body": "Choose on site when drives hold sensitive data or your policy says they can't leave readable. Choose off site when the volume is high and the vendor can prove custody at every point.\n\n| Question | On site | Off site |\n| --- | --- | --- |\n| Do readable drives leave the building? | No | Yes, in sealed and counted boxes |\n| Can you watch? | Yes | By visit or video |\n| Speed for large volumes | Slower | Faster |\n| Best for | Banks, health, government | Encrypted or lower-risk drives |\n\nThe method depends on the drive. Magnets work on hard disks and tapes, and they do nothing to SSDs. Our [data destruction comparison](/blog/data-destruction-methods-compared) covers each option.\n\n**Places people forget:** Storage controllers with cache memory, boot drives inside servers, backup tapes in a cupboard, and switches that still hold passwords and network settings."
+  },
+  {
+   "anchor": "how-do-you-remove-racks-ups-and-cooling-safely",
+   "title": "How do you remove racks, UPS and cooling safely?",
+   "body": "Empty first, move second. Rack makers publish two limits, and the moving limit is much lower. Schneider Electric lists one 24U rack at 830 kg standing still and 441 kg while rolling on a smooth, level floor.\n\n- **Raised floors:** Check the floor's own load limit along the whole route to the lift.\n- **UPS batteries:** They stay live after the mains is off. Trained people should disconnect them, keep them upright and cover the terminals.\n- **Battery records:** India's battery waste rules cover all battery types, so send them to an authorised recycler and keep the receipt.\n- **Cooling units:** The gas must be recovered before the pipes are cut.\n- **Cables:** Label them before you pull. In a live hall, one wrong cable can stop a rack that's still in use."
+  },
+  {
+   "anchor": "what-are-old-servers-worth-and-should-you-resell-or-recycle",
+   "title": "What are old servers worth, and should you resell or recycle?",
+   "body": "Resell if the server is recent, complete and erased. Recycle if it's old, damaged or missing parts.\n\nThe 2026 [Uptime Institute survey](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf?version=0) puts the average server refresh at about 41 months, up from about 36 months in 2015. So many retired servers still have working life left.\n\nMoney is a different matter. In one US report, retired servers sold for an average of US$190.89 each in 2024. That's a US average from one company, so it can't tell you what yours will fetch in India.\n\nLarge operators show what's possible. [Microsoft says](https://www.microsoft.com/en-us/microsoft-cloud/blog/2025/04/17/sustainable-by-design-innovating-for-zero-waste/) it reused or recycled 90.9% of its servers and components in 2024. It has its own centres for this, so a single company shouldn't expect the same rate.\n\n| Equipment | Usual route |\n| --- | --- |\n| Recent, working servers | Erase, test, resell |\n| Older or faulty servers | Destroy drives, recycle for metal |\n| Memory, processors, network cards | Resell if tested |\n| Racks and rails | Reuse, or recycle as steel |\n| UPS batteries | Battery recycler |\n| Cables | Recycle for copper |"
+  },
+  {
+   "anchor": "which-records-should-you-have-at-the-end",
+   "title": "Which records should you have at the end?",
+   "body": "You should have one file that lets an auditor pick any serial number and follow it to the end. Keep these documents in it:\n\n- The first asset list and the final matched list\n- Sign-off for each system that was switched off\n- Data destruction record with serial number, method and date\n- Collection notes with counts and signatures\n- Resale list with prices\n- Recycling certificate for equipment, and receipts for batteries\n- Room handover note with photos\n\nCancel software licences, support contracts and power charges as well. They keep costing money after the room is empty."
+  },
+  {
+   "anchor": "example-closing-a-12-rack-server-room",
+   "title": "Example: closing a 12-rack server room",
+   "body": "This is an illustrative example, not an SKV client. A company moves to the cloud and closes a 12-rack room.\n\n| Item | On the list | Found | Outcome |\n| --- | --- | --- | --- |\n| Servers | 96 | 99 | 60 resold, 39 recycled |\n| Drives | 410 | 422 | 240 erased, 182 destroyed |\n| UPS batteries | 64 | 64 | Battery recycler |\n| Racks | 12 | 12 | 5 reused, 7 recycled |\n\nThe walk-round found three servers and 12 drives that weren't on the list. Without that check, 12 drives would have left with no record. That's the most useful hour of the project."
+  },
+  {
+   "anchor": "how-can-skv-help-with-data-centre-decommissioning",
+   "title": "How can SKV help with data centre decommissioning?",
+   "body": "SKV can clear a single comms room or work through a hall rack by rack as your workloads move.\n\n- **Servers and storage:** Our [server and networking recycling](/chennai/server-networking-recycling) service checks the inventory as each rack empties.\n- **The whole room:** We remove racks, cabling, UPS and precision AC through [IT infrastructure removal](/chennai/it-infrastructure-removal), with the gas recovered first.\n- **Data:** Drives are wiped with Blancco, degaussed or shredded, and each one is logged by serial number.\n- **Value:** Recent servers and switches are assessed for buyback once their drives are clean.\n\nSee how we plan around live halls on our [data centre page](/industries/data-centers).\n\n{{steps}}"
+  },
+  {
+   "anchor": "conclusion",
+   "title": "Conclusion",
+   "body": "Data centre decommissioning is safest when the list comes first and the lifting comes last. Name an owner, walk the room, destroy the data and close only when every serial number has an outcome.\n\nNext, use our 7-point check to [choose a certified recycler](/blog/certified-vs-informal-e-waste-recyclers), or see what happens to the equipment in the [e-waste recycling process](/blog/e-waste-recycling-process)."
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is data centre decommissioning?",
+   "answer": "It's the planned shutdown and removal of a data centre or server room. The work covers servers, storage, networking, power, cooling and racks, along with the data on every drive. It ends with records that show where each item went. It can apply to one rack, one hall or a whole building."
+  },
+  {
+   "question": "How long does it take to decommission a data centre?",
+   "answer": "A small server room can often be cleared in a few days after planning. A full data hall usually takes months, because workloads must be moved and tested first. Lift access and leased equipment add time. Start the asset list about 12 weeks before a mid-size room closes."
+  },
+  {
+   "question": "How is data on servers and storage destroyed?",
+   "answer": "Working drives can be erased with software and reused. Hard disks and tapes can be degaussed with a magnet. SSDs need erasure made for flash storage or physical destruction, because magnets don't affect them. Ask for a record with the serial number, method, result and date for each drive."
+  },
+  {
+   "question": "Can old servers be resold?",
+   "answer": "Yes, if they're fairly recent, complete and properly erased. Memory, processors and network cards can also have value on their own. Very old or faulty servers are usually recycled for metal instead. Get the data record before any server is offered for sale."
+  },
+  {
+   "question": "What happens to racks, UPS units and cooling?",
+   "answer": "Good racks can be reused, and the rest are recycled as steel. UPS batteries are removed by trained people and sent to a battery recycler. Cooling units have their gas recovered before the pipes are cut. Cables are pulled, sorted and recycled for copper. Each load should have a collection note."
+  }
+ ],
+ "author": {
+  "name": "Madhesh G",
+  "role": "SKV E-Waste Recycling Pvt. Ltd.",
+  "bio": "Madhesh G writes SKV E-Waste Recycling's guides on disposing of electronics safely, from old phones and laptops to TVs and batteries.",
+  "moreLabel": "About SKV",
+  "moreHref": "/about"
+ },
+ "excerpt": "Closing or moving a server room? Follow nine steps from asset list to handover, with a timeline, rack safety limits and the records to keep.",
+ "category": "Business",
+ "coverAlt": "Data centre decommissioning: server racks being emptied beside a checklist and a removal trolley",
+ "disclaimer": "This guide is general information, not legal or electrical safety advice. Suggested times are for planning only. Use qualified people for power, battery and cooling work.",
+ "steps": {
+  "label": "How a clearance works",
+  "title": "Three stages, each with a record",
+  "items": [
+   {
+    "icon": "laptop",
+    "title": "List the racks",
+    "body": "Send counts, drive types and photos of the room."
+   },
+   {
+    "icon": "erase",
+    "title": "Agree the plan",
+    "body": "We confirm dates, data method and buyback value."
+   },
+   {
+    "icon": "recycle",
+    "title": "Remove and report",
+    "body": "Racks empty in phases and you get the records."
+   }
+  ],
+  "note": "Comms rooms and data halls",
+  "ctaLabel": "Plan a decommissioning",
+  "ctaHref": "/chennai/server-networking-recycling",
+  "linkLabel": "See the data centre page",
+  "linkHref": "/industries/data-centers"
+ },
+ "promo": {
+  "title": "Closing a server room?",
+  "highlight": "Clear it rack by rack.",
+  "body": "Data destroyed first, with a record for each drive.",
+  "tiles": [
+   {
+    "icon": "laptop",
+    "label": "Servers"
+   },
+   {
+    "icon": "erase",
+    "label": "Data destroyed"
+   },
+   {
+    "icon": "recycle",
+    "label": "Recycled"
+   },
+   {
+    "icon": "pricing",
+    "label": "Buyback"
+   }
+  ],
+  "ctaLabel": "Plan a decommissioning",
+  "ctaHref": "/chennai/server-networking-recycling",
+  "note": "Pickup across Chennai"
+ },
+ "related": [
+  {
+   "tag": "Chennai service",
+   "title": "Server and Networking Recycling",
+   "body": "Servers, storage, switches and racks removed.",
+   "href": "/chennai/server-networking-recycling"
+  },
+  {
+   "tag": "Guides",
+   "title": "IT Asset Disposition Guide",
+   "body": "The ITAD process, resale values and records.",
+   "href": "/blog/it-asset-disposition-guide"
+  },
+  {
+   "tag": "Guides",
+   "title": "Data Destruction Methods Compared",
+   "body": "Erasure, degaussing or shredding: which one fits each drive.",
+   "href": "/blog/data-destruction-methods-compared"
+  }
+ ],
+ "readMinutes": 10
+}

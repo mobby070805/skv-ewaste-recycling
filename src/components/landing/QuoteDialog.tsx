@@ -3,12 +3,24 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * The quote form in a pop-up. Every "#quote" JumpLink on the page (hero,
+ * A lead form in a pop-up. On an ad page every "#quote" JumpLink (hero,
  * header, section buttons, closing section) opens it instead of
  * scrolling; a visit that arrives with #quote in the address opens it too.
+ * The rest of the site uses it through components/layout/EnquiryPopup.tsx.
  * Closes with the × button, Escape or a click on the dimmed backdrop.
  */
-export function QuoteDialog({ title, children }: { title: string; children: ReactNode }) {
+export function QuoteDialog({
+  title,
+  children,
+  id = "quote",
+  triggers = '[data-jump="quote"], a[href="#quote"]',
+}: {
+  title: string;
+  children: ReactNode;
+  id?: string;
+  /** CSS selector of the buttons and links that open it. */
+  triggers?: string;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -18,11 +30,12 @@ export function QuoteDialog({ title, children }: { title: string; children: Reac
       if (!dialog.open) dialog.showModal();
       document.documentElement.style.overflow = "hidden";
       // Desktop only: on phones the keyboard would cover the form at once.
-      if (window.matchMedia("(min-width: 768px)").matches) dialog.querySelector<HTMLInputElement>("#lead-name")?.focus();
+      if (window.matchMedia("(min-width: 768px)").matches) dialog.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
     };
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.('[data-jump="quote"], a[href="#quote"]');
-      if (!link) return;
+      const link = (e.target as Element | null)?.closest?.(triggers);
+      // Ctrl/Cmd/Shift + click on a real link still opens its page in a new tab.
+      if (!link || (link instanceof HTMLAnchorElement && (e.metaKey || e.ctrlKey || e.shiftKey))) return;
       e.preventDefault();
       open();
     };
@@ -31,19 +44,21 @@ export function QuoteDialog({ title, children }: { title: string; children: Reac
     };
     document.addEventListener("click", onClick);
     dialog.addEventListener("close", onClose);
-    if (window.location.hash === "#quote") open();
+    if (window.location.hash === `#${id}`) open();
     return () => {
       document.removeEventListener("click", onClick);
       dialog.removeEventListener("close", onClose);
+      // Leaving the page (e.g. for the thank-you page): Back must not show it still open.
+      dialog.close();
       document.documentElement.style.overflow = "";
     };
-  }, []);
+  }, [id, triggers]);
 
   return (
     <dialog
       ref={ref}
-      id="quote"
-      aria-labelledby="quote-title"
+      id={id}
+      aria-labelledby={`${id}-title`}
       // A click on the backdrop lands on the dialog itself, not its content.
       onClick={(e) => {
         if (e.target === ref.current) ref.current.close();
@@ -62,7 +77,7 @@ export function QuoteDialog({ title, children }: { title: string; children: Reac
             <path d="m4 4 8 8M12 4l-8 8" />
           </svg>
         </button>
-        <h2 id="quote-title" className="pr-10 font-display text-[1.45rem] leading-tight font-extrabold tracking-[-0.02em] sm:text-[1.55rem]">
+        <h2 id={`${id}-title`} className="pr-10 font-display text-[1.45rem] leading-tight font-extrabold tracking-[-0.02em] sm:text-[1.55rem]">
           {title}
         </h2>
         {children}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { SELECT_SERVICE_EVENT } from "@/components/ui/EnquiryLink";
 import { PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
@@ -13,6 +13,10 @@ import { mainServices } from "@/lib/site";
 const field =
   "mt-2 w-full rounded-md border border-[#d6d3c9] bg-white px-3.5 py-3 text-[0.98rem] text-[#141414] placeholder:text-[#8f8f8f] transition-colors focus:border-[#0a5c1f] focus:ring-2 focus:ring-[#0a5c1f]/15 focus:outline-none";
 const labelCls = "block font-display text-[0.78rem] font-bold tracking-[0.06em] text-[#141414] uppercase sm:text-[0.72rem]";
+
+/** Ad pages: a larger amber button (a colour used for nothing else there), with dark text for strong contrast. */
+const adBtn =
+  "lp-cta relative isolate inline-flex h-14 items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-[#ffb81c] px-5 font-[family-name:var(--font-hero)] text-[1.08rem] font-extrabold whitespace-nowrap text-[#10231a] shadow-[0_16px_28px_-12px_rgba(160,105,0,0.8)] transition-[background-color,transform] hover:bg-[#ffa800] active:scale-[0.98] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#01341c]";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -39,12 +43,22 @@ export function LeadFormClient({
   defaultService?: string;
   /** Text on the submit button; the ad landing pages use their own. */
   submitLabel?: string;
-  /** Ad landing pages: tighter spacing, and a sent form goes to the ads thank-you page. */
+  /**
+   * Ad landing pages: name, location, phone and service must be filled (the
+   * client asked for location to be compulsory; the page's own service is
+   * preselected), equipment & quantity is optional, name
+   * and location share a row so the button stays on a phone's first screen,
+   * and a sent form goes to the ads thank-you page.
+   */
   compact?: boolean;
   contact: Contact;
 }) {
-  const input = compact ? field.replace("mt-2 ", "mt-1.5 ").replace("py-3 ", "py-2.5 ") : field;
+  const input = compact ? field.replace("mt-2 ", "sm:mt-1 ").replace("placeholder:text-[#8f8f8f]", "placeholder:text-[#5f5f5f]").replace("px-3.5 py-3 text-[0.98rem]", "h-11 px-3 text-[1rem]") : field;
+  // Ad pages on phones: the placeholders name the fields and labels are for screen readers, which keeps the button high.
+  const label = compact ? `${labelCls} max-sm:sr-only` : labelCls;
   const router = useRouter();
+  // An ad page shows the form twice (first screen and pop-up), so field ids must differ.
+  const id = useId();
   const [status, setStatus] = useState<Status>("idle");
   // A page may pass a service's form name ("IT Asset Recovery"); the dropdown uses the main service names.
   const startService =
@@ -61,6 +75,9 @@ export function LeadFormClient({
     window.addEventListener(SELECT_SERVICE_EVENT, onSelect);
     return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect);
   }, []);
+
+  // Next.js keeps a left page in memory: without this, Back from the thank-you page shows "Sending…" for good.
+  useEffect(() => () => setStatus("idle"), []);
 
   // "sent": the thank-you page is loading.
   const busy = status === "sending" || status === "sent";
@@ -100,43 +117,71 @@ export function LeadFormClient({
     }
   }
 
+  // Second on ad pages (beside the name), last elsewhere.
+  const locationField = (
+    <div className={compact ? "min-w-0" : undefined}>
+      <label htmlFor={`${id}-location`} className={label}>
+        Location{" "}
+        {compact ? (
+          <span aria-hidden="true">*</span>
+        ) : (
+          <span className="font-medium tracking-normal text-[#8f8f8f] normal-case">(optional)</span>
+        )}
+      </label>
+      <input
+        id={`${id}-location`}
+        name="location"
+        required={compact}
+        minLength={compact ? 2 : undefined}
+        autoComplete="address-level2"
+        placeholder={compact ? "Your area *" : "Area or city"}
+        className={input}
+      />
+    </div>
+  );
+
   return (
-    <form onSubmit={onSubmit} className={compact ? "space-y-3.5" : "space-y-5"}>
+    <form onSubmit={onSubmit} className={compact ? "grid grid-cols-2 gap-x-2.5 gap-y-2.5 sm:gap-y-3.5" : "grid gap-y-5"}>
       {/* Spam trap: hidden from people, often filled in by bots */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="lead-website">Website</label>
-        <input id="lead-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`${id}-website`}>Website</label>
+        <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <div>
-        <label htmlFor="lead-name" className={labelCls}>
+      <div className={compact ? "min-w-0" : undefined}>
+        <label htmlFor={`${id}-name`} className={label}>
           Name <span aria-hidden="true">*</span>
         </label>
-        <input id="lead-name" name="name" required minLength={2} autoComplete="name" className={input} />
+        <input id={`${id}-name`} name="name" required minLength={2} autoComplete="name" enterKeyHint="next" placeholder={compact ? "Your name *" : undefined} className={input} />
       </div>
-      <div>
-        <label htmlFor="lead-phone" className={labelCls}>
+      {compact && locationField}
+      <div className={compact ? "col-span-2" : undefined}>
+        <label htmlFor={`${id}-phone`} className={label}>
           Phone number <span aria-hidden="true">*</span>
         </label>
         <input
-          id="lead-phone"
+          id={`${id}-phone`}
           name="phone"
           type="tel"
           required
           inputMode="tel"
           autoComplete="tel"
-          pattern="[0-9+\s\-\(\)]{7,}"
-          title="Please enter a valid phone number"
+          // Ad pages: at least 10 digits, so a mistyped number is caught before the lead is lost.
+          pattern={compact ? "\\+?(?:[\\s\\-\\(\\)]*[0-9]){10,13}\\s*" : "[0-9+\\s\\-\\(\\)]{7,}"}
+          title={compact ? "Please enter your 10-digit mobile number" : "Please enter a valid phone number"}
+          placeholder={compact ? "10-digit mobile number *" : undefined}
+          enterKeyHint="next"
           className={input}
         />
       </div>
-      <div>
-        <label htmlFor="lead-service" className={labelCls}>
-          Service
+      <div className={compact ? "col-span-2" : undefined}>
+        <label htmlFor={`${id}-service`} className={label}>
+          Service {compact && <span aria-hidden="true">*</span>}
         </label>
         <select
-          id="lead-service"
+          id={`${id}-service`}
           value={service}
           onChange={(e) => setService(e.target.value)}
+          required={compact}
           className={`${input} ${service ? "" : "text-[#8f8f8f]"}`}
         >
           <option value="">Select a service</option>
@@ -147,38 +192,28 @@ export function LeadFormClient({
           ))}
         </select>
       </div>
-      <div>
-        <label htmlFor="lead-items" className={labelCls}>
+      <div className={compact ? "col-span-2" : undefined}>
+        <label htmlFor={`${id}-items`} className={label}>
           Equipment &amp; quantity <span className="font-medium tracking-normal text-[#8f8f8f] normal-case">(optional)</span>
         </label>
         <input
-          id="lead-items"
+          id={`${id}-items`}
           name="message"
           maxLength={2000}
           autoComplete="off"
-          placeholder="e.g. 10 laptops, 2 printers"
+          enterKeyHint={compact ? "send" : undefined}
+          placeholder={compact ? "Equipment & quantity, e.g. 10 laptops" : "e.g. 10 laptops, 2 printers"}
           className={input}
         />
       </div>
-      <div>
-        <label htmlFor="lead-location" className={labelCls}>
-          Location <span className="font-medium tracking-normal text-[#8f8f8f] normal-case">(optional)</span>
-        </label>
-        <input
-          id="lead-location"
-          name="location"
-          autoComplete="address-level2"
-          placeholder="Area or city"
-          className={input}
-        />
-      </div>
+      {!compact && locationField}
 
-      <button type="submit" disabled={busy} className={`${primaryBtn} w-full disabled:cursor-wait disabled:opacity-70`}>
+      <button type="submit" disabled={busy} className={`${compact ? `${adBtn} col-span-2 mt-1` : primaryBtn} w-full disabled:cursor-wait disabled:opacity-70`}>
         {busy ? "Sending…" : submitLabel}
         {!busy && <span aria-hidden="true">→</span>}
       </button>
 
-      <div aria-live="polite">
+      <div aria-live="polite" className={compact ? "col-span-2 empty:hidden" : undefined}>
         {status === "error" && (
           <div role="alert" className="rounded-md border border-[#f0c9c4] bg-[#fdf3f2] p-4 text-[0.9rem] leading-relaxed text-[#7a2a20]">
             Sorry, we couldn&rsquo;t send your booking just now. Please call or WhatsApp us and we&rsquo;ll book it for you.
