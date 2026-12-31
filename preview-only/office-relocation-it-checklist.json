@@ -1,0 +1,168 @@
+{
+ "title": "Office Relocation Checklist: IT, Data and E-Waste, Week by Week",
+ "slug": "office-relocation-it-checklist",
+ "metaTitle": "Office Relocation Checklist: IT, Data & E-Waste | SKV",
+ "metaDescription": "Office relocation checklist for IT teams: what to move, sell or recycle, when to destroy data, and the records to hold at handover, week by week.",
+ "publishDate": "2027-01-02T00:00:00.000Z",
+ "updateDate": "2027-01-02T00:00:00.000Z",
+ "tldr": "An office relocation checklist for IT covers four jobs: list every device, decide what moves, destroy data on what doesn't, and clear the old office before handover. Start about eight weeks ahead. Book the new internet line first, because it's often the item you can't speed up.",
+ "intro": "This checklist draws on India's e-waste rules, a study of second-hand devices, published office cost and lead-time figures, and the way SKV E-Waste Recycling clears offices.",
+ "sections": [
+  {
+   "anchor": "what-should-an-office-relocation-checklist-cover-for-it",
+   "title": "What should an office relocation checklist cover for IT?",
+   "body": "- **Old devices leak data:** A 2019 study of 311 used devices found personal data on 71% of them.\n- **Internet lines are slow:** One Indian office developer advises allowing 4 to 6 weeks for a telecom line.\n- **New space is expensive:** Fitting out an office costs about ₹5,847 to ₹6,567 per sq ft in India's main cities.\n- **Size changes your duties:** Using 1,000 or more listed items in a year makes you a bulk consumer of electronics.\n- **One list runs the move:** Each device gets one outcome: move, sell, recycle or return.\n\nIt should cover everything with a plug, a drive or a contract. Most moving lists stop at packing. They leave out what happens to the equipment that stays behind.\n\n| Group | What to list | Usual outcome |\n| --- | --- | --- |\n| Staff devices | Laptops, desktops, monitors, phones | Move or sell |\n| Comms room | Servers, switches, routers, racks | Move, sell or recycle |\n| Power | UPS units, batteries, inverters | Move or battery recycler |\n| Shared equipment | Printers, projectors, access control | Move or return to the lessor |\n| Storeroom | Dead PCs, loose drives, old cables | Recycle |\n| Contracts | Internet, phone, printer lease, support | Transfer or cancel |\n\nIT decommissioning means switching equipment off for good, clearing its data and removing it with a record.\n\nCheck who owns each item before you decide. Leased printers and laptops go back to the leasing company, not to a buyer."
+  },
+  {
+   "anchor": "why-should-you-clear-old-equipment-before-the-move",
+   "title": "Why should you clear old equipment before the move?",
+   "body": "Clear it first because you'd pay to pack, move and store things nobody will use. You'd also give them space in an office that costs more than the old one.\n\nCushman & Wakefield's [2026 fit-out guide](https://www.cushmanwakefield.com/en/india/insights/office-fit-out-cost-guide) puts a collaborative office at ₹5,847 per sq ft in five Indian cities and ₹6,567 in Mumbai. Rent comes on top of that.\n\n**The sum to run:** Storeroom area x fit-out cost per sq ft = what it costs to house old equipment. At ₹5,847, a 100 sq ft storeroom comes to ₹5,84,700.\n\nThat's an average for a full office, so a plain storeroom will cost less. It's still a good reason to ask what each box is for.\n\nOur [playbook for corporate e-waste](/blog/corporate-e-waste-management-guide) shows how to stop the pile from building up again."
+  },
+  {
+   "anchor": "how-do-you-plan-the-it-side-of-an-office-move-step-by-step",
+   "title": "How do you plan the IT side of an office move, step by step?",
+   "body": "Work back from the handover date, not the moving date. These eight steps suit an office of about 50 to 200 people. The weeks are our suggestion, not a standard.\n\n1. **Week 8: name one owner.** Pick one person for IT, data and disposal. They sign off every item on the list.\n\n2. **Week 8: order the internet line.** Ask the provider for a written date. If it's later than your move, arrange a temporary link now.\n\n3. **Week 7: build the list.** Walk every room and record the item, serial number, user and condition. Open the cupboards too.\n\n4. **Week 6: give each item one outcome.** Mark it move, sell, recycle or return. Anything still unmarked after a week goes to the owner to decide.\n\n5. **Week 4: book the pickup.** Share the list and photos, then agree on prices, the data method and a date.\n\n6. **Week 3: back up and test.** Restore a few files from the backup. Don't wipe any device until that test passes.\n\n7. **Week 2: destroy data and clear the first load.** Send out storeroom items and spare devices, so moving week has less to handle.\n\n8. **Week 1: move, then clear the rest.** Photograph the cabling, label it and shut down the comms room last. Leave time for a final pickup before handover.\n\n**Decision rule:** If a device hasn't been used in 12 months and nobody claims it by week 6, don't move it."
+  },
+  {
+   "anchor": "what-happens-to-the-data-on-old-devices",
+   "title": "What happens to the data on old devices?",
+   "body": "It stays there until someone removes it properly. Deleting files or formatting a drive isn't enough.\n\nIn 2019, data recovery company Stellar checked [311 used devices](https://www.stellarinfo.com/company/press/stellar-conducts-worlds-largest-residual-data-study-on-second-hand-devices.php). It found personal data on 71% of the hard drives, memory cards and phones it tested. Stellar sells erasure software, so treat the figure as a warning and not as a market average.\n\nThe cost of a leak can be high. Under India's data protection law, weak safeguards for personal data can bring a penalty of up to ₹250 crore.\n\n- **Devices you'll sell:** Erase them with software and keep the report.\n- **Hard disks you'll scrap:** Degauss or shred them.\n- **SSDs you'll scrap:** Use erasure made for flash storage, or destroy them. Magnets don't work on SSDs.\n\nOur [comparison of data destruction methods](/blog/data-destruction-methods-compared) helps you match the method to the drive.\n\n**Places people forget:** Printer hard disks, CCTV recorders, old phones in drawers, pen drives and routers with saved passwords."
+  },
+  {
+   "anchor": "which-items-should-you-move-sell-or-recycle",
+   "title": "Which items should you move, sell or recycle?",
+   "body": "Move what's in use and under support. Sell what works but isn't needed. Recycle what's dead, unsafe or too old to update.\n\n| Item | Move if | Sell if | Recycle if |\n| --- | --- | --- | --- |\n| Laptops and PCs | In daily use | Working and erased | Dead or can't be updated |\n| Monitors | Fit the new desks | Working | Cracked or CRT type |\n| Servers | Still needed on site | Recent and erased | Old or faulty |\n| UPS batteries | Tested and healthy | Rarely worth it | Swollen or weak |\n| Cables | Right length, good shape | Rarely worth it | Everything else |\n\nFurniture can follow the same rule. Good desks and chairs may find a buyer, while broken ones are dismantled and removed.\n\n**A limit to know:** This table can't tell you a price. That depends on the model, age and condition on the day, so get a quote from photos first.\n\nIf you're retiring a large batch of machines, read our [IT asset disposition guide](/blog/it-asset-disposition-guide) before you accept an offer."
+  },
+  {
+   "anchor": "who-is-responsible-for-e-waste-when-an-office-moves",
+   "title": "Who is responsible for e-waste when an office moves?",
+   "body": "The company that used the equipment is responsible. Leaving old computers behind for the landlord doesn't pass that duty on.\n\nUnder the [E-Waste (Management) Rules, 2022](https://andamannicobar.gov.in/admin-pannel/pressupload/1780374771_The%20E-Waste(Management)%20Rules-2022.pdf), a bulk consumer is one that used at least 1,000 listed items at any point in the financial year. Its e-waste may go only to a registered producer, refurbisher or recycler.\n\nThe count adds up quickly. An office of 250 people with a laptop, monitor, phone and headset each reaches 1,000.\n\nBreaking the rules can cost ₹10,000 to ₹15 lakh for each contravention. Smaller offices aren't bulk consumers, but the same route is still the safest one. See the [E-Waste Rules guide](/blog/e-waste-management-rules-2022) for the details."
+  },
+  {
+   "anchor": "what-should-you-check-during-moving-week-and-at-handover",
+   "title": "What should you check during moving week and at handover?",
+   "body": "Check that systems work in the new office before staff arrive, and that nothing with data is left in the old one. The same office developer suggests testing systems 48 to 72 hours before people start work.\n\n**At the new office**\n\n- The internet line is live and tested at full load\n- Wi-Fi, phones, printers and access cards work\n- Each device on the \"move\" list has arrived\n\n**At the old office**\n\n- Racks are empty, and cables you own are removed\n- Wall screens, access points and cameras are down\n- Cupboards, drawers and the storeroom are empty\n- Photos are taken after the last pickup\n- Internet, phone and power accounts are closed\n\n**In your file**\n\n- The final list, with one outcome per serial number\n- Data destruction report and recycling certificate\n- Sale invoice and lease return receipts\n\nRead your lease for the cable clause. Some landlords want all cabling removed, and others want it left in place."
+  },
+  {
+   "anchor": "example-moving-a-120-person-office",
+   "title": "Example: moving a 120-person office",
+   "body": "This is an illustrative example, not an SKV client. The company has eight weeks and a storeroom nobody has opened for years.\n\n| Item | On the old list | Found on the walk | Move | Sell | Recycle |\n| --- | --- | --- | --- | --- | --- |\n| Laptops | 130 | 141 | 118 | 15 | 8 |\n| Monitors | 120 | 146 | 110 | 20 | 16 |\n| Loose drives | 0 | 34 | 0 | 0 | 34 |\n| UPS batteries | 24 | 24 | 12 | 0 | 12 |\n\nThe walk found 11 extra laptops and 34 drives that weren't on any list. Those drives were the biggest data risk in the building, and they would have gone out with the rubbish."
+  },
+  {
+   "anchor": "how-can-skv-help-when-you-move-office",
+   "title": "How can SKV help when you move office?",
+   "body": "SKV can clear what isn't going with you and give you a record of where it went.\n\n- **Old equipment:** Our [office relocation clearance](/chennai/office-relocation-clearance) service prices working machines for reuse and dead ones for their parts and metal.\n- **Data:** Drives in the machines you leave behind are wiped or destroyed.\n- **Comms room:** Racks, cabling and UPS units come out through [IT infrastructure removal](/chennai/it-infrastructure-removal).\n- **Furniture:** Workstations can be dismantled and taken in the same job.\n- **Paperwork:** Each clearance comes with a recycling certificate.\n\nIf partitions and ceilings have to come out too, see our [office demolition service](/chennai/office-demolition-service).\n\n{{steps}}"
+  },
+  {
+   "anchor": "conclusion",
+   "title": "Conclusion",
+   "body": "A good office relocation checklist starts with one list and ends with an empty room and a complete file. Order the internet line first, walk every room and clear old equipment before moving week.\n\nNext, use our 7-point check to [choose a certified recycler](/blog/certified-vs-informal-e-waste-recyclers)."
+  }
+ ],
+ "faq": [
+  {
+   "question": "When should we start planning IT disposal for an office move?",
+   "answer": "Start about eight weeks before the handover date. That leaves time to build the list, agree on prices, destroy data and book more than one pickup. If you have less time, list the devices with drives first. Those carry the most risk, and they take longer to clear properly than desks or cables."
+  },
+  {
+   "question": "What happens to the data on old office computers?",
+   "answer": "It stays on the drive until it's erased or the drive is destroyed. Deleting files or formatting isn't enough. Machines that will be sold should be erased with software that gives a report. Drives going for scrap should be degaussed, shredded or erased, depending on the type of drive."
+  },
+  {
+   "question": "Can old office furniture be sold?",
+   "answer": "Sometimes. Good chairs, desks and storage units from known brands can find a buyer, while damaged or built-in furniture usually has little value. Take photos and count each type before you ask for a price. SKV can dismantle workstations and take furniture away in the same job as the electronics."
+  },
+  {
+   "question": "Who removes the cabling and server racks?",
+   "answer": "A recycler or IT removal team can take out racks, cables and UPS units once your IT team has shut them down. Fixed wiring should be isolated by a licensed electrician first. Check your lease as well, because some landlords want cabling removed and others want it left in place."
+  },
+  {
+   "question": "Can SKV handle the whole office clear-out?",
+   "answer": "Yes. SKV clears computers, printers, comms room equipment, UPS units, phones, cables and appliances. It can take furniture too. Working items are priced before pickup, drives are wiped or destroyed, and you get a recycling certificate. Share photos and your handover date for a quote."
+  }
+ ],
+ "author": {
+  "name": "Madhesh G",
+  "role": "SKV E-Waste Recycling Pvt. Ltd.",
+  "bio": "Madhesh G writes SKV E-Waste Recycling's guides on disposing of electronics safely, from old phones and laptops to TVs and batteries.",
+  "moreLabel": "About SKV",
+  "moreHref": "/about"
+ },
+ "excerpt": "Moving office? Plan the IT side week by week: what to move, sell or recycle, when to destroy data, and what to file at handover.",
+ "category": "Business",
+ "coverAlt": "Office relocation checklist: a clipboard beside a moving truck loaded with a computer and boxes",
+ "disclaimer": "This guide is general information, not legal advice. Suggested weeks are for planning only. Check your lease and your own duties before you move or dispose of equipment.",
+ "steps": {
+  "label": "How a clearance works",
+  "title": "Done before you hand back the keys",
+  "items": [
+   {
+    "icon": "laptop",
+    "title": "List what stays",
+    "body": "Send photos or a rough count of what is not moving."
+   },
+   {
+    "icon": "erase",
+    "title": "Agree value and date",
+    "body": "Working items are priced and pickup is booked."
+   },
+   {
+    "icon": "recycle",
+    "title": "Collect and certify",
+    "body": "Drives are dealt with and you get the certificate."
+   }
+  ],
+  "note": "Offices moving, closing or downsizing",
+  "ctaLabel": "Book an office clearance",
+  "ctaHref": "/chennai/office-relocation-clearance",
+  "linkLabel": "See the clearance service",
+  "linkHref": "/chennai/office-relocation-clearance"
+ },
+ "promo": {
+  "title": "Moving office soon?",
+  "highlight": "Leave the old IT to us.",
+  "body": "Priced, collected and certified before handover.",
+  "tiles": [
+   {
+    "icon": "laptop",
+    "label": "Office IT"
+   },
+   {
+    "icon": "erase",
+    "label": "Drives wiped"
+   },
+   {
+    "icon": "recycle",
+    "label": "Recycled"
+   },
+   {
+    "icon": "pricing",
+    "label": "Buyback"
+   }
+  ],
+  "ctaLabel": "Book an office clearance",
+  "ctaHref": "/chennai/office-relocation-clearance",
+  "note": "Pickup across Chennai"
+ },
+ "related": [
+  {
+   "tag": "Chennai service",
+   "title": "Office Relocation Clearance",
+   "body": "Old computers and leftover equipment cleared before handover.",
+   "href": "/chennai/office-relocation-clearance"
+  },
+  {
+   "tag": "Guides",
+   "title": "IT Asset Disposition Guide",
+   "body": "The ITAD process, resale values and records.",
+   "href": "/blog/it-asset-disposition-guide"
+  },
+  {
+   "tag": "Guides",
+   "title": "Corporate E-Waste Management Playbook",
+   "body": "A policy template, data rules and audit records.",
+   "href": "/blog/corporate-e-waste-management-guide"
+  }
+ ],
+ "readMinutes": 9
+}

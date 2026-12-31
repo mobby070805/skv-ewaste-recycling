@@ -1,4 +1,4 @@
-// Preview only: shows the six unpublished SKV blogs on top of the live CMS. Read-only.
+// Preview only: shows unpublished SKV blogs on top of the live CMS. Read-only.
 const http=require('http'),fs=require('fs');const L='https://skv-cms-production.up.railway.app';const D=__dirname+'/';
 const N=fs.readdirSync(D).filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5));
 const G=N.map((s,i)=>{const j=JSON.parse(fs.readFileSync(D+s+'.json'));return{...(j.data||j),id:920+i,coverImage:{url:'/draft/'+s,width:1600,height:900}}});
