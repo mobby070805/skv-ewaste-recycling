@@ -9,6 +9,7 @@
  * WhatsApp instead.
  */
 
+import { cleanPhone, detailsGiven, leadProblem, needsDetails } from "@/lib/lead-check";
 import { adLandingBase } from "@/lib/pages";
 
 const LIMITS = {
@@ -40,6 +41,20 @@ function rateLimited(ip: string) {
   return hits.length > MAX_PER_WINDOW;
 }
 
+/*
+ * Repeat submissions, held in memory only (the privacy policy says an IP
+ * address is not stored with an enquiry): the sheet gets a note, never the IP.
+ */
+const PHONE_MS = 24 * 60 * 60_000;
+const CONNECTION_MS = 60 * 60_000;
+type Sent = { phone: string; ip: string; details: string; at: number };
+let sentLeads: Sent[] = [];
+
+const ago = (at: number) => {
+  const min = Math.max(1, Math.round((Date.now() - at) / 60_000));
+  return min < 60 ? `${min} min ago` : `${Math.round(min / 60)} h ago`;
+};
+
 const json = (body: object, status = 200) => Response.json(body, { status });
 
 export async function POST(request: Request) {
@@ -64,19 +79,40 @@ export async function POST(request: Request) {
   }
   if (REQUIRED.some((k) => !lead[k])) return json({ ok: false, error: "Missing required fields" }, 400);
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return json({ ok: false, error: "Invalid email" }, 400);
-  if (!/^[0-9+\s\-()]{7,}$/.test(lead.phone)) return json({ ok: false, error: "Invalid phone" }, 400);
+
+  const referer = request.headers.get("referer") ?? "";
+  const ad = adDetails(referer);
+  const onAdPage = "source" in ad;
+  const problem = leadProblem(lead, onAdPage);
+  if (problem) return json({ ok: false, error: problem.message, field: problem.field }, 400);
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(ip)) return json({ ok: false, error: "Too many requests" }, 429);
 
-  const referer = request.headers.get("referer") ?? "";
+  const phone = cleanPhone(lead.phone);
+  const details = JSON.stringify(lead);
+  sentLeads = sentLeads.filter((s) => Date.now() - s.at < PHONE_MS).slice(-2000);
+  const samePhone = sentLeads.findLast((s) => s.phone === phone);
+  // The very same form again: already in the sheet, so thank the visitor without a second row.
+  if (sentLeads.some((s) => s.details === details)) return json({ ok: true, repeat: true });
+
+  const notes: string[] = [];
+  if (samePhone) notes.push(`Same number sent a form ${ago(samePhone.at)}`);
+  const sameConnection = ip === "unknown" ? undefined : sentLeads.findLast((s) => s.ip === ip && s.phone !== phone && Date.now() - s.at < CONNECTION_MS);
+  if (sameConnection) notes.push(`Same internet connection sent a different number ${ago(sameConnection.at)}`);
+  const seconds = Number(body.seconds);
+  if (body.seconds !== undefined && seconds >= 0 && seconds < 3) notes.push("Form filled in under 3 seconds");
+  if (onAdPage && needsDetails(lead.service) && !detailsGiven(lead.message)) notes.push("No equipment details given");
+  if (/^(test|testing|asdf|abc|xyz|demo)\b|[_@#$%]/i.test(lead.name)) notes.push("Unusual name");
+
   const payload = {
     secret,
     lead: {
       ...lead,
       channel: "Website form",
       page: referer.slice(0, 200),
-      ...adDetails(referer),
+      ...ad,
+      check: notes.join("; "),
     },
   };
 
@@ -94,7 +130,8 @@ export async function POST(request: Request) {
       console.error("[leads] sheet rejected the lead:", res.status, out?.error ?? "no JSON reply");
       return json({ ok: false, error: "Could not record lead" }, 502);
     }
-    return json({ ok: true });
+    sentLeads.push({ phone, ip, details, at: Date.now() });
+    return json({ ok: true, repeat: Boolean(samePhone) });
   } catch (err) {
     console.error("[leads] sheet request failed:", err);
     return json({ ok: false, error: "Could not record lead" }, 502);

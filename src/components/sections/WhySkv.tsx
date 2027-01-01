@@ -39,7 +39,7 @@ export async function WhySkv() {
     <section
       id="why-skv"
       aria-labelledby="why-heading"
-      className="relative overflow-hidden bg-[#faf7f0] py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-[#faf7f0] py-14 sm:py-16"
     >
       {/* Decorative corner leaf */}
       <Image
@@ -66,7 +66,7 @@ export async function WhySkv() {
           </p>
           <h2
             id="why-heading"
-            className="mt-5 font-[family-name:var(--font-hero)] text-[clamp(2.1rem,1.1rem+3vw,3.85rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#141414]"
+            className="mt-4 font-[family-name:var(--font-hero)] text-[clamp(2.1rem,1.1rem+2.4vw,3.2rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#141414]"
           >
             {lines.map((line, i) => (
               <span key={i}>
@@ -76,14 +76,14 @@ export async function WhySkv() {
               </span>
             ))}
           </h2>
-          <p className="mt-5 max-w-[42rem] text-[clamp(1.02rem,0.95rem+0.35vw,1.3rem)] leading-[1.5] text-[#474747]">
+          <p className="mt-4 max-w-[42rem] text-[clamp(1.02rem,0.95rem+0.25vw,1.15rem)] lg:max-w-none leading-[1.5] text-[#474747]">
             {sec.intro}
           </p>
         </div>
 
-        <div className="mt-12 grid items-center gap-12 lg:mt-14 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-14">
+        <div className="mt-9 grid items-center gap-10 xl:mt-8 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-14">
           {/* Visual: photo, green bands and leaf come from the mockup */}
-          <div className="relative mx-auto w-full max-w-[36rem] lg:max-w-[40rem] xl:-ml-[4%] xl:max-w-none">
+          <div className="relative mx-auto w-full max-w-[36rem] xl:-ml-[2%] xl:max-w-[32rem]">
             <Image
               src={visual}
               alt="SKV E-Waste staff in hard hats loading wrapped computer equipment into a collection truck"
@@ -94,7 +94,7 @@ export async function WhySkv() {
           </div>
 
           {/* Reasons */}
-          <ul className="relative grid max-md:gap-3 sm:grid-cols-2">
+          <ul className="swipe-row relative grid sm:grid-cols-2">
             {reasons.map((r, i) => {
               const right = i % 2 === 1;
               const lastRow = i >= reasons.length - 2;
@@ -103,7 +103,7 @@ export async function WhySkv() {
                   as="li"
                   key={r.title}
                   delay={(i % 2) * 80}
-                  className={`flex gap-5 border-[#dfe3d6] py-7 max-md:flex-col max-md:gap-4 max-md:rounded-[1rem] max-md:border! max-md:bg-white max-md:p-5! ${
+                  className={`flex gap-5 border-[#dfe3d6] py-4 max-md:flex-col max-md:gap-4 max-md:rounded-[1rem] max-md:border! max-md:bg-white max-md:p-5! ${
                     i === reasons.length - 1 ? "" : "border-b"
                   } ${lastRow ? "sm:border-b-0 sm:pb-0" : ""} ${i < 2 ? "sm:pt-0" : ""} ${
                     i === 0 ? "pt-0" : ""
@@ -111,15 +111,15 @@ export async function WhySkv() {
                 >
                   <span
                     aria-hidden="true"
-                    className="grid size-[4.2rem] shrink-0 place-items-center rounded-[1rem] bg-[#e5f3d7] text-[#1d5e33] xl:size-[4.8rem]"
+                    className="grid size-[3.6rem] shrink-0 place-items-center rounded-[1rem] bg-[#e5f3d7] text-[#1d5e33]"
                   >
-                    <r.Icon className="size-8 xl:size-9" strokeWidth={1.7} />
+                    <r.Icon className="size-7" strokeWidth={1.7} />
                   </span>
                   <div>
-                    <h3 className="font-[family-name:var(--font-hero)] text-[1.12rem] leading-[1.25] font-bold tracking-[-0.01em] text-[#141414] xl:text-[1.28rem]">
+                    <h3 className="font-[family-name:var(--font-hero)] text-[1.12rem] leading-[1.25] font-bold tracking-[-0.01em] text-[#141414] xl:text-[1.16rem]">
                       {r.title}
                     </h3>
-                    <p className="mt-2.5 text-[0.93rem] leading-[1.5] text-[#474747] xl:text-[0.98rem]">
+                    <p className="mt-1.5 text-[0.93rem] leading-[1.5] text-[#474747]">
                       {r.body}
                     </p>
                   </div>

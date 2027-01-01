@@ -1,4 +1,5 @@
 import { PinIcon } from "@/components/ui/Icons";
+import { KeepHyphenated } from "@/components/ui/KeepHyphenated";
 import { Reveal } from "@/components/ui/Reveal";
 import { container, primaryBtn, Arrow } from "@/components/ui/Section";
 import type { AreaScene } from "@/lib/location-designs";
@@ -43,7 +44,7 @@ export function AreaMap({
             id={id}
             className={`${display} mt-3 text-[clamp(1.85rem,1.2rem+2.2vw,2.8rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance ${dark ? "text-white" : "text-[#141414]"}`}
           >
-            {f.title}
+            <KeepHyphenated text={f.title} />
           </h2>
           {f.intro && <p className={`mt-5 text-[1.05rem] leading-[1.68] ${dark ? "text-white/75" : "text-[#474747]"}`}>{f.intro}</p>}
           <ol className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -67,10 +68,12 @@ export function AreaMap({
               </Reveal>
             ))}
           </ol>
-          {f.body && <p className={`mt-6 text-[0.95rem] leading-[1.6] ${dark ? "text-white/70" : "text-[#474747]"}`}>{f.body}</p>}
-          <JumpLink href="#quote" className={`group mt-7 ${primaryBtn}`}>
-            {cta} <Arrow />
-          </JumpLink>
+          {f.body && <p className={`mt-6 text-[0.95rem] leading-[1.6] max-md:text-center ${dark ? "text-white/70" : "text-[#474747]"}`}>{f.body}</p>}
+          <div className="mt-7 max-md:text-center">
+            <JumpLink href="#quote" className={`group ${primaryBtn}`}>
+              {cta} <Arrow />
+            </JumpLink>
+          </div>
         </div>
 
         <figure className={mapRight ? "lg:order-2" : ""}>

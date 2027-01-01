@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
  * viewport on desktop, 90% on large screens, capped at 1520px. */
 export const container =
   "mx-auto w-full max-w-[95rem] px-5 sm:px-8 md:px-10 lg:w-[92%] lg:px-0 2xl:w-[90%]";
-export const sectionY = "py-16 sm:py-20 lg:py-24";
+export const sectionY = "py-14 sm:py-16";
 
 export const bg = {
   ivory: "bg-[#faf8f3]",
@@ -89,10 +89,12 @@ export function Lede({
 const btnBase =
   "inline-flex h-12 items-center justify-center gap-3 rounded-lg px-7 font-display text-[0.8rem] font-bold tracking-[0.03em] whitespace-nowrap uppercase transition-colors max-sm:px-5 xl:h-[3.25rem] xl:text-[0.84rem]";
 
-/** Same solid accent-green button as the hero's primary CTA. */
-export const primaryBtn = `${btnBase} bg-[#3d9f25] text-white shadow-[0_12px_24px_-14px_rgba(1,52,28,0.9)] hover:bg-[#2f8a1b]`;
+/** The main button (amber, --color-cta): only for asking SKV to do something, such as a pickup or a quote. */
+export const primaryBtn = `${btnBase} bg-cta text-cta-ink shadow-[0_14px_26px_-14px_rgba(160,105,0,0.85)] hover:bg-cta-hover`;
 /** Same outline button as the hero's secondary CTA. */
 export const outlineBtn = `${btnBase} border-[1.5px] border-[#0a5c1f] text-[#0a5c1f] hover:bg-[#0a5c1f] hover:text-white`;
+/** Links to another page that need more weight than an outline. */
+export const greenBtn = `${btnBase} bg-[#0a5c1f] text-white hover:bg-[#01341c]`;
 /** Variants for dark-green sections. */
 export const lightBtn = `${btnBase} bg-white text-[#01341c] hover:bg-[#e6f2df]`;
 export const outlineLightBtn = `${btnBase} border-[1.5px] border-white/85 text-white hover:bg-white hover:text-[#01341c]`;

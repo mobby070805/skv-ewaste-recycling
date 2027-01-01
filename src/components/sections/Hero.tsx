@@ -3,87 +3,46 @@ import iso9001 from "@/assets/images/cert-iso9001.webp";
 import iso14001 from "@/assets/images/cert-iso14001.webp";
 import r2 from "@/assets/images/cert-r2.webp";
 import tnpcb from "@/assets/images/cert-tnpcb.webp";
-import mobileArt from "@/assets/images/hero-mobile-art.webp";
-import { HeroVisual } from "@/components/ui/HeroVisual";
-import { MobileLabel } from "@/components/ui/MobileLabel";
-import { getSection } from "@/lib/page-content";
+import { RecoveryLine } from "@/components/art/RecoveryLine";
+import { PhoneIcon } from "@/components/ui/Icons";
 import { JumpLink } from "@/components/ui/JumpLink";
+import { LeadForm } from "@/components/ui/LeadForm";
+import { Arrow, container, outlineBtn } from "@/components/ui/Section";
+import { getSection } from "@/lib/page-content";
+import { getSettings } from "@/lib/settings";
 
-const ArrowGlyph = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 20 20"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="size-[1.1em] shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1"
-  >
-    <path d="M3.5 10h12M11 5.5 15.5 10 11 14.5" />
-  </svg>
-);
-
-/** Marks shown on skvewasterecycling.com; logo files taken from that site. */
-const marks = [
-  { src: iso14001, alt: "ISO 14001 Environmental Management System" },
-  { src: tnpcb, alt: "Tamil Nadu Pollution Control Board (TNPCB)" },
-  { src: r2, alt: "R2v3 Certified Responsible Recycling" },
-  { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company" },
-];
-
-/** Phones: the same marks with names (from the CMS, in this order), as in the client's mobile mockup. */
-const mobileLogos = [
+/** Certification marks, in the order of the names in the CMS. */
+const logos = [
   { src: iso9001, alt: "ISO 9001:2015 Quality Management certified company" },
   { src: iso14001, alt: "ISO 14001 Environmental Management System" },
   { src: r2, alt: "R2v3 Certified Responsible Recycling" },
   { src: tnpcb, alt: "Tamil Nadu Pollution Control Board (TNPCB)" },
 ];
-
-/* Button sizes are in em of the button's own text so they scale with it. */
-const btn =
-  "group inline-flex h-[3.9em] items-center justify-center gap-[0.7em] rounded-[0.55em] px-[2.55em] text-[0.82rem] font-bold whitespace-nowrap uppercase transition-[background-color,color,box-shadow,transform] duration-300 ease-out hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0a5c1f] lg:text-[length:max(12px,0.75em)]";
 
 /**
- * Approved hero as a deliberate two-column grid inside the shared gutters:
- * text ~52 %, angled photograph ~48 %, a small fixed gap, both vertically
- * centred. From 1024px all sizes are em of a root tied to the content width
- * (--c), so the H1's longest line always fills ~96 % of its column and the
- * composition keeps the same proportions at every desktop width. Below
- * 1024px it stacks: text, then the photograph.
+ * First screen: what SKV does and the short pickup form side by side (one
+ * under the other on phones), standing on the animated "recovery line", whose
+ * ground meets the light figures strip below. On phones everything is centred
+ * and the certifications come before the form, so they show without scrolling. From lg up the section takes
+ * the window height left by the header and the figures strip, and the scene
+ * shrinks to fit it. Words come from the CMS
+ * (Page "home"); a new line in the heading is a desktop line break.
  */
 export async function Hero() {
-  // Words from the CMS (Page "home", section "home.hero"); a new line in the heading is a desktop line break.
-  const s = await getSection("home", "home.hero");
+  const [s, form, site] = await Promise.all([getSection("home", "home.hero"), getSection("home", "home.booking-form"), getSettings()]);
   const lines = s.heading.split(/\r?\n/);
-  const mobileMarks = mobileLogos.map((logo, i) => ({ ...logo, name: s.items[i]?.title ?? "", desc: s.items[i]?.body ?? "" }));
+  const marks = logos.map((l, i) => ({ ...l, name: s.items[i]?.title ?? "" }));
   return (
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-[#faf8f3] font-[family-name:var(--font-hero)] lg:[--g:max(4vw,calc((100vw_-_95rem)/2))] 2xl:[--g:max(5vw,calc((100vw_-_95rem)/2))] lg:[--c:calc(100vw_-_2*var(--g))] lg:text-[length:calc(var(--c)*0.0119)]"
+      className="relative overflow-hidden lg:flex lg:min-h-[min(calc(100svh_-_15.2rem),62rem)] lg:flex-col xl:min-h-[min(calc(100svh_-_8.5rem_-_min(5.4vw,6.5rem)),62rem)] bg-[linear-gradient(180deg,#faf8f3_0%,#f3f7ea_55%,#e3f1d8_100%)]"
     >
-      <div className="mx-auto grid w-full max-md:p-0 px-5 pt-9 pb-14 sm:px-8 md:px-10 md:pt-14 md:pb-16 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:items-center lg:gap-x-[2.5%] lg:px-[var(--g)] lg:py-[3.6em]">
-        <div className="relative min-w-0 max-md:overflow-hidden max-md:bg-[radial-gradient(130%_85%_at_25%_35%,#0f6a2c_0%,#06401f_55%,#032b17_100%)] max-md:px-5 max-md:pt-7 max-md:pb-[4.5rem]">
-          {/* Phones: SKV recycling artwork in a curved frame on the right of the green panel */}
-          <div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-[50%] md:hidden">
-            <Image src={mobileArt} alt="Recycling symbol made of green circuit boards and leaves around the SKV E-Waste logo" sizes="50vw" loading="eager" className="h-auto w-full" />
-          </div>
-          {/* Phones: wave into the cream area below */}
-          <svg aria-hidden="true" viewBox="0 0 390 64" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-16 w-full md:hidden">
-            <defs>
-              <linearGradient id="hero-wave-lime" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stopColor="#7cc62a" />
-                <stop offset="1" stopColor="#b6e64a" />
-              </linearGradient>
-            </defs>
-            <path d="M0 64 L0 50 C 110 26 250 14 390 4 L390 64 Z" fill="#faf8f3" />
-            <path d="M0 46 C 110 22 250 10 390 0" fill="none" stroke="url(#hero-wave-lime)" strokeWidth="5" />
-          </svg>
-
+      <div className={`${container} grid gap-4 pt-4 md:gap-6 md:pt-10 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-center lg:grow lg:gap-14 lg:pt-5 xl:gap-20`}>
+        <div className="rise max-md:text-center">
           <h1
             id="hero-heading"
-            className="relative text-[length:7.3vw] leading-[1.045] font-bold tracking-[-0.03em] text-[#141414] max-md:max-w-[68%] max-md:font-extrabold max-md:text-[length:5.45vw] max-md:leading-[1.1] max-md:text-white sm:text-[length:6vw] md:text-[length:5.6vw] lg:text-[length:3.35em]"
+            className="font-[family-name:var(--font-hero)] text-[clamp(1.4rem,6.8vw,2.6rem)] leading-[1.1] font-bold tracking-[-0.03em] text-[#141414] sm:text-[2.9rem] lg:text-[clamp(2.1rem,min(3.7vw,6.6svh),4.1rem)] lg:leading-[1.07]"
           >
             {lines.map((line, i) => (
               <span key={i}>
@@ -92,69 +51,43 @@ export async function Hero() {
                 {line}
               </span>
             ))}{" "}
-            <span className="text-[#0a6a22] max-md:block max-md:text-[#b5e63c]">{s.highlight}</span>
+            <span className="text-[#0a6a22]">{s.highlight}</span>
           </h1>
+          <p className="mt-2.5 max-w-[34rem] text-[0.92rem] leading-[1.45] text-pretty text-[#3a423d] max-md:mx-auto md:mt-5 md:text-[1.12rem] md:leading-[1.6] lg:mt-4 lg:max-w-[40rem]">{s.intro}</p>
 
-          <p className="relative mt-6 max-w-[28.6em] text-[1rem] leading-[1.52] font-semibold text-[#474747] max-md:mt-4 max-md:max-w-[52%] max-md:text-[0.8rem] max-md:leading-[1.45] max-md:font-medium max-md:text-white/90 lg:mt-[1.3em] lg:text-[length:max(15px,0.975em)]">
-            {s.intro}
-          </p>
-
-          <div className="relative mt-8 flex flex-col gap-3 max-md:mt-5 max-md:max-w-[50%] max-[380px]:max-w-[62%]! max-md:items-stretch sm:flex-row sm:gap-[1.15rem] lg:mt-[2.05em] lg:gap-[0.9em]">
-            <JumpLink
-              href={s.buttonLink}
-              className={`${btn} bg-[#3d9f25] text-white shadow-[0_14px_26px_-14px_rgba(1,52,28,0.9)] hover:bg-[#2f8a1b] max-md:h-11 max-md:rounded-xl max-md:px-3 max-md:text-[0.78rem] max-[380px]:text-[0.74rem] max-md:normal-case max-md:border max-md:border-white/45 max-md:shadow-[0_8px_18px_-10px_rgba(1,52,28,0.7)]`}
-            >
-              {s.button}
-              <ArrowGlyph />
+          <div className="mt-5 flex flex-wrap gap-3 max-lg:hidden">
+            <JumpLink href={s.secondaryLink} className={outlineBtn}>
+              {s.secondary} <Arrow />
             </JumpLink>
-            <JumpLink
-              href={s.secondaryLink}
-              className={`${btn} border-2 border-[#0a5c1f] text-[#0a5c1f] max-md:hidden hover:bg-[#0a5c1f]/[0.06] max-md:h-11 max-md:rounded-xl max-md:border-white/90 max-md:px-3 max-md:text-[0.78rem] max-[380px]:text-[0.74rem] max-md:text-white max-md:normal-case`}
-            >
-              {s.secondary}
-              <ArrowGlyph />
-            </JumpLink>
+            <a href={site.phoneHref} className="inline-flex h-12 items-center gap-2.5 px-3 font-display text-[1rem] font-bold text-[#0a5c1f] hover:text-[#01341c] xl:h-[3.25rem]">
+              <PhoneIcon className="size-[1.1rem]" /> {site.phoneDisplay}
+            </a>
           </div>
 
-          <ul
-            aria-label="Certifications and compliance"
-            className="mt-9 flex items-center justify-between gap-4 max-md:hidden sm:justify-start sm:gap-9 lg:mt-[2.3em] lg:gap-[2.1em]"
-          >
-            {marks.map((m) => (
-              <li key={m.alt} className="shrink-0">
-                <Image
-                  src={m.src}
-                  alt={m.alt}
-                  sizes="120px"
-                  loading="eager"
-                  className="h-[3.4rem] w-auto sm:h-[4rem] lg:h-[max(3.2rem,3.9em)]"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Phones: titled certification row on cream below the panel */}
-        <div className="px-4 pt-3 pb-6 md:hidden">
-          <MobileLabel>{s.eyebrow}</MobileLabel>
-          <ul aria-label="Certifications and compliance" className="mt-5 grid grid-cols-4">
-            {mobileMarks.map((m, i) => (
+          <ul aria-label={s.eyebrow} className="mt-3.5 grid max-w-[40rem] grid-cols-4 max-md:mx-auto md:mt-6 lg:mt-5 lg:flex lg:max-w-none lg:gap-7">
+            {marks.map((m, i) => (
               <li
                 key={m.name}
-                className={`relative flex flex-col items-center px-1 text-center ${
-                  i > 0 ? "before:absolute before:top-2 before:bottom-2 before:left-0 before:w-px before:bg-[#e2dfd6]" : ""
-                }`}
+                className={`flex items-center gap-2.5 max-lg:flex-col max-lg:gap-1 max-lg:px-1 max-lg:text-center ${i > 0 ? "max-lg:border-l max-lg:border-[#01341c]/12" : ""}`}
               >
-                <Image src={m.src} alt={m.alt} sizes="120px" className="h-[3.1rem] w-auto object-contain" />
-                <p className="mt-2.5 text-[0.78rem] leading-tight font-bold whitespace-nowrap max-[380px]:text-[0.7rem] text-[#141414]">{m.name}</p>
-                <p className="mt-1 text-[0.64rem] leading-snug font-medium text-[#474747]">{m.desc}</p>
+                <Image src={m.src} alt={m.alt} sizes="96px" loading="eager" className="h-10 w-auto object-contain md:h-12" />
+                <span className="font-display text-[0.74rem] leading-tight font-bold text-[#141414] md:text-[0.82rem] lg:max-xl:sr-only">{m.name}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <HeroVisual className="mt-12 max-md:hidden md:mt-14 md:ml-auto md:w-[74%] lg:mt-0 lg:w-full" />
+        <div
+          className="rise relative rounded-[1.25rem] bg-white p-4 shadow-[0_34px_70px_-38px_rgba(1,52,28,0.55)] ring-1 ring-[#01341c]/8 sm:p-6 xl:p-7"
+          style={{ "--delay": "120ms" } as React.CSSProperties}
+        >
+          <h2 className="font-display text-[1.25rem] leading-tight font-extrabold tracking-[-0.015em] text-[#141414] sm:text-[1.5rem]">{form.heading}</h2>
+          <p className="mt-1 mb-2.5 text-[0.85rem] leading-[1.4] text-balance text-[#474747] sm:mb-5 sm:text-[0.95rem]">{form.intro}</p>
+          <LeadForm quick submitLabel={s.button} />
+        </div>
       </div>
+
+      <RecoveryLine className="mt-3 lg:relative lg:mt-2 lg:max-h-[18.05vw] lg:min-h-[8.5rem] lg:w-full lg:shrink-0 lg:grow-[999] lg:basis-[8.5rem]" />
     </section>
   );
 }

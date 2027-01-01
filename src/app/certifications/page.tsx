@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RelatedBlogs } from "@/components/blog/RelatedBlogs";
 import { Suspense } from "react";
 import { CredentialList } from "@/components/certifications/CredentialList";
 import { ChennaiFeature } from "@/components/chennai/ChennaiFeature";
@@ -43,6 +44,7 @@ async function Content() {
       <CredentialList live={live} />
       {explainer && <ChennaiFeature feature={explainer} index={0} />}
       <ChennaiFaq content={content} />
+      <RelatedBlogs path="/certifications" />
       <ChennaiQuote content={content} />
     </>
   );

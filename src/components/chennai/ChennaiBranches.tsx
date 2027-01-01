@@ -18,7 +18,7 @@ export function ChennaiBranches({ title, intro, branches }: { title: string; int
   const office = branches[active];
 
   return (
-    <section id="branches" aria-labelledby="branches-heading" className="border-y border-[#ebe8e0] bg-[#f8f7f2] py-16 sm:py-20 lg:py-24">
+    <section id="branches" aria-labelledby="branches-heading" className="border-y border-[#ebe8e0] bg-[#f8f7f2] py-14 sm:py-16">
       <div className="mx-auto w-full max-w-[95rem] px-5 sm:px-8 md:px-10 lg:w-[92%] lg:px-0 2xl:w-[90%]">
         <h2
           id="branches-heading"

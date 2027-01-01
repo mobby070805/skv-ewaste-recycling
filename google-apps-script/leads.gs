@@ -73,6 +73,7 @@ function doPost(e) {
     const fields = fromAd ? ADS_FIELDS : FIELDS;
     const received = Utilities.formatDate(new Date(), TIMEZONE, "yyyy-MM-dd HH:mm");
     sheet.appendRow([received].concat(fields.map((k) => cell(lead[k]))).concat(["New"]));
+    if (lead.check) sheet.getRange(sheet.getLastRow(), checkColumn(sheet)).setValue(cell(lead.check)).setBackground("#fff2cc");
     notify(lead, received, sheet, fromAd);
     return reply({ ok: true });
   } catch (err) {
@@ -104,6 +105,17 @@ function adsSheet() {
     sheet.getRange(1, status).setValue("Equipment & quantity").setFontWeight("bold").setBackground("#e5f3d7");
   }
   return sheet;
+}
+
+/** The "Lead check" column (why a lead looks doubtful), added after the last heading the first time it is needed. */
+function checkColumn(sheet) {
+  const top = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const at = top.indexOf("Lead check");
+  if (at !== -1) return at + 1;
+  const col = sheet.getLastColumn() + 1;
+  if (col > sheet.getMaxColumns()) sheet.insertColumnAfter(sheet.getMaxColumns());
+  sheet.getRange(1, col).setValue("Lead check").setFontWeight("bold").setBackground("#e5f3d7");
+  return col;
 }
 
 /** Run once from the editor (select it, then Run) to add the "Ads Leads" tab before the first ad lead. */
@@ -143,12 +155,13 @@ function notify(lead, received, sheet, fromAd) {
     "Received: " + received + " IST",
   ];
   if (fromAd) lines.push("Campaign: " + (String(lead.utmCampaign || "").trim() || "Not tagged"));
+  if (lead.check) lines.push("", "CHECK THIS LEAD: " + lead.check);
   lines.push("", "Leads sheet: " + sheet.getParent().getUrl());
   try {
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
       cc: NOTIFY_CC,
-      subject: (fromAd ? "New ad lead: " : "New website lead: ") + name + " (" + phone + ")",
+      subject: (lead.check ? "[Check] " : "") + (fromAd ? "New ad lead: " : "New website lead: ") + name + " (" + phone + ")",
       body: lines.join(String.fromCharCode(10)),
       name: "SKV Website",
     });

@@ -1,78 +1,81 @@
-import Image from "next/image";
-import tech from "@/assets/images/itam-server-tech.webp";
-import buyback from "@/assets/images/svc-buyback.webp";
+import { EraseScene } from "@/components/art/scenes";
 import { EnquiryLink } from "@/components/ui/EnquiryLink";
-import { IconTile, type TileTone } from "@/components/ui/IconTile";
-import { CalendarCheckIcon, DocumentIcon, ShieldIcon, UsersIcon } from "@/components/ui/Icons";
-import { Arrow, Eyebrow, Heading, Lede, bg, container, primaryBtn, sectionY } from "@/components/ui/Section";
+import { Arrow, Check, Eyebrow, Heading, Lede, container, primaryBtn, sectionY } from "@/components/ui/Section";
 import { getSection } from "@/lib/page-content";
+import { serviceSlug, type ServiceName } from "@/lib/site";
 
-/** Icon and colour for each point, in order; the words come from the CMS. */
-const looks: { Icon: typeof UsersIcon; tone: TileTone }[] = [
-  { Icon: UsersIcon, tone: "teal" },
-  { Icon: ShieldIcon, tone: "purple" },
-  { Icon: CalendarCheckIcon, tone: "blue" },
-  { Icon: DocumentIcon, tone: "peach" },
-];
+/** The four specialist services, in order: page anchor and enquiry-form option. Words come from the CMS. */
+const specialist: ServiceName[] = ["Blancco Data Erasing", "Data Sanitisation", "Desktop & Laptop Buyback", "Infrastructure Disposal"];
 
+/** Corporate IT retirement: the erasure scene beside the four promises, then the specialist services behind them. */
 export async function AssetManagement() {
-  const sec = await getSection("home", "home.asset-management");
-  const steps = sec.items.map((it, i) => ({ ...it, ...looks[i % looks.length] }));
+  const [sec, more] = await Promise.all([getSection("home", "home.asset-management"), getSection("home", "home.specialist-services")]);
   return (
-    <section id="it-asset-management" aria-labelledby="itam-heading" className={`${bg.ivory} ${sectionY}`}>
-      <div className={`${container} grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-24`}>
-        <div>
-          <Eyebrow>{sec.eyebrow}</Eyebrow>
-          <Heading id="itam-heading">
-            {sec.heading}
-          </Heading>
-          <Lede>
-            {sec.intro}
-          </Lede>
-
-          <ol className="mt-8 grid grid-cols-2 gap-x-4 sm:mt-9 sm:gap-x-8">
-            {steps.map((s) => (
-              <li key={s.title} className="border-t border-[#dcd9d0] py-5 sm:py-6">
-                <IconTile Icon={s.Icon} tone={s.tone} />
-                <p className="mt-3 font-display text-[0.95rem] leading-snug font-bold text-[#141414] sm:mt-4 sm:text-[1.02rem]">{s.title}</p>
-                <p className="mt-1.5 text-[0.82rem] leading-[1.5] text-[#474747] sm:text-[0.92rem] sm:leading-[1.6]">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <EnquiryLink service="IT Asset Recovery" className={`${primaryBtn} mt-8 w-full max-lg:hidden sm:w-auto`}>
-            {sec.button} <Arrow />
-          </EnquiryLink>
-        </div>
-
-        <div className="relative sm:pb-14 lg:pb-16">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[0.6rem] sm:aspect-[5/4]">
-            <Image
-              src={tech}
-              alt="Technician working on a server inside an equipment rack"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 56vw, 100vw"
-              className="object-cover object-[60%_45%]"
-            />
-          </div>
-          <div className="absolute bottom-0 left-0 hidden w-[44%] overflow-hidden sm:block rounded-[0.6rem] border-[6px] border-[#faf8f3] shadow-[0_24px_40px_-24px_rgba(1,52,28,0.55)] sm:left-6 lg:-left-6 xl:-left-10">
-            <div className="relative aspect-[4/3]">
-              <Image
-                src={buyback}
-                alt="Laptop opened up for inspection and data erasure"
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 20vw, 44vw"
-                className="object-cover"
-              />
-            </div>
+    <section id="it-asset-management" aria-labelledby="itam-heading" className={"bg-[#0a3d22] text-white"}>
+      <div className={`${container} ${sectionY}`}>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
+          <EraseScene className="mx-auto w-full max-w-[38rem] max-lg:order-2" label="A laptop's files are erased one by one and a certificate is stamped for the drive" />
+          <div className="max-lg:order-1">
+            <Eyebrow dark>{sec.eyebrow}</Eyebrow>
+            <Heading id="itam-heading" dark>
+              {sec.heading}
+            </Heading>
+            <Lede dark>{sec.intro}</Lede>
+            <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+              {sec.items.map((s) => (
+                <li key={s.title} className="flex gap-3">
+                  <Check dark />
+                  <div>
+                    <h3 className="font-display text-[1.02rem] leading-snug font-bold">{s.title}</h3>
+                    <p className="mt-1 text-[0.93rem] leading-[1.55] text-white/80">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <EnquiryLink service="IT Asset Recovery" className={`${primaryBtn} mt-9 max-lg:hidden`}>
+              {sec.button} <Arrow />
+            </EnquiryLink>
           </div>
         </div>
-        {/* Phones and tablets: the button closes the section, after the photo. */}
-        <EnquiryLink service="IT Asset Recovery" className={`${primaryBtn} w-full sm:w-auto lg:hidden`}>
-            {sec.button} <Arrow />
-          </EnquiryLink>
+
+      </div>
+
+      {/* A band of its own, so each half fits on one screen. */}
+      <div id="all-services" className="scroll-mt-20 bg-[#0f5230]">
+        <div className={`${container} ${sectionY}`}>
+          <div className="grid gap-x-16 gap-y-3 max-md:text-center lg:grid-cols-2 lg:items-end">
+            <h3 className="font-display text-[clamp(1.4rem,1.1rem+1vw,2rem)] leading-[1.15] font-extrabold tracking-[-0.015em]">{more.heading}</h3>
+            <p className="max-w-[36rem] text-[1rem] leading-[1.6] text-white/80 max-md:mx-auto">{more.intro}</p>
+          </div>
+          <ul className="swipe-row relative mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {specialist.map((name, i) => {
+              const title = more.items[i]?.title || name;
+              return (
+                <li
+                  key={name}
+                  id={`service-${serviceSlug(name)}`}
+                  className="group relative flex scroll-mt-32 flex-col rounded-[1.1rem] bg-white/[0.07] p-5 ring-1 ring-white/12 transition-colors duration-300 hover:bg-white/[0.12] xl:p-6"
+                >
+                  <h4 className="font-display text-[1.12rem] leading-snug font-extrabold">{title}</h4>
+                  <p className="mt-2 mb-4 text-[0.94rem] leading-[1.55] text-white/80">{more.items[i]?.body}</p>
+                  <EnquiryLink
+                    service={name}
+                    ariaLabel={`Enquire about ${title}`}
+                    className="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-display text-[0.92rem] font-bold text-[#a6dd86] after:absolute after:inset-0 after:rounded-[1.1rem] group-hover:text-white"
+                  >
+                    Enquire <Arrow />
+                  </EnquiryLink>
+                </li>
+              );
+            })}
+          </ul>
+          {/* Phones and tablets: the button closes the section. */}
+          <div className="mt-8 max-md:flex max-md:justify-center lg:hidden">
+            <EnquiryLink service="IT Asset Recovery" className={primaryBtn}>
+              {sec.button} <Arrow />
+            </EnquiryLink>
+          </div>
+        </div>
       </div>
     </section>
   );

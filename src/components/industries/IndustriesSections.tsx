@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { heroPhotos } from "@/components/chennai/ChennaiSections";
+import { heroAlt, heroPhotos } from "@/components/chennai/ChennaiSections";
+import floor from "@/assets/images/itam-workstations.webp";
+import { EnquiryLink } from "@/components/ui/EnquiryLink";
 import { PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { LeadForm } from "@/components/ui/LeadForm";
+import { RackBackdrop } from "@/components/ui/RackBackdrop";
 import { Reveal } from "@/components/ui/Reveal";
-import { Eyebrow, bg, container, sectionY } from "@/components/ui/Section";
+import { Arrow, Eyebrow, bg, container, primaryBtn, sectionY } from "@/components/ui/Section";
 import { cmsImagesUnoptimized, mediaUrl } from "@/lib/cms";
 import { getSection } from "@/lib/page-content";
 import { getIndustryPage } from "@/lib/service-pages";
@@ -20,12 +23,12 @@ import { getSettings, whatsappLink } from "@/lib/settings";
  */
 
 const ctaCls =
-  "group/cta inline-flex h-11 items-center gap-2 rounded-lg bg-[#3d9f25] px-5 font-display text-[0.8rem] font-bold tracking-[0.03em] text-white uppercase shadow-[0_10px_22px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b]";
+  "group/cta inline-flex h-11 items-center gap-2 rounded-lg bg-[#0a5c1f] px-5 font-display text-[0.8rem] font-bold tracking-[0.03em] text-white uppercase shadow-[0_10px_22px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#01341c]";
 
 export async function IndustriesHero() {
   const sec = await getSection("industries", "industries.hero");
   return (
-    <section aria-labelledby="industries-page-heading" className={`${bg.ivory} pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-14`}>
+    <section aria-labelledby="industries-page-heading" className="bg-[#f5f6f0] py-8 sm:py-10 lg:pb-14">
       <div className={container}>
         <nav aria-label="Breadcrumb" className="font-display text-[0.8rem] font-semibold text-[#5e5e5e]">
           <ol className="flex items-center gap-2">
@@ -56,6 +59,9 @@ export async function IndustriesHero() {
             {sec.intro}
           </p>
         </div>
+        <EnquiryLink className={`${primaryBtn} mt-7`}>
+          Request a Pickup <Arrow />
+        </EnquiryLink>
       </div>
     </section>
   );
@@ -73,7 +79,7 @@ export async function IndustriesGrid() {
     await Promise.all(sec.items.map(async (item) => ({ item, page: await linkedPage(item.link) })))
   ).filter((c) => c.page !== null);
   return (
-    <section aria-label="Industries we serve" className={`${bg.ivory} pb-16 sm:pb-20 lg:pb-24`}>
+    <section aria-label="Industries we serve" className={`${bg.ivory} ${sectionY}`}>
       {/* Wrapping rows, centred, so a part-filled last row sits in the middle. */}
       <ul className={`${container} flex flex-wrap justify-center gap-5 lg:gap-6`}>
         {cards.map(({ item, page }, i) => {
@@ -84,7 +90,7 @@ export async function IndustriesGrid() {
                 <div className="relative aspect-[5/4] overflow-hidden">
                   <Image
                     src={v.image ? mediaUrl(v.image.url) : heroPhotos[v.photo]}
-                    alt={v.alt}
+                    alt={heroAlt(v)}
                     fill
                     unoptimized={v.image ? cmsImagesUnoptimized : false}
                     sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
@@ -121,7 +127,8 @@ export async function IndustriesCorporate() {
   const sec = await getSection("industries", "industries.corporate");
   return (
     <section aria-labelledby="industries-corporate-heading" className={`bg-white ${sectionY}`}>
-      <div className={`${container} grid items-center gap-8 rounded-[1.25rem] border border-[#dcebd2] bg-[#eef6e9] p-7 sm:p-10 lg:grid-cols-[minmax(0,1.3fr)_auto] lg:gap-14 lg:p-12`}>
+      <div className={container}>
+      <div className="grid items-center gap-8 overflow-hidden rounded-[1.25rem] bg-[#f5f6f0] p-7 sm:p-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-14">
         <div>
           {sec.eyebrow && <Eyebrow>{sec.eyebrow}</Eyebrow>}
           <h2
@@ -131,15 +138,19 @@ export async function IndustriesCorporate() {
             {sec.heading}
           </h2>
           <p className="mt-4 max-w-[44rem] text-[1rem] leading-[1.7] text-[#2b2b2b]">{sec.intro}</p>
-        </div>
         {sec.button && sec.buttonLink && (
-          <Link href={sec.buttonLink} className={`${ctaCls} justify-self-start lg:justify-self-end`}>
+          <Link href={sec.buttonLink} className={`${ctaCls} mt-7`}>
             {sec.button}
             <span aria-hidden="true" className="transition-transform duration-300 group-hover/cta:translate-x-0.5">
               →
             </span>
           </Link>
         )}
+        </div>
+        <div className="relative overflow-hidden rounded-[1.25rem] aspect-[16/10]">
+          <Image src={floor} alt="Rows of desks and monitors on an open office floor" fill sizes="(min-width: 1024px) 32vw, 90vw" className="object-cover" />
+        </div>
+      </div>
       </div>
     </section>
   );
@@ -149,7 +160,8 @@ export async function IndustriesCorporate() {
 export async function IndustriesHelp() {
   const [site, sec] = await Promise.all([getSettings(), getSection("industries", "industries.help")]);
   return (
-    <section aria-labelledby="industries-help-heading" className={`bg-[#1f4d2c] text-white ${sectionY}`}>
+    <section aria-labelledby="industries-help-heading" className={`relative isolate overflow-hidden bg-[#01341c] text-white ${sectionY}`}>
+      <RackBackdrop />
       <div className={`${container} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
         <div>
           <h2
@@ -173,7 +185,7 @@ export async function IndustriesHelp() {
             </a>
           </p>
         </div>
-        <div id="enquiry" className="scroll-mt-28 rounded-[1rem] bg-white p-6 text-[#141414] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-8">
+        <div id="enquiry" className="scroll-mt-28 rounded-[1.1rem] bg-[#faf8f3] p-6 text-[#141414] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-8">
           <LeadForm />
         </div>
       </div>

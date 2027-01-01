@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RelatedBlogs } from "@/components/blog/RelatedBlogs";
 import { getPageMeta } from "@/lib/page-content";
 import { getSiteInfo, type SiteInfo } from "@/lib/settings";
 import { AboutHero } from "@/components/about/AboutHero";
@@ -98,6 +99,7 @@ export default async function AboutPage() {
         <Locations />
         <FindUsOnline />
         <FollowUs />
+        <RelatedBlogs path="/about" className="bg-white" />
         <FinalCta />
       </main>
       <Footer />

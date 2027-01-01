@@ -34,7 +34,7 @@ export async function AboutHero() {
           </ol>
         </nav>
 
-        <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-20">
+        <div className="mt-8 grid items-center gap-10 lg:mt-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-20">
           <div>
             <h1
               id="about-page-heading"
@@ -62,25 +62,23 @@ export async function AboutHero() {
             </div>
           </div>
 
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-3 -z-0 rounded-[1.6rem] border border-dashed border-[#3d9f25]/30 sm:-inset-4"
-            />
-            <div className="relative overflow-hidden rounded-[1.25rem] bg-white shadow-[0_30px_60px_-36px_rgba(1,52,28,0.45)] ring-1 ring-[#01341c]/5">
+          {/* The team at work. */}
+          <div className="relative aspect-[5/4] w-full overflow-hidden rounded-[1.25rem] bg-white">
+            <div className="absolute inset-0">
               <Image
                 src={team}
                 alt="Two SKV collection staff in green caps and high-visibility vests loading old computers into an e-waste pickup truck"
                 placeholder="blur"
                 priority
-                sizes="(min-width: 1024px) 44vw, 92vw"
-                className="h-auto w-full"
+                fill
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-contain p-[5%]"
               />
             </div>
           </div>
         </div>
 
-        <dl className="mt-14 grid grid-cols-2 border-y border-[#dcd9d0] lg:mt-16 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 border-y border-[#dcd9d0] lg:mt-10 lg:grid-cols-4">
           {stats.map((s, i) => (
             <div
               key={s.label}

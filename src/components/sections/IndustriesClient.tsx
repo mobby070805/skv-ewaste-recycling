@@ -92,7 +92,7 @@ const ArrowGlyph = ({ className = "" }: { className?: string }) => (
 function IndustryVisual({ active, industries }: { active: number; industries: Industry[] }) {
   const ind = industries[active];
   return (
-    <div className="relative mx-auto aspect-[100/134] w-full max-w-[14.5rem] sm:max-w-[26rem] lg:max-w-[34rem]">
+    <div className="relative mx-auto aspect-[100/134] w-full max-w-[14.5rem] sm:max-w-[26rem] lg:max-w-[28rem]">
       <svg
         aria-hidden="true"
         viewBox="0 0 100 134"
@@ -225,7 +225,7 @@ export function IndustriesClient({ sec }: { sec: Section }) {
       onBlurCapture={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
       }}
-      className="bg-[#01341c] py-16 text-white sm:py-20 lg:py-24"
+      className="bg-[#01341c] py-14 text-white sm:py-16"
     >
       <div
         className={`${container} grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14 xl:gap-20`}
@@ -240,7 +240,7 @@ export function IndustriesClient({ sec }: { sec: Section }) {
           </p>
           <h2
             id="industries-heading"
-            className="mt-5 font-[family-name:var(--font-hero)] text-[clamp(2rem,1.1rem+2.9vw,3.6rem)] leading-[1.1] font-bold tracking-[-0.03em] text-white"
+            className="mt-4 font-[family-name:var(--font-hero)] text-[clamp(2rem,1.1rem+2.4vw,3.2rem)] leading-[1.1] font-bold tracking-[-0.03em] text-white"
           >
             {lines.map((line, i) => (
               <span key={i}>
@@ -250,11 +250,11 @@ export function IndustriesClient({ sec }: { sec: Section }) {
               </span>
             ))}
           </h2>
-          <p className="mt-5 text-[clamp(1rem,0.95rem+0.25vw,1.15rem)] leading-[1.6] text-white/75">
+          <p className="mt-4 text-[clamp(1rem,0.95rem+0.25vw,1.15rem)] leading-[1.6] text-white/75">
             {sec.intro}
           </p>
 
-          <ul className="mt-8">
+          <ul className="mt-6">
             {industries.map((ind, i) => {
               const on = i === active;
               return (
@@ -271,8 +271,8 @@ export function IndustriesClient({ sec }: { sec: Section }) {
                     onFocus={() => setActive(i)}
                     className={`group flex w-full items-center gap-5 text-left transition-[background-color,box-shadow,border-color,padding] duration-300 ${
                       on
-                        ? "rounded-[1.1rem] border-2 border-[#8fd36f]/35 bg-[linear-gradient(100deg,rgba(143,211,111,0.18),rgba(255,255,255,0.04))] px-5 py-5 shadow-[0_18px_36px_-26px_rgba(0,0,0,0.6)] sm:px-6"
-                        : "rounded-[1.1rem] border-2 border-transparent px-3 py-4 hover:bg-white/[0.05]"
+                        ? "rounded-[1.1rem] border-2 border-[#8fd36f]/35 bg-[linear-gradient(100deg,rgba(143,211,111,0.18),rgba(255,255,255,0.04))] px-5 py-5 lg:py-3.5 shadow-[0_18px_36px_-26px_rgba(0,0,0,0.6)] sm:px-6"
+                        : "rounded-[1.1rem] border-2 border-transparent px-3 py-4 lg:py-2 hover:bg-white/[0.05]"
                     }`}
                   >
                     <span

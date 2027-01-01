@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RelatedBlogs } from "@/components/blog/RelatedBlogs";
 import { getPageMeta } from "@/lib/page-content";
 import { getSiteInfo, type SiteInfo } from "@/lib/settings";
 import { Footer } from "@/components/layout/Footer";
@@ -82,6 +83,7 @@ export default async function ServicesPage() {
         <ServicesHero />
         <ServicesGrid />
         <ServicesByItem />
+        <RelatedBlogs path="/services" />
         <ServicesHelp />
       </main>
       <Footer />

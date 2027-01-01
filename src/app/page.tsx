@@ -1,19 +1,17 @@
+import { RelatedBlogs } from "@/components/blog/RelatedBlogs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { About } from "@/components/sections/About";
-import { AllServices } from "@/components/sections/AllServices";
 import { AssetManagement } from "@/components/sections/AssetManagement";
 import { CoreServices } from "@/components/sections/CoreServices";
 import { CredibilityStrip } from "@/components/sections/CredibilityStrip";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { FindUsOnline } from "@/components/sections/FindUsOnline";
 import { Hero } from "@/components/sections/Hero";
 import { Industries } from "@/components/sections/Industries";
 import { Locations } from "@/components/sections/Locations";
 import { Process } from "@/components/sections/Process";
-import { RecyclingBanner } from "@/components/sections/RecyclingBanner";
 import { WhatWeRecycle } from "@/components/sections/WhatWeRecycle";
 import { WhySkv } from "@/components/sections/WhySkv";
 import { SwipeAutoplay } from "@/components/ui/SwipeAutoplay";
@@ -136,18 +134,16 @@ export default async function Home() {
       <main id="main" className="center-headings">
         <Hero />
         <CredibilityStrip />
-        <RecyclingBanner />
-        <CoreServices />
-        <About />
-        <WhatWeRecycle />
-        <AllServices />
-        <AssetManagement />
-        <Process />
         <WhySkv />
+        <Process />
+        <CoreServices />
+        <WhatWeRecycle />
+        <AssetManagement />
         <Industries />
-        <Locations />
-        <FindUsOnline />
+        <About />
+        <Locations listings />
         <Faq />
+        <RelatedBlogs path="/" />
         <FinalCta />
       </main>
       <Footer />

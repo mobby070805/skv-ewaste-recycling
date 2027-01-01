@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
-import { Arrow, Eyebrow, Heading, Lede, bg, container, outlineBtn, primaryBtn, sectionY } from "@/components/ui/Section";
+import { Arrow, Eyebrow, Heading, Lede, bg, container, outlineBtn, greenBtn, sectionY } from "@/components/ui/Section";
 
 /** Shown with a 404 status for blog, Chennai and industry addresses that have no page (src/proxy.ts). */
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function NotFound() {
           <Heading id="not-found-heading">This page doesn&rsquo;t exist</Heading>
           <Lede className="mx-auto">The address may be old or mistyped. Our services and guides are a click away.</Lede>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href="/services" className={primaryBtn}>
+            <Link href="/services" className={greenBtn}>
               See our services <Arrow />
             </Link>
             <Link href="/blog" className={outlineBtn}>

@@ -18,12 +18,14 @@ import {
 } from "@/components/ui/Icons";
 import { Eyebrow, container } from "@/components/ui/Section";
 import { cmsImagesUnoptimized } from "@/lib/cms";
-import type { Guide, GuideBlock, GuideIcon } from "@/lib/guides";
+import { getAllArticles, type Guide, type GuideBlock, type GuideIcon } from "@/lib/guides";
 import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 import { authorProfile } from "@/lib/authors";
 import { JumpLink } from "@/components/ui/JumpLink";
 import { cleanHref } from "@/lib/href";
+import { pagesForGuide } from "@/lib/related-blogs";
+import { getPageNames } from "@/lib/service-pages";
 
 /** Person data for a named author with a profile; undefined for the SKV team byline. */
 export function authorLd(name: string) {
@@ -648,9 +650,15 @@ export function AuthorBox({ author, linkedin: companyLinkedin }: { author: Guide
   );
 }
 
-/** "Explore more from SKV": linked cards to related pages. */
-export function ExploreMore({ items }: { items: Guide["related"] }) {
-  if (items.length === 0) return null;
+/**
+ * "Explore more from SKV": linked cards to related pages, then every other
+ * service and industry page that shows this guide (lib/related-blogs.ts), so
+ * the links always run both ways.
+ */
+export async function ExploreMore({ items, slug }: { items: Guide["related"]; slug: string }) {
+  const [names, published] = await Promise.all([getPageNames(), getAllArticles()]);
+  const pages = pagesForGuide(slug, published, names).filter((p) => !items.some((r) => r.href === p.href));
+  if (items.length === 0 && pages.length === 0) return null;
   return (
     <section
       aria-labelledby="explore-heading"
@@ -687,6 +695,23 @@ export function ExploreMore({ items }: { items: Guide["related"] }) {
               </li>
             ))}
           </ul>
+          {pages.length > 0 && (
+            <>
+              <h3 className="mt-10 font-display text-[1.1rem] font-extrabold text-[#141414]">Services related to this guide</h3>
+              <ul className="mt-4 flex flex-wrap gap-2.5">
+                {pages.map((p) => (
+                  <li key={p.href}>
+                    <Link
+                      href={p.href}
+                      className="inline-flex min-h-11 items-center rounded-full border border-[#d6d3c9] bg-white px-4 text-[0.9rem] font-semibold text-[#0a5c1f] transition-colors hover:border-[#0a5c1f]"
+                    >
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
     </section>
@@ -855,7 +880,7 @@ export async function GuideView({ g }: { g: Guide }) {
         </div>
       </div>
 
-      <ExploreMore items={g.related} />
+      <ExploreMore items={g.related} slug={g.slug} />
     </div>
   );
 }

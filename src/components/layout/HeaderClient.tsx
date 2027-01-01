@@ -182,7 +182,7 @@ export function HeaderClient({
             <JumpLink
               href={enquiry}
               onJump={close}
-              className="relative z-50 hidden h-10 shrink-0 items-center gap-1.5 rounded-md whitespace-nowrap bg-[#3d9f25] px-[0.9rem] text-[0.72rem] font-bold tracking-[0.03em] text-white uppercase shadow-[0_8px_18px_-10px_rgba(1,52,28,0.7)] transition-colors hover:bg-[#2f8a1b] sm:inline-flex xl:h-[min(2.95vw,3.6rem)] xl:gap-2.5 xl:rounded-lg xl:px-[min(1.75vw,2.1rem)] xl:text-[length:min(0.8vw,0.98rem)]"
+              className="relative z-50 hidden h-10 shrink-0 items-center gap-1.5 rounded-md whitespace-nowrap bg-cta px-[0.9rem] text-[0.72rem] font-bold tracking-[0.03em] text-cta-ink uppercase shadow-[0_8px_18px_-10px_rgba(160,105,0,0.8)] transition-colors hover:bg-cta-hover sm:inline-flex xl:h-[min(2.95vw,3.6rem)] xl:gap-2.5 xl:rounded-lg xl:px-[min(1.75vw,2.1rem)] xl:text-[length:min(0.8vw,0.98rem)]"
             >
               Request a Pickup
               <span aria-hidden="true">→</span>
@@ -190,7 +190,7 @@ export function HeaderClient({
             <JumpLink
               href={enquiry}
               onJump={close}
-              className="relative z-50 inline-flex h-11 items-center rounded-xl bg-[#3d9f25] px-3.5 text-[0.76rem] font-bold tracking-[0.02em] text-white uppercase shadow-[0_8px_18px_-10px_rgba(1,52,28,0.7)] transition-colors hover:bg-[#2f8a1b] sm:hidden"
+              className="relative z-50 inline-flex h-11 items-center rounded-xl bg-cta px-3.5 text-[0.76rem] max-[345px]:px-2 max-[345px]:text-[0.7rem] font-bold tracking-[0.02em] text-cta-ink uppercase shadow-[0_8px_18px_-10px_rgba(160,105,0,0.8)] transition-colors hover:bg-cta-hover sm:hidden"
             >
               Book Now
             </JumpLink>
@@ -246,7 +246,7 @@ export function HeaderClient({
             <JumpLink
               href={enquiry}
               onJump={close}
-              className="flex h-13 items-center justify-center gap-2 rounded-lg bg-[#3d9f25] text-[0.85rem] font-bold text-white uppercase"
+              className="flex h-13 items-center justify-center gap-2 rounded-lg bg-cta text-[0.85rem] font-bold text-cta-ink uppercase"
             >
               Request a Pickup <span aria-hidden="true">→</span>
             </JumpLink>

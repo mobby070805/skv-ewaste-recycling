@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RelatedBlogs } from "@/components/blog/RelatedBlogs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -85,6 +86,7 @@ export default async function IndustriesPage() {
         <IndustriesHero />
         <IndustriesGrid />
         <IndustriesCorporate />
+        <RelatedBlogs path="/industries" />
         <IndustriesHelp />
       </main>
       <Footer />

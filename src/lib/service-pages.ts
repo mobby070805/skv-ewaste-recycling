@@ -231,21 +231,24 @@ export async function getServicePage(slug: string): Promise<PillarContent | null
   return page ? toPillar(page) : null;
 }
 
-/** Slugs and last-edit times of all published service pages. */
-export async function getServicePageList(): Promise<{ slug: string; updatedAt: string | null }[]> {
+type ListedPage = { slug: string; breadcrumb: string; updatedAt: string | null };
+
+/** Slugs, short names and last-edit times of all published service pages. */
+export async function getServicePageList(): Promise<ListedPage[]> {
   "use cache";
   cacheTag(CMS_TAG);
-  const res = await get<{ data: { slug: string; updatedAt: string }[] }>("/service-pages", {
+  const res = await get<{ data: { slug: string; breadcrumb: string; updatedAt: string }[] }>("/service-pages", {
     "fields[0]": "slug",
     "fields[1]": "updatedAt",
+    "fields[2]": "breadcrumb",
     "pagination[pageSize]": "200",
   });
   if (!res) {
     cacheLife("minutes");
-    return fallback.map((p) => ({ slug: p.slug, updatedAt: null }));
+    return fallback.map((p) => ({ slug: p.slug, breadcrumb: p.breadcrumb, updatedAt: null }));
   }
   cacheLife("hours");
-  return res.data.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
+  return res.data.map((p) => ({ slug: p.slug, breadcrumb: p.breadcrumb, updatedAt: p.updatedAt }));
 }
 
 const industryFallback = industryData as CmsServicePage[];
@@ -267,21 +270,31 @@ export async function getIndustryPage(slug: string): Promise<PillarContent | nul
   return page ? toPillar(page, industryPageBase) : null;
 }
 
-/** Slugs and last-edit times of all published industry pages. */
-export async function getIndustryPageList(): Promise<{ slug: string; updatedAt: string | null }[]> {
+/** Slugs, short names and last-edit times of all published industry pages. */
+export async function getIndustryPageList(): Promise<ListedPage[]> {
   "use cache";
   cacheTag(CMS_TAG);
-  const res = await get<{ data: { slug: string; updatedAt: string }[] }>("/industry-pages", {
+  const res = await get<{ data: { slug: string; breadcrumb: string; updatedAt: string }[] }>("/industry-pages", {
     "fields[0]": "slug",
     "fields[1]": "updatedAt",
+    "fields[2]": "breadcrumb",
     "pagination[pageSize]": "200",
   });
   if (!res) {
     cacheLife("minutes");
-    return industryFallback.map((p) => ({ slug: p.slug, updatedAt: null }));
+    return industryFallback.map((p) => ({ slug: p.slug, breadcrumb: p.breadcrumb, updatedAt: null }));
   }
   cacheLife("hours");
-  return res.data.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt }));
+  return res.data.map((p) => ({ slug: p.slug, breadcrumb: p.breadcrumb, updatedAt: p.updatedAt }));
+}
+
+/** The short name of every published service and industry page, by its path. */
+export async function getPageNames(): Promise<ReadonlyMap<string, string>> {
+  const [pages, industries] = await Promise.all([getServicePageList(), getIndustryPageList()]);
+  return new Map([
+    ...pages.map((p) => [servicePagePath(p.slug), p.breadcrumb] as const),
+    ...industries.map((p) => [industryPagePath(p.slug), p.breadcrumb] as const),
+  ]);
 }
 
 /**

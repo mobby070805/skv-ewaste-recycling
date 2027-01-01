@@ -29,6 +29,7 @@ import {
   WarehouseIcon,
   WasherIcon,
 } from "@/components/ui/Icons";
+import { KeepHyphenated } from "@/components/ui/KeepHyphenated";
 import { Reveal } from "@/components/ui/Reveal";
 import { container } from "@/components/ui/Section";
 import type { PageFeature } from "@/lib/pillar";
@@ -79,7 +80,7 @@ export const featureIcons: Record<string, Icon> = {
 };
 
 const display = "font-display";
-const sectionY = "py-12 sm:py-20 lg:py-24";
+const sectionY = "py-12 sm:py-16";
 const h2 = `${display} text-[clamp(1.75rem,1.15rem+2.1vw,2.75rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance`;
 const intro = "mt-4 max-w-[40rem] text-[clamp(1rem,0.94rem+0.25vw,1.12rem)] leading-[1.7]";
 
@@ -156,7 +157,7 @@ function Factors({ f, id }: { f: PageFeature; id: string }) {
       <div className={`${container} relative`}>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12">
           <h2 id={id} className={`${h2} text-white`}>
-            {f.title}
+            <KeepHyphenated text={f.title} />
           </h2>
           {f.intro && <p className={`${intro} text-white/75 lg:mt-0 lg:pb-1`}>{f.intro}</p>}
         </div>
@@ -223,7 +224,7 @@ function Comparison({ f, id }: { f: PageFeature; id: string }) {
       <div className={`${container} relative`}>
         <div className="mx-auto max-w-[46rem] text-center">
           <h2 id={id} className={`${h2} text-[#141414]`}>
-            {f.title}
+            <KeepHyphenated text={f.title} />
           </h2>
           {f.intro && <p className={`${intro} mx-auto text-[#474747]`}>{f.intro}</p>}
         </div>
@@ -303,7 +304,7 @@ function Checklist({ f, id }: { f: PageFeature; id: string }) {
       <div className={`${container} relative grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16`}>
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id={id} className={`${h2} text-[#141414]`}>
-            {f.title}
+            <KeepHyphenated text={f.title} />
           </h2>
           {f.intro && <p className={`${intro} text-[#474747]`}>{f.intro}</p>}
           {f.body && <p className="mt-4 text-[0.95rem] leading-[1.65] text-[#5e5e5e]">{f.body}</p>}
@@ -356,7 +357,7 @@ function Explainer({ f, id }: { f: PageFeature; id: string }) {
       <div className={`${container} relative grid gap-9 sm:gap-12 lg:grid-cols-2 lg:gap-16`}>
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id={id} className={`${h2} text-[#141414]`}>
-            {f.title}
+            <KeepHyphenated text={f.title} />
           </h2>
           {f.intro && <p className={`${intro} text-[#474747]`}>{f.intro}</p>}
           {lead && (

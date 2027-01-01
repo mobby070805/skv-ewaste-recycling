@@ -4,7 +4,7 @@ import logo from "@/assets/images/skv-logo.webp";
 import { ThankYouName } from "@/components/thank-you/ThankYouName";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { CalendarCheckIcon, CheckCircleIcon, DocumentIcon, PhoneIcon, TruckIcon } from "@/components/ui/Icons";
-import { Eyebrow, bg, container, primaryBtn } from "@/components/ui/Section";
+import { Eyebrow, bg, container, greenBtn } from "@/components/ui/Section";
 import { getSettings, whatsappLink } from "@/lib/settings";
 
 /**
@@ -102,7 +102,7 @@ export async function ThankYouView({ ads = false }: { ads?: boolean }) {
               </div>
             </div>
 
-            <Link href="/" className={`${primaryBtn} mt-10`}>
+            <Link href="/" className={`${greenBtn} mt-10`}>
               {ads ? "Visit the SKV website" : "Back to home"} <span aria-hidden="true">→</span>
             </Link>
           </div>

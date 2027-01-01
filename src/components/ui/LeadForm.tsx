@@ -6,13 +6,15 @@ export async function LeadForm({
   defaultService,
   submitLabel,
   compact,
+  quick,
 }: {
   defaultService?: string;
   submitLabel?: string;
   compact?: boolean;
+  quick?: boolean;
 }) {
   const settings = await getSettings();
   return (
-    <LeadFormClient defaultService={defaultService} submitLabel={submitLabel} compact={compact} contact={toContact(settings)} />
+    <LeadFormClient defaultService={defaultService} submitLabel={submitLabel} compact={compact} quick={quick} contact={toContact(settings)} />
   );
 }
