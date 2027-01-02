@@ -1,3 +1,4 @@
+import { HubScene } from "@/components/art/scenes";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import corporateSorting from "@/assets/images/card-corporate-sorting.webp";
@@ -9,8 +10,9 @@ import { EnquiryLink } from "@/components/ui/EnquiryLink";
 import { CheckCircleIcon, PhoneIcon } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { LeadForm } from "@/components/ui/LeadForm";
+import { RackBackdrop } from "@/components/ui/RackBackdrop";
 import { Reveal } from "@/components/ui/Reveal";
-import { Eyebrow, Heading, Lede, bg, container, sectionY } from "@/components/ui/Section";
+import { Arrow, Eyebrow, Heading, Lede, container, outlineBtn, primaryBtn, sectionY } from "@/components/ui/Section";
 import { isLive } from "@/lib/pages";
 import { getSection, paragraphs } from "@/lib/page-content";
 import { getSettings, whatsappLink } from "@/lib/settings";
@@ -51,9 +53,9 @@ const details: Record<
 };
 
 export async function ServicesHero() {
-  const sec = await getSection("services", "services.hero");
+  const [sec, site] = await Promise.all([getSection("services", "services.hero"), getSettings()]);
   return (
-    <section aria-labelledby="services-page-heading" className={`${bg.ivory} pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-14`}>
+    <section aria-labelledby="services-page-heading" className="bg-[#f5f6f0] pt-8 pb-10 sm:pt-10 lg:pb-12">
       <div className={container}>
         <nav aria-label="Breadcrumb" className="font-display text-[0.8rem] font-semibold text-[#5e5e5e]">
           <ol className="flex items-center gap-2">
@@ -70,7 +72,7 @@ export async function ServicesHero() {
             </li>
           </ol>
         </nav>
-        <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
+        <div className="mt-6 grid items-center gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <div>
             <h1
               id="services-page-heading"
@@ -78,10 +80,17 @@ export async function ServicesHero() {
             >
               {sec.heading} <span className="text-[#0a6a22]">{sec.highlight}</span>
             </h1>
+            <p className="mt-5 max-w-[36rem] text-[clamp(1.02rem,0.95rem+0.3vw,1.14rem)] leading-[1.7] text-[#2b2b2b]">{sec.intro}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <EnquiryLink className={primaryBtn}>
+                Request a Pickup <Arrow />
+              </EnquiryLink>
+              <a href={site.phoneHref} className={`${outlineBtn} max-sm:hidden`}>
+                <PhoneIcon className="size-4" /> {site.phoneDisplay}
+              </a>
+            </div>
           </div>
-          <p className="max-w-[34rem] text-[clamp(1.02rem,0.95rem+0.3vw,1.14rem)] leading-[1.7] text-[#2b2b2b] lg:mb-1">
-            {sec.intro}
-          </p>
+          <HubScene label="SKV at the centre of four jobs: old electronics, server racks, hard drives and office clearance" className="mx-auto w-full max-w-[38rem]" />
         </div>
       </div>
     </section>
@@ -89,12 +98,12 @@ export async function ServicesHero() {
 }
 
 const ctaCls =
-  "group/cta inline-flex h-11 items-center gap-2 rounded-lg bg-[#3d9f25] px-5 font-display text-[0.8rem] font-bold tracking-[0.03em] text-white uppercase shadow-[0_10px_22px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b]";
+  "group/cta inline-flex h-11 items-center gap-2 rounded-lg bg-[#0a5c1f] px-5 font-display text-[0.8rem] font-bold tracking-[0.03em] text-white uppercase shadow-[0_10px_22px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#01341c]";
 
 export async function ServicesGrid() {
   const sec = await getSection("services", "services.grid");
   return (
-    <section aria-label="Our four main services" className={`${bg.ivory} pb-16 sm:pb-20 lg:pb-24`}>
+    <section aria-label="Our four main services" className="bg-[#eef6e8] pb-16 sm:pb-20 lg:pb-24">
       <ul className={`${container} grid gap-5 lg:grid-cols-2 lg:gap-6`}>
         {mainServices.map((m, i) => {
           // Photo from code; the words from the CMS. An item's text: the description, a blank line, then one point per line.
@@ -214,12 +223,12 @@ export function ServicesByItem() {
           <Heading id="services-items-heading">Scrap and recycling services in Chennai, item by item</Heading>
           <Lede className="mx-auto">Every item below has a page of its own: what we accept, how the pickup runs and the questions people ask most.</Lede>
         </div>
-        <div className="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-6">
+        <div className="mt-9 grid gap-5 lg:grid-cols-2 lg:gap-6">
           {itemGroups.map((g) => (
-            <div key={g.title} className="rounded-[1.1rem] border border-[#e6e3da] bg-[#faf8f3] p-5 sm:p-7">
+            <div key={g.title} className="rounded-[1.1rem] border border-[#e6e4dc] bg-[#faf8f3] p-5 sm:p-7">
               <h3 className="font-display text-[1.2rem] leading-tight font-extrabold text-[#141414]">{g.title}</h3>
               <p className="mt-1.5 text-[0.9rem] leading-[1.55] text-[#5e5e5e]">{g.note}</p>
-              <ul className={`mt-5 grid grid-cols-2 gap-2 sm:gap-2.5 ${g.links.length > 6 ? "xl:grid-cols-3" : "lg:grid-cols-1"}`}>
+              <ul className="mt-5 grid grid-cols-2 gap-2 sm:gap-2.5">
                 {g.links.map(([name, path]) => (
                   <li key={path}>
                     <Link
@@ -246,7 +255,8 @@ export function ServicesByItem() {
 export async function ServicesHelp() {
   const [site, sec] = await Promise.all([getSettings(), getSection("services", "services.help")]);
   return (
-    <section aria-labelledby="services-help-heading" className={`bg-[#1f4d2c] text-white ${sectionY}`}>
+    <section aria-labelledby="services-help-heading" className={`relative isolate overflow-hidden bg-[#01341c] text-white ${sectionY}`}>
+      <RackBackdrop />
       <div className={`${container} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
         <div>
           <h2
@@ -272,7 +282,7 @@ export async function ServicesHelp() {
             </a>
           </p>
         </div>
-        <div id="enquiry" className="scroll-mt-28 rounded-[1rem] bg-white p-6 text-[#141414] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-8">
+        <div id="enquiry" className="scroll-mt-28 rounded-[1.1rem] bg-[#faf8f3] p-6 text-[#141414] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-8">
           <LeadForm />
         </div>
       </div>

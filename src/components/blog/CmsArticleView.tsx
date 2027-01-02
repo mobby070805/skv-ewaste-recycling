@@ -405,7 +405,7 @@ export async function CmsArticleView({ params }: { params: Promise<{ slug: strin
         </div>
       </div>
 
-      <ExploreMore items={related} />
+      <ExploreMore items={related} slug={a.slug} />
     </>
   );
 }

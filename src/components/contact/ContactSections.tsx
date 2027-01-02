@@ -1,3 +1,4 @@
+import { RouteScene } from "@/components/art/scenes";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import { LeadForm } from "@/components/ui/LeadForm";
@@ -78,6 +79,7 @@ export async function ContactHero() {
           <p className="mt-6 max-w-[38rem] text-[clamp(1.02rem,0.95rem+0.3vw,1.16rem)] leading-[1.7] text-[#2b2b2b]">
             {sec.intro}
           </p>
+          <RouteScene className="mt-9 overflow-hidden rounded-[1.25rem] bg-[#eaf4e2] max-lg:hidden" label="An SKV truck on the road, with pins marking its Chennai and Mumbai offices" />
         </div>
 
         {/* The booking form beside the heading; on phones it follows the intro. */}

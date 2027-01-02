@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode, SVGProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CardPicture } from "@/components/blog/CardPicture";
 import { CopyLinkButton, GuideToc } from "@/components/blog/GuideClient";
 import { formatDate } from "@/components/blog/BlogSections";
 import {
@@ -18,12 +19,14 @@ import {
 } from "@/components/ui/Icons";
 import { Eyebrow, container } from "@/components/ui/Section";
 import { cmsImagesUnoptimized } from "@/lib/cms";
-import type { Guide, GuideBlock, GuideIcon } from "@/lib/guides";
+import { getAllArticles, type Guide, type GuideBlock, type GuideIcon } from "@/lib/guides";
 import { getSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 import { authorProfile } from "@/lib/authors";
 import { JumpLink } from "@/components/ui/JumpLink";
 import { cleanHref } from "@/lib/href";
+import { pagesForGuide } from "@/lib/related-blogs";
+import { getPageNames } from "@/lib/service-pages";
 
 /** Person data for a named author with a profile; undefined for the SKV team byline. */
 export function authorLd(name: string) {
@@ -648,9 +651,15 @@ export function AuthorBox({ author, linkedin: companyLinkedin }: { author: Guide
   );
 }
 
-/** "Explore more from SKV": linked cards to related pages. */
-export function ExploreMore({ items }: { items: Guide["related"] }) {
-  if (items.length === 0) return null;
+/**
+ * "Explore more from SKV": linked cards to related pages, then every other
+ * service and industry page that shows this guide (lib/related-blogs.ts), so
+ * the links always run both ways.
+ */
+export async function ExploreMore({ items, slug }: { items: Guide["related"]; slug: string }) {
+  const [names, published] = await Promise.all([getPageNames(), getAllArticles()]);
+  const pages = pagesForGuide(slug, published, names).filter((p) => !items.some((r) => r.href === p.href));
+  if (items.length === 0 && pages.length === 0) return null;
   return (
     <section
       aria-labelledby="explore-heading"
@@ -669,24 +678,44 @@ export function ExploreMore({ items }: { items: Guide["related"] }) {
               <li key={r.href}>
                 <Link
                   href={r.href}
-                  className="group flex h-full flex-col rounded-[1rem] border border-[#e6e3da] bg-white p-6 transition-shadow duration-300 hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[1rem] border border-[#e6e3da] bg-white transition-shadow duration-300 hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)]"
                 >
-                  <span className="w-fit rounded-full bg-[#f4f8f1] px-3 py-1 text-[0.72rem] font-semibold text-[#2f8a1b]">
-                    {r.tag}
-                  </span>
-                  <span className="mt-4 font-display text-[1.2rem] leading-snug font-extrabold text-[#141414] group-hover:text-[#2f8a1b]">
-                    {r.title}
-                  </span>
-                  <span className="mt-2 text-[0.92rem] leading-[1.6] text-[#474747]">
-                    {r.body}
-                  </span>
-                  <span className="mt-auto pt-5 font-display text-[0.85rem] font-bold text-[#2f8a1b]">
-                    Learn more <span aria-hidden="true">→</span>
+                  <CardPicture href={r.href} articles={published} />
+                  <span className="flex flex-1 flex-col p-6">
+                    <span className="w-fit rounded-full bg-[#f4f8f1] px-3 py-1 text-[0.72rem] font-semibold text-[#2f8a1b]">
+                      {r.tag}
+                    </span>
+                    <span className="mt-4 font-display text-[1.2rem] leading-snug font-extrabold text-[#141414] group-hover:text-[#2f8a1b]">
+                      {r.title}
+                    </span>
+                    <span className="mt-2 text-[0.92rem] leading-[1.6] text-[#474747]">
+                      {r.body}
+                    </span>
+                    <span className="mt-auto pt-5 font-display text-[0.85rem] font-bold text-[#2f8a1b]">
+                      Learn more <span aria-hidden="true">→</span>
+                    </span>
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
+          {pages.length > 0 && (
+            <>
+              <h3 className="mt-10 font-display text-[1.1rem] font-extrabold text-[#141414]">Services related to this guide</h3>
+              <ul className="mt-4 flex flex-wrap gap-2.5">
+                {pages.map((p) => (
+                  <li key={p.href}>
+                    <Link
+                      href={p.href}
+                      className="inline-flex min-h-11 items-center rounded-full border border-[#d6d3c9] bg-white px-4 text-[0.9rem] font-semibold text-[#0a5c1f] transition-colors hover:border-[#0a5c1f]"
+                    >
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
     </section>
@@ -855,7 +884,7 @@ export async function GuideView({ g }: { g: Guide }) {
         </div>
       </div>
 
-      <ExploreMore items={g.related} />
+      <ExploreMore items={g.related} slug={g.slug} />
     </div>
   );
 }

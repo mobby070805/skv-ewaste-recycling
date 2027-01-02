@@ -68,7 +68,7 @@ export async function FindUsOnline({ title }: { title?: string | null } = {}) {
           </Lede>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-[64rem] gap-4 md:grid-cols-2 lg:gap-6">
+        <div className="mx-auto mt-9 grid max-w-[64rem] gap-4 md:grid-cols-2 lg:gap-6">
           {platforms.map((p, i) => (
             <Reveal key={p.name} delay={i * 90}>
               <section
@@ -87,7 +87,7 @@ export async function FindUsOnline({ title }: { title?: string | null } = {}) {
                   </div>
                 </header>
 
-                <ul className="mt-6 space-y-2.5">
+                <ul className="mt-5 grid grid-cols-2 gap-2.5 md:mt-6 md:grid-cols-1">
                   {p.rows.map((r) => (
                     <li key={r.key}>
                       <a
@@ -95,10 +95,10 @@ export async function FindUsOnline({ title }: { title?: string | null } = {}) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`SKV ${r.area}, ${r.detail}: ${p.action} (opens in a new tab)`}
-                        className="group flex min-h-14 items-center gap-3.5 rounded-[0.75rem] border border-[#e2dfd6] bg-white px-4 py-3 transition-colors hover:border-[#3d9f25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d9f25]"
+                        className="group flex h-full min-h-14 items-center gap-3.5 rounded-[0.75rem] border border-[#e2dfd6] bg-white px-4 py-3 max-md:px-3 transition-colors hover:border-[#3d9f25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d9f25]"
                       >
                         {/* Same bare green pin as the homepage figures strip. */}
-                        <PinIcon className="size-7 shrink-0 text-[#0a5c1f]" strokeWidth={1.25} />
+                        <PinIcon className="size-7 shrink-0 text-[#0a5c1f] max-md:hidden" strokeWidth={1.25} />
                         <span className="min-w-0">
                           <span className="block font-display text-[0.98rem] leading-snug font-bold text-[#141414] group-hover:text-[#2f8a1b]">
                             {r.area}

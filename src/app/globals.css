@@ -27,6 +27,11 @@
   --color-rule: #dedcd5;
   --color-muted: #5b6460;
 
+  /* Main buttons only (Request a Pickup, Book Now). Never use these for anything else. */
+  --color-cta: #ffb81c;
+  --color-cta-hover: #ffa800;
+  --color-cta-ink: #10231a;
+
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 
@@ -493,3 +498,87 @@ body {
     transform: translateX(100%);
   }
 }
+
+/* ---------- Animated illustrations (components/art) ----------
+   Slow and CSS only. ArtFrame adds .art-idle while a drawing is off screen.
+   Every piece is drawn where it should rest, so with reduced motion the
+   scenes are complete still pictures. */
+.art-idle * {
+  animation-play-state: paused !important;
+}
+.art :is(.art-spin, .art-spin-slow, .art-stamp, .art-blink, .art-sway, .art-pulse, .art-tilt, .art-grow) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes art-spin { to { transform: rotate(360deg); } }
+.art-spin { animation: art-spin 1.6s linear infinite; }
+.art-spin-slow { animation: art-spin 14s linear infinite; }
+@keyframes art-ride { 0% { opacity: 0; transform: translateX(var(--from)); } 5%, 95% { opacity: 1; } 100% { opacity: 0; transform: translateX(var(--to)); } }
+.art-ride { animation: art-ride 10s linear infinite; }
+@keyframes art-dash { to { stroke-dashoffset: -28; } }
+.art-dash { animation: art-dash 1.2s linear infinite; }
+@keyframes art-blink { 0%, 60%, 100% { opacity: 1; } 75% { opacity: 0.2; } }
+.art-blink { animation: art-blink 2.4s linear infinite; }
+@keyframes art-window { 0%, 70%, 100% { opacity: 1; } 82%, 90% { opacity: 0.35; } }
+.art-window { animation: art-window 9s ease-in-out infinite; }
+@keyframes art-sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+.art .art-sway { animation: art-sway 6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes art-cloud { 0%, 100% { transform: translateX(-22px); } 50% { transform: translateX(34px); } }
+.art-cloud { animation: art-cloud 34s ease-in-out infinite; }
+@keyframes art-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.art-bob { animation: art-bob 2.8s ease-in-out infinite; }
+@keyframes art-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.art-float { animation: art-float 5.5s ease-in-out infinite; }
+@keyframes art-glow { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.75; } }
+.art-glow { opacity: 0.5; animation: art-glow 2.4s ease-in-out infinite; }
+@keyframes art-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.art-pulse { animation: art-pulse 3.4s ease-in-out infinite; }
+@keyframes art-stamp { 0%, 52% { opacity: 0; transform: scale(1.7); } 60%, 94% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+.art-stamp { animation: art-stamp 7s var(--ease-out-soft) infinite; }
+/* Hero trucks: an even, unbroken glide, so the loop has no visible start or end. */
+@keyframes art-truck { from { transform: translateX(90px); } to { transform: translateX(890px); } }
+.art-truck { animation: art-truck 16s linear infinite; }
+@keyframes art-wave { to { transform: translateX(38px); } }
+.art-wave { animation: art-wave 2.4s linear infinite; }
+@keyframes art-scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }
+.art-scan { animation: art-scan 2.4s ease-in-out infinite; }
+@keyframes art-halo { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.14, 1.5); } }
+.art-halo { transform-box: fill-box; transform-origin: center; animation: art-halo 2.6s ease-out infinite; }
+/* One-off moves: the piece rests at 0 and visits (--dx, --dy). */
+@keyframes art-visit { 0%, 18%, 86%, 100% { transform: translate(0, 0); } 42%, 66% { transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+.art-visit { animation: art-visit 7s var(--ease-out-soft) infinite; }
+@keyframes art-drop { 0% { opacity: 0; transform: translateY(-46px); } 22%, 82% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; transform: translateY(0); } }
+.art-drop { animation: art-drop 7s var(--ease-out-soft) infinite; }
+@keyframes art-fade-away { 0%, 22% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+.art-fade-away { animation: art-fade-away 7s ease-in-out infinite; }
+@keyframes art-appear { 0%, 30% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.art-appear { animation: art-appear 7s ease-in-out infinite; }
+@keyframes art-draw { 0%, 12% { stroke-dashoffset: 1; } 62%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+.art-draw { stroke-dasharray: 1; animation: art-draw 7s ease-in-out infinite; }
+@keyframes art-tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.art-tilt { animation: art-tilt 4.5s ease-in-out infinite; }
+/* Phones: the hero scene is wider than the screen; the view glides to its end and back. */
+@media (max-width: 767px) {
+  @keyframes art-pan { 0%, 8% { transform: translateX(-1rem); } 92%, 100% { transform: translateX(calc(100vw - 66rem)); } }
+  .art-pan { animation: art-pan 18s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art *,
+  .art-pan {
+    animation: none !important;
+  }
+  .art-draw {
+    stroke-dashoffset: 0;
+  }
+  .art-fade-away {
+    opacity: 0.25;
+  }
+}
+/* Industries: the truck drives the whole street, then starts again. */
+@keyframes art-round { from { transform: translateX(-180px); } to { transform: translateX(1480px); } }
+.art-round { transform: translateX(560px); animation: art-round 26s linear infinite; }
+/* About: the material loop turns slowly behind the photo. */
+@keyframes art-loop { to { transform: rotate(360deg); } }
+.art-loop { transform-origin: 300px 300px; animation: art-loop 60s linear infinite; }
+@keyframes art-loop-back { to { transform: rotate(-360deg); } }
+.art-loop-back { transform-origin: 0 0; animation: art-loop-back 60s linear infinite; }

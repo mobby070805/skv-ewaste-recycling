@@ -80,7 +80,7 @@ export function OfficeMapClient({ offices }: { offices: Office[] }) {
               href={directionsHref(office)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#3d9f25] px-4 font-display text-[0.8rem] font-bold text-white transition-colors hover:bg-[#2f8a1b]"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#0a5c1f] px-4 font-display text-[0.8rem] font-bold text-white transition-colors hover:bg-[#01341c]"
             >
               Directions <span aria-hidden="true">→</span>
             </a>

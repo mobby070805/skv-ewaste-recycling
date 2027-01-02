@@ -1,115 +1,88 @@
-import Image, { type StaticImageData } from "next/image";
-import corporateSorting from "@/assets/images/card-corporate-sorting.webp";
-import degaussingDrive from "@/assets/images/card-degaussing-drive.webp";
-import ewasteSorting from "@/assets/images/card-ewaste-sorting.webp";
-import officeClearance from "@/assets/images/card-office-clearance.webp";
+import Image from "next/image";
 import Link from "next/link";
+import degaussingMachine from "@/assets/images/lp-tn-hdd-degaussing.webp";
+import officeCrew from "@/assets/images/lp-tn-office-demolition.webp";
+import pickupCrew from "@/assets/images/pickup-truck.webp";
+import palletsTruck from "@/assets/images/process-step-1.webp";
+import { KeepHyphenated } from "@/components/ui/KeepHyphenated";
 import { EnquiryLink } from "@/components/ui/EnquiryLink";
-import { isLive } from "@/lib/pages";
+import { Reveal } from "@/components/ui/Reveal";
+import { Eyebrow, Heading, container, sectionY } from "@/components/ui/Section";
 import { getSection, withBreaks } from "@/lib/page-content";
+import { isLive } from "@/lib/pages";
 import { mainServices } from "@/lib/site";
 
-type Visual = { image: StaticImageData; alt: string; focus: string };
-
-/** Photo for each main service, in mainServices order (P1–P4). Card titles and text come from the CMS. */
-const visuals: Record<(typeof mainServices)[number]["name"], Visual> = {
-  "E-Waste Recycling": {
-    image: ewasteSorting,
-    alt: "Recycling workers in hard hats sorting circuit boards from scrap electronics",
-    focus: "object-[50%_45%]",
-  },
-  "Corporate E-Waste Recycling": {
-    image: corporateSorting,
-    alt: "Workers in high-visibility vests sorting crates of old laptops and electronics",
-    focus: "object-[50%_40%]",
-  },
-  "Hard Disk Degaussing": {
-    image: degaussingDrive,
-    alt: "Technician's hands working on an opened hard disk drive",
-    focus: "object-[50%_60%]",
-  },
-  "Office Demolition": {
-    image: officeClearance,
-    alt: "Cluttered old office with desks, chairs, printers and computers waiting to be cleared",
-    focus: "object-[50%_60%]",
-  },
-};
-
+/** Photo and place in the grid for each main service, in mainServices order (P1–P4). Words come from the CMS. */
+const wide = { photo: "xl:w-[54%]", span: "lg:col-span-7", tint: "bg-[#e6f3dd]", sizes: "(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 90vw" };
+const narrow = { photo: "xl:w-[45%]", span: "lg:col-span-5", tint: "bg-[#f1efe7]", sizes: "(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 90vw" };
+const looks = [
+  { ...wide, photo: "xl:w-[49%]", image: pickupCrew, fit: "object-cover object-bottom", alt: "Pickup crew loading old computers and screens into an e-waste truck and collection bin" },
+  { ...narrow, image: palletsTruck, fit: "object-cover object-[20%_50%]", alt: "SKV E-Waste truck beside pallets of wrapped office computers" },
+  { ...narrow, image: degaussingMachine, fit: "object-cover object-[88%_50%]", alt: "Hard disk degaussing machine with a drive inside and a data destruction certificate" },
+  { ...wide, image: officeCrew, fit: "object-cover object-[35%_50%]", alt: "Crew in hard hats taking down office partitions beside cleared computers and cabling" },
+];
 
 const linkCls =
-  "mt-auto inline-flex items-center gap-2.5 pt-5 text-[clamp(0.8rem,0.55rem+0.4vw,0.95rem)] font-bold text-[#0a5c1f] hover:text-[#03331e]";
+  "mt-auto inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap pt-4 font-display text-[0.95rem] font-bold text-[#0a5c1f] after:absolute after:inset-0 after:rounded-[1.4rem] hover:text-[#01341c]";
 
+/** The four main services as large photo panels; the whole panel is the link. */
 export async function CoreServices() {
   const s = await getSection("home", "home.core-services");
-  const cards = mainServices.map((m, i) => ({ ...m, ...visuals[m.name], name: s.items[i]?.title || m.name, body: s.items[i]?.body ?? "" }));
   return (
-    <section
-      id="services"
-      aria-labelledby="services-heading"
-      className="bg-[#faf8f3] font-display"
-    >
-      <div className="mx-auto w-full max-w-[95rem] px-5 sm:px-8 md:px-10 lg:w-[92%] lg:px-0 2xl:w-[90%] pt-14 pb-16 lg:pt-16 lg:pb-20 xl:pt-20 xl:pb-24">
-        <p className="flex items-center gap-4 text-[0.75rem] font-bold tracking-[0.08em] text-[#141414] uppercase lg:text-[0.68rem]">
-          {s.eyebrow}
-        </p>
-        <h2
-          id="services-heading"
-          className="mt-5 text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-[#141414]"
-        >
-          {withBreaks(s.heading)}
-        </h2>
+    <section id="services" aria-labelledby="services-heading" className={`bg-white ${sectionY}`}>
+      <div className={container}>
+        <Eyebrow>{s.eyebrow}</Eyebrow>
+        <Heading id="services-heading">{withBreaks(s.heading)}</Heading>
 
-        <ul className="swipe-row relative mt-8 grid gap-4 sm:grid-cols-2 lg:mt-[1.9rem] lg:grid-cols-4 lg:gap-[1.05rem]">
-          {cards.map((c) => (
-            <li
-              key={c.name}
-              id={`service-${c.anchor}`}
-              className="group flex scroll-mt-32 flex-col overflow-hidden rounded-[0.6rem] border border-[#e3e1da] bg-[#fdfcf9] shadow-[0_2px_10px_-6px_rgba(1,52,28,0.12)] transition-shadow duration-300 hover:shadow-[0_18px_36px_-20px_rgba(1,52,28,0.35)]"
-            >
-              <div className="relative aspect-[224/128] overflow-hidden">
-                <Image
-                  src={c.image}
-                  alt={c.alt}
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
-                  className={`object-cover ${c.focus} transition-transform duration-700 group-hover:scale-[1.04]`}
-                />
-              </div>
-              <div className="flex flex-1 flex-col px-[1.15rem] pt-[1.05rem] pb-[1.15rem]">
-                <h3 className="text-[clamp(1rem,0.55rem+0.75vw,1.3rem)] font-extrabold tracking-[-0.015em] text-[#141414]">
-                  {c.name}
-                </h3>
-                <p className="mt-2 text-[clamp(0.8rem,0.55rem+0.4vw,0.95rem)] leading-[1.58] font-medium tracking-[-0.005em] text-[#141414]">
-                  {c.body}
-                </p>
-                {/* Opens the service's own page once it is live; until then, the enquiry form. */}
-                {isLive(c.path) ? (
-                  <Link href={c.path} aria-label={`Explore service — ${c.name}`} className={linkCls}>
-                    <ArrowDot />
-                    {s.button}
-                  </Link>
-                ) : (
-                  <EnquiryLink service={c.service} ariaLabel={`Enquire — ${c.name}`} className={linkCls}>
-                    <ArrowDot />
-                    {s.button}
-                  </EnquiryLink>
-                )}
-              </div>
-            </li>
-          ))}
+        <ul className="swipe-row relative mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+          {mainServices.map((m, i) => {
+            const { image, alt, fit, photo, sizes, span, tint } = looks[i];
+            const name = s.items[i]?.title || m.name;
+            return (
+              <Reveal as="li" key={m.name} delay={(i % 2) * 90} className={span}>
+                <article
+                  id={`service-${m.anchor}`}
+                  className={`group relative flex h-full scroll-mt-32 flex-col overflow-hidden rounded-[1.4rem] ${tint} transition-shadow duration-300 hover:shadow-[0_30px_60px_-36px_rgba(1,52,28,0.6)] lg:min-h-[clamp(15.5rem,17.2vw,20rem)] lg:flex-row-reverse lg:items-stretch`}
+                >
+                  <div className={`relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:w-[42%] lg:shrink-0 ${photo}`}>
+                    <Image
+                      src={image}
+                      alt={alt}
+                      fill
+                      placeholder="blur"
+                      sizes={sizes}
+                      className={`${fit} transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none`}
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 lg:p-6 lg:pr-4">
+                    <h3 className="font-display text-[1.3rem] leading-[1.15] font-extrabold tracking-[-0.015em] text-balance text-[#141414] xl:text-[1.5rem]">
+                      <KeepHyphenated text={name} />
+                    </h3>
+                    <p className="mt-2.5 text-[0.97rem] leading-[1.55] text-[#3a423d]">{s.items[i]?.body}</p>
+                    {isLive(m.path) ? (
+                      <Link href={m.path} aria-label={`Explore service — ${name}`} className={linkCls}>
+                        {s.button} <Go />
+                      </Link>
+                    ) : (
+                      <EnquiryLink service={m.service} ariaLabel={`Enquire — ${name}`} className={linkCls}>
+                        {s.button} <Go />
+                      </EnquiryLink>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </ul>
       </div>
     </section>
   );
 }
 
-function ArrowDot() {
-  return (
-    <span className="grid size-[1.45rem] place-items-center rounded-full bg-[#0a5c1f] text-white transition-transform group-hover:translate-x-0.5">
-      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  );
-}
+const Go = () => (
+  <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#0a5c1f] text-white transition-transform duration-300 group-hover:translate-x-1">
+    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+    </svg>
+  </span>
+);

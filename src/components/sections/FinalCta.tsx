@@ -28,7 +28,7 @@ export async function FinalCta() {
       <Image src={rack} alt="" fill placeholder="blur" sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#01341c]/90" />
 
-      <div className={`${container} grid gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-24 xl:gap-24`}>
+      <div className={`${container} grid gap-12 py-14 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 xl:gap-24`}>
         <div className="lg:pt-4">
           <Eyebrow dark>{sec.eyebrow}</Eyebrow>
           <h2
@@ -41,7 +41,7 @@ export async function FinalCta() {
             {sec.intro}
           </p>
 
-          <ul className="mt-10 border-t border-white/15">
+          <ul className="mt-8 border-t border-white/15">
             {contacts.map(({ label, value, href, Icon, external }) => (
               <li key={label} className="border-b border-white/15">
                 <a
@@ -64,11 +64,11 @@ export async function FinalCta() {
           </ul>
         </div>
 
-        <div id="enquiry" className="scroll-mt-28 rounded-[0.6rem] bg-[#faf8f3] p-6 text-[#141414] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9 lg:p-11">
+        <div id="enquiry" className="scroll-mt-28 rounded-[0.6rem] bg-[#faf8f3] p-6 text-[#141414] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-8">
           <h3 className="font-display text-[1.35rem] font-extrabold tracking-[-0.015em] text-[#141414] lg:text-[1.55rem]">
             {form.heading}
           </h3>
-          <p className="mt-2 mb-8 text-[0.95rem] leading-[1.6] text-[#474747]">
+          <p className="mt-2 mb-5 text-[0.95rem] leading-[1.6] text-[#474747]">
             {form.intro}
           </p>
           <LeadForm />

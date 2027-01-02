@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RelatedBlogs } from "@/components/blog/RelatedBlogs";
 import { Fragment, type ReactNode } from "react";
 import { AreaMap } from "@/components/chennai/AreaMap";
 import { locationDesign, type LocationDesign, type LocationSection } from "@/lib/location-designs";
@@ -255,6 +256,8 @@ export async function PillarBody({ content, live: livePaths }: { content: Pillar
         </>
       )}
       <ChennaiFaq content={content} />
+      {/* Guides on this page's subject: shown on every page, also those that link to no other service page. */}
+      <RelatedBlogs path={content.path} name={content.breadcrumb} />
       <ChennaiAreas live={live} current={content.path} />
       <ChennaiQuote content={content} />
       {/* Phones: card rows slide on their own, like the homepage. */}

@@ -11,7 +11,7 @@ If the sheet and Railway variables are already working, only the script needs up
 1. Open the Leads sheet → **Extensions → Apps Script**.
 2. Copy the `SECRET` line from the current script somewhere safe.
 3. Replace everything in the editor with the new [`leads.gs`](leads.gs), then paste your `SECRET` line back in.
-4. Check `NOTIFY_EMAIL` (line 19) is the inbox that should receive leads. Separate several addresses with commas.
+4. Check `NOTIFY_EMAIL` (line 28) is the inbox that should receive leads. Separate several addresses with commas.
 5. **Save**, then **Deploy → Manage deployments → edit (pencil) → Version: New version → Deploy**. This keeps the same URL, so Railway needs no change.
 6. Google asks you to authorise again, now including **Send email as you**. Accept with the same account.
 7. Make a test booking on the live site: a row should appear and an email should arrive within a minute.
@@ -26,8 +26,8 @@ If the sheet and Railway variables are already working, only the script needs up
 1. In the sheet, open **Extensions → Apps Script**.
 2. Delete everything in the editor and paste in the whole of [`leads.gs`](leads.gs).
 3. Make up a long random password for the secret, or generate one in a terminal with `openssl rand -hex 24`.
-4. Replace `PASTE-THE-SAME-SECRET-AS-THE-WEBSITE` (line 16) with it, keeping the quotes.
-5. Set `NOTIFY_EMAIL` (line 19) to the inbox that should receive each lead.
+4. Replace `PASTE-THE-SAME-SECRET-AS-THE-WEBSITE` (line 21) with it, keeping the quotes.
+5. Set `NOTIFY_EMAIL` (line 28) to the inbox that should receive each lead.
 6. Click **Save** (the disk icon).
 
 ## 3. Publish the script as a web app
@@ -69,5 +69,6 @@ Make a booking on the live site. Within a few seconds a **Leads** tab appears in
 - **Changing the script later:** use **Deploy → Manage deployments → edit (pencil) → Version: New version → Deploy**. This keeps the same URL. A "New deployment" would give a new URL that you'd have to put into Railway again.
 - **Changing the secret:** update it in both the script (then redeploy as above) and Railway.
 - **Spam protection:** the form has a hidden field that only bots fill in, and those submissions are dropped silently. Each visitor can submit at most 5 times in 10 minutes.
+- **False leads:** names without letters and numbers that can't be real are refused, and the same form sent twice is saved once (`src/lib/lead-check.ts`). Doubtful leads are still saved, with the reason in a **Lead check** column and `[Check]` in the email subject. The column needs the current `leads.gs`: update it with the steps at the top of this page.
 - **If rows stop appearing:** visitors see a message asking them to call or WhatsApp, so they aren't left without a reply, but the booking isn't saved. Check the Railway logs for lines starting with `[leads]`, and open the `/exec` URL to make sure the script is still deployed.
 - **If rows appear but no email arrives:** the row is always saved first. Check spam, check `NOTIFY_EMAIL`, and look in Apps Script → **Executions** for "email failed". Google allows about 100 emails a day from a free Gmail account (1,500 on Google Workspace).

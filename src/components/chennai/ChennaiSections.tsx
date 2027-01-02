@@ -5,7 +5,6 @@ import iso9001 from "@/assets/images/cert-iso9001.webp";
 import iso14001 from "@/assets/images/cert-iso14001.webp";
 import r2 from "@/assets/images/cert-r2.webp";
 import tnpcb from "@/assets/images/cert-tnpcb.webp";
-import pickupTeam from "@/assets/images/pickup-team.webp";
 import boards from "@/assets/images/banner-recycling.webp";
 import server from "@/assets/images/itam-server-tech.webp";
 import drive from "@/assets/images/data-hdd-dark.webp";
@@ -23,24 +22,24 @@ import oldFridge from "@/assets/images/art-old-fridge.webp";
 import oldPhones from "@/assets/images/art-old-phones.webp";
 import oldAppliances from "@/assets/images/art-old-appliances.webp";
 import printers from "@/assets/images/handle-printers.webp";
-import electricalWaste from "@/assets/images/art-electrical-waste.webp";
+import electricalWaste from "@/assets/images/gallery-sorting.webp";
 import pcbPile from "@/assets/images/alt-boards-pile.webp";
 import solarPanels from "@/assets/images/art-solar-panels.webp";
-import itadLaptop from "@/assets/images/art-itad.webp";
+import itadLaptop from "@/assets/images/svc-buyback.webp";
 import serverRack from "@/assets/images/handle-servers.webp";
 import upsBatteries from "@/assets/images/art-ups-batteries.webp";
 import certificate from "@/assets/images/art-certificate.webp";
-import blancco from "@/assets/images/art-blancco.webp";
-import shredding from "@/assets/images/art-shredding.webp";
-import storageMedia from "@/assets/images/art-storage-media.webp";
-import cubicles from "@/assets/images/art-cubicles.webp";
-import serverRoom from "@/assets/images/art-server-room.webp";
-import officeMove from "@/assets/images/art-office-move.webp";
-import bankBranch from "@/assets/images/art-bank-branch.webp";
-import corporateIt from "@/assets/images/art-corporate-it.webp";
-import telecomSite from "@/assets/images/art-telecom-site.webp";
-import factoryFloor from "@/assets/images/art-factory-floor.webp";
-import governmentOffice from "@/assets/images/art-government-office.webp";
+import blancco from "@/assets/images/svc-blancco.webp";
+import shredding from "@/assets/images/data-hdd-open.webp";
+import storageMedia from "@/assets/images/gallery-dismantling.webp";
+import cubicles from "@/assets/images/itam-workstations.webp";
+import serverRoom from "@/assets/images/gallery-it.webp";
+import officeMove from "@/assets/images/service-office.webp";
+import bankBranch from "@/assets/images/bank-building.webp";
+import corporateIt from "@/assets/images/ind-corporate.webp";
+import telecomSite from "@/assets/images/handle-infrastructure.webp";
+import factoryFloor from "@/assets/images/ind-manufacturing.webp";
+import governmentOffice from "@/assets/images/ind-government.webp";
 import {
   AcIcon,
   BankIcon,
@@ -78,6 +77,10 @@ import {
 } from "@/components/ui/Icons";
 import { WhatsAppBrandLogo } from "@/components/ui/BrandLogos";
 import { Reveal } from "@/components/ui/Reveal";
+import truck from "@/assets/images/process-step-1.webp";
+import bench from "@/assets/images/process-step-2.webp";
+import { KeepHyphenated } from "@/components/ui/KeepHyphenated";
+import { MoreFaqs } from "@/components/sections/MoreFaqs";
 import { Eyebrow, container, outlineBtn, primaryBtn } from "@/components/ui/Section";
 import { areas, chennaiBranches } from "@/lib/chennai";
 import { certificationsPath } from "@/lib/certification-pages";
@@ -141,12 +144,12 @@ const icons: Record<IconKey, Icon> = {
 /** Like the homepage, the hero is set in Montserrat and every other section in the display face. */
 const hero = "font-[family-name:var(--font-hero)]";
 const display = "font-display";
-const sectionY = "py-16 sm:py-20 lg:py-24";
+const sectionY = "py-14 sm:py-16";
 /** Same as the homepage section heading (components/ui/Section.tsx Heading). */
 const h2 = `${display} text-[clamp(1.85rem,1.2rem+2.2vw,3rem)] leading-[1.13] font-extrabold tracking-[-0.02em] text-balance text-[#141414]`;
 /** Same as the homepage section intro (Lede). */
 const intro = "mt-5 max-w-[38rem] text-[clamp(1rem,0.93rem+0.3vw,1.14rem)] leading-[1.68] text-[#474747]";
-const card = "rounded-[0.9rem] border border-[#e6e4dc] bg-white";
+const card = "relative rounded-[1.1rem] border border-[#e6e4dc] bg-white transition-colors duration-300 hover:border-[#3d9f25]/50";
 /** The homepage buttons. */
 const solidBtn = `group ${primaryBtn}`;
 const lineBtn = `group ${outlineBtn} bg-white`;
@@ -155,7 +158,7 @@ const lineBtn = `group ${outlineBtn} bg-white`;
  * tail). Phones: it shares a row with the WhatsApp button, so it takes the remaining width and its
  * label may wrap to two lines on narrow screens.
  */
-const heroBtn = `${hero} group inline-flex h-12 items-center justify-center gap-3 rounded-lg bg-[#3d9f25] px-7 text-[0.8rem] font-bold tracking-[0.03em] whitespace-nowrap text-white uppercase shadow-[0_12px_24px_-14px_rgba(1,52,28,0.9)] transition-colors hover:bg-[#2f8a1b] xl:h-[3.25rem] xl:text-[0.84rem] max-sm:h-auto max-sm:min-h-12 max-sm:min-w-0 max-sm:flex-1 max-sm:gap-2 max-sm:px-3.5 max-sm:py-2.5 max-sm:tracking-[0.02em] max-sm:text-center max-sm:leading-tight max-sm:whitespace-normal`;
+const heroBtn = `${hero} group inline-flex h-12 items-center justify-center gap-3 rounded-lg bg-cta px-7 text-[0.8rem] font-bold tracking-[0.03em] whitespace-nowrap text-cta-ink uppercase shadow-[0_12px_24px_-14px_rgba(160,105,0,0.85)] transition-colors hover:bg-cta-hover xl:h-[3.25rem] xl:text-[0.84rem] max-sm:h-auto max-sm:min-h-12 max-sm:min-w-0 max-sm:flex-1 max-sm:gap-2 max-sm:px-3.5 max-sm:py-2.5 max-sm:tracking-[0.02em] max-sm:text-center max-sm:leading-tight max-sm:whitespace-normal`;
 const Arrow = () => (
   <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">
     →
@@ -166,7 +169,7 @@ function Tile({ Icon, className = "" }: { Icon: Icon; className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`grid size-11 shrink-0 place-items-center rounded-[0.6rem] bg-[#e8f1e1] text-[#24672e] ${className}`}
+      className={`grid size-11 shrink-0 place-items-center rounded-[0.75rem] bg-[#eaf4e2] text-[#0a6a22] ${className}`}
     >
       <Icon className="size-[1.35rem]" strokeWidth={1.7} />
     </span>
@@ -177,7 +180,7 @@ function Centred({ id, title, children }: { id: string; title: ReactNode; childr
   return (
     <div className="mx-auto max-w-[44rem] text-center">
       <h2 id={id} className={h2}>
-        {title}
+        {typeof title === "string" ? <KeepHyphenated text={title} /> : title}
       </h2>
       {children && <p className={`${intro} mx-auto`}>{children}</p>}
     </div>
@@ -230,6 +233,26 @@ export const heroPhotos: Record<HeroPhoto, StaticImageData> = {
   "government-office": governmentOffice,
   "factory-floor": factoryFloor,
 };
+const truckAlt = "An SKV E-Waste Recycling truck beside wrapped pallets of old computers";
+
+/** Descriptions of the photos that stand in for a drawing described in the CMS. */
+const photoAlts: Partial<Record<HeroPhoto, string>> = {
+  "electrical-waste": "A heap of old cables, wires and small electronics",
+  "itad-laptop": "A technician opening a laptop on a workbench",
+  blancco: "A laptop running a script in front of a larger monitor",
+  shredding: "An opened hard disk showing its platter and head",
+  "storage-media": "A hard drive taken apart into its case, cover and circuit board",
+  cubicles: "Rows of desks and monitors on an open office floor",
+  "server-room": "An aisle between rows of server racks",
+  "office-move": "A glass-walled office cleared down to a table and chairs",
+  "bank-branch": "An office building seen from street level",
+  "corporate-it": "An open-plan corporate office with desks and workstations",
+  "telecom-site": "A wiring cabinet with rows of connected network cables",
+  "government-office": "A sandstone government building beside water",
+  "factory-floor": "A production line inside a factory",
+};
+export const heroAlt = (v: PillarContent["visual"]) => (v.image ? v.alt : (photoAlts[v.photo] ?? v.alt));
+
 /** Where each hero photo is anchored when cropped to the frame (the drive photo is portrait). */
 const heroFocus: Record<HeroPhoto, string> = {
   boards: "object-center",
@@ -273,9 +296,9 @@ function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["bad
   const I = icons[card.icon];
   return (
     <div
-      className={`absolute flex items-center gap-3 rounded-[1rem] bg-white py-2.5 pr-4 pl-2.5 shadow-[0_20px_40px_-20px_rgba(1,52,28,0.55)] ring-1 ring-[#01341c]/6 sm:py-3 sm:pl-3 ${className}`}
+      className={`absolute flex items-center gap-3 rounded-[1rem] bg-white py-2.5 pr-4 pl-2.5 ${className}`}
     >
-      <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[0.7rem] bg-[#3d9f25] text-white sm:size-10">
+      <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[0.7rem] bg-[#eaf4e2] text-[#0a6a22] sm:size-10">
         <I className="size-5" strokeWidth={1.8} />
       </span>
       <span>
@@ -286,51 +309,34 @@ function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["bad
   );
 }
 
-/**
- * Hero picture: a photo in a large rounded frame with a slanted green shape
- * and a soft glow behind it (after the homepage hero's green bands), a pill
- * at the photo's top-right and two white cards over its top-left and
- * bottom-right corners.
- */
-function HeroVisual({ visual }: { visual: PillarContent["visual"] }) {
-  return (
-    <figure className="relative mx-auto w-full max-w-[40rem] px-3 pt-7 pb-9 sm:px-7">
-      <div
-        aria-hidden="true"
-        className="absolute -inset-6 rounded-[3rem] bg-[radial-gradient(55%_55%_at_55%_45%,#dcefd2_0%,rgba(220,239,210,0.4)_50%,transparent_75%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-3 left-0 h-[68%] w-[62%] -skew-x-[16deg] rounded-[1.6rem] bg-gradient-to-br from-[#a9d68f] to-[#5fa94a]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-2 right-2 h-[45%] w-[38%] skew-x-[-16deg] rounded-[1.4rem] bg-gradient-to-b from-[#d6ecc9] to-transparent"
-      />
+/** The picture at the top of a page, also shown on cards that link to it. */
+export function heroPicture(visual: PillarContent["visual"], path: string) {
+  if (visual.image)
+    return { src: mediaUrl(visual.image.url), unoptimized: cmsImagesUnoptimized, focus: "object-center", onRoad: false };
+  // Area pages whose CMS picture is a drawing of appliances show the pickup truck instead.
+  const onRoad = path.includes("-recycling-in-") && visual.photo === "old-appliances";
+  return { src: onRoad ? truck : heroPhotos[visual.photo], unoptimized: false, focus: heroFocus[visual.photo], onRoad };
+}
 
-      <div className="relative aspect-[5/4] overflow-hidden rounded-[1.5rem] shadow-[0_40px_80px_-40px_rgba(1,52,28,0.6)] ring-1 ring-black/5">
+/** Hero picture: one photo in a plain rounded frame with a single white card on its corner. */
+function HeroVisual({ visual, path }: { visual: PillarContent["visual"]; path: string }) {
+  const { src, unoptimized, focus, onRoad } = heroPicture(visual, path);
+  return (
+    <figure className="rise relative w-full">
+      <div className="relative aspect-[5/4] overflow-hidden rounded-[1.25rem] bg-[#f1f4ee] max-sm:aspect-[3/2]">
         {/* An image uploaded in the CMS replaces the built-in photo. */}
         <Image
-          src={visual.image ? mediaUrl(visual.image.url) : heroPhotos[visual.photo]}
-          alt={visual.alt}
+          src={src}
+          alt={onRoad ? truckAlt : heroAlt(visual)}
           fill
           // No blur preview: it loads first (priority), and not every hero photo has one generated.
           priority
-          unoptimized={visual.image ? cmsImagesUnoptimized : false}
-          sizes="(min-width: 1024px) 52vw, 100vw"
-          className={`object-cover ${visual.image ? "object-center" : heroFocus[visual.photo]}`}
+          unoptimized={unoptimized}
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          className={`object-cover ${focus}`}
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-        <span
-          className={`${hero} absolute top-3 right-3 hidden items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.74rem] font-bold text-[#141414] shadow-[0_8px_18px_-10px_rgba(0,0,0,0.5)] sm:inline-flex sm:top-4 sm:right-4`}
-        >
-          <CheckCircleIcon aria-hidden="true" className="size-3.5 text-[#3d9f25]" strokeWidth={2.2} />
-          {visual.pill}
-        </span>
       </div>
-
-      <HeroCard card={visual.badge} className="top-0 left-0" />
-      <HeroCard card={visual.note} className="right-0 bottom-0" />
+      <HeroCard card={visual.badge} className="bottom-4 left-4" />
     </figure>
   );
 }
@@ -345,19 +351,6 @@ export const breadcrumbTrail = (path: string) => {
   if (path.startsWith("/industries/")) return [home, { label: "Industries", href: "/industries" }];
   return [home, { label: "Services", href: "/services" }];
 };
-
-/** Keeps hyphenated words such as "E-Waste" on one line, so a heading never breaks as "E- / Waste". */
-function KeepHyphenated({ text }: { text: string }) {
-  return text.split(/(\s+)/).map((part, i) =>
-    part.includes("-") ? (
-      <span key={i} className="whitespace-nowrap">
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
-}
 
 function Crumb() {
   return (
@@ -398,29 +391,35 @@ function Breadcrumbs({ current, path }: { current: string; path: string }) {
 
 export async function ChennaiHero({ content: c, flip = false }: Props & { flip?: boolean }) {
   const settings = await getSettings();
+  // The place at the end of the heading ("Near You in Chennai", "in Adyar, Chennai") is set in green, like the homepage's.
+  const place = /\s((?:near (?:you|me) )?in [A-Z][\w]+(?:, Chennai)?)$/i.exec(c.h1)?.[1] ?? "";
   return (
-    <section aria-labelledby="pillar-heading" className="overflow-hidden bg-white">
-      <div className={`${container} pt-6 pb-14 sm:pt-8 lg:pb-20`}>
+    <section
+      aria-labelledby="pillar-heading"
+      className="bg-[#faf8f3]"
+    >
+      <div className={`${container} pt-5 pb-10 lg:pb-12`}>
         <Breadcrumbs current={c.breadcrumb} path={c.path} />
 
-        <div className="mt-8 grid items-center gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-          <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
+        <div className="mt-5 grid items-center gap-8 lg:mt-7 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 xl:gap-16">
+          <div className={`rise min-w-0 ${flip ? "lg:order-2" : ""}`}>
             <h1
               id="pillar-heading"
-              className={`${hero} text-[clamp(2.2rem,1.3rem+3.2vw,3.6rem)] leading-[1.06] font-bold tracking-[-0.03em] text-balance text-[#141414] max-sm:text-[2rem] max-sm:leading-[1.12]`}
+              className={`${hero} text-[clamp(2rem,1.3rem+2.9vw,3.5rem)] leading-[1.07] font-bold tracking-[-0.03em] text-balance text-[#141414] max-md:text-center max-sm:text-[1.8rem] max-sm:leading-[1.12] lg:text-[clamp(2.1rem,min(3.5vw,6.4svh),3.7rem)]`}
             >
-              <KeepHyphenated text={c.h1} />
+              <KeepHyphenated text={place ? c.h1.slice(0, -place.length) : c.h1} />
+              {place && <span className="text-[#0a6a22]">{place}</span>}
             </h1>
-            <ul className="mt-7 space-y-3">
+            <ul className="mt-5 grid gap-x-6 gap-y-2.5 max-sm:mt-4 max-sm:gap-y-1.5 xl:grid-cols-2">
               {c.heroPoints.map((p) => (
-                <li key={p} className="flex items-center gap-3 text-[1rem] text-[#2b2b2b] sm:text-[1.06rem]">
-                  <CheckCircleIcon className="size-5 shrink-0 text-[#3d9f25]" strokeWidth={1.8} />
+                <li key={p} className="flex items-start gap-2.5 text-[0.98rem] leading-snug text-[#2b2b2b] sm:text-[1.04rem]">
+                  <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-[#3d9f25]" strokeWidth={1.8} />
                   {p}
                 </li>
               ))}
             </ul>
             {/* Main button and, beside it, a smaller WhatsApp button (white, green outline), on one row. */}
-            <div className="mt-8 flex items-stretch gap-2.5 sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
+            <div className="mt-6 flex items-stretch gap-2.5 sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
               <JumpLink href="#quote" className={heroBtn}>
                 {c.primaryCta} <Arrow />
               </JumpLink>
@@ -436,7 +435,7 @@ export async function ChennaiHero({ content: c, flip = false }: Props & { flip?:
               </a>
             </div>
             {/* Trust notes, a tick before each. Phones: one row of three columns; larger screens: one line. */}
-            <ul className="mt-6 grid grid-cols-[repeat(3,auto)] justify-between gap-x-3 text-[0.78rem] leading-snug font-medium text-[#2b2b2b] sm:flex sm:flex-wrap sm:justify-start sm:gap-x-5 sm:gap-y-2 sm:text-[0.9rem]">
+            <ul className="mt-5 grid grid-cols-[repeat(3,auto)] justify-between gap-x-3 text-[0.78rem] leading-snug font-medium text-[#2b2b2b] sm:flex sm:flex-wrap sm:justify-start sm:gap-x-5 sm:gap-y-2 sm:text-[0.9rem] lg:[@media(max-height:700px)]:hidden">
               {c.trustNotes.map((n) => (
                 <li key={n} className="flex min-w-0 items-start gap-1 sm:items-center sm:gap-1.5">
                   <CheckCircleIcon aria-hidden="true" className="mt-px size-3.5 shrink-0 text-[#3d9f25] sm:mt-0 sm:size-[1.05rem]" strokeWidth={2} />
@@ -445,14 +444,14 @@ export async function ChennaiHero({ content: c, flip = false }: Props & { flip?:
                 </li>
               ))}
             </ul>
-            <div className="mt-7 flex max-w-[34rem] flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#ebe8e0] pt-6 max-sm:block">
-              <p className={`${display} text-[0.68rem] leading-tight font-bold tracking-[0.1em] text-[#5e5e5e] uppercase`}>
+            <div className="mt-5 flex max-w-[34rem] flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#01341c]/12 pt-4 max-sm:mt-3.5 max-sm:block max-sm:pt-3">
+              <p className={`${display} text-[0.68rem] leading-tight font-bold tracking-[0.1em] text-[#5e5e5e] uppercase max-sm:sr-only`}>
                 Certified &amp;
                 <br className="max-sm:hidden" /> authorised
               </p>
               <ul
                 aria-label="Certifications"
-                className="flex flex-wrap items-center gap-5 sm:gap-6 max-sm:mt-4 max-sm:grid max-sm:grid-cols-4 max-sm:gap-0"
+                className="flex flex-wrap items-center gap-5 sm:gap-6 max-sm:grid max-sm:grid-cols-4 max-sm:gap-0"
               >
                 {marks.map((m, i) => (
                   <li
@@ -468,7 +467,7 @@ export async function ChennaiHero({ content: c, flip = false }: Props & { flip?:
             </div>
           </div>
 
-          <HeroVisual visual={c.visual} />
+          <HeroVisual visual={c.visual} path={c.path} />
         </div>
       </div>
     </section>
@@ -484,23 +483,21 @@ export async function ChennaiFigures() {
   // The design's fourth figure counts Chennai branches only.
   const items = [...stats.slice(0, 3), { value: chennaiBranches(offices).length, suffix: "", label: "Chennai branches" }];
   return (
-    <section aria-label="SKV in numbers" className="border-y border-[#ebe8e0] bg-[#f8f7f2]">
-      <dl className={`${container} grid grid-cols-2 lg:grid-cols-4`}>
+    <section aria-label="SKV in numbers" className="bg-[#dcefcf] text-[#01341c]">
+      <dl className={`${container} grid grid-cols-4 py-5 max-md:px-2`}>
         {items.map((s, i) => {
           const I = figureIcons[i];
           return (
             <div
               key={s.label}
-              className={`flex items-center gap-4 py-6 lg:justify-center lg:py-8 ${i % 2 === 1 ? "border-l border-[#e2dfd6] pl-5" : ""} ${
-                i >= 2 ? "border-t border-[#e2dfd6] lg:border-t-0" : ""
-              } ${i === 2 ? "lg:border-l" : ""}`}
+              className={`flex items-center justify-center gap-3 px-2 max-md:flex-col max-md:justify-start max-md:gap-1.5 max-md:px-1 max-md:text-center lg:gap-4 ${i > 0 ? "border-l border-[#01341c]/15" : ""}`}
             >
-              <I className="size-8 shrink-0 text-[#24672e] max-sm:hidden" strokeWidth={1.4} />
+              <I className="size-7 shrink-0 text-[#0a6a22] lg:size-9" strokeWidth={1.4} />
               <div className="flex flex-col-reverse">
-                <dt className="mt-1 text-[0.85rem] text-[#474747] sm:text-[0.92rem]">{s.label}</dt>
-                <dd className={`${display} text-[clamp(1.6rem,1.2rem+1.2vw,2.1rem)] leading-none font-extrabold tracking-[-0.02em] text-[#1d5e33]`}>
+                <dt className="mt-1.5 text-[0.7rem] leading-snug text-[#2f4a39] md:text-[0.9rem]">{s.label}</dt>
+                <dd className={`${hero} text-[1.2rem] leading-none font-bold tracking-[-0.02em] md:text-[1.7rem]`}>
                   {s.value}
-                  {s.suffix}
+                  <span className="text-[#0a6a22]">{s.suffix}</span>
                 </dd>
               </div>
             </div>
@@ -520,6 +517,20 @@ export async function ChennaiFigures() {
  * the cards: the photo fills whatever space the text leaves and sits level
  * with the bottom of the last row.
  */
+/** SKV at work: the bench on data pages, the pickup truck everywhere else. Fills its frame. */
+function WorkPhoto({ path }: { path: string }) {
+  const data = /degauss|shred|erasure|ssd|media|asset|server|infrastructure/.test(path);
+  return (
+    <Image
+      src={data ? bench : truck}
+      alt={data ? "Gloved hands dismantling a circuit board beside an open hard drive" : truckAlt}
+      fill
+      sizes="(min-width: 1024px) 38vw, 1px"
+      className="object-cover"
+    />
+  );
+}
+
 /** Why, "tiles": heading, intro and photo on the left, two columns of tiles on the right. */
 function WhyTiles({ content: c }: Props) {
   return (
@@ -528,18 +539,11 @@ function WhyTiles({ content: c }: Props) {
         <div className="flex flex-col">
           <Eyebrow>Why choose SKV</Eyebrow>
           <h2 id="why-heading" className={`${h2} mt-5`}>
-            {c.why.title}
+            <KeepHyphenated text={c.why.title} />
           </h2>
           <p className={intro}>{c.why.intro}</p>
-          {/* A card-coloured panel that grows to fill the column; the photo is scaled to fit inside it, never cropped. */}
-          <div className="relative mt-8 hidden min-h-[13rem] flex-1 overflow-hidden rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] lg:block">
-            <Image
-              src={pickupTeam}
-              alt="Two SKV collection staff loading old computers into an e-waste pickup truck"
-              fill
-              sizes="(min-width: 1024px) 36vw, 1px"
-              className="object-contain p-4 mix-blend-multiply xl:p-5"
-            />
+          <div className="relative mt-7 hidden min-h-[13rem] flex-1 overflow-hidden rounded-[1.1rem] lg:block">
+            <WorkPhoto path={c.path} />
           </div>
           {/* Desktop: under the photo, level with the bottom of the cards. */}
           <JumpLink href="#quote" className={`${solidBtn} mt-8 self-start max-lg:hidden`}>
@@ -554,11 +558,11 @@ function WhyTiles({ content: c }: Props) {
             const I = icons[r.icon];
             return (
               <Reveal as="li" key={r.title} delay={(i % 2) * 80}>
-                <div className="group h-full rounded-[1rem] border border-[#ebe8e0] bg-[#f8f7f2] p-5 transition-[background-color,border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3d9f25]/35 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 max-sm:p-4 sm:p-6 xl:p-7">
+                <div className="group flex h-full flex-col rounded-[1.1rem] border border-[#e6e4dc] bg-white p-5 transition-colors lg:justify-between duration-300 hover:border-[#3d9f25]/50 max-sm:p-4 xl:p-6">
                   <div className="flex shrink-0 items-start justify-between">
                     <span
                       aria-hidden="true"
-                      className="grid size-10 place-items-center rounded-[0.75rem] bg-[#e5f3d7] text-[#1d5e33] transition-colors duration-300 group-hover:bg-[#3d9f25] group-hover:text-white sm:size-14 sm:rounded-[0.85rem]"
+                      className="grid size-10 place-items-center rounded-[0.75rem] bg-[#eaf4e2] text-[#0a6a22] sm:size-12"
                     >
                       <I className="size-5 sm:size-7" strokeWidth={1.6} />
                     </span>
@@ -567,7 +571,7 @@ function WhyTiles({ content: c }: Props) {
                     </span>
                   </div>
                   <div>
-                    <h3 className={`${display} mt-3.5 text-[0.98rem] leading-snug font-bold text-[#141414] sm:mt-6 sm:text-[1.18rem]`}>
+                    <h3 className={`${display} mt-3.5 text-[0.98rem] leading-snug font-bold text-[#141414] sm:mt-4 sm:text-[1.15rem]`}>
                       {r.title}
                     </h3>
                     <p className="mt-1.5 text-[0.84rem] leading-[1.5] text-[#474747] sm:mt-2 sm:text-[0.95rem] sm:leading-[1.6]">{r.body}</p>
@@ -588,45 +592,38 @@ function WhyTiles({ content: c }: Props) {
 
 /* ---------- 4. How it works ---------- */
 
-/** Steps, "cards": three cards joined by arrows. */
+/** One step: its number, the words and a link. */
+function StepCard({ content: c, i, dark = false }: Props & { i: number; dark?: boolean }) {
+  const step = c.steps.items[i];
+  return (
+    <div className={`flex h-full flex-col items-start rounded-[1.1rem] border p-6 xl:p-7 ${dark ? "border-white/15" : "border-[#e6e4dc] bg-white"}`}>
+      <span aria-hidden="true" className={`${display} grid size-11 place-items-center rounded-full text-[1.05rem] font-bold ${dark ? "bg-white/10 text-[#a6dd86]" : "bg-[#eaf4e2] text-[#0a6a22]"}`}>{i + 1}</span>
+      <h3 className={`${display} mt-5 text-[1.2rem] leading-tight font-bold tracking-[-0.01em] ${dark ? "" : "text-[#141414]"}`}>{step.title}</h3>
+      <p className={`mt-2 mb-3 text-[0.96rem] leading-[1.6] ${dark ? "text-white/80" : "text-[#474747]"}`}>{step.body}</p>
+      <JumpLink href={step.link.href} className={`${display} group mt-auto inline-flex min-h-11 items-center gap-2 text-[0.88rem] font-bold ${dark ? "text-[#a6dd86] hover:text-white" : "text-[#0a6a22] hover:text-[#141414]"}`}>
+        {step.link.label} <Arrow />
+      </JumpLink>
+    </div>
+  );
+}
+
+/** Steps, "cards": centred heading over three cards. */
 function StepsCards({ content: c }: Props) {
   return (
-    <section id="how-it-works" aria-labelledby="steps-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
+    <section id="how-it-works" aria-labelledby="steps-heading" className={`overflow-hidden bg-[#f5f6f0] ${sectionY}`}>
       <div className={container}>
-        <div className="text-center">
-          <p className={`${display} inline-block rounded-full bg-[#e3efdc] px-4 py-1.5 text-[0.7rem] font-bold tracking-[0.08em] text-[#1f5f2a] uppercase`}>
-            How it works
-          </p>
-        </div>
-        <div className="mt-5">
-          <Centred id="steps-heading" title={c.steps.title}>
-            {c.steps.intro}
-          </Centred>
-        </div>
-
-        <ol className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center lg:gap-6">
+        <Eyebrow className="mb-4 justify-center">How it works</Eyebrow>
+        <Centred id="steps-heading" title={c.steps.title}>
+          {c.steps.intro}
+        </Centred>
+        <ol className="swipe-row mt-9 grid gap-5 md:grid-cols-3 xl:gap-6">
           {c.steps.items.map((s, i) => (
-            <li key={s.title} className="contents">
-              {i > 0 && (
-                <span aria-hidden="true" className="hidden text-center text-[1.3rem] text-[#8f8f8f] lg:block">
-                  →
-                </span>
-              )}
-              <Reveal delay={i * 90} className={`${card} h-full p-6 sm:p-7`}>
-                <span className={`${display} grid size-11 place-items-center rounded-full bg-[#3d9f25] text-[1.05rem] font-bold text-white`}>
-                  {i + 1}
-                </span>
-                <h3 className={`${display} mt-5 text-[1.15rem] font-bold text-[#141414]`}>{s.title}</h3>
-                <p className="mt-2.5 text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
-                <JumpLink href={s.link.href} className={`${display} group mt-4 inline-flex items-center gap-2 text-[0.88rem] font-bold text-[#1f6b2a] hover:text-[#141414]`}>
-                  {s.link.label} <Arrow />
-                </JumpLink>
-              </Reveal>
-            </li>
+            <Reveal as="li" key={s.title} delay={i * 90}>
+              <StepCard content={c} i={i} />
+            </Reveal>
           ))}
         </ol>
-
-        <div className="mt-10 text-center">
+        <div className="mt-9 text-center">
           <JumpLink href="#quote" className={solidBtn}>
             {c.primaryCta} <Arrow />
           </JumpLink>
@@ -660,17 +657,16 @@ function OfferGrid({
   live: livePaths,
   block = c.offer,
   id = "what-we-do",
-  tone = "bg-white",
+  tone = "bg-[#faf8f3]",
 }: LiveProps & { block?: PillarContent["offer"]; id?: string; tone?: string }) {
   const width = tileWidth[tileColumns(block.items.length)];
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className={`scroll-mt-24 ${tone} ${sectionY}`}>
       <div className={container}>
-        <h2 id={`${id}-heading`} className={h2}>
-          {block.title}
-        </h2>
-        <p className={intro}>{block.intro}</p>
-        <ul className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-5">
+        <Centred id={`${id}-heading`} title={block.title}>
+          {block.intro}
+        </Centred>
+        <ul className="mt-9 flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-5">
           {block.items.map((item, i) => {
             // VIEW DETAILS appears once the item's own page is live.
             const live = item.path ? livePaths.has(item.path) : false;
@@ -711,18 +707,18 @@ function WhyBand({ content: c }: Props) {
           <div>
             <p className={`${display} text-[0.75rem] font-bold tracking-[0.12em] text-[#a6dd86] uppercase max-md:text-center`}>Why choose SKV</p>
             <h2 id="why-heading" className={`${h2} mt-4 !text-white`}>
-              {c.why.title}
+              <KeepHyphenated text={c.why.title} />
             </h2>
           </div>
           <div className="max-md:text-center">
             <p className="text-[clamp(1rem,0.93rem+0.3vw,1.1rem)] leading-[1.7] text-white/75">{c.why.intro}</p>
           </div>
         </div>
-        <ul className={`mt-12 grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:mt-16 ${n % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"} lg:gap-x-10`}>
+        <ul className={`mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5 ${n % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {c.why.reasons.map((r, i) => {
             const I = icons[r.icon];
             return (
-              <Reveal as="li" key={r.title} delay={(i % 4) * 70} className="border-t border-white/15 pt-6">
+              <Reveal as="li" key={r.title} delay={(i % 4) * 70} className="rounded-[1.1rem] bg-white/[0.07] p-4 ring-1 ring-white/12 sm:p-6">
                 <div className="flex items-center justify-between">
                   <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-[#3d9f25] text-white shadow-[0_10px_24px_-10px_rgba(61,159,37,0.9)] sm:size-12">
                     <I className="size-5 sm:size-6" strokeWidth={1.7} />
@@ -737,7 +733,7 @@ function WhyBand({ content: c }: Props) {
             );
           })}
         </ul>
-        <div className="mt-12 flex justify-center lg:mt-14">
+        <div className="mt-9 flex justify-center">
           <JumpLink href="#quote" className={solidBtn}>
             {c.primaryCta} <Arrow />
           </JumpLink>
@@ -755,21 +751,24 @@ function WhyList({ content: c }: Props) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Why choose SKV</Eyebrow>
           <h2 id="why-heading" className={`${h2} mt-5`}>
-            {c.why.title}
+            <KeepHyphenated text={c.why.title} />
           </h2>
           <p className={intro}>{c.why.intro}</p>
-          <JumpLink href="#quote" className={`${solidBtn} mt-8 max-lg:hidden`}>
+          <div className="relative mt-7 aspect-[16/9] overflow-hidden rounded-[1.1rem] max-lg:hidden">
+            <WorkPhoto path={c.path} />
+          </div>
+          <JumpLink href="#quote" className={`${solidBtn} mt-7 max-lg:hidden`}>
             {c.primaryCta} <Arrow />
           </JumpLink>
         </div>
-        <ol className="border-t border-[#e6e4dc]">
+        <ol className="flex flex-col gap-3 lg:justify-between">
           {c.why.reasons.map((r, i) => {
             const I = icons[r.icon];
             return (
-              <Reveal as="li" key={r.title} delay={(i % 4) * 60} className="group flex gap-4 border-b border-[#e6e4dc] py-5 sm:gap-6 sm:py-7">
+              <Reveal as="li" key={r.title} delay={(i % 4) * 60} className="group flex flex-1 items-center gap-4 rounded-[1.1rem] border border-[#e6e4dc] bg-white p-4 transition-colors duration-300 hover:border-[#3d9f25]/50 sm:gap-6 sm:p-6">
                 <span
                   aria-hidden="true"
-                  className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-[#3d9f25] text-[#2f8a1b] transition-colors duration-300 group-hover:bg-[#3d9f25] group-hover:text-white sm:size-14"
+                  className="grid size-11 shrink-0 place-items-center rounded-full bg-[#eaf4e2] text-[#0a6a22] sm:size-14"
                 >
                   <I className="size-5 sm:size-6" strokeWidth={1.7} />
                 </span>
@@ -800,43 +799,36 @@ export function ChennaiWhy({ content: c }: Props) {
   return <WhyTiles content={c} />;
 }
 
-const stepsPill = `${display} inline-block rounded-full bg-[#e3efdc] px-4 py-1.5 text-[0.7rem] font-bold tracking-[0.08em] text-[#1f5f2a] uppercase`;
-const stepLink = `${display} group mt-4 inline-flex items-center gap-2 text-[0.88rem] font-bold text-[#1f6b2a] hover:text-[#141414]`;
-
-/** Steps, "line": open steps joined by a line through their numbers (a vertical line on phones). */
+/**
+ * Steps, "line": heading beside the intro over three outlined steps. Dark green, or
+ * light on a page that already has a dark band of its own.
+ */
 function StepsLine({ content: c }: Props) {
+  const dark = c.design.why !== "band" && !c.path.includes("-in-") && !c.features.some((f) => f.layout === "factors");
   return (
-    <section id="how-it-works" aria-labelledby="steps-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
+    <section
+      id="how-it-works"
+      aria-labelledby="steps-heading"
+      className={`relative overflow-hidden ${dark ? "bg-[#01341c] text-white" : "bg-[#f5f6f0]"} ${sectionY}`}
+    >
       <div className={container}>
-        <div className="text-center">
-          <p className={stepsPill}>How it works</p>
+        <div className="grid gap-x-16 lg:grid-cols-2 lg:items-end">
+          <div>
+            <Eyebrow dark={dark}>How it works</Eyebrow>
+            <h2 id="steps-heading" className={`${h2} mt-4 ${dark ? "!text-white" : ""}`}>
+              <KeepHyphenated text={c.steps.title} />
+            </h2>
+          </div>
+          <p className={`${intro} ${dark ? "!text-white/80" : ""} max-md:mx-auto max-md:text-center`}>{c.steps.intro}</p>
         </div>
-        <div className="mt-5">
-          <Centred id="steps-heading" title={c.steps.title}>
-            {c.steps.intro}
-          </Centred>
-        </div>
-        <ol className="relative mt-12 grid gap-8 lg:mt-16 lg:grid-cols-3 lg:gap-10">
-          <span aria-hidden="true" className="absolute top-7 right-[16%] left-[16%] hidden h-0.5 bg-gradient-to-r from-[#3d9f25] via-[#a6dd86] to-[#3d9f25] lg:block" />
-          <span aria-hidden="true" className="absolute top-4 bottom-4 left-7 w-0.5 bg-gradient-to-b from-[#3d9f25] to-[#cfe6c2] lg:hidden" />
+        <ol className="swipe-row mt-9 grid gap-5 md:grid-cols-3 xl:gap-6">
           {c.steps.items.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 90} className="relative grid grid-cols-[auto_1fr] gap-x-5 lg:block lg:text-center">
-              <span
-                className={`${display} relative grid size-14 place-items-center rounded-full bg-white text-[1.25rem] font-extrabold text-[#2f8a1b] shadow-[0_12px_28px_-14px_rgba(1,52,28,0.5)] ring-2 ring-[#3d9f25] lg:mx-auto`}
-              >
-                {i + 1}
-              </span>
-              <span className="pt-2 lg:block lg:pt-0">
-                <h3 className={`${display} text-[1.1rem] font-bold text-[#141414] lg:mt-6 lg:text-[1.2rem]`}>{s.title}</h3>
-                <p className="mx-auto mt-2 max-w-[22rem] text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
-                <JumpLink href={s.link.href} className={stepLink}>
-                  {s.link.label} <Arrow />
-                </JumpLink>
-              </span>
+            <Reveal as="li" key={s.title} delay={i * 90}>
+              <StepCard content={c} i={i} dark={dark} />
             </Reveal>
           ))}
         </ol>
-        <div className="mt-12 text-center">
+        <div className="mt-9 text-center">
           <JumpLink href="#quote" className={solidBtn}>
             {c.primaryCta} <Arrow />
           </JumpLink>
@@ -846,39 +838,32 @@ function StepsLine({ content: c }: Props) {
   );
 }
 
-/** Steps, "split": heading and button on the left, steps as large-number rows on the right. */
+/** Steps, "split": heading and button on the left, steps as ruled rows on the right. */
 function StepsSplit({ content: c }: Props) {
   return (
-    <section id="how-it-works" aria-labelledby="steps-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
-      <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16`}>
-        <div className="lg:sticky lg:top-28 lg:self-start max-md:text-center">
-          <p className={stepsPill}>How it works</p>
-          <h2 id="steps-heading" className={`${h2} mt-5`}>
-            {c.steps.title}
+    <section id="how-it-works" aria-labelledby="steps-heading" className={`bg-[#f5f6f0] ${sectionY}`}>
+      <div className={`${container} grid gap-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16`}>
+        <div className="max-md:text-center">
+          <Eyebrow className="max-md:justify-center">How it works</Eyebrow>
+          <h2 id="steps-heading" className={`${h2} mt-4`}>
+            <KeepHyphenated text={c.steps.title} />
           </h2>
-          <p className={intro}>{c.steps.intro}</p>
-          <JumpLink href="#quote" className={`${solidBtn} mt-8 max-lg:hidden`}>
+          <p className={`${intro} max-md:mx-auto`}>{c.steps.intro}</p>
+          <JumpLink href="#quote" className={`${solidBtn} mt-7 max-lg:hidden`}>
             {c.primaryCta} <Arrow />
           </JumpLink>
         </div>
-        <ol className="space-y-4">
+        <ol className="border-t border-[#dcdfd4]">
           {c.steps.items.map((s, i) => (
-            <Reveal
-              as="li"
-              key={s.title}
-              delay={i * 90}
-              className="flex gap-5 rounded-[1.1rem] bg-white p-6 shadow-[0_20px_44px_-36px_rgba(1,52,28,0.6)] ring-1 ring-[#e6e4dc] sm:gap-7 sm:p-7"
-            >
-              <span aria-hidden="true" className={`${display} w-10 shrink-0 text-[2.6rem] leading-[0.9] font-extrabold text-[#3d9f25] sm:w-14 sm:text-[3.2rem]`}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="min-w-0">
-                <h3 className={`${display} text-[1.1rem] font-bold text-[#141414] sm:text-[1.2rem]`}>{s.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-[1.6] text-[#474747]">{s.body}</p>
-                <JumpLink href={s.link.href} className={stepLink}>
+            <Reveal as="li" key={s.title} delay={i * 90} className="grid grid-cols-[auto_1fr] gap-x-5 border-b border-[#dcdfd4] py-6 sm:gap-x-8">
+              <span aria-hidden="true" className={`${display} text-[1.6rem] leading-none font-bold text-[#3d9f25] tabular-nums sm:text-[2rem]`}>{String(i + 1).padStart(2, "0")}</span>
+              <div className="flex flex-col items-start">
+                <h3 className={`${display} text-[1.12rem] leading-tight font-bold text-[#141414] sm:text-[1.25rem]`}>{s.title}</h3>
+                <p className="mt-2 text-[0.96rem] leading-[1.6] text-[#474747]">{s.body}</p>
+                <JumpLink href={s.link.href} className={`${display} group mt-1 inline-flex min-h-11 items-center gap-2 text-[0.88rem] font-bold text-[#0a6a22] hover:text-[#141414]`}>
                   {s.link.label} <Arrow />
                 </JumpLink>
-              </span>
+              </div>
             </Reveal>
           ))}
         </ol>
@@ -896,13 +881,13 @@ export function ChennaiSteps({ content: c }: Props) {
   return <StepsCards content={c} />;
 }
 
-/** An item's VIEW DETAILS link, shown once the item's own page is live. */
+/** An item's VIEW DETAILS link, covering its whole card, shown once the item's own page is live. */
 function ItemLink({ item, live }: { item: { path: string | null; title: string }; live: ReadonlySet<string> }) {
   if (!item.path || !live.has(item.path)) return null;
   return (
     <Link
       href={item.path}
-      className={`${display} group mt-3 inline-flex items-center gap-2 text-[0.75rem] font-bold tracking-[0.05em] text-[#1f6b2a] uppercase hover:text-[#141414]`}
+      className={`${display} group mt-3 inline-flex items-center gap-2 text-[0.75rem] font-bold tracking-[0.05em] text-[#1f6b2a] uppercase after:absolute after:inset-0 after:rounded-[1.1rem] hover:text-[#141414]`}
     >
       View details <Arrow />
       <span className="sr-only">: {item.title}</span>
@@ -913,17 +898,17 @@ function ItemLink({ item, live }: { item: { path: string | null; title: string }
 /** Offer, "list": heading beside the intro, items in a ruled two-column list without boxes. */
 function OfferList({ content: c, live }: LiveProps) {
   return (
-    <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
+    <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-[#faf8f3] ${sectionY}`}>
       <div className={container}>
         <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
           <h2 id="offer-heading" className={h2}>
-            {c.offer.title}
+            <KeepHyphenated text={c.offer.title} />
           </h2>
           <p className={`${intro} lg:mt-0 lg:pb-1 max-md:mx-auto max-md:text-center`}>{c.offer.intro}</p>
         </div>
-        <ul className="mt-10 grid border-t border-[#e6e4dc] sm:grid-cols-2 sm:gap-x-10 lg:mt-12 lg:gap-x-16">
+        <ul className="mt-9 grid grid-cols-2 gap-3 sm:gap-4">
           {c.offer.items.map((item, i) => (
-            <Reveal as="li" key={item.key} delay={(i % 2) * 60} className="flex items-start gap-4 border-b border-[#e6e4dc] py-5 sm:py-6">
+            <Reveal as="li" key={item.key} delay={(i % 2) * 60} className={`${card} flex items-start gap-4 p-4 max-sm:flex-col max-sm:gap-3 sm:p-5`}>
               <Tile Icon={icons[item.icon]} />
               <span className="min-w-0">
                 <h3 className={`${display} text-[1rem] leading-snug font-bold text-[#141414] sm:text-[1.08rem]`}>{item.title}</h3>
@@ -941,14 +926,14 @@ function OfferList({ content: c, live }: LiveProps) {
 /** Offer, "split": heading and an enquiry button on the left, two columns of cards on the right. */
 function OfferSplit({ content: c, live }: LiveProps) {
   return (
-    <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-white ${sectionY}`}>
+    <section id="what-we-do" aria-labelledby="offer-heading" className={`scroll-mt-24 bg-[#faf8f3] ${sectionY}`}>
       <div className={`${container} grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16`}>
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="offer-heading" className={h2}>
-            {c.offer.title}
+            <KeepHyphenated text={c.offer.title} />
           </h2>
           <p className={intro}>{c.offer.intro}</p>
-          <JumpLink href="#quote" className={`${lineBtn} mt-8 max-lg:hidden`}>
+          <JumpLink href="#quote" className={`${lineBtn} mt-7 max-lg:hidden`}>
             Ask about an item <Arrow />
           </JumpLink>
         </div>
@@ -958,10 +943,10 @@ function OfferSplit({ content: c, live }: LiveProps) {
               as="li"
               key={item.key}
               delay={(i % 2) * 70}
-              className="flex flex-col rounded-[1rem] bg-[#f8f7f2] p-4 ring-1 ring-[#ebe8e0] transition-colors duration-300 hover:bg-white hover:ring-[#3d9f25]/40 sm:p-6"
+              className={`${card} flex flex-col p-4 sm:p-5`}
             >
               <span className="flex items-center justify-between">
-                <Tile Icon={icons[item.icon]} className="bg-white" />
+                <Tile Icon={icons[item.icon]} />
                 <span aria-hidden="true" className={`${display} text-[0.75rem] font-bold text-[#b5b5b5] tabular-nums`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -982,7 +967,7 @@ function OfferSplit({ content: c, live }: LiveProps) {
 /** Related services: cards linking to this service's own item pages. */
 export function ChennaiServices({ content: c, live }: LiveProps) {
   if (!c.services) return null;
-  return <OfferGrid content={c} live={live} block={c.services} id="related-services" tone="bg-[#faf8f3]" />;
+  return <OfferGrid content={c} live={live} block={c.services} id="related-services" tone="bg-white" />;
 }
 
 export function ChennaiCategories({ content: c, live }: LiveProps) {
@@ -993,23 +978,33 @@ export function ChennaiCategories({ content: c, live }: LiveProps) {
 
 /* ---------- 6. Industries ---------- */
 
+/** The industry page behind each card's icon, for cards whose link isn't filled in in the CMS. */
+const industryPaths: Partial<Record<keyof typeof icons, string>> = {
+  banks: "/industries/banks",
+  corporates: "/industries/corporates",
+  telecom: "/industries/telecom",
+  government: "/industries/government",
+  manufacturing: "/industries/manufacturing",
+  datacentres: "/industries/data-centers",
+};
+
 export function ChennaiIndustries({ content: c, live }: LiveProps) {
   if (!c.industries) return null;
   const cross = c.industries.crossLink;
   return (
-    <section aria-labelledby="industries-heading" className={`border-y border-[#ebe8e0] bg-[#f8f7f2] ${sectionY}`}>
+    <section aria-labelledby="industries-heading" className={`bg-[#f5f6f0] ${sectionY}`}>
       <div className={container}>
         <Centred id="industries-heading" title={c.industries.title}>
           {c.industries.intro}
         </Centred>
-        <ul className="mx-auto mt-12 grid max-w-[66rem] gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        <ul className="mx-auto mt-9 grid max-w-[72rem] grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {c.industries.items.map((ind, i) => (
-            <Reveal as="li" key={ind.key} delay={(i % 3) * 60} className={`${card} flex items-start gap-4 p-5`}>
+            <Reveal as="li" key={ind.key} delay={(i % 3) * 60} className={`${card} flex items-start gap-4 p-4 max-sm:flex-col max-sm:gap-3 sm:p-5`}>
               <Tile Icon={icons[ind.key]} />
               <div>
                 <h3 className={`${display} text-[1rem] font-bold text-[#141414]`}>{ind.title}</h3>
                 <p className="mt-1 text-[0.9rem] leading-[1.5] text-[#5e5e5e]">{ind.body}</p>
-                <ItemLink item={ind} live={live} />
+                <ItemLink item={{ title: ind.title, path: ind.path ?? industryPaths[ind.key] ?? null }} live={live} />
               </div>
             </Reveal>
           ))}
@@ -1053,7 +1048,7 @@ export function ChennaiCertifications({ content: c, live }: LiveProps) {
         <Centred id="certs-heading" title={certifications.title}>
           {certifications.intro}
         </Centred>
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <ul className="mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {certs.map((cert, i) => (
             <Reveal as="li" key={cert.name} delay={i * 70} className={`${card} p-5 text-center sm:p-6`}>
               <Image src={cert.src} alt={cert.alt} sizes="120px" className="mx-auto h-16 w-auto object-contain sm:h-20" />
@@ -1081,30 +1076,30 @@ export function ChennaiFaq({ content: c }: Props) {
   const items = c.faq.items;
   const half = Math.ceil(items.length / 2);
   const columns = [items.slice(0, half), items.slice(half)];
+  const question = (f: (typeof items)[number], open: boolean) => (
+    <details key={f.q} name="pillar-faq" open={open} className="group rounded-[1rem] border border-[#e2dfd6] bg-white">
+      <summary className={`${display} flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-3.5 text-[1rem] leading-snug font-bold text-[#141414] hover:text-[#0a6a22] [&::-webkit-details-marker]:hidden`}>
+        {f.q}
+        <span
+          aria-hidden="true"
+          className="grid size-8 shrink-0 place-items-center rounded-full bg-[#e5f3d7] text-[#0a5c1f] transition-[background-color,color,transform] duration-300 group-open:rotate-45 group-open:bg-[#0a5c1f] group-open:text-white"
+        >
+          <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M8 3v10M3 8h10" />
+          </svg>
+        </span>
+      </summary>
+      <p className="px-5 pb-5 text-[0.97rem] leading-[1.65] text-[#474747]">{f.a}</p>
+    </details>
+  );
   return (
-    <section id="faq" aria-labelledby="faq-heading" className={`bg-white ${sectionY}`}>
+    <section id="faq" aria-labelledby="faq-heading" className={`bg-[#f1efe7] ${sectionY}`}>
       <div className={container}>
-        <h2 id="faq-heading" className={h2}>
-          {c.faq.title}
-        </h2>
-        <div className="mt-10 grid gap-x-10 lg:grid-cols-2">
-          {columns.map((col, ci) => (
-            <div key={ci}>
-              {col.map((f, i) => (
-                <details key={f.q} name="pillar-faq" open={ci === 0 && i === 0} className="group border-b border-[#e2dfd6]">
-                  <summary
-                    className={`${display} flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-[0.98rem] leading-snug font-bold text-[#141414] hover:text-[#1f6b2a] [&::-webkit-details-marker]:hidden`}
-                  >
-                    {f.q}
-                    <span aria-hidden="true" className="text-[1.2rem] leading-none text-[#1f6b2a] transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <p className="-mt-1 pb-5 text-[0.95rem] leading-[1.65] text-[#474747]">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          ))}
+        <Eyebrow className="mb-4 justify-center">FAQs</Eyebrow>
+        <Centred id="faq-heading" title={c.faq.title} />
+        <div className="mt-8 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5">
+          <div className="space-y-3">{columns[0].map((f, i) => question(f, i === 0))}</div>
+          <MoreFaqs>{columns[1].map((f) => question(f, false))}</MoreFaqs>
         </div>
       </div>
     </section>
