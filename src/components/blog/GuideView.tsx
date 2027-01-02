@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode, SVGProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CardPicture } from "@/components/blog/CardPicture";
 import { CopyLinkButton, GuideToc } from "@/components/blog/GuideClient";
 import { formatDate } from "@/components/blog/BlogSections";
 import {
@@ -677,19 +678,22 @@ export async function ExploreMore({ items, slug }: { items: Guide["related"]; sl
               <li key={r.href}>
                 <Link
                   href={r.href}
-                  className="group flex h-full flex-col rounded-[1rem] border border-[#e6e3da] bg-white p-6 transition-shadow duration-300 hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[1rem] border border-[#e6e3da] bg-white transition-shadow duration-300 hover:shadow-[0_24px_48px_-28px_rgba(1,52,28,0.45)]"
                 >
-                  <span className="w-fit rounded-full bg-[#f4f8f1] px-3 py-1 text-[0.72rem] font-semibold text-[#2f8a1b]">
-                    {r.tag}
-                  </span>
-                  <span className="mt-4 font-display text-[1.2rem] leading-snug font-extrabold text-[#141414] group-hover:text-[#2f8a1b]">
-                    {r.title}
-                  </span>
-                  <span className="mt-2 text-[0.92rem] leading-[1.6] text-[#474747]">
-                    {r.body}
-                  </span>
-                  <span className="mt-auto pt-5 font-display text-[0.85rem] font-bold text-[#2f8a1b]">
-                    Learn more <span aria-hidden="true">→</span>
+                  <CardPicture href={r.href} articles={published} />
+                  <span className="flex flex-1 flex-col p-6">
+                    <span className="w-fit rounded-full bg-[#f4f8f1] px-3 py-1 text-[0.72rem] font-semibold text-[#2f8a1b]">
+                      {r.tag}
+                    </span>
+                    <span className="mt-4 font-display text-[1.2rem] leading-snug font-extrabold text-[#141414] group-hover:text-[#2f8a1b]">
+                      {r.title}
+                    </span>
+                    <span className="mt-2 text-[0.92rem] leading-[1.6] text-[#474747]">
+                      {r.body}
+                    </span>
+                    <span className="mt-auto pt-5 font-display text-[0.85rem] font-bold text-[#2f8a1b]">
+                      Learn more <span aria-hidden="true">→</span>
+                    </span>
                   </span>
                 </Link>
               </li>

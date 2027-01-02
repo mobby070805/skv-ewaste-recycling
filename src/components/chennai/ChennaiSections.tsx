@@ -309,23 +309,31 @@ function HeroCard({ card, className = "" }: { card: PillarContent["visual"]["bad
   );
 }
 
+/** The picture at the top of a page, also shown on cards that link to it. */
+export function heroPicture(visual: PillarContent["visual"], path: string) {
+  if (visual.image)
+    return { src: mediaUrl(visual.image.url), unoptimized: cmsImagesUnoptimized, focus: "object-center", onRoad: false };
+  // Area pages whose CMS picture is a drawing of appliances show the pickup truck instead.
+  const onRoad = path.includes("-recycling-in-") && visual.photo === "old-appliances";
+  return { src: onRoad ? truck : heroPhotos[visual.photo], unoptimized: false, focus: heroFocus[visual.photo], onRoad };
+}
+
 /** Hero picture: one photo in a plain rounded frame with a single white card on its corner. */
 function HeroVisual({ visual, path }: { visual: PillarContent["visual"]; path: string }) {
-  // Area pages whose CMS picture is a drawing of appliances show the pickup truck instead.
-  const onRoad = !visual.image && path.includes("-recycling-in-") && visual.photo === "old-appliances";
+  const { src, unoptimized, focus, onRoad } = heroPicture(visual, path);
   return (
     <figure className="rise relative w-full">
       <div className="relative aspect-[5/4] overflow-hidden rounded-[1.25rem] bg-[#f1f4ee] max-sm:aspect-[3/2]">
         {/* An image uploaded in the CMS replaces the built-in photo. */}
         <Image
-          src={visual.image ? mediaUrl(visual.image.url) : onRoad ? truck : heroPhotos[visual.photo]}
+          src={src}
           alt={onRoad ? truckAlt : heroAlt(visual)}
           fill
           // No blur preview: it loads first (priority), and not every hero photo has one generated.
           priority
-          unoptimized={visual.image ? cmsImagesUnoptimized : false}
+          unoptimized={unoptimized}
           sizes="(min-width: 1024px) 46vw, 100vw"
-          className={`object-cover ${visual.image ? "object-center" : heroFocus[visual.photo]}`}
+          className={`object-cover ${focus}`}
         />
       </div>
       <HeroCard card={visual.badge} className="bottom-4 left-4" />
